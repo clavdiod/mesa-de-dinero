@@ -36,4 +36,11 @@ jobs:
           git config user.email "mesa-bot@users.noreply.github.com"
           git add .pulso
           git commit -m "pulso semanal" || exit 0
-          git push
+          # GitHub a veces rechaza el push con un error interno pasajero
+          # ("fatal error in commit_refs_rules"): reintentar unas veces antes de fallar.
+          for intento in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push && exit 0
+            echo "push falló (intento $intento), reintento en $((intento * 20))s"
+            sleep $((intento * 20))
+          done
+          exit 1
