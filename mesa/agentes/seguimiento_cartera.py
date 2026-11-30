@@ -264,15 +264,16 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
                     tope = max(mx or precio, precio)
                     an["alarma"] = round(max(float(pos.get("alarma_escalon") or 0), tope * (1 - float(pos["trailing_pct"]) / 100)), 2)
                     an["objetivo"] = max(float(an.get("objetivo") or 0), round(tope * 1.08, 2))
-                    if an["accion"] == "vender_mitad":
-                        # 30/11 (TRAN, compra 2.050, plan "dejar correr" con alarma al 10% del máximo, a 2.650: "VENDÉ LA MITAD,
-                        # los agentes están divididos"): con el plan pactado de dejar correr, que los agentes estén divididos no
-                        # alcanza para vender una parte (Clau no quiere asegurar ganancia por regla). La alarma ya cuida lo ganado;
-                        # solo se vende si los agentes ven más motivos para que baje, o si toca la alarma.
-                        an["accion"] = "dejar_correr"
-                        an["texto"] = (f"Pasó tu precio con ganancia y los agentes están divididos: tu plan es dejarla correr, así que se mantiene. "
-                                       f"Subí la alarma de venta a {_p(an['alarma'])} (sigue al máximo {_m(float(pos['trailing_pct']), 0)}% abajo; "
-                                       f"si baja hasta ahí, vendés con ganancia). Próximo objetivo: {_p(an['objetivo'])}.")
+                if an and an["accion"] == "vender_mitad":
+                    # 30/11 (TRAN 13:00 y CEPU 15:50: "VENDÉ LA MITAD, los agentes están divididos"): que los agentes estén
+                    # divididos no alcanza para vender una parte (Clau no quiere asegurar ganancia por regla, en ninguna posición).
+                    # Se mantiene con la alarma subida, que ya cuida lo ganado; se vende si los agentes ven más motivos para que
+                    # baje, o si toca la alarma.
+                    an["accion"] = "dejar_correr"
+                    sigue_max = f" (sigue al máximo {_m(float(pos['trailing_pct']), 0)}% abajo)" if pos.get("trailing_pct") else ""
+                    an["texto"] = (f"Pasó tu precio con ganancia y los agentes están divididos: no hace falta vender, se mantiene. "
+                                   f"Subí la alarma de venta a {_p(an['alarma'])}{sigue_max}: si baja hasta ahí, vendés con ganancia. "
+                                   f"Próximo objetivo: {_p(an['objetivo'])}.")
                 if an:
                     detalle = (" A favor de seguir: " + "; ".join(an["a_favor"]) + "." if an["a_favor"] else "") + \
                               (" En contra: " + "; ".join(an["en_contra"]) + "." if an["en_contra"] else "")
