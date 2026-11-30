@@ -252,7 +252,7 @@ async function api(req, env, url) {
     }
     const clave = decodeURIComponent(p.slice("/api/kv/".length));
     if (req.method === "GET") {
-      const v = await env.MESA.get(clave);
+      const v = await env.MESA.get(clave, clave === "push/acuse" ? { cacheTtl: 30 } : undefined);  // el acuse se lee varias veces seguidas
       return v === null ? nope("no existe", 404) : new Response(v, { headers: JSON_H });
     }
     if (req.method === "PUT") {
@@ -274,7 +274,12 @@ async function api(req, env, url) {
   }
   if (!(await esUsuario(req, env))) return nope("sin acceso", 403);
   if (p.startsWith("/api/passkey/")) return passkeyApi(req, env, url, p);
-  if (p === "/api/aviso") return json(await textoAviso(env));
+  // 30/11: el celular pide el texto apenas le llega el push: eso es el acuse de que llegó. Si la ronda no lo ve en
+  // ~2 minutos, manda el aviso por ntfy (respaldo). Así llega una sola notificación y no dos.
+  if (p === "/api/aviso") {
+    await guardar(env, "push/acuse", { t: Date.now() });
+    return json(await textoAviso(env));
+  }
   if (!(await desbloqueado(req, env))) return nope("bloqueada", 423);
 
   if (p === "/api/estado") {
@@ -292,12 +297,18 @@ async function api(req, env, url) {
   if (p === "/api/doc") return docA3(url);
   if (p === "/api/propuestas") {
     const [props, dec] = await Promise.all([leer(env, "registro/propuestas", []), leer(env, "usuario/decisiones", {})]);
-    for (const x of props) if (dec[x.id]) x.decision = dec[x.id].decision;
+    const hoy = hoyBA();
+    for (const x of props) {
+      if (dec[x.id]) x.decision = dec[x.id].decision;
+      else if (x.decision === "pendiente" && (x.fecha || "") < hoy) x.decision = "vencida";  // 30/11: no se decidió en su día
+    }
     return json(props.slice(0, 200));
   }
   if (p === "/api/decision" && req.method === "POST") {
     const { id, decision } = await req.json();
     if (!id || !["aprobada", "rechazada"].includes(decision)) return nope("datos inválidos", 400);
+    const prop = (await leer(env, "registro/propuestas", [])).find((x) => x.id === id);
+    if (prop && (prop.fecha || "") < hoyBA()) return nope("esa propuesta ya venció (era de otro día)", 409);
     const dec = await leer(env, "usuario/decisiones", {});
     dec[id] = { decision, hora: `${hoyBA()} ${horaBA()}` };
     await guardar(env, "usuario/decisiones", dec);

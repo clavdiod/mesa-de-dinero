@@ -90,18 +90,48 @@ def _respaldo(almacen, titulo: str, texto: str, prioridad: int = 4) -> bool:
         return False
 
 
+# 30/11: Clau recibía cada aviso dos veces (app de la mesa + ntfy). Ahora llega UNO: va por la app de la mesa y ntfy
+# queda de respaldo. Que Google acepte el push (201) no prueba que llegó, así que el Worker anota un acuse
+# (push/acuse) cuando el celular pide el texto del aviso (/api/aviso, lo hace el service worker al recibirlo).
+# Si el push no salió (suscripción vencida, error) o no hay acuse en ~2 minutos, se manda por ntfy.
+ESPERA_ACUSE = 150   # segundos (la lectura de Cloudflare KV puede tardar hasta ~60 s en ver el acuse)
+PASO_ACUSE = 10
+
+
+def _leer_fresco(almacen, clave):
+    cache = getattr(almacen, "_cache", None)
+    if isinstance(cache, dict):
+        cache.pop(clave, None)
+    return almacen.get(clave)
+
+
+def _esperar_acuse(almacen, desde_ms: int) -> bool:
+    fin = time.time() + ESPERA_ACUSE
+    while True:
+        try:
+            ac = _leer_fresco(almacen, "push/acuse") or {}
+            if (ac.get("t") or 0) >= desde_ms - 5000:
+                return True
+        except Exception as ex:
+            print(f"[push] no se pudo leer el acuse: {ex}")
+        if time.time() >= fin:
+            return False
+        time.sleep(PASO_ACUSE)
+
+
 def avisar(almacen, titulo: str | None = None, texto: str | None = None, importante: bool = False) -> dict:
-    """Manda el push a todos los celulares; maneja las vencidas y usa el respaldo si un aviso importante no llegó."""
+    """Manda UN aviso: por la app de la mesa y, solo si no llega, por ntfy (o al revés con canal "ntfy")."""
     from ..nucleo.reloj import ahora
-    # 27/11: Clau usa ntfy. usuario/avisos.canal (por defecto "ambos", elegido por Clau): "app" (solo la app de la mesa; ntfy de respaldo), "ntfy" (todo por ntfy;
-    # la app de la mesa solo si ntfy falla) o "ambos". Lo sin novedad va a ntfy con prioridad baja (no suena).
-    canal = ((almacen.get("usuario/avisos") or {}).get("canal") or "ambos") if almacen is not None else "app"
-    por_ntfy = False
-    if canal in ("ntfy", "ambos") and titulo:
-        por_ntfy = _respaldo(almacen, titulo, texto or "Entrá a la mesa para ver el detalle.", 4 if importante else 2)
-        if canal == "ntfy" and por_ntfy:
-            return {"enviadas": 0, "vencidas": [], "ntfy": True}
+    # usuario/avisos.canal: "app" (por defecto: app de la mesa, ntfy de respaldo) o "ntfy" (todo por ntfy; la app solo si
+    # ntfy falla). "ambos" (27/11) se dejó de usar el 30/11 porque llegaban dos notificaciones iguales: se trata como "app".
+    canal = ((almacen.get("usuario/avisos") or {}).get("canal") or "app") if almacen is not None else "app"
+    cuerpo = texto or "Entrá a la mesa para ver el detalle."
+    prio = 4 if importante else 2  # lo sin novedad va a ntfy con prioridad baja (no suena)
+    if canal == "ntfy" and titulo and _respaldo(almacen, titulo, cuerpo, prio):
+        return {"enviadas": 0, "vencidas": [], "ntfy": True}
+    por_ntfy = canal == "ntfy"  # si ntfy ya falló, no se reintenta
     subs = almacen.get("push/suscripciones") or []
+    desde_ms = int(time.time() * 1000)
     res = enviar(subs)
     print(f"[push] {len(subs)} suscripciones, enviadas {res['enviadas']}: {res.get('codigos')}")
     t = ahora()
@@ -120,8 +150,14 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
             if av or nuevo:
                 corte["avisado"] = av
                 almacen.put("push/corte", corte)
-        if importante and titulo and not por_ntfy:
-            res["respaldo"] = _respaldo(almacen, titulo, texto or "Entrá a la mesa para ver el detalle.")
-    elif (almacen.get("push/corte") or {}).get("desde"):
+        if titulo and not por_ntfy:
+            res["respaldo"] = _respaldo(almacen, titulo, cuerpo, prio)
+        return res
+    if (almacen.get("push/corte") or {}).get("desde"):
         almacen.put("push/corte", {})  # volvió a andar
+    if titulo and not por_ntfy:
+        res["acuse"] = _esperar_acuse(almacen, desde_ms)
+        print(f"[push] acuse del celular: {'sí' if res['acuse'] else 'no, va por ntfy'}")
+        if not res["acuse"]:
+            res["respaldo"] = _respaldo(almacen, titulo, cuerpo, prio)
     return res

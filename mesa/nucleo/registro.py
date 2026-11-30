@@ -65,6 +65,16 @@ class Registro:
     def nuevas(self, props: list[dict]) -> None:
         self.propuestas = props + self.propuestas
 
+    def vencer_pendientes(self, fecha: date) -> int:
+        """30/11 (Clau): lo que no se decidió en el día vence al cierre. No ejecuta nada: solo deja de pedir decisión.
+        El seguimiento en prueba sigue igual (así se sigue midiendo si la mesa acertaba)."""
+        n = 0
+        for p in self.propuestas:
+            if p.get("decision") == "pendiente" and p.get("fecha", "") < fecha.isoformat():
+                p["decision"] = "vencida"
+                n += 1
+        return n
+
     def de_hoy(self, fecha: date) -> list[dict]:
         return [p for p in self.propuestas if p["fecha"] == fecha.isoformat()]
 
