@@ -278,6 +278,7 @@ async function api(req, env, url) {
   // ~2 minutos, manda el aviso por ntfy (respaldo). Así llega una sola notificación y no dos.
   if (p === "/api/aviso") {
     await guardar(env, "push/acuse", { t: Date.now() });
+    if (await env.MESA.get("push/pendiente")) await env.MESA.delete("push/pendiente");  // llegó tarde, pero llegó: no va por ntfy
     return json(await textoAviso(env));
   }
   if (!(await desbloqueado(req, env))) return nope("bloqueada", 423);
@@ -461,8 +462,27 @@ async function ultimoHabilSemana(env, dt) {
   return true;
 }
 
+// 30/11: si el celular no acusó recibo del push de la ronda, el aviso queda en push/pendiente. A los 6 minutos sin acuse
+// se manda por ntfy (respaldo); antes de eso se espera, porque el celular en reposo puede tardar unos minutos.
+async function respaldoPendiente(env, ahora) {
+  const pd = await leer(env, "push/pendiente", null);
+  if (!pd || !pd.t) return;
+  const ac = await leer(env, "push/acuse", {});
+  if ((ac.t || 0) >= pd.t - 5000) return void (await env.MESA.delete("push/pendiente"));
+  const edad = ahora - pd.t;
+  if (edad < 6 * 60e3) return;
+  if (edad < 60 * 60e3 && pd.tema) {  // si quedó de hace más de una hora ya no sirve: se descarta
+    try {
+      await fetch("https://ntfy.sh", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: pd.tema, title: pd.titulo, message: pd.texto, priority: pd.prioridad || 4, tags: ["chart_with_upwards_trend"] }) });
+    } catch (_) { /* si ntfy no anda no hay más respaldo */ }
+  }
+  await env.MESA.delete("push/pendiente");
+}
+
 async function reloj(evento, env) {
   const d = new Date(evento.scheduledTime);
+  await respaldoPendiente(env, Date.now());
   const hm = d.getUTCHours() * 60 + d.getUTCMinutes(), dia = d.getUTCDay();
   if (dia >= 1 && dia <= 5 && await habil(env, d)) {
     if (hm >= 13 * 60 + 30 && hm <= 20 * 60) await disparar(env, "ronda.yml", { forzar: "false" }); // 10:30-17:00 ART
