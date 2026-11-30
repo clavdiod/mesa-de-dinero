@@ -137,3 +137,26 @@ def test_posicion_larga_el_balance_no_corta_el_plazo():
     assert v == "2027-02-24" and not mot
     v, mot = replantear_plazo("EDN", "2026-12-15", date(2026, 11, 26), hoy, {}, {}, ev, [])  # idea corta: sí lo corta
     assert v < "2026-12-03" and "balance" in mot[0]
+
+
+def test_plan_dejar_correr_no_vende_la_mitad_si_los_agentes_estan_divididos():
+    """30/11 13:00: TRAN (compra 2.050, plan 'dejar correr' con alarma al 10% del máximo) a 2.650: 'VENDÉ LA MITAD, los agentes están divididos'."""
+    hoy = date(2026, 11, 30)
+    v = _velas(date(2025, 11, 1), 250, 2000, 0.0005)
+    pos = {"ticker": "TRAN", "cantidad": 22, "precio": 2050, "fecha": "2026-11-20", "objetivo_idea": 2462.0,
+           "objetivo_usuario": 2300.0, "alarma_escalon": 2075.0, "trailing_pct": 10.0,
+           "alertas": [{"tipo": "baja", "nivel": 1799.0, "moneda": "ARS", "nota": "Alarma de venta"}]}
+    t = {"ultimo": 2650, "grupo": "acciones", "variacion": 7.5, "maximo": 2670, "fecha": f"{hoy.isoformat()}T13:00:00",
+         "cierre_anterior": 2466, "volumen": 10000}
+    pr = P.para_cartera([pos], lambda tk: t, lambda tk: v, {}, [], {}, {}, None, [], hora="13:00")
+    pr["TRAN"]["max_desde_compra"] = 2670
+    divididos = lambda *a: {"accion": "vender_mitad", "puntaje": 0, "texto": "VENDÉ LA MITAD", "alarma": 2580.0, "objetivo": 2860.0,
+                            "a_favor": ["MACD positivo"], "en_contra": ["el próximo techo está a menos de 3%"]}
+    out, av = S.armar([pos], pr, {}, [], [], {}, {}, hoy, "13:00", [], {}, analizar_salida=divididos)
+    g = out["TRAN"]
+    assert g["sugerida"] not in ("vender_todo", "vender_mitad") and not any("VEND" in a["ticker"] for a in av)
+    assert "dejarla correr" in g["por_que"]
+    cae = lambda *a: {"accion": "vender_todo", "puntaje": -2, "texto": "VENDÉ", "alarma": 2580.0, "objetivo": 2860.0,
+                      "a_favor": [], "en_contra": ["el gráfico sigue cayendo", "MACD negativo"]}
+    out, av = S.armar([pos], pr, {}, [], [], {}, {}, hoy, "13:00", [], {}, analizar_salida=cae)
+    assert out["TRAN"]["sugerida"] == "vender_todo"
