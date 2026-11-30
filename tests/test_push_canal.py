@@ -1,4 +1,4 @@
-"""27/11: con canal ntfy, todo sale por ntfy (lo sin novedad con prioridad baja) y no se usa la app de la mesa."""
+"""30/11: llega un solo aviso (app de la mesa; ntfy si no hay acuse). Con canal ntfy, todo sale por ntfy (lo sin novedad con prioridad baja) y no se usa la app de la mesa."""
 from mesa.nucleo import push
 
 
@@ -32,15 +32,56 @@ def test_canal_ntfy_si_falla_usa_la_app(monkeypatch):
     assert web == [1]
 
 
-def test_por_defecto_van_los_dos(monkeypatch):
+def _sin_espera(monkeypatch):
+    monkeypatch.setattr(push, "ESPERA_ACUSE", 0)
+    monkeypatch.setattr(push.time, "sleep", lambda s: None)
+
+
+def test_por_defecto_llega_una_sola(monkeypatch):
+    """30/11: si el celular acusa recibo del push de la app, no se manda también por ntfy."""
     enviados, web = _espiar(monkeypatch)
+    _sin_espera(monkeypatch)
+    a = Alm({"push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 10**14}})
+    r = push.avisar(a, "Ronda", "sin cambios", False)
+    assert enviados == [] and web == [1] and r["acuse"] is True
+
+
+def test_ambos_ya_no_duplica(monkeypatch):
+    enviados, web = _espiar(monkeypatch)
+    _sin_espera(monkeypatch)
+    a = Alm({"usuario/avisos": {"canal": "ambos"}, "push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 10**14}})
+    push.avisar(a, "Alerta", "texto", True)
+    assert enviados == [] and web == [1]
+
+
+def test_sin_acuse_va_por_ntfy(monkeypatch):
+    """Google aceptó el push pero el celular no lo pidió: va por el respaldo."""
+    enviados, web = _espiar(monkeypatch)
+    _sin_espera(monkeypatch)
+    a = Alm({"push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 1}})  # acuse viejo
+    r = push.avisar(a, "Ronda", "sin cambios", False)
+    assert enviados == [("Ronda", 2)] and r["acuse"] is False
+
+
+def test_push_vencido_va_por_ntfy_aunque_no_sea_importante(monkeypatch):
+    enviados = []
+    monkeypatch.setattr(push, "_respaldo", lambda a, t, x, p=4: enviados.append((t, p)) or True)
+    monkeypatch.setattr(push, "enviar", lambda subs: {"enviadas": 0, "vencidas": ["https://x"]})
     a = Alm({"push/suscripciones": [{"endpoint": "https://x"}]})
     push.avisar(a, "Ronda", "sin cambios", False)
-    assert enviados == [("Ronda", 2)] and web == [1]
+    assert ("Ronda", 2) in enviados and a["push/suscripciones"] == []
+
+
+def test_lee_el_acuse_sin_cache(monkeypatch):
+    _sin_espera(monkeypatch)
+    a = Alm({"push/acuse": {"t": 10**14}})
+    a._cache = {"push/acuse": {"t": 1}}
+    assert push._esperar_acuse(a, 1000)
 
 
 def test_canal_app_sigue_como_antes(monkeypatch):
     enviados, web = _espiar(monkeypatch)
-    a = Alm({"usuario/avisos": {"canal": "app"}, "push/suscripciones": [{"endpoint": "https://x"}]})
+    _sin_espera(monkeypatch)
+    a = Alm({"usuario/avisos": {"canal": "app"}, "push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 10**14}})
     push.avisar(a, "Ronda", "sin cambios", False)
     assert enviados == [] and web == [1]

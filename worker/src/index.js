@@ -252,7 +252,7 @@ async function api(req, env, url) {
     }
     const clave = decodeURIComponent(p.slice("/api/kv/".length));
     if (req.method === "GET") {
-      const v = await env.MESA.get(clave);
+      const v = await env.MESA.get(clave, clave === "push/acuse" ? { cacheTtl: 30 } : undefined);  // el acuse se lee varias veces seguidas
       return v === null ? nope("no existe", 404) : new Response(v, { headers: JSON_H });
     }
     if (req.method === "PUT") {
@@ -274,7 +274,12 @@ async function api(req, env, url) {
   }
   if (!(await esUsuario(req, env))) return nope("sin acceso", 403);
   if (p.startsWith("/api/passkey/")) return passkeyApi(req, env, url, p);
-  if (p === "/api/aviso") return json(await textoAviso(env));
+  // 30/11: el celular pide el texto apenas le llega el push: eso es el acuse de que llegó. Si la ronda no lo ve en
+  // ~2 minutos, manda el aviso por ntfy (respaldo). Así llega una sola notificación y no dos.
+  if (p === "/api/aviso") {
+    await guardar(env, "push/acuse", { t: Date.now() });
+    return json(await textoAviso(env));
+  }
   if (!(await desbloqueado(req, env))) return nope("bloqueada", 423);
 
   if (p === "/api/estado") {
