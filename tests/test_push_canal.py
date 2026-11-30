@@ -54,13 +54,27 @@ def test_ambos_ya_no_duplica(monkeypatch):
     assert enviados == [] and web == [1]
 
 
-def test_sin_acuse_va_por_ntfy(monkeypatch):
-    """Google aceptó el push pero el celular no lo pidió: va por el respaldo."""
+def test_sin_acuse_queda_pendiente_para_el_worker(monkeypatch):
+    """Google aceptó el push pero el celular no lo pidió todavía: no se manda ntfy ya (puede llegar tarde, 30/11 15:50);
+    queda en push/pendiente y el Worker lo manda por ntfy si a los 6 minutos sigue sin acuse."""
     enviados, web = _espiar(monkeypatch)
     _sin_espera(monkeypatch)
+    monkeypatch.setattr(push, "_tema", lambda a: "tema-x")
     a = Alm({"push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 1}})  # acuse viejo
     r = push.avisar(a, "Ronda", "sin cambios", False)
-    assert enviados == [("Ronda", 2)] and r["acuse"] is False
+    assert enviados == [] and r["acuse"] is False
+    pd = a["push/pendiente"]
+    assert pd["titulo"] == "Ronda" and pd["prioridad"] == 2 and pd["tema"] == "tema-x"
+
+
+def test_pendiente_anterior_sin_acuse_sale_por_ntfy(monkeypatch):
+    enviados, web = _espiar(monkeypatch)
+    _sin_espera(monkeypatch)
+    monkeypatch.setattr(push, "_tema", lambda a: "tema-x")
+    a = Alm({"push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 1},
+             "push/pendiente": {"t": 1000000, "titulo": "Ronda 15:50", "texto": "vieja", "prioridad": 4}})
+    push.avisar(a, "Ronda 15:55", "nueva", False)
+    assert enviados == [("Ronda 15:50", 4)] and a["push/pendiente"]["titulo"] == "Ronda 15:55"
 
 
 def test_push_vencido_va_por_ntfy_aunque_no_sea_importante(monkeypatch):

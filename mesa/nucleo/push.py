@@ -76,8 +76,12 @@ def enviar(suscripciones: list[dict]) -> dict:
 #    sabe que tiene que pedir una suscripción NUEVA (no reusar la vieja) y la reemplaza sola;
 # 2) si el aviso importante no llegó a ningún celular, va por el canal de respaldo (ntfy, gratis), si está configurado;
 # 3) apenas se detecta el corte, también se avisa por el respaldo que hay que abrir la app.
+def _tema(almacen):
+    return env("NTFY_TEMA") or ((almacen.get("usuario/ntfy") or {}).get("tema") if almacen is not None else None)
+
+
 def _respaldo(almacen, titulo: str, texto: str, prioridad: int = 4) -> bool:
-    tema = env("NTFY_TEMA") or ((almacen.get("usuario/ntfy") or {}).get("tema") if almacen is not None else None)
+    tema = _tema(almacen)
     if not tema:
         return False
     try:
@@ -94,7 +98,10 @@ def _respaldo(almacen, titulo: str, texto: str, prioridad: int = 4) -> bool:
 # queda de respaldo. Que Google acepte el push (201) no prueba que llegó, así que el Worker anota un acuse
 # (push/acuse) cuando el celular pide el texto del aviso (/api/aviso, lo hace el service worker al recibirlo).
 # Si el push no salió (suscripción vencida, error) o no hay acuse en ~2 minutos, se manda por ntfy.
-ESPERA_ACUSE = 150   # segundos (la lectura de Cloudflare KV puede tardar hasta ~60 s en ver el acuse)
+# 30/11 15:50: el celular (en reposo) tardó ~3 minutos en recibir el push y llegó también el de ntfy. Ahora la ronda espera
+# 90 s; si no hay acuse, deja el aviso en push/pendiente y el reloj del Worker (cada 5 min) lo manda por ntfy solo si a
+# los 6 minutos el celular sigue sin acusar recibo (si el acuse llega antes, el Worker borra el pendiente).
+ESPERA_ACUSE = 90    # segundos (la lectura de Cloudflare KV puede tardar hasta ~60 s en ver el acuse)
 PASO_ACUSE = 10
 
 
@@ -157,7 +164,13 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
         almacen.put("push/corte", {})  # volvió a andar
     if titulo and not por_ntfy:
         res["acuse"] = _esperar_acuse(almacen, desde_ms)
-        print(f"[push] acuse del celular: {'sí' if res['acuse'] else 'no, va por ntfy'}")
-        if not res["acuse"]:
-            res["respaldo"] = _respaldo(almacen, titulo, cuerpo, prio)
+        tema = None if res["acuse"] else _tema(almacen)
+        print(f"[push] acuse del celular: {'sí' if res['acuse'] else ('todavía no: queda pendiente' if tema else 'no')}")
+        if tema:
+            # si el de la ronda anterior también sigue sin acuse, ese ya no espera más: va por ntfy ahora
+            vieja = _leer_fresco(almacen, "push/pendiente") or {}
+            if vieja.get("t") and ((_leer_fresco(almacen, "push/acuse") or {}).get("t") or 0) < vieja["t"] - 5000:
+                _respaldo(almacen, vieja.get("titulo") or titulo, vieja.get("texto") or cuerpo, vieja.get("prioridad") or prio)
+            almacen.put("push/pendiente", {"t": desde_ms, "titulo": titulo[:120], "texto": cuerpo[:900], "prioridad": prio, "tema": tema})
+            res["pendiente"] = True
     return res
