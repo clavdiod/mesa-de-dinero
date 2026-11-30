@@ -561,6 +561,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         iol = IOL(consumo, almacen=almacen)
     cache = CacheHistorico(almacen, iol)
     reg = Registro(almacen)
+    reg.vencer_pendientes(hoy)  # lo de días anteriores que no decidiste ya no pide decisión
     estado_ui = almacen.get("ui/estado") or {}
     from .nucleo.almacen import AlmacenDelDia
     dia = dict(estado_ui.get("dia") or {}) if (estado_ui.get("dia") or {}).get("fecha") == hoy.isoformat() else {"fecha": hoy.isoformat()}

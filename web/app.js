@@ -40,7 +40,7 @@ let ESTADO = {}, PROPS = [], USUARIO = { lista: [], cartera: [], ons: {}, capita
 const CONSEJO_TXT = { mantener: "Mantener", subir_stop: "Subir el stop", salir: "Salir", antes_balance: "Ojo, balance", cerca_stop: "Cerca del stop", cancelar: "Cancelar la orden", esperar: "Esperando precio" };
 const CONSEJO_COL = { mantener: "verde", subir_stop: "verde", salir: "rojo", antes_balance: "amar", cerca_stop: "amar", cancelar: "rojo", esperar: "" };
 function tarjeta(p) {
-  const pl = p.plan, ok = p.decision === "pendiente";
+  const pl = p.plan, ok = esPendiente(p);
   const sen = (p.senales || []).filter((s) => s.texto).map((s) =>
     `<div class="agente"><b>${esc(NOMBRES[s.agente] || s.agente)}</b><span>${esc(s.texto)}</span></div>`).join("");
   const seg = p.seguimiento || {};
@@ -72,6 +72,8 @@ function tarjeta(p) {
   </div>`;
 }
 
+// 30/11 (Clau): lo que no se decidió en su día vence solo (no ejecuta nada, deja de pedir decisión)
+const esPendiente = (p) => p.decision === "pendiente" && p.fecha === HOY();
 let ORDEN = new Map();
 const rankTxt = (p) => { const r = p.ranking || {}, o = ORDEN.get(p.id);
   return (o ? `<b>${o}º</b> ` : "") + (r.ganancia_mes_pct != null ? `~${num(r.ganancia_mes_pct, 1)}% por mes esperado` : "") +
@@ -81,8 +83,8 @@ function pintarPropuestas() {
   // 20/11 (Clau): primero la que más se espera ganar por mes; numeradas 1º, 2º, 3º
   const gm = (p) => p.ranking?.ganancia_mes_pct ?? -99;
   const activas = PROPS.filter((p) => p.fecha === hoy || p.seguimiento?.estado === "pendiente" || p.seguimiento?.estado === "abierta")
-    .sort((a, b) => (b.decision === "pendiente") - (a.decision === "pendiente") || gm(b) - gm(a));
-  ORDEN = new Map(activas.filter((p) => p.decision === "pendiente").map((p, i) => [p.id, i + 1]));
+    .sort((a, b) => esPendiente(b) - esPendiente(a) || gm(b) - gm(a));
+  ORDEN = new Map(activas.filter(esPendiente).map((p, i) => [p.id, i + 1]));
   $("#lista-propuestas").innerHTML = activas.length ? activas.map(tarjeta).join("") : '<div class="vacio">Nada para decidir ahora. Elegir no operar también es una decisión de la mesa.</div>';
   const cerradas = PROPS.filter((p) => !activas.includes(p)).slice(0, 40);
   $("#registro").innerHTML = cerradas.length ? `<div class="tabla-scroll"><table><tr><th>Fecha</th><th>Ticker</th><th>Decisión</th><th>Resultado</th><th class="n">R neto</th></tr>
@@ -276,7 +278,7 @@ function cobChip() {
 }
 function pintarResumenHoy() {
   const est = ESTADO.estado || {}, rp = est.riesgo_pais || {}, ind = est.indicadores || {};
-  const pend = PROPS.filter((p) => p.decision === "pendiente" && (p.fecha === est.fecha || ["pendiente", "abierta"].includes(p.seguimiento?.estado))).length;
+  const pend = PROPS.filter(esPendiente).length;
   const ops = Object.values(est.oportunidades || {}).reduce((n, l) => n + l.length, 0);
   const clima = est.clima || "—", t = SIM_RES?.total || {};
   const pr = est.fecha === HOY() ? est.protecciones || {} : {}, pens = Object.entries(pr.penitencia || {});
@@ -780,7 +782,7 @@ function sonar() {
 function pintarAviso() {
   const precios = ESTADO.estado?.precios || {};
   // 1) propuestas nuevas del Jefe para decidir  2) consejos de seguimiento importantes de hoy
-  const nuevas = PROPS.filter((p) => p.decision === "pendiente" && p.fecha === HOY() && !VISTOS.has(p.id))
+  const nuevas = PROPS.filter((p) => esPendiente(p) && !VISTOS.has(p.id))
     .sort((a, b) => (b.ranking?.ganancia_mes_pct ?? -99) - (a.ranking?.ganancia_mes_pct ?? -99));
   // 02/11: solo lo tuyo. Las posiciones en papel del Comité y el radar del resto del mercado no te avisan (los usan los agentes).
   const tuyos = new Set([...(USUARIO.cartera || []), ...(USUARIO.lista || [])].map((x) => String(x.ticker || x).toUpperCase()));
