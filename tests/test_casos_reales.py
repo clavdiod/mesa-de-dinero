@@ -155,8 +155,25 @@ def test_plan_dejar_correr_no_vende_la_mitad_si_los_agentes_estan_divididos():
     out, av = S.armar([pos], pr, {}, [], [], {}, {}, hoy, "13:00", [], {}, analizar_salida=divididos)
     g = out["TRAN"]
     assert g["sugerida"] not in ("vender_todo", "vender_mitad") and not any("VEND" in a["ticker"] for a in av)
-    assert "dejarla correr" in g["por_que"]
+    assert "no hace falta vender" in g["por_que"]
     cae = lambda *a: {"accion": "vender_todo", "puntaje": -2, "texto": "VENDÉ", "alarma": 2580.0, "objetivo": 2860.0,
                       "a_favor": [], "en_contra": ["el gráfico sigue cayendo", "MACD negativo"]}
     out, av = S.armar([pos], pr, {}, [], [], {}, {}, hoy, "13:00", [], {}, analizar_salida=cae)
     assert out["TRAN"]["sugerida"] == "vender_todo"
+
+
+def test_precio_de_salida_sin_trailing_no_vende_la_mitad_si_los_agentes_estan_divididos():
+    """30/11 15:50: CEPU (quedan 10 a 1.791, 'esperar y vender con ganancia', salida 1.850) a 1.915: 'VENDÉ LA MITAD, agentes divididos'."""
+    hoy = date(2026, 11, 30)
+    v = _velas(date(2025, 11, 1), 250, 1800, 0.0002)
+    pos = {"ticker": "CEPU", "cantidad": 10, "precio": 1791, "fecha": "2026-10-30", "vence": "2027-11-12", "objetivo_usuario": 1850,
+           "alertas": [{"tipo": "baja", "nivel": 1345.0, "moneda": "ARS", "nota": "Alarma de revisión"}]}
+    t = {"ultimo": 1915, "grupo": "acciones", "variacion": 2.0, "maximo": 1940, "fecha": f"{hoy.isoformat()}T15:50:00",
+         "cierre_anterior": 1876, "volumen": 10000}
+    pr = P.para_cartera([pos], lambda tk: t, lambda tk: v, {}, [], {}, {}, None, [], hora="15:50")
+    divididos = lambda *a: {"accion": "vender_mitad", "puntaje": 0, "texto": "VENDÉ LA MITAD", "alarma": 1857.55, "objetivo": 2068.2,
+                            "a_favor": ["MACD positivo"], "en_contra": ["la mesa está en contra (2 contra 1)"]}
+    out, av = S.armar([pos], pr, {}, [], [], {}, {}, hoy, "15:50", [], {}, analizar_salida=divididos)
+    g = out["CEPU"]
+    assert g["sugerida"] not in ("vender_todo", "vender_mitad") and not any("VEND" in a["ticker"] for a in av)
+    assert "1.858" in g["por_que"]
