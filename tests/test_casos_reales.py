@@ -177,3 +177,27 @@ def test_precio_de_salida_sin_trailing_no_vende_la_mitad_si_los_agentes_estan_di
     g = out["CEPU"]
     assert g["sugerida"] not in ("vender_todo", "vender_mitad") and not any("VEND" in a["ticker"] for a in av)
     assert "1.858" in g["por_que"]
+
+
+def test_fin_de_plazo_con_suba_estira_el_plazo():
+    """01/12: PAMP (compra 4.290 el 25/11, plazo hasta el 02/12) en 4.545: 'SALIR MAÑANA · vence el plazo' con proyección de suba."""
+    hoy = date(2026, 12, 1)
+    v = _velas(date(2025, 11, 1), 250, 4200, 0.0003)
+    pos = {"ticker": "PAMP", "cantidad": 20, "precio": 4290, "fecha": "2026-11-25", "vence": "2026-12-02",
+           "alertas": [{"tipo": "baja", "nivel": 3950.0, "moneda": "ARS", "nota": "Alarma de venta"}]}
+    t = {"ultimo": 4545, "grupo": "acciones", "variacion": 1.0, "maximo": 4592, "fecha": f"{hoy.isoformat()}T13:00:00",
+         "cierre_anterior": 4500, "volumen": 10000}
+    pr = P.para_cartera([pos], lambda tk: t, lambda tk: v, {}, [], {}, {}, None, [], hora="13:00")
+    sube = lambda *a: {"accion": "dejar_correr", "puntaje": 2, "texto": "", "alarma": 4400.0, "objetivo": 5000.0,
+                       "a_favor": ["MACD positivo", "el gráfico es alcista"], "en_contra": []}
+    out, av = S.armar([pos], pr, {}, [], [], {}, {}, hoy, "13:00", [], {}, analizar_salida=sube)
+    g = out["PAMP"]
+    assert "SALIR" not in g["titular"] and g["vence"] == "2026-12-30" and not g["plazo_cumplido"]
+    assert g["sugerida"] not in ("vender_todo", "vender_mitad") and any("estirado" in c for c in g["cambios_plazo"])
+    # ya pasado el plazo y con los agentes en contra: no se estira y, si nada más manda, se sale (todo, no la mitad por regla)
+    cae = lambda *a: {"accion": "vender_todo", "puntaje": -2, "texto": "", "alarma": 4400.0, "objetivo": 5000.0,
+                      "a_favor": [], "en_contra": ["el gráfico sigue cayendo", "MACD negativo"]}
+    out, av = S.armar([pos], pr, {}, [], [], {}, {}, date(2026, 12, 2), "13:00", [], {}, analizar_salida=cae)
+    g = out["PAMP"]
+    assert g["vence"] == "2026-12-02" and g["plazo_cumplido"] and g["sugerida"] != "vender_mitad"
+    assert g["sugerida"] != "vender_todo" or "motivos para que baje" in g["por_que"]
