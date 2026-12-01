@@ -1,0 +1,142 @@
+"""Revisión de la mañana (01/12, pedido de Clau: "todas las mañanas revisá la tenencia de acciones, CEDEARs y ONs y
+revisemos qué conviene").
+
+Corre los días hábiles a las 8:15 (antes de que abra el mercado), con lo que dejó la última ronda de ayer: precio de
+cierre, alarma, objetivo, plazo, lo que dicen los agentes y las noticias de la empresa. Por cada papel dice una cosa:
+MANTENER, ATENTO, REVISAR o VENDER. Criterio de Clau para posiciones a meses: solo se vende por la alarma, por llegar al
+objetivo (y ahí se deja correr con la alarma más arriba), por fin de plazo o por un hecho relevante de la empresa. No hay
+"asegurar ganancia" por regla. Las noticias de la empresa siempre se muestran, a favor o en contra.
+
+No consulta precios nuevos (antes de las 11 no hay operaciones reales): todo sale del almacén.
+"""
+from __future__ import annotations
+
+from datetime import date
+
+from .seguimiento_cartera import ruedas_entre
+
+AGENTES_NOTICIAS = ("hechos_emisor", "noticias", "mundo")
+
+
+def _n(x, d=0):
+    return f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _p(x):
+    return _n(x, 2 if x < 100 else 0 if float(x).is_integer() else 1)
+
+
+def _f(iso: str, hoy: date) -> str:
+    return f"{iso[8:10]}/{iso[5:7]}" + (f"/{iso[2:4]}" if iso[:4] != str(hoy.year) else "")
+
+
+def _noticias(estado: dict, tk: str) -> list[dict]:
+    base = tk[:-1] if tk[-1:] in ("D", "C") else tk
+    out = []
+    for s in estado.get("senales") or []:
+        if s.get("ticker") in (tk, base) and s.get("agente") in AGENTES_NOTICIAS and abs(s.get("direccion") or 0) and (s.get("fuerza") or 0) >= 0.3:
+            out.append(s)
+    for x in ((estado.get("seguimiento_cartera") or {}).get(tk) or {}).get("revision") or []:
+        if isinstance(x, str) and x.startswith(("Noticias de", "Hecho relevante", "Hechos del emisor")):
+            out.append({"agente": "hechos_emisor", "direccion": -1 if "contra" in x.lower() else 1, "fuerza": 0.4, "texto": x})
+    vistos, unicas = set(), []
+    for s in sorted(out, key=lambda s: -(s.get("fuerza") or 0)):
+        k = str(s.get("texto"))[:60]
+        if k not in vistos:
+            vistos.add(k)
+            unicas.append(s)
+    return unicas[:2]
+
+
+def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
+    """(línea del papel, nivel 0 mantener / 1 atento / 2 revisar / 3 vender, grupo)."""
+    tk = str(c.get("ticker") or "").upper()
+    pr_info = (estado.get("precios") or {}).get(tk) or {}
+    seg = (estado.get("seguimiento_cartera") or {}).get(tk) or {}
+    proy = (estado.get("proyeccion_cartera") or {}).get(tk) or {}
+    grupo = pr_info.get("grupo") or ""
+    precio = pr_info.get("ultimo") or seg.get("precio") or proy.get("precio")
+    compra = float(c.get("precio") or 0)
+    if not precio:
+        return f"• {tk}: sin precio de ayer en la mesa.", 0, grupo
+    precio = float(precio)
+    res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
+    cab = f"{tk} {_p(precio)}" + (f" ({'+' if res >= 0 else ''}{_n(res, 1)}%)" if res is not None else "")
+    if grupo not in ("acciones", "cedears") and not seg:
+        return cab, 0, grupo or "renta_fija"
+    alarmas = [float(a["nivel"]) for a in c.get("alertas") or [] if a.get("tipo") == "baja" and a.get("nivel")]
+    al = max(alarmas) if alarmas else None
+    obj = c.get("objetivo_idea") or seg.get("objetivo")
+    vence = c.get("vence") or seg.get("vence")
+    news = _noticias(estado, tk)
+    mala = next((s for s in news if (s.get("direccion") or 0) < 0 and (s.get("fuerza") or 0) >= 0.4), None)
+    sube = next((o.get("nivel") for o in seg.get("opciones") or [] if o.get("accion") == "subir_stop" and o.get("nivel")), None)
+    if al and precio <= al:
+        acc, nivel = f"VENDER: cerró debajo de tu alarma de {_p(al)}", 3
+    elif vence and vence <= hoy.isoformat():
+        acc, nivel = "REVISAR: hoy vence el plazo (decidí si salir o estirarlo)", 2
+    elif mala:
+        acc, nivel = "REVISAR: noticia de la empresa en contra", 2
+    elif obj and precio >= float(obj):
+        lvl = max(x for x in (sube, al) if x) if (sube or al) else None
+        acc, nivel = "LLEGÓ AL OBJETIVO: dejala correr" + (f", alarma en {_p(lvl)}" if lvl else ""), 1 if sube and al and sube > al else 0
+        if sube and al and sube > al:
+            acc += " (subila desde " + _p(al) + ")"
+    elif al and precio <= al * 1.03:
+        acc, nivel = f"ATENTO: a {_n((precio / al - 1) * 100, 1)}% de la alarma ({_p(al)})", 1
+    elif vence and ruedas_entre(hoy, date.fromisoformat(vence)) <= 2:
+        acc, nivel = f"ATENTO: el plazo vence el {_f(vence, hoy)}", 1
+    else:
+        acc, nivel = "MANTENER" + (f" hasta el {_f(vence, hoy)}" if vence else ""), 0
+        if al:
+            acc += f" · alarma {_p(al)} ({_n((precio / al - 1) * 100, 1)}% abajo)"
+        if obj:
+            acc += f" · objetivo {_p(float(obj))} (+{_n((float(obj) / precio - 1) * 100, 1)}%)"
+    extra = []
+    if proy.get("rango_1m") and len(proy["rango_1m"]) == 2:
+        extra.append(f"rango a un mes {_p(proy['rango_1m'][0])}-{_p(proy['rango_1m'][1])}")
+    for s in news:
+        extra.append(("🔴 " if (s.get("direccion") or 0) < 0 else "🟢 ") + str(s.get("texto") or "")[:140])
+    linea = f"{cab}: {acc}." + (" " + ". ".join(e.rstrip(".") for e in extra) + "." if extra else "")
+    return linea, nivel, grupo
+
+
+def _renta_fija(c: dict, estado: dict, hoy: date, flujos: dict) -> tuple[str, int]:
+    tk = str(c.get("ticker") or "").upper()
+    info = flujos.get(tk) or (estado.get("flujos_bonos") or {}).get(tk) or {}
+    fut = [f for f in info.get("flujos") or [] if str(f.get("fecha")) > hoy.isoformat()]
+    vence = info.get("vence")
+    partes = [f"{tk}: MANTENER"]
+    if fut:
+        partes.append(f"próximo cobro el {_f(str(fut[0]['fecha']), hoy)}")
+    if info.get("tir") not in (None, ""):
+        partes.append(f"rinde {_n(float(info['tir']), 1)}% anual")
+    nivel = 0
+    if vence and hoy.isoformat() < str(vence) <= date.fromordinal(hoy.toordinal() + 15).isoformat():
+        partes[0] = f"{tk}: ATENTO"
+        partes.append(f"vence el {_f(str(vence), hoy)}: queda plata libre para oportunidades")
+        nivel = 1
+    elif vence:
+        partes.append(f"vence el {_f(str(vence), hoy)}")
+    return " · ".join(partes) + ".", nivel
+
+
+def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None) -> dict | None:
+    """El informe de la mañana: {texto, lineas, atencion, corto} o None si no hay cartera."""
+    if not cartera:
+        return None
+    filas = []
+    for c in cartera:
+        linea, nivel, grupo = _accion(c, estado, hoy)
+        if grupo not in ("acciones", "cedears") and not ((estado.get("seguimiento_cartera") or {}).get(str(c.get("ticker") or "").upper())):
+            linea, nivel = _renta_fija(c, estado, hoy, flujos or {})
+        marca = {3: "🚨 ", 2: "⚠️ ", 1: "👀 "}.get(nivel, "• ")
+        filas.append((nivel, marca + linea))
+    filas.sort(key=lambda x: -x[0])
+    mirar = [l for n, l in filas if n > 0]
+    tks = lambda ls: ", ".join(l.split(" ", 2)[1].rstrip(":") for l in ls)
+    corto = (f"Para mirar: {tks(mirar)}. El resto, mantener." if mirar else
+             f"Nada que hacer: tus {len(filas)} papeles siguen con su plan.")
+    return {"fecha": hoy.isoformat(), "ticker": "🌅 Revisión de la mañana", "tipo": "informe",
+            "texto": (corto + " " + " ".join(l for _, l in filas))[:3500], "lineas": [l for _, l in filas],
+            "atencion": len(mirar), "corto": corto, "urgente": any(n >= 2 for n, _ in filas)}

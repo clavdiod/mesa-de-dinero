@@ -4,6 +4,7 @@ python -m mesa.cierre diario         17:10 — velas del día (gratis con el pan
 python -m mesa.cierre calificadoras  10:00 — Calificadoras (1 vez por día)
 python -m mesa.cierre semanal        viernes — ranking e incentivos
 python -m mesa.cierre mensual        1er día hábil — capacitación (queda pendiente de tu aprobación)
+python -m mesa.cierre manana         8:15 días hábiles — revisión de tu cartera antes de la apertura (un aviso)
 """
 from __future__ import annotations
 
@@ -686,10 +687,34 @@ def mensual() -> dict:
     return {"series": len(series), "propuestas_de_cambio": len(pendientes)}
 
 
+def manana(simular: bool = False) -> dict:
+    """01/12 (pedido de Clau): antes de que abra el mercado, qué conviene con cada papel que tenés. Un solo aviso por
+    la app de la mesa. Devuelve solo cantidades (el log de GitHub es público: no se imprime la cartera)."""
+    from .agentes import revision_manana
+    from .datos.bymaeduca import flujos_guardados
+    from .nucleo import push
+    a = almacen_por_defecto()
+    t = ahora()
+    hoy = t.date()
+    if not simular and not es_dia_habil(hoy, a):
+        return {"corrio": False, "motivo": "día no hábil"}
+    inf = revision_manana.armar(a.get("usuario/cartera") or [], a.get("ui/estado") or {}, hoy, flujos_guardados(a))
+    if not inf:
+        return {"corrio": True, "papeles": 0}
+    inf["hora"] = t.strftime("%H:%M")
+    if simular:
+        return inf
+    a.put("cartera/revision_manana", inf)
+    al = [x for x in (a.get("ui/alertas") or []) if not (x.get("tipo") == "informe" and x.get("ticker") == inf["ticker"] and x.get("fecha") == inf["fecha"])]
+    a.put("ui/alertas", ([{k: inf[k] for k in ("fecha", "hora", "ticker", "tipo", "texto")}] + al)[:60])
+    r = push.avisar(a, inf["ticker"], inf["corto"], importante=inf["urgente"])
+    return {"corrio": True, "papeles": len(inf["lineas"]), "para_mirar": inf["atencion"], "enviadas": r.get("enviadas", 0)}
+
+
 if __name__ == "__main__":
     tarea = sys.argv[1] if len(sys.argv) > 1 else "diario"
     fn = {"diario": diario, "calificadoras": calificadoras, "semanal": semanal, "mensual": mensual, "entrenar": entrenar,
-          "informe": informe_semana}[tarea]
+          "informe": informe_semana, "manana": manana}[tarea]
     import os
     import traceback
     _a = almacen_por_defecto()
