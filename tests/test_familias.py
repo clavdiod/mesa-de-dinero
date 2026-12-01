@@ -239,3 +239,32 @@ def test_parte_aviso_del_vigia_no_es_lo_tuyo():
     al = [{"tipo": "agente_mudo", "ticker": "⚠️ Noche de Nueva York", "texto": "lleva 6 rondas sin decir nada"}]
     p = _parte_ronda(ctx, date(2026, 11, 27), [], [], al, [], [], [], 0, [{"ticker": "PAMP"}])
     assert p["titulo"] == "🔧 Ronda 12:20: aviso de la mesa"
+
+
+def test_vigia_no_olvida_el_silencio_largo_de_acciones():
+    """01/12: Acciones calla medio día cuando no hay volumen. Con ~30 rondas mudo se borraba de la cuenta y al volver
+    olvidaba ese silencio normal: al día siguiente a las 12:20 avisaba "6 rondas sin decir nada" de nuevo."""
+    est, ags = None, {"acciones", "historiador"}
+    for d in ("2026-11-24", "2026-11-25", "2026-11-26"):
+        for i in range(30):
+            est, _ = vigia.actualizar(est, ags, d, f"14:{i:02d}")
+    for i in range(40):  # una tarde y una mañana enteras sin volumen
+        est, _ = vigia.actualizar(est, {"historiador"}, "2026-11-27", f"12:{i:02d}")
+    assert "acciones" in est["agentes"] and est["agentes"]["acciones"]["sin"] == 40
+    est, _ = vigia.actualizar(est, ags, "2026-11-27", "15:00")
+    assert est["agentes"]["acciones"]["max_sin"] == 40
+    for i in range(10):
+        est, _ = vigia.actualizar(est, ags, "2026-11-30", f"14:{i:02d}")
+    avisos = []
+    for i in range(6):  # 11:30 a 12:20 del día siguiente sin volumen: es lo normal para Acciones
+        est, av = vigia.actualizar(est, {"historiador"}, "2026-12-01", f"11:{30 + i:02d}")
+        avisos += av
+    assert not avisos and est["mudos"] == []
+
+
+def test_vigia_borra_al_agente_dado_de_baja():
+    est = None
+    for i in range(20):
+        est, _ = vigia.actualizar(est, {"viejo", "historiador"}, "2026-11-10", f"14:{i:02d}")
+    est, _ = vigia.actualizar(est, {"historiador"}, "2026-11-25", "14:00")
+    assert "viejo" not in est["agentes"]
