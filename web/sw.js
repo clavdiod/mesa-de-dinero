@@ -22,13 +22,27 @@ self.addEventListener("notificationclick", (event) => {
 });
 
 // 19/11: si el navegador renueva o da de baja la suscripción, se pide una nueva y se registra sola (sin abrir la app)
+// 01/12: Google la dio de baja (410) y no llegaron más avisos de la app hasta abrirla. Ahora el service worker también la
+// revisa solo cada unas horas (periodicsync, si el celular lo permite) y la renueva si el servidor ya no la tiene.
+async function renovarSuscripcion(forzar) {
+  const post = async (ruta, cuerpo) => (await fetch(`/api/push/${ruta}`, { method: "POST", credentials: "include",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) })).json();
+  const { clave } = await (await fetch("/api/push/clave", { credentials: "include" })).json();
+  if (!clave) return;
+  const pad = "=".repeat((4 - (clave.length % 4)) % 4), raw = atob((clave + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  const nueva = () => self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0)) });
+  let sub = await self.registration.pushManager.getSubscription();
+  if (sub && !forzar) {
+    const st = await post("estado", { endpoint: sub.endpoint });
+    if (st.registrada && !st.vencida) return;
+  }
+  if (sub) { try { await sub.unsubscribe(); } catch (_) {} }
+  sub = await nueva();
+  await post("suscribir", sub.toJSON());
+}
 self.addEventListener("pushsubscriptionchange", (event) => {
-  event.waitUntil((async () => {
-    try {
-      const { clave } = await (await fetch("/api/push/clave", { credentials: "include" })).json();
-      const pad = "=".repeat((4 - (clave.length % 4)) % 4), raw = atob((clave + pad).replace(/-/g, "+").replace(/_/g, "/"));
-      const sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0)) });
-      await fetch("/api/push/suscribir", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub.toJSON()) });
-    } catch (_) { /* se reintenta al abrir la app */ }
-  })());
+  event.waitUntil(renovarSuscripcion(true).catch(() => { /* se reintenta al abrir la app */ }));
+});
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag === "revisar-avisos") event.waitUntil(renovarSuscripcion(false).catch(() => {}));
 });

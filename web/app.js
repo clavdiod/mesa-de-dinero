@@ -1642,6 +1642,11 @@ async function registrarPush(pedirPermiso) {
   if (!sub) sub = await nueva();
   let r = await post("push/suscribir", sub.toJSON());
   if (r && r.vencida) { await sub.unsubscribe(); sub = await nueva(); r = await post("push/suscribir", sub.toJSON()); }
+  // 01/12: que el service worker revise la suscripción solo cada unas horas (Chrome lo permite en la app instalada)
+  try {
+    if ("periodicSync" in reg && (await navigator.permissions.query({ name: "periodic-background-sync" })).state === "granted")
+      await reg.periodicSync.register("revisar-avisos", { minInterval: 3 * 3600e3 });
+  } catch (_) {}
   return !!(r && r.ok);
 }
 $("#btn-push").addEventListener("click", async () => {

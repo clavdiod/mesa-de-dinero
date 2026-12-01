@@ -281,6 +281,28 @@ async function api(req, env, url) {
     if (await env.MESA.get("push/pendiente")) await env.MESA.delete("push/pendiente");  // llegó tarde, pero llegó: no va por ntfy
     return json(await textoAviso(env));
   }
+  // 01/12: la suscripción de avisos se renueva sin desbloquear la app (con la sesión alcanza): así el service worker la
+  // puede reparar solo, en segundo plano, cuando Google la da de baja (pasó el 01/12 a las 13:32: 410 y sin avisos de la app).
+  if (p === "/api/push/clave") return json({ clave: env.VAPID_PUBLICA || null });
+  if (p === "/api/push/suscribir" && req.method === "POST") {
+    const sub = await req.json();
+    if (!sub?.endpoint?.startsWith("https://")) return nope("suscripción inválida", 400);
+    const subs = await leer(env, "push/suscripciones", []);
+    // 19/11: nunca se vuelve a guardar una suscripción que Google ya dio por vencida (410): la app tiene que pedir una nueva
+    const venc = await leer(env, "push/vencidas", []);
+    if (venc.some((v) => v.endpoint === sub.endpoint)) return json({ ok: false, vencida: true });
+    if (!subs.some((s) => s.endpoint === sub.endpoint)) subs.push({ endpoint: sub.endpoint, alta: hoyBA() });
+    await guardar(env, "push/suscripciones", subs.slice(-10));
+    const corte = await leer(env, "push/corte", {});
+    if (corte && corte.desde) await guardar(env, "push/corte", {});
+    return json({ ok: true });
+  }
+  // 19/11: ¿la suscripción de este celular sigue viva en el servidor? (la app lo revisa cada vez que se abre)
+  if (p === "/api/push/estado" && req.method === "POST") {
+    const { endpoint } = await req.json();
+    const [subs, venc, corte] = await Promise.all([leer(env, "push/suscripciones", []), leer(env, "push/vencidas", []), leer(env, "push/corte", {})]);
+    return json({ registrada: subs.some((s) => s.endpoint === endpoint), vencida: venc.some((v) => v.endpoint === endpoint), corte: corte?.desde || null });
+  }
   if (!(await desbloqueado(req, env))) return nope("bloqueada", 423);
 
   if (p === "/api/estado") {
@@ -401,26 +423,6 @@ async function api(req, env, url) {
     const r = await asistente(req, env);
     return json(r.cuerpo, r.status);
   }
-  if (p === "/api/push/clave") return json({ clave: env.VAPID_PUBLICA || null });
-  if (p === "/api/push/suscribir" && req.method === "POST") {
-    const sub = await req.json();
-    if (!sub?.endpoint?.startsWith("https://")) return nope("suscripción inválida", 400);
-    const subs = await leer(env, "push/suscripciones", []);
-    // 19/11: nunca se vuelve a guardar una suscripción que Google ya dio por vencida (410): la app tiene que pedir una nueva
-    const venc = await leer(env, "push/vencidas", []);
-    if (venc.some((v) => v.endpoint === sub.endpoint)) return json({ ok: false, vencida: true });
-    if (!subs.some((s) => s.endpoint === sub.endpoint)) subs.push({ endpoint: sub.endpoint, alta: hoyBA() });
-    await guardar(env, "push/suscripciones", subs.slice(-10));
-    const corte = await leer(env, "push/corte", {});
-    if (corte && corte.desde) await guardar(env, "push/corte", {});
-    return json({ ok: true });
-  }
-  // 19/11: ¿la suscripción de este celular sigue viva en el servidor? (la app lo revisa cada vez que se abre)
-  if (p === "/api/push/estado" && req.method === "POST") {
-    const { endpoint } = await req.json();
-    const [subs, venc, corte] = await Promise.all([leer(env, "push/suscripciones", []), leer(env, "push/vencidas", []), leer(env, "push/corte", {})]);
-    return json({ registrada: subs.some((s) => s.endpoint === endpoint), vencida: venc.some((v) => v.endpoint === endpoint), corte: corte?.desde || null });
-  }
   return nope("no encontrado", 404);
 }
 
@@ -474,7 +476,7 @@ async function respaldoPendiente(env, ahora) {
   if (edad < 60 * 60e3 && pd.tema) {  // si quedó de hace más de una hora ya no sirve: se descarta
     try {
       await fetch("https://ntfy.sh", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic: pd.tema, title: pd.titulo, message: pd.texto, priority: pd.prioridad || 4, tags: ["chart_with_upwards_trend"] }) });
+        body: JSON.stringify({ topic: pd.tema, title: pd.titulo, message: pd.texto, priority: pd.prioridad || 4, tags: ["chart_with_upwards_trend"], ...(pd.click ? { click: pd.click } : {}) }) });
     } catch (_) { /* si ntfy no anda no hay más respaldo */ }
   }
   await env.MESA.delete("push/pendiente");
