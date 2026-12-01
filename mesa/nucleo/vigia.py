@@ -20,6 +20,11 @@ MIN_DIAS = 3        # 25/11: y tres días vistos, para conocer su silencio norma
 # 24/11: agentes que por diseño hablan solo en una franja (Noche de Nueva York opina hasta las 13 h). Fuera de su
 # horario no cuentan: ni como que hablaron ni como que se callaron (antes el Vigía daba una falsa alarma a las 14 h).
 HORARIO = {"adr": ("00:00", "13:00")}
+# 01/12 (Acciones, otra vez "6 rondas sin decir nada" a las 12:20): un agente se borraba de la cuenta cuando su tasa caía
+# bajo 0,05, y eso pasa con ~30 rondas de silencio (Acciones calla medio día seguido cuando no hay volumen). Al volver a
+# hablar arrancaba de cero y se olvidaba de su silencio normal (max_sin), así que a las 12:20 del día siguiente avisaba
+# de nuevo. Ahora solo se borra al que no habló en DIAS_BAJA días (un agente dado de baja de verdad).
+DIAS_BAJA = 10
 
 
 def en_horario(ag: str, hora: str) -> bool:
@@ -62,10 +67,22 @@ def actualizar(previo: dict | None, hablaron: set[str], hoy: str, hora: str, lib
             x["avisado"] = hoy
             avisos.append(aviso(ag, x, hoy, hora))
     # los que se fueron hace mucho (agentes dados de baja) dejan de contarse
-    ags = {k: v for k, v in ags.items() if v.get("tasa", 0) >= 0.05 or k in hablaron}
+    ags = {k: v for k, v in ags.items() if k in hablaron or _vigente(v, hoy)}
     return {"fecha": hoy, "hora": hora, "agentes": ags,
             "mudos": sorted(k for k, v in ags.items() if v.get("sin", 0) >= umbral(v) and v.get("tasa_antes", 0) >= HABITUAL
                             and v.get("dias", 0) >= MIN_DIAS and en_horario(k, hora) and k not in (libres or ()))}, avisos
+
+
+def _vigente(x: dict, hoy: str) -> bool:
+    """Sigue en la cuenta si habló en los últimos DIAS_BAJA días (o, si nunca habló, mientras su tasa no se apague)."""
+    ult = (x.get("ultima") or "")[:10]
+    if not ult:
+        return x.get("tasa", 0) >= 0.05
+    try:
+        from datetime import date
+        return (date.fromisoformat(hoy) - date.fromisoformat(ult)).days <= DIAS_BAJA
+    except ValueError:
+        return x.get("tasa", 0) >= 0.05
 
 
 def aviso(ag: str, x: dict, hoy: str, hora: str) -> dict:
