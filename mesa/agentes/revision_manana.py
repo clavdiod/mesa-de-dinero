@@ -104,7 +104,28 @@ def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
     return linea, nivel, grupo
 
 
-def _renta_fija(c: dict, estado: dict, hoy: date, flujos: dict) -> tuple[str, int]:
+def _parecidos(info: dict, renta: dict | None, tengo: set[str], hoy: date, n: int = 2) -> str:
+    """01/12 (Clau): la plata de un vencimiento es suya; si quiere renovarla, algo parecido: misma moneda, con pagos
+    mensuales o trimestrales primero (o una LECAP/BONCAP si es en pesos)."""
+    if not renta:
+        return ""
+    mon = str(info.get("moneda") or "").upper()
+    pesos = mon in ("ARS", "$", "PESOS") or mon.startswith("PESO")
+    orden = {"mensual": 0, "trimestral": 1, "semestral": 2}
+    if pesos:
+        cand = list(renta.get("pesos") or []) + [x for x in renta.get("lecaps") or [] if 30 <= (x.get("dias") or 0) <= 400]
+    else:
+        cand = list(renta.get("ons") or []) + list(renta.get("soberanos") or [])
+    cand = [x for x in cand if x.get("ticker") and str(x["ticker"]).upper() not in tengo and x.get("tir") is not None]
+    cand.sort(key=lambda x: (orden.get(x.get("frecuencia"), 3), -float(x["tir"])))
+    if not cand:
+        return ""
+    txt = lambda x: (f"{x['ticker']} ({'paga ' + x['frecuencia'] if x.get('frecuencia') in orden else x.get('tipo') or x.get('frecuencia') or ''}"
+                     f", {_n(float(x['tir']), 1)}% anual" + (f", vence {_f(str(x['vence']), hoy)}" if x.get("vence") else "") + ")")
+    return "si querés renovarla en algo parecido: " + ", ".join(txt(x) for x in cand[:n])
+
+
+def _renta_fija(c: dict, estado: dict, hoy: date, flujos: dict, renta: dict | None = None, tengo: set[str] | None = None) -> tuple[str, int]:
     tk = str(c.get("ticker") or "").upper()
     info = flujos.get(tk) or (estado.get("flujos_bonos") or {}).get(tk) or {}
     fut = [f for f in info.get("flujos") or [] if str(f.get("fecha")) > hoy.isoformat()]
@@ -114,14 +135,16 @@ def _renta_fija(c: dict, estado: dict, hoy: date, flujos: dict) -> tuple[str, in
         partes.append(f"próximo cobro el {_f(str(fut[0]['fecha']), hoy)}")
     if info.get("tir") not in (None, ""):
         partes.append(f"rinde {_n(float(info['tir']), 1)}% anual")
-    nivel = 0
-    if vence and hoy.isoformat() < str(vence) <= date.fromordinal(hoy.toordinal() + 15).isoformat():
-        partes[0] = f"{tk}: ATENTO"
-        partes.append(f"vence el {_f(str(vence), hoy)}: queda plata libre para oportunidades")
-        nivel = 1
+    if vence and hoy.isoformat() < str(vence) <= date.fromordinal(hoy.toordinal() + 30).isoformat():
+        # 01/12 (Clau): la plata del vencimiento la dispone él; no es "plata libre para oportunidades"
+        partes[0] = f"{tk}: VENCE el {_f(str(vence), hoy)}"
+        partes = [partes[0]] + [p for p in partes[1:] if not p.startswith("próximo cobro")]
+        alt = _parecidos(info, renta, tengo or set(), hoy)
+        if alt:
+            partes.append(alt)
     elif vence:
         partes.append(f"vence el {_f(str(vence), hoy)}")
-    return " · ".join(partes) + ".", nivel
+    return " · ".join(partes) + ".", 0
 
 
 def _lista(lista: list, estado: dict, hoy: date) -> list[str]:
@@ -148,7 +171,8 @@ def _lista(lista: list, estado: dict, hoy: date) -> list[str]:
     return out
 
 
-def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None, lista: list | None = None) -> dict | None:
+def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None, lista: list | None = None,
+          renta: dict | None = None) -> dict | None:
     """El informe de la mañana: {texto, lineas, atencion, corto} o None si no hay cartera."""
     if not cartera:
         return None
@@ -156,7 +180,7 @@ def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = No
     for c in cartera:
         linea, nivel, grupo = _accion(c, estado, hoy)
         if grupo not in ("acciones", "cedears") and not ((estado.get("seguimiento_cartera") or {}).get(str(c.get("ticker") or "").upper())):
-            linea, nivel = _renta_fija(c, estado, hoy, flujos or {})
+            linea, nivel = _renta_fija(c, estado, hoy, flujos or {}, renta, {str(x.get("ticker") or "").upper() for x in cartera})
         marca = {3: "🚨 ", 2: "⚠️ ", 1: "👀 "}.get(nivel, "• ")
         filas.append((nivel, marca + linea))
     filas.sort(key=lambda x: -x[0])

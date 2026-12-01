@@ -55,7 +55,22 @@ def test_on_muestra_cobro_y_vencimiento():
     est = {"precios": {"YMCXO": {"ultimo": 101.0, "grupo": "ons"}}}
     fl = {"YMCXO": {"flujos": [{"fecha": "2026-12-10"}], "vence": "2026-12-10", "tir": 7.2}}
     inf = rm.armar([{"ticker": "YMCXO", "precio": 100}], est, HOY, fl)
-    assert "próximo cobro el 10/12" in inf["lineas"][0] and "plata libre" in inf["lineas"][0]
+    assert "VENCE el 10/12" in inf["lineas"][0] and "plata libre" not in inf["lineas"][0]
+    assert inf["atencion"] == 0  # la plata del vencimiento es de Clau: no se cuenta como "para mirar"
+
+
+def test_vencimiento_propone_parecidos_con_pagos_periodicos():
+    est = {"precios": {"TTD26": {"ultimo": 101.0, "grupo": "bonos"}}}
+    fl = {"TTD26": {"flujos": [{"fecha": "2026-12-15"}], "vence": "2026-12-15", "moneda": "ARS"}}
+    renta = {"pesos": [{"ticker": "PARP", "tir": 40.0, "frecuencia": "semestral", "vence": "2027-06-30"},
+                       {"ticker": "XYZ", "tir": 30.0, "frecuencia": "mensual", "vence": "2027-03-01"}],
+             "lecaps": [{"ticker": "S29E7", "tir": 35.0, "tipo": "LECAP", "dias": 59, "vence": "2027-01-29"}],
+             "ons": [{"ticker": "USDON", "tir": 9.0, "frecuencia": "mensual"}]}
+    inf = rm.armar([{"ticker": "TTD26", "precio": 100}], est, HOY, fl, renta=renta)
+    l = inf["lineas"][0]
+    assert "si querés renovarla en algo parecido: XYZ (paga mensual, 30,0% anual, vence 01/03/27)" in l
+    assert "USDON" not in l  # misma moneda
+
 
 
 def test_plazo_vencido_pide_revisar():

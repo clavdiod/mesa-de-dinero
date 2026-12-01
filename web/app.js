@@ -100,6 +100,8 @@ function pintarPropuestas() {
 
 // ---------- 🔔 avisos: la campanita del encabezado ----------
 let AV_LEIDO = "";
+// 01/12: venís de tocar la notificación de la revisión de la mañana (se abre cuando llegan los datos)
+let ABRIR_REV = false, ABRIR_REV_PEND = /aviso=revision/.test(location.hash);
 try { AV_LEIDO = localStorage.getItem("mesa_avisos_leido") || ""; } catch (_) {}
 const avClave = (a) => `${a.fecha || ""} ${a.hora || ""}`;
 function pintarAvisos() {
@@ -118,6 +120,12 @@ function pintarAvisos() {
     const marcado = (FEEDBACK || []).some((f) => f.fecha === a.fecha && f.hora === a.hora && f.ticker === tk);
     const fb = esVenta ? (marcado ? ' <span class="chip">👎 marcado como error</span>'
       : ` <button class="chico" data-fb="${esc(JSON.stringify({ fecha: a.fecha, hora: a.hora, ticker: tk, texto: t.slice(0, 300) }))}">👎 estaba mal</button>`) : "";
+    // 01/12: la revisión de la mañana se lee entera: un renglón por papel (y se abre sola si venís desde la notificación)
+    if (Array.isArray(a.lineas) && a.lineas.length) {
+      const id = `av-${(a.fecha || "").replace(/-/g, "")}-${(a.hora || "").replace(":", "")}`;
+      return `<details class="${cls}" id="${id}" data-rev="1"${a.fecha === HOY() && ABRIR_REV ? " open" : ""}><summary><span class="av-hora">${esc(a.hora || "")}</span><b>${esc(a.ticker || "")}</b> · ${esc(String(a.texto || "").split(/(?<=\.)\s/)[0])} <span class="tenue">· ver todo</span></summary>`
+        + `<ul class="rev-lineas">${a.lineas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details>`;
+    }
     return corto === resto ? `<div class="${cls}">${cab}${fb}</div>`
       : `<details class="${cls}"><summary>${cab} <span class="tenue">· más</span>${fb}</summary><p class="tenue" style="margin:4px 0 0">${esc(resto.slice(corto.length).replace(/^[;.]\s*/, ""))}</p></details>`;
   };
@@ -140,6 +148,14 @@ function abrirAvisos(abrir) {
   }
 }
 $("#btn-avisos").addEventListener("click", (ev) => { ev.stopPropagation(); abrirAvisos(); });
+// 01/12: tocar la notificación de la revisión de la mañana abre los avisos con la revisión desplegada
+function abrirRevision() {
+  ABRIR_REV = true; abrirAvisos(true);
+  const d = document.querySelector("#lista-avisos details[data-rev][open]") || document.querySelector("#lista-avisos details[data-rev]");
+  if (d) { d.open = true; d.scrollIntoView({ block: "start" }); }
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (ev) => { if (ev.data && ev.data.abrir === "revision") abrirRevision(); });
 $("#cerrar-avisos").addEventListener("click", () => abrirAvisos(false));
 document.addEventListener("click", (ev) => {
   const p = $("#panel-avisos");
@@ -217,6 +233,7 @@ function pintarEstado() {
   $("#clima").innerHTML = `<span class="chip ${clima === "malo" ? "rojo" : clima === "bueno" ? "verde" : "amar"}">Clima ${esc(clima)}</span>
     <span class="chip">Riesgo país ${num(rp.valor, 0)}${est.riesgo_pais_ayer ? ` (ayer ${num(est.riesgo_pais_ayer, 0)})` : ""}</span>`;
   pintarAvisos();
+  if (ABRIR_REV_PEND && (ESTADO.alertas || []).length) { ABRIR_REV_PEND = false; setTimeout(abrirRevision, 0); }
   const d = est.dolares || {};
   const mets = [["MEP (AL30)", num(ind.mep_al30)], ["CCL (AL30)", num(ind.ccl_al30)], ["Canje MEP/CCL", pct(ind.canje_pct)],
     ["GD30 vs AL30", pct(ind.spread_gd_al_30)], ["Brecha MEP", pct(ind.brecha_mep_pct)], ["Caución corta TNA", ind.caucion_tna == null ? "—" : num(ind.caucion_tna) + "%"],
