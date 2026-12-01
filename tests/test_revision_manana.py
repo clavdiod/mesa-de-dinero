@@ -1,0 +1,63 @@
+from datetime import date
+
+from mesa.agentes import revision_manana as rm
+
+HOY = date(2026, 12, 1)
+
+
+def _estado(**precios):
+    return {"precios": {tk: {"ultimo": p, "grupo": "acciones"} for tk, p in precios.items()}, "senales": [],
+            "seguimiento_cartera": {}, "proyeccion_cartera": {}}
+
+
+def _pos(tk, compra, alarma=None, obj=None, vence=None):
+    c = {"ticker": tk, "precio": compra, "alertas": [{"tipo": "baja", "nivel": alarma}] if alarma else []}
+    if obj:
+        c["objetivo_idea"] = obj
+    if vence:
+        c["vence"] = vence
+    return c
+
+
+def test_mantener_con_alarma_y_objetivo():
+    inf = rm.armar([_pos("PAMP", 4290, 4050, 5300, "2027-02-26")], _estado(PAMP=4545), HOY)
+    assert inf["atencion"] == 0 and "Nada que hacer" in inf["corto"]
+    assert "MANTENER hasta el 26/02/27" in inf["lineas"][0] and "alarma 4.050" in inf["lineas"][0]
+
+
+def test_vender_solo_por_alarma_y_va_primero():
+    inf = rm.armar([_pos("EDN", 1087, 817.5), _pos("YPFD", 11000, 8000)], _estado(EDN=1200, YPFD=7900), HOY)
+    assert inf["lineas"][0].startswith("🚨 YPFD") and "VENDER" in inf["lineas"][0]
+    assert "MANTENER" in inf["lineas"][1] and inf["urgente"]
+    assert "YPFD" in inf["corto"] and "EDN" not in inf["corto"]
+
+
+def test_llego_al_objetivo_deja_correr():
+    inf = rm.armar([_pos("TRAN", 2000, 1900, 2500)], _estado(TRAN=2614), HOY)
+    assert "LLEGÓ AL OBJETIVO: dejala correr" in inf["lineas"][0] and "VENDER" not in inf["lineas"][0]
+
+
+def test_noticia_de_la_empresa_en_contra_pide_revisar():
+    est = _estado(GGAL=5000)
+    est["senales"] = [{"agente": "hechos_emisor", "ticker": "GGAL", "direccion": -1, "fuerza": 0.6, "texto": "Hecho relevante: multa del BCRA"}]
+    inf = rm.armar([_pos("GGAL", 4300, 4000)], est, HOY)
+    assert "REVISAR" in inf["lineas"][0] and "multa" in inf["lineas"][0]
+
+
+def test_noticia_a_favor_se_muestra_sin_cambiar_la_accion():
+    est = _estado(GGAL=5000)
+    est["senales"] = [{"agente": "noticias", "ticker": "GGAL", "direccion": 1, "fuerza": 0.5, "texto": "Ganancia récord"}]
+    inf = rm.armar([_pos("GGAL", 4300, 4000)], est, HOY)
+    assert "MANTENER" in inf["lineas"][0] and "🟢 Ganancia récord" in inf["lineas"][0]
+
+
+def test_on_muestra_cobro_y_vencimiento():
+    est = {"precios": {"YMCXO": {"ultimo": 101.0, "grupo": "ons"}}}
+    fl = {"YMCXO": {"flujos": [{"fecha": "2026-12-10"}], "vence": "2026-12-10", "tir": 7.2}}
+    inf = rm.armar([{"ticker": "YMCXO", "precio": 100}], est, HOY, fl)
+    assert "próximo cobro el 10/12" in inf["lineas"][0] and "plata libre" in inf["lineas"][0]
+
+
+def test_plazo_vencido_pide_revisar():
+    inf = rm.armar([_pos("METR", 1668, 1500, None, "2026-12-01")], _estado(METR=1900), HOY)
+    assert "REVISAR: hoy vence el plazo" in inf["lineas"][0]
