@@ -168,8 +168,17 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # 05/11: antes decía "+3,9% (objetivo 1.048)" y mezclaba dos cosas: ahora el techo va en precio y el objetivo aparte, con lo que falta
         ops = [{"accion": "mantener", "texto": "Mantener" + (f": en los próximos días lo normal es que pueda subir hasta +{_m(techo5, 1)}% (unos {_p(precio * (1 + techo5 / 100))})" if techo5 else "")
                 + (f". El objetivo del plan ({_p(obj)}) está {_m((obj / precio - 1) * 100, 1)}% arriba" if obj and precio else "") + "."}]
+        total_base = ruedas_entre(compra_d, date.fromisoformat(vence_base)) if compra_d and vence_base else None
+        plan_largo = bool(total_base and total_base >= 40) or any(p_.get("id") == pos.get("propuesta_id") and p_.get("linea") == "posicion"
+                                                       for p_ in propuestas if pos.get("propuesta_id"))
         nuevo_stop = None
-        if compra_p and riesgo_u and precio >= compra_p + 2 * riesgo_u:
+        # 01/12 (BYMA, posición a 3 meses comprada a 196, stop del plan 147: el 30/11 tocó 209,75 intradía y la mesa sugirió
+        # "subir la alarma a 202,88, la mitad de lo mejor que llegó a ganar"; al día siguiente, con el ir y venir normal,
+        # bajó a 202,25 y avisó "salir"): en una posición a meses no se asegura ganancia por regla (Clau). Mandan el stop y
+        # el objetivo del plan; la alarma se sube solo al llegar al objetivo ("dejar correr") o si lo decide Clau.
+        if plan_largo:
+            pass
+        elif compra_p and riesgo_u and precio >= compra_p + 2 * riesgo_u:
             nuevo_stop = round(compra_p + riesgo_u, 2)
         elif compra_p and riesgo_u and precio >= compra_p + riesgo_u:
             nuevo_stop = round(compra_p, 2)
@@ -178,7 +187,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # 02/11 (Clau: "no quiero no perder, quiero ganar"): desde +5% la alarma asegura la MITAD de lo mejor que llegó
         # a ganar, no el precio de compra. Si sigue subiendo, la alarma sube con el máximo.
         mx_ = max(float(x.get("max_desde_compra") or precio), precio)
-        if compra_p and res is not None and res >= 5:
+        if compra_p and res is not None and res >= 5 and not plan_largo:
             nuevo_stop = max(nuevo_stop or 0, round(compra_p + (mx_ - compra_p) / 2, 2))
         if nuevo_stop and piso and nuevo_stop <= piso:
             nuevo_stop = None  # el stop que tenés ya protege eso
@@ -204,9 +213,6 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # "devolviste la ganancia" no tiene sentido: ahí manda la alarma de venta.
         # 27/11 (EDN, posición a 3 meses: "VENDÉ TODO" al día siguiente de comprarla porque subió 6% y volvió a +1,4%): en una
         # idea larga el ida y vuelta de un día es ruido; ahí mandan la alarma y el objetivo del plan, no esta regla.
-        total_base = ruedas_entre(compra_d, date.fromisoformat(vence_base)) if compra_d and vence_base else None
-        plan_largo = bool(total_base and total_base >= 40) or any(p_.get("id") == pos.get("propuesta_id") and p_.get("linea") == "posicion"
-                                                       for p_ in propuestas if pos.get("propuesta_id"))
         devolviendo = bool(abierto and not plan_largo and gan_max is not None and gan_max >= 5 and res is not None
                            and 0 < res <= gan_max / 2 - 0.5 and (dias or 0) >= 1)
         if devolviendo:

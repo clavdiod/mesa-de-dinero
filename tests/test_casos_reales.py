@@ -201,3 +201,29 @@ def test_fin_de_plazo_con_suba_estira_el_plazo():
     g = out["PAMP"]
     assert g["vence"] == "2026-12-02" and g["plazo_cumplido"] and g["sugerida"] != "vender_mitad"
     assert g["sugerida"] != "vender_todo" or "motivos para que baje" in g["por_que"]
+
+
+def test_posicion_larga_no_sugiere_subir_la_alarma_para_asegurar_ganancia():
+    """01/12: BYMA (posición a 3 meses, compra 196, stop del plan 147) tocó 209,75 el 30/11 y la mesa sugirió subir la
+    alarma a 202,88 (la mitad de lo mejor que llegó a ganar); al otro día bajó a 202,25 y avisó 'salir'."""
+    hoy = date(2026, 12, 1)
+    v = _velas(date(2025, 11, 1), 250, 190, 0.0002)
+    pos = {"ticker": "BYMA", "cantidad": 303, "precio": 196, "fecha": "2026-11-26", "propuesta_id": "c97", "objetivo_idea": 245,
+           "alertas": [{"tipo": "baja", "nivel": 147.0, "moneda": "ARS", "nota": "Alarma de venta, stop del plan"}]}
+    props = [{"id": "c97", "ticker": "BYMA", "linea": "posicion", "meses": 3, "decision": "pendiente",
+              "plan": {"entrada": 196, "stop": 147, "objetivo": 245, "vence": "2027-02-24"}}]
+    t = {"ultimo": 208, "grupo": "acciones", "variacion": 2.8, "maximo": 209.75, "fecha": f"{hoy.isoformat()}T10:50:00",
+         "cierre_anterior": 202.25, "volumen": 10000}
+    pr = P.para_cartera([pos], lambda tk: t, lambda tk: v, {}, props, {}, {}, None, [], hora="10:50")
+    pr["BYMA"]["max_desde_compra"] = 209.75
+    pr["BYMA"]["consejo"] = ""
+    out, av = S.armar([pos], pr, {}, props, [], {}, {}, hoy, "10:50", [], {})
+    g = out["BYMA"]
+    assert g["sugerida"] == "mantener" and not any(o["accion"] == "subir_stop" for o in g["opciones"])
+    # una posición corta con la misma suba sí sugiere cuidar la ganancia (eso no cambia)
+    corta = {**pos, "propuesta_id": None, "vence": "2026-12-10"}
+    pr = P.para_cartera([corta], lambda tk: t, lambda tk: v, {}, [], {}, {}, None, [], hora="10:50")
+    pr["BYMA"]["max_desde_compra"] = 209.75
+    pr["BYMA"]["consejo"] = ""
+    out, av = S.armar([corta], pr, {}, [], [], {}, {}, hoy, "10:50", [], {})
+    assert any(o["accion"] == "subir_stop" for o in out["BYMA"]["opciones"])
