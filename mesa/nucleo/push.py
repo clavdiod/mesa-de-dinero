@@ -80,13 +80,23 @@ def _tema(almacen):
     return env("NTFY_TEMA") or ((almacen.get("usuario/ntfy") or {}).get("tema") if almacen is not None else None)
 
 
+def _url_app():
+    """01/12: al tocar un aviso de ntfy se abre la app de la mesa; al abrirse, la app renueva sola la suscripción de avisos."""
+    u = (env("MESA_WORKER_URL") or "").strip().rstrip("/")
+    if u and not u.startswith(("http://", "https://")):
+        u = "https://" + u
+    return u or None
+
+
 def _respaldo(almacen, titulo: str, texto: str, prioridad: int = 4) -> bool:
     tema = _tema(almacen)
     if not tema:
         return False
+    cuerpo = {"topic": tema, "title": titulo[:120], "message": texto[:900], "priority": prioridad, "tags": ["chart_with_upwards_trend"]}
+    if _url_app():
+        cuerpo["click"] = _url_app()
     try:
-        r = requests.post("https://ntfy.sh", timeout=15, json={"topic": tema, "title": titulo[:120], "message": texto[:900],
-                                                              "priority": prioridad, "tags": ["chart_with_upwards_trend"]})
+        r = requests.post("https://ntfy.sh", timeout=15, json=cuerpo)
         print(f"[push] respaldo ntfy: {r.status_code}")
         return r.ok
     except Exception as ex:
@@ -153,12 +163,13 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
             corte = {"desde": f"{t.date().isoformat()} {t.strftime('%H:%M')}", "avisado": False}
         if not corte.get("avisado") and not por_ntfy:
             av = _respaldo(almacen, "🔕 Se cortaron los avisos de la mesa",
-                           "El celular dejó de recibir las notificaciones. Abrí la app de la mesa para reactivarlas (es automático).", 5)
+                           "Google dio de baja los avisos de la app de la mesa. Tocá este aviso: se abre la app y se reactivan solos.", 5)
             if av or nuevo:
                 corte["avisado"] = av
                 almacen.put("push/corte", corte)
         if titulo and not por_ntfy:
-            res["respaldo"] = _respaldo(almacen, titulo, cuerpo, prio)
+            # 01/12: mientras la app no recibe avisos, cada aviso de ntfy recuerda que tocarlo los reactiva
+            res["respaldo"] = _respaldo(almacen, titulo, f"{cuerpo}\n🔕 Los avisos de la app están cortados: tocá acá y se reactivan solos.", prio)
         return res
     if (almacen.get("push/corte") or {}).get("desde"):
         almacen.put("push/corte", {})  # volvió a andar
@@ -171,6 +182,7 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
             vieja = _leer_fresco(almacen, "push/pendiente") or {}
             if vieja.get("t") and ((_leer_fresco(almacen, "push/acuse") or {}).get("t") or 0) < vieja["t"] - 5000:
                 _respaldo(almacen, vieja.get("titulo") or titulo, vieja.get("texto") or cuerpo, vieja.get("prioridad") or prio)
-            almacen.put("push/pendiente", {"t": desde_ms, "titulo": titulo[:120], "texto": cuerpo[:900], "prioridad": prio, "tema": tema})
+            almacen.put("push/pendiente", {"t": desde_ms, "titulo": titulo[:120], "texto": cuerpo[:900], "prioridad": prio, "tema": tema,
+                                            **({"click": _url_app()} if _url_app() else {})})
             res["pendiente"] = True
     return res

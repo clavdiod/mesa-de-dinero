@@ -99,3 +99,25 @@ def test_canal_app_sigue_como_antes(monkeypatch):
     a = Alm({"usuario/avisos": {"canal": "app"}, "push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 10**14}})
     push.avisar(a, "Ronda", "sin cambios", False)
     assert enviados == [] and web == [1]
+
+
+def test_ntfy_abre_la_app_al_tocarlo(monkeypatch):
+    """01/12: tocar el aviso de ntfy abre la app de la mesa, que al abrirse renueva sola la suscripción vencida."""
+    enviados = []
+    monkeypatch.setenv("MESA_WORKER_URL", "mesa.ejemplo.dev/")
+    monkeypatch.setattr(push, "_tema", lambda a: "tema-x")
+
+    class R:
+        status_code, ok = 200, True
+    monkeypatch.setattr(push.requests, "post", lambda url, timeout, json: enviados.append(json) or R())
+    assert push._respaldo(None, "Ronda", "texto")
+    assert enviados[0]["click"] == "https://mesa.ejemplo.dev"
+
+
+def test_con_avisos_cortados_el_ntfy_dice_como_reactivarlos(monkeypatch):
+    enviados = []
+    monkeypatch.setattr(push, "_respaldo", lambda a, t, x, p=4: enviados.append((t, x)) or True)
+    monkeypatch.setattr(push, "enviar", lambda subs: {"enviadas": 0, "vencidas": []})
+    a = Alm({"push/suscripciones": [], "push/corte": {"desde": "2026-12-01 13:32", "avisado": True}})
+    push.avisar(a, "Ronda 14:00", "sin cambios", False)
+    assert enviados[-1][0] == "Ronda 14:00" and "tocá acá" in enviados[-1][1]
