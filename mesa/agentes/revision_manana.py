@@ -71,9 +71,12 @@ def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
     news = _noticias(estado, tk)
     mala = next((s for s in news if (s.get("direccion") or 0) < 0 and (s.get("fuerza") or 0) >= 0.4), None)
     sube = next((o.get("nivel") for o in seg.get("opciones") or [] if o.get("accion") == "subir_stop" and o.get("nivel")), None)
-    if al and precio <= al:
+    largo = bool(c.get("largo_plazo"))  # 01/12: Clau decidió mantenerla (YPFD): la alarma no pide vender
+    if al and precio <= al and largo:
+        acc, nivel = f"MANTENER (largo plazo, decidiste no vender) · está {_n((1 - precio / al) * 100, 1)}% debajo de tu alarma de revisión ({_p(al)})", 0
+    elif al and precio <= al:
         acc, nivel = f"VENDER: cerró debajo de tu alarma de {_p(al)}", 3
-    elif vence and vence <= hoy.isoformat():
+    elif vence and vence <= hoy.isoformat() and not largo:
         acc, nivel = "REVISAR: hoy vence el plazo (decidí si salir o estirarlo)", 2
     elif mala:
         acc, nivel = "REVISAR: noticia de la empresa en contra", 2
@@ -82,7 +85,7 @@ def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
         acc, nivel = "LLEGÓ AL OBJETIVO: dejala correr" + (f", alarma en {_p(lvl)}" if lvl else ""), 1 if sube and al and sube > al else 0
         if sube and al and sube > al:
             acc += " (subila desde " + _p(al) + ")"
-    elif al and precio <= al * 1.03:
+    elif al and precio <= al * 1.03 and not largo:
         acc, nivel = f"ATENTO: a {_n((precio / al - 1) * 100, 1)}% de la alarma ({_p(al)})", 1
     elif vence and ruedas_entre(hoy, date.fromisoformat(vence)) <= 2:
         acc, nivel = f"ATENTO: el plazo vence el {_f(vence, hoy)}", 1
@@ -121,7 +124,31 @@ def _renta_fija(c: dict, estado: dict, hoy: date, flujos: dict) -> tuple[str, in
     return " · ".join(partes) + ".", nivel
 
 
-def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None) -> dict | None:
+def _lista(lista: list, estado: dict, hoy: date) -> list[str]:
+    """Lo que seguís para entrar (Mi lista): precio de ayer, cuántos agentes están a favor y en contra, y noticias."""
+    out = []
+    for x in lista or []:
+        tk = str((x.get("ticker") if isinstance(x, dict) else x) or "").upper()
+        if not tk:
+            continue
+        pr = (estado.get("precios") or {}).get(tk) or {}
+        base = tk[:-1] if tk[-1:] in ("D", "C") else tk
+        ss = [s for s in estado.get("senales") or [] if s.get("ticker") in (tk, base) and abs(s.get("direccion") or 0) and (s.get("fuerza") or 0) >= 0.3]
+        fav, con = sum(1 for s in ss if s["direccion"] > 0), sum(1 for s in ss if s["direccion"] < 0)
+        if fav >= con + 2:
+            acc = f"MIRAR PARA ENTRAR: {fav} agentes a favor y {con} en contra (lo confirma la ronda de las 11)"
+        elif con > fav:
+            acc = f"ESPERAR: {con} agentes en contra y {fav} a favor"
+        else:
+            acc = "ESPERAR: sin señal clara para entrar" + (f" ({fav} a favor, {con} en contra)" if ss else "")
+        cab = tk + (f" {_p(float(pr['ultimo']))}" if pr.get("ultimo") else "") + \
+            (f" ({'+' if pr['variacion'] >= 0 else ''}{_n(pr['variacion'], 1)}% ayer)" if pr.get("variacion") is not None else "")
+        news = [("🔴 " if (s.get("direccion") or 0) < 0 else "🟢 ") + str(s.get("texto") or "")[:140] for s in _noticias(estado, tk)]
+        out.append(f"🔭 {cab}: {acc}." + (" " + ". ".join(n.rstrip(".") for n in news) + "." if news else ""))
+    return out
+
+
+def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None, lista: list | None = None) -> dict | None:
     """El informe de la mañana: {texto, lineas, atencion, corto} o None si no hay cartera."""
     if not cartera:
         return None
@@ -137,6 +164,8 @@ def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = No
     tks = lambda ls: ", ".join(l.split(" ", 2)[1].rstrip(":") for l in ls)
     corto = (f"Para mirar: {tks(mirar)}. El resto, mantener." if mirar else
              f"Nada que hacer: tus {len(filas)} papeles siguen con su plan.")
+    vigilar = _lista(lista or [], estado, hoy)
+    lineas = [l for _, l in filas] + (["Tu lista para entrar:"] + vigilar if vigilar else [])
     return {"fecha": hoy.isoformat(), "ticker": "🌅 Revisión de la mañana", "tipo": "informe",
-            "texto": (corto + " " + " ".join(l for _, l in filas))[:3500], "lineas": [l for _, l in filas],
+            "texto": (corto + " " + " ".join(lineas))[:3500], "lineas": lineas,
             "atencion": len(mirar), "corto": corto, "urgente": any(n >= 2 for n, _ in filas)}

@@ -61,3 +61,21 @@ def test_on_muestra_cobro_y_vencimiento():
 def test_plazo_vencido_pide_revisar():
     inf = rm.armar([_pos("METR", 1668, 1500, None, "2026-12-01")], _estado(METR=1900), HOY)
     assert "REVISAR: hoy vence el plazo" in inf["lineas"][0]
+
+
+def test_largo_plazo_no_pide_vender_por_la_alarma():
+    c = _pos("YPFD", 8137, 6100)
+    c["largo_plazo"] = True
+    inf = rm.armar([c], _estado(YPFD=5850), HOY)
+    assert "VENDER" not in inf["lineas"][0].replace("no vender", "") and "MANTENER (largo plazo" in inf["lineas"][0]
+    assert inf["atencion"] == 0 and not inf["urgente"]
+
+
+def test_lista_para_entrar():
+    est = _estado(VIST=30000)
+    est["senales"] = [{"agente": "grafico", "ticker": "VIST", "direccion": 1, "fuerza": 0.5, "texto": "x"},
+                      {"agente": "fundamentos", "ticker": "VIST", "direccion": 1, "fuerza": 0.5, "texto": "y"}]
+    inf = rm.armar([_pos("EDN", 1087, 817.5)], {**est, "precios": {**est["precios"], "EDN": {"ultimo": 1200, "grupo": "acciones"}}}, HOY,
+                   lista=[{"ticker": "VIST"}])
+    assert inf["lineas"][-2] == "Tu lista para entrar:" and "MIRAR PARA ENTRAR" in inf["lineas"][-1]
+    assert inf["atencion"] == 0
