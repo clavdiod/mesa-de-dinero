@@ -238,6 +238,7 @@ function pintarEstado() {
   pintarAsimetria();
   pintarCurvas();
   pintarInforme();
+  pintarManana();
   pintarMinistro();
   pintarGanadores();
   pintarProfesionales();
@@ -981,6 +982,29 @@ function pintarCurvas() {
     ${(r.breakeven || []).length ? `<p class="tenue" style="margin-top:8px"><b>Inflación que espera el mercado</b> (LECAP contra bono CER de plazo parecido)</p><div class="tabla-scroll"><table><tr><th>Vence</th><th>LECAP</th><th class="n">Tasa por mes</th><th>CER</th><th class="n">Tasa real por mes</th><th class="n">Inflación implícita</th></tr>
       ${r.breakeven.map((p) => `<tr><td>${esc(fecha(p.vence))}</td><td>${esc(p.lecap)}</td><td class="n">${num(p.tem_lecap, 2)}%</td><td>${esc(p.cer)}</td><td class="n">${num(p.tem_real_cer, 2)}%</td><td class="n"><b>${num(p.inflacion_implicita_mensual, 2)}%</b></td></tr>`).join("")}</table></div>` : ""}
     <p class="tenue">Fuentes públicas y gratis: BCRA (dólar mayorista, CER, inflación, tasas), A3 Mercados (dólar futuro), BYMA y data912 (bonos). Se actualiza al cierre de cada día. Solo información: no vota.</p></details>`;
+}
+
+// 01/12: revisión de la mañana (8:15): qué conviene con cada papel, con el debate alcista/bajista y el último balance
+function pintarManana() {
+  const r = ESTADO.manana, el = $("#revision-manana");
+  if (!el) return;
+  if (!r || !(r.papeles || []).length || r.fecha !== HOY()) { el.innerHTML = ""; return; }
+  const PESA = { alcista: ["verde", "pesa lo alcista"], bajista: ["rojo", "pesa lo bajista"], parejo: ["amar", "parejo"] };
+  const BAL = { bueno: "verde", malo: "rojo", mixto: "amar" };
+  const papel = (p) => {
+    const d = p.debate, pe = d && PESA[d.pesa];
+    const chips = (pe ? `<span class="chip ${pe[0]}">⚖️ ${pe[1]}</span> ` : "") + (BAL[p.balance_veredicto] ? `<span class="chip ${BAL[p.balance_veredicto]}">📊 balance ${p.balance_veredicto === "malo" ? "flojo" : esc(p.balance_veredicto)}</span>` : "");
+    if (!d && !p.balance) return `<p style="margin:4px 0">${esc(p.linea)}</p>`;
+    return `<details style="margin:4px 0"><summary>${esc(p.linea)} ${chips}</summary>
+      ${d ? `<div class="agente"><b>🐂 Alcista</b><span>${esc(d.alcista)}</span></div><div class="agente"><b>🐻 Bajista</b><span>${esc(d.bajista)}</span></div>
+        <p class="tenue">⚖️ ${esc(pe ? pe[1] : "")}${d.por_que ? ": " + esc(d.por_que) : ""}</p>` : ""}
+      ${p.balance ? `<div class="agente"><b>📊 Balances</b><span>${esc(p.balance)}</span></div>` : ""}</details>`;
+  };
+  const car = r.papeles.filter((p) => p.de === "cartera"), lis = r.papeles.filter((p) => p.de === "lista");
+  el.innerHTML = `<details class="card eco"><summary><div class="fila"><b>🌅 Revisión de la mañana</b><span class="tenue">${esc(r.hora || "")}</span></div><span class="tenue">${esc(r.corto)}</span></summary>
+    ${car.map(papel).join("")}
+    ${lis.length ? `<p style="margin:10px 0 4px"><b>Tu lista para entrar</b></p>${lis.map(papel).join("")}` : ""}
+    <p class="tenue" style="margin-top:8px">Tocá cada papel para ver el debate (🐂 alcista contra 🐻 bajista) y su último balance (ganancia contra lo que esperaban los analistas, ventas y márgenes). Es lectura: las posiciones a meses se venden solo por alarma, objetivo, plazo o un hecho relevante.</p></details>`;
 }
 
 // 14/11: informe de la semana (se arma el viernes después de reentrenar a los analistas)

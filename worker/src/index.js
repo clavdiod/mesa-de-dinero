@@ -307,11 +307,12 @@ async function api(req, env, url) {
 
   if (p === "/api/estado") {
     const renovar = await cookieSesionNueva(req, env);
-    const [estado, cierre, alertas, consumo, informe] = await Promise.all([
+    const [estado, cierre, alertas, consumo, informe, manana] = await Promise.all([
       leer(env, "ui/estado", {}), leer(env, "ui/cierre", {}), leer(env, "ui/alertas", []),
       leer(env, `consumo/${hoyBA().slice(0, 7)}`, { total: 0 }), leer(env, "informe/semanal", null),
+      leer(env, "cartera/revision_manana", null),  // 01/12: revisión de la mañana con debate alcista/bajista y balances
     ]);
-    const r = json({ estado, cierre, alertas, consumo, informe, tope: Number(env.TOPE_IOL || 25000) });
+    const r = json({ estado, cierre, alertas, consumo, informe, manana, tope: Number(env.TOPE_IOL || 25000) });
     if (renovar) r.headers.append("set-cookie", renovar);
     if ((await leer(env, "auth/passkeys", [])).length) r.headers.append("set-cookie", await cookieDesbloqueo(env));  // mientras la app está abierta no se bloquea
     return r;
