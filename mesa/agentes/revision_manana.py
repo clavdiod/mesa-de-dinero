@@ -48,8 +48,9 @@ def _noticias(estado: dict, tk: str) -> list[dict]:
     return unicas[:2]
 
 
-def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
-    """(línea del papel, nivel 0 mantener / 1 atento / 2 revisar / 3 vender, grupo)."""
+def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple[str, int, str]:
+    """(línea del papel, nivel 0 mantener / 1 atento / 2 revisar / 3 vender, grupo).
+    `info` = {"debate": ..., "balance": ...} del papel (01/12): el debate alcista/bajista y el último balance."""
     tk = str(c.get("ticker") or "").upper()
     pr_info = (estado.get("precios") or {}).get(tk) or {}
     seg = (estado.get("seguimiento_cartera") or {}).get(tk) or {}
@@ -72,14 +73,22 @@ def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
     mala = next((s for s in news if (s.get("direccion") or 0) < 0 and (s.get("fuerza") or 0) >= 0.4), None)
     sube = next((o.get("nivel") for o in seg.get("opciones") or [] if o.get("accion") == "subir_stop" and o.get("nivel")), None)
     largo = bool(c.get("largo_plazo"))  # 01/12: Clau decidió mantenerla (YPFD): la alarma no pide vender
+    deb, bal = (info or {}).get("debate") or {}, (info or {}).get("balance") or {}
+    # 01/12: un balance flojo recién presentado es un hecho de la empresa: se mira (no vende solo)
+    bal_malo = bal.get("nuevo") and bal.get("veredicto") == "malo"
     if al and precio <= al and largo:
         acc, nivel = f"MANTENER (largo plazo, decidiste no vender) · está {_n((1 - precio / al) * 100, 1)}% debajo de tu alarma de revisión ({_p(al)})", 0
     elif al and precio <= al:
         acc, nivel = f"VENDER: cerró debajo de tu alarma de {_p(al)}", 3
     elif vence and vence <= hoy.isoformat() and not largo:
         acc, nivel = "REVISAR: hoy vence el plazo (decidí si salir o estirarlo)", 2
+        if deb.get("pesa") == "alcista":
+            acc = "REVISAR: hoy vence el plazo; en el debate pesa lo alcista: conviene estirarlo"
     elif mala:
         acc, nivel = "REVISAR: noticia de la empresa en contra", 2
+    elif bal_malo:
+        acc, nivel = ("ATENTO: presentó un balance flojo (largo plazo: no se vende por esto)", 1) if largo else \
+            ("REVISAR: presentó un balance flojo (mirá si cambia la idea; no vende solo)", 2)
     elif obj and precio >= float(obj):
         lvl = max(x for x in (sube, al) if x) if (sube or al) else None
         acc, nivel = "LLEGÓ AL OBJETIVO: dejala correr" + (f", alarma en {_p(lvl)}" if lvl else ""), 1 if sube and al and sube > al else 0
@@ -100,6 +109,12 @@ def _accion(c: dict, estado: dict, hoy: date) -> tuple[str, int, str]:
         extra.append(f"rango a un mes {_p(proy['rango_1m'][0])}-{_p(proy['rango_1m'][1])}")
     for s in news:
         extra.append(("🔴 " if (s.get("direccion") or 0) < 0 else "🟢 ") + str(s.get("texto") or "")[:140])
+    if bal.get("veredicto") in ("bueno", "malo", "mixto"):
+        f = bal.get("fecha")
+        extra.append("📊 balance " + {"bueno": "bueno", "malo": "flojo", "mixto": "mixto"}[bal["veredicto"]]
+                     + (f" ({'recién presentado, ' if bal.get('nuevo') else ''}{_f(f, hoy)})" if f else ""))
+    if deb.get("pesa"):
+        extra.append("⚖️ " + {"alcista": "pesa lo alcista", "bajista": "pesa lo bajista", "parejo": "alcistas y bajistas parejos"}[deb["pesa"]])
     linea = f"{cab}: {acc}." + (" " + ". ".join(e.rstrip(".") for e in extra) + "." if extra else "")
     return linea, nivel, grupo
 
@@ -124,7 +139,7 @@ def _renta_fija(c: dict, estado: dict, hoy: date, flujos: dict) -> tuple[str, in
     return " · ".join(partes) + ".", nivel
 
 
-def _lista(lista: list, estado: dict, hoy: date) -> list[str]:
+def _lista(lista: list, estado: dict, hoy: date, extras: dict | None = None) -> list[str]:
     """Lo que seguís para entrar (Mi lista): precio de ayer, cuántos agentes están a favor y en contra, y noticias."""
     out = []
     for x in lista or []:
@@ -144,28 +159,52 @@ def _lista(lista: list, estado: dict, hoy: date) -> list[str]:
         cab = tk + (f" {_p(float(pr['ultimo']))}" if pr.get("ultimo") else "") + \
             (f" ({'+' if pr['variacion'] >= 0 else ''}{_n(pr['variacion'], 1)}% ayer)" if pr.get("variacion") is not None else "")
         news = [("🔴 " if (s.get("direccion") or 0) < 0 else "🟢 ") + str(s.get("texto") or "")[:140] for s in _noticias(estado, tk)]
+        ex = (extras or {}).get(tk) or {}
+        if (ex.get("balance") or {}).get("veredicto") in ("bueno", "malo", "mixto"):
+            news.append("📊 balance " + {"bueno": "bueno", "malo": "flojo", "mixto": "mixto"}[ex["balance"]["veredicto"]])
+        if (ex.get("debate") or {}).get("pesa"):
+            news.append("⚖️ " + {"alcista": "pesa lo alcista", "bajista": "pesa lo bajista", "parejo": "alcistas y bajistas parejos"}[ex["debate"]["pesa"]])
         out.append(f"🔭 {cab}: {acc}." + (" " + ". ".join(n.rstrip(".") for n in news) + "." if news else ""))
     return out
 
 
-def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None, lista: list | None = None) -> dict | None:
-    """El informe de la mañana: {texto, lineas, atencion, corto} o None si no hay cartera."""
+def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = None, lista: list | None = None,
+          extras: dict | None = None) -> dict | None:
+    """El informe de la mañana: {texto, lineas, atencion, corto, papeles} o None si no hay cartera.
+    `extras` = {ticker: {"debate": ..., "balance": ...}} (01/12): debate alcista/bajista y último balance de cada papel."""
     if not cartera:
         return None
-    filas = []
+    filas, papeles = [], []
     for c in cartera:
-        linea, nivel, grupo = _accion(c, estado, hoy)
+        tk = str(c.get("ticker") or "").upper()
+        ex = (extras or {}).get(tk) or {}
+        linea, nivel, grupo = _accion(c, estado, hoy, ex)
         if grupo not in ("acciones", "cedears") and not ((estado.get("seguimiento_cartera") or {}).get(str(c.get("ticker") or "").upper())):
             linea, nivel = _renta_fija(c, estado, hoy, flujos or {})
         marca = {3: "🚨 ", 2: "⚠️ ", 1: "👀 "}.get(nivel, "• ")
         filas.append((nivel, marca + linea))
+        papeles.append(_papel(tk, marca + linea, nivel, ex, "cartera"))
     filas.sort(key=lambda x: -x[0])
     mirar = [l for n, l in filas if n > 0]
     tks = lambda ls: ", ".join(l.split(" ", 2)[1].rstrip(":") for l in ls)
     corto = (f"Para mirar: {tks(mirar)}. El resto, mantener." if mirar else
              f"Nada que hacer: tus {len(filas)} papeles siguen con su plan.")
-    vigilar = _lista(lista or [], estado, hoy)
+    vigilar = _lista(lista or [], estado, hoy, extras)
+    for x, l in zip([x for x in lista or [] if str((x.get("ticker") if isinstance(x, dict) else x) or "")], vigilar):
+        tk = str(x.get("ticker") if isinstance(x, dict) else x).upper()
+        papeles.append(_papel(tk, l, 0, (extras or {}).get(tk) or {}, "lista"))
+    papeles.sort(key=lambda p: (p["de"] != "cartera", -p["nivel"]))
     lineas = [l for _, l in filas] + (["Tu lista para entrar:"] + vigilar if vigilar else [])
     return {"fecha": hoy.isoformat(), "ticker": "🌅 Revisión de la mañana", "tipo": "informe",
-            "texto": (corto + " " + " ".join(lineas))[:3500], "lineas": lineas,
-            "atencion": len(mirar), "corto": corto, "urgente": any(n >= 2 for n, _ in filas)}
+            "texto": (corto + " " + " ".join(lineas))[:6000], "lineas": lineas,
+            "atencion": len(mirar), "corto": corto, "urgente": any(n >= 2 for n, _ in filas), "papeles": papeles}
+
+
+def _papel(tk: str, linea: str, nivel: int, ex: dict, de: str) -> dict:
+    """Detalle de un papel para la app: la línea, el debate alcista/bajista y el último balance."""
+    from .debate_cartera import linea as linea_debate
+    deb, bal = ex.get("debate") or None, ex.get("balance") or None
+    return {"ticker": tk, "linea": linea, "nivel": nivel, "de": de,
+            "debate": ({k: deb.get(k) for k in ("alcista", "bajista", "pesa", "por_que", "fuente")} if deb else None),
+            "debate_txt": linea_debate(deb) if deb else "",
+            "balance": (bal.get("frase") if bal else None), "balance_veredicto": (bal.get("veredicto") if bal else None)}

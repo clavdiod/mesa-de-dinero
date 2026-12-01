@@ -687,6 +687,37 @@ def mensual() -> dict:
     return {"series": len(series), "propuestas_de_cambio": len(pendientes)}
 
 
+def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
+    """01/12 (pedido de Clau): analista de balances (último informe de resultados) y debate alcista/bajista de cada
+    acción y CEDEAR que tenés o seguís. Si algo falla, la revisión sale igual, sin esto."""
+    from .agentes import balances, debate_cartera, fundamentos
+    from .nucleo.ia import IA
+    precios, seg = estado.get("precios") or {}, estado.get("seguimiento_cartera") or {}
+    tk_ = lambda x: str((x.get("ticker") if isinstance(x, dict) else x) or "").upper()
+    papeles = [(tk_(c), c) for c in cartera if tk_(c) and ((precios.get(tk_(c)) or {}).get("grupo") in ("acciones", "cedears") or tk_(c) in seg)]
+    papeles += [(tk_(x), None) for x in lista if tk_(x)]
+    if not papeles:
+        return {}
+    try:
+        bal = balances.actualizar(a, [t for t, _ in papeles], hoy)
+    except Exception as ex:
+        print(f"[mañana] balances: {ex}")
+        bal = {}
+    fund = {}
+    for t, _ in papeles:
+        try:
+            fund[t] = fundamentos.frase(fundamentos.de(a, t))
+        except Exception:
+            pass
+    try:
+        deb = debate_cartera.armar(papeles, estado, bal, fund, IA())
+    except Exception as ex:
+        print(f"[mañana] debate: {ex}")
+        deb = {}
+    print(f"[mañana] balances {len(bal)}, debates {len(deb)} ({sum(1 for d in deb.values() if d.get('fuente') == 'ia')} con IA)")
+    return {t: {"debate": deb.get(t), "balance": bal.get(t)} for t, _ in papeles}
+
+
 def manana(simular: bool = False) -> dict:
     """01/12 (pedido de Clau): antes de que abra el mercado, qué conviene con cada papel que tenés. Un solo aviso por
     la app de la mesa. Devuelve solo cantidades (el log de GitHub es público: no se imprime la cartera)."""
@@ -698,7 +729,9 @@ def manana(simular: bool = False) -> dict:
     hoy = t.date()
     if not simular and not es_dia_habil(hoy, a):
         return {"corrio": False, "motivo": "día no hábil"}
-    inf = revision_manana.armar(a.get("usuario/cartera") or [], a.get("ui/estado") or {}, hoy, flujos_guardados(a), a.get("usuario/lista") or [])
+    cartera, estado, lista = a.get("usuario/cartera") or [], a.get("ui/estado") or {}, a.get("usuario/lista") or []
+    extras = _extras_manana(a, cartera, estado, lista, hoy)
+    inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras)
     if not inf:
         return {"corrio": True, "papeles": 0}
     inf["hora"] = t.strftime("%H:%M")
