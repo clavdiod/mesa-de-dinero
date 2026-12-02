@@ -1,0 +1,25 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/12 (pedido de Clau: libros de Buffett).
+titulo: Buffettología (Buffettology)
+autor: 'Mary Buffett y David Clark (1997)'
+en_una_frase: 'Una empresa con ventaja duradera es como un bono cuyo cupón crece: estimá cuánto va a ganar en 10 años, traelo a hoy y comprá solo si el precio deja margen.'
+ideas:
+  - clave: bono_que_crece
+    idea: 'La ganancia por acción sobre el precio es como la tasa de un bono; si la empresa tiene foso, ese "cupón" crece todos los años, cosa que un bono no hace.'
+    en_criollo: 'Si hoy te rinde 5% y crece 10% por año, en unos años te rinde mucho más sobre lo que pagaste.'
+    en_la_mesa: 'Se compara el rendimiento para el dueño con el bono de EEUU a 10 años.'
+    medible: rendimiento_duenio
+    situaciones: [valuacion, compra]
+  - clave: valor_por_flujos
+    idea: 'El valor de una empresa es lo que va a dejar a sus dueños de acá en adelante, traído a hoy. Se estima con supuestos prudentes: crecimiento moderado y una tasa de descuento exigente.'
+    en_criollo: 'Si para que valga lo que cuesta tiene que crecer como nunca creció, está cara.'
+    en_la_mesa: 'El analista 🎩 Buffett estima el valor con el rendimiento para el dueño, su crecimiento de 5 años (con tope de 12%), 10 años de crecimiento y después 3%, descontado al 10% anual. Con eso dice si hay margen de seguridad. Probado el 02/12: el valor solo no separó ganadoras (margen 25%+: +1,1%; caras: +0,9%), pero junto con el foso sí: foso y precio razonable +5,2% contra foso y cara -2,0%. Dato, no voto.'
+    medible: valor_buffett
+    situaciones: [valuacion, compra]
+  - clave: comprar_en_malas_noticias
+    idea: 'Las mejores compras aparecen cuando una buena empresa tiene un problema pasajero (un mal año, un juicio, una crisis general) que no le rompe el foso.'
+    en_criollo: 'Si el problema se arregla y la marca sigue, la caída es una oferta.'
+    en_la_mesa: 'Cuando cae una con foso, la mesa mira si es humor del mercado o el negocio cambió (noticias de la empresa y balance).'
+    situaciones: [caida_fuerte, panico, noticias]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/o/ownerearnings.asp
