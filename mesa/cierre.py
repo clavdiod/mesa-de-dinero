@@ -745,7 +745,7 @@ def manana(simular: bool = False) -> dict:
         return {"corrio": False, "motivo": "día no hábil"}
     cartera, estado, lista = a.get("usuario/cartera") or [], a.get("ui/estado") or {}, a.get("usuario/lista") or []
     extras = _extras_manana(a, cartera, estado, lista, hoy)
-    inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras)
+    inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras, a.get("renta_fija/propuestas"))
     if not inf:
         return {"corrio": True, "papeles": 0}
     inf["hora"] = t.strftime("%H:%M")
@@ -753,7 +753,7 @@ def manana(simular: bool = False) -> dict:
         return inf
     a.put("cartera/revision_manana", inf)
     al = [x for x in (a.get("ui/alertas") or []) if not (x.get("tipo") == "informe" and x.get("ticker") == inf["ticker"] and x.get("fecha") == inf["fecha"])]
-    a.put("ui/alertas", ([{k: inf[k] for k in ("fecha", "hora", "ticker", "tipo", "texto")}] + al)[:60])
+    a.put("ui/alertas", ([{k: inf[k] for k in ("fecha", "hora", "ticker", "tipo", "texto", "lineas")}] + al)[:60])
     r = push.avisar(a, inf["ticker"], inf["corto"], importante=inf["urgente"])
     return {"corrio": True, "papeles": len(a.get("usuario/cartera") or []), "para_mirar": inf["atencion"], "enviadas": r.get("enviadas", 0)}
 
