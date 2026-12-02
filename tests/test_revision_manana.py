@@ -110,3 +110,11 @@ def test_alarma_subida_igual_vende_si_tambien_perfora_la_del_plan():
     c["alertas"].append({"tipo": "baja", "nivel": 1152, "nota": "Stop (lo subiste el 01/12): salir."})
     inf = rm.armar([c], _estado(EDN=800), date(2026, 12, 2))
     assert "VENDER" in inf["lineas"][0]
+
+
+def test_alarma_subida_sin_la_del_plan_cargada_usa_el_piso_de_la_proyeccion():
+    c = {"ticker": "METR", "precio": 1668, "alertas": [{"tipo": "baja", "nivel": 1834, "creada": "2026-11-30", "nota": "Stop (lo subiste el 30/11): salir."}]}
+    est = _estado(METR=1832)
+    est["proyeccion_cartera"] = {"METR": {"piso": 1252.5}}
+    inf = rm.armar([c], est, date(2026, 12, 2))
+    assert "VENDER" not in inf["lineas"][0] and "1.252,5" in inf["lineas"][0]

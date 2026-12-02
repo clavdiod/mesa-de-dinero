@@ -608,7 +608,8 @@ function formDecidir(tk, g, o) {
         const nivel = aNum($("#dec-nivel").value); if (!nivel) return toast("Poné el precio");
         const it = USUARIO.cartera.find((y) => String(y.ticker).toUpperCase() === tk); if (!it) return toast("No está en tu cartera");
         it.alertas = (it.alertas || []).filter((a) => !(a.tipo === "baja" && /stop/i.test(a.nota || "")));
-        it.alertas.push({ id: `stop-${Date.now().toString(36)}`, tipo: "baja", nivel, moneda: "ARS", creada: HOY(), nota: `Stop (lo subiste el ${fecha(HOY())}): salir.` });
+        it.alertas.push({ id: `stop-${Date.now().toString(36)}`, tipo: "baja", nivel, moneda: "ARS", creada: HOY(), nota: `Stop (lo subiste el ${fecha(HOY())}): salir.`,
+          dejar_correr: /dejar correr/i.test(o.texto || "") });  // 02/12: la del objetivo es del plan; la de asegurar ganancia, no
         await put("usuario/cartera", USUARIO.cartera); detalle = `stop en ${num(nivel)}`;
       } else if (o.accion !== "mantener") {
         const n = Math.round(aNum($("#dec-cant").value)), pv = aNum($("#dec-precio").value);

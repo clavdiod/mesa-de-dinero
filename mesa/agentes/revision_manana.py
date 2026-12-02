@@ -79,9 +79,10 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     al = max(alarmas) if alarmas else None
     # 02/12: la alarma subida desde el cartel "Decidir" (nota "lo subiste") para asegurar ganancia no es la del plan.
     # Si es la que manda y hay una del plan más abajo, el aviso dice REVISAR (no VENDER) y muestra las dos.
-    del_plan = [float(a["nivel"]) for a in bajas if "lo subiste" not in str(a.get("nota") or "")]
-    plan_al = max(del_plan) if del_plan else None
-    subida = next((a for a in bajas if float(a["nivel"]) == al and "lo subiste" in str(a.get("nota") or "")), None)
+    subidas = [a for a in bajas if "lo subiste" in str(a.get("nota") or "") and not a.get("dejar_correr")]
+    del_plan = [float(a["nivel"]) for a in bajas if not any(a is x for x in subidas)]
+    plan_al = max(del_plan) if del_plan else (float(proy["piso"]) if proy.get("piso") else None)  # piso = stop del plan
+    subida = next((a for a in subidas if float(a["nivel"]) == al), None)
     obj = c.get("objetivo_idea") or seg.get("objetivo")
     vence = c.get("vence") or seg.get("vence")
     news = _noticias(estado, tk)

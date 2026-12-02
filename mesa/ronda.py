@@ -1669,8 +1669,15 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
         if toca:
             disparadas[al["id"]] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
             cambio = True
+            plan_al = _alarma_del_plan(it, almacen) if al.get("tipo") == "baja" and alarma_subida(al) else None
             if de_lista and id(it) in de_lista:
                 extra = " " + (_lectura_alarma(ctx, tk) if not simular else "")
+            elif plan_al and p > plan_al:
+                # 02/12 (METR "Stop (lo subiste el 30/11): salir" con la alarma del plan en 1.252,5): la alarma subida a mano
+                # para asegurar ganancia no es la del plan. Avisa, pero para revisar, no para salir.
+                cuando = str(al.get("creada") or "")[8:10] + "/" + str(al.get("creada") or "")[5:7] if al.get("creada") else ""
+                extra = (f" Es la alarma que subiste{' el ' + cuando if cuando else ''}; la del plan es {mon}{_ar(plan_al)}."
+                         " Revisá si querés asegurar la ganancia o seguir con el plan.")
             else:
                 extra = f" {al['nota']}" if al.get("nota") else ""
             out.append({"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "ticker": tk, "id": al["id"],
@@ -1679,6 +1686,30 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
     if cambio and not simular:
         almacen.put("alertas/disparadas", disparadas)
     return out
+
+
+def alarma_subida(a: dict) -> bool:
+    """Alarma de venta subida desde "Decidir" para asegurar ganancia (no la del plan). Las que se suben al llegar al
+    objetivo para dejar correr (dejar_correr) son parte del plan: esas sí dicen salir."""
+    return "lo subiste" in str(a.get("nota") or "") and not a.get("dejar_correr")
+
+
+def _alarma_del_plan(it: dict, almacen) -> float | None:
+    """La alarma de venta del plan de una posición: la de baja que no se subió a mano desde "Decidir", o el stop de la
+    propuesta con la que se compró. None si no hay ninguna."""
+    otras = [float(a["nivel"]) for a in it.get("alertas") or []
+             if a.get("tipo") == "baja" and a.get("nivel") and not alarma_subida(a)]
+    if otras:
+        return max(otras)
+    pid = it.get("propuesta_id")
+    if not pid:
+        return None
+    try:
+        p = next((x for x in almacen.get("registro/propuestas") or [] if x.get("id") == pid), None)
+        st = ((p or {}).get("plan") or {}).get("stop")
+        return float(st) if st else None
+    except Exception:
+        return None
 
 
 def _alertas_lista(ctx: Contexto, lista: list[dict]) -> list[dict]:
