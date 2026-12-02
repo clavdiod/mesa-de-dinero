@@ -94,3 +94,19 @@ def test_lista_para_entrar():
                    lista=[{"ticker": "VIST"}])
     assert inf["lineas"][-2] == "Tu lista para entrar:" and "MIRAR PARA ENTRAR" in inf["lineas"][-1]
     assert inf["atencion"] == 0
+
+
+def test_alarma_subida_desde_decidir_no_pide_vender_si_esta_arriba_del_plan():
+    # 02/12: PAMP cerró 4.467,5 bajo la alarma 4.520 que se subió desde "Decidir" el 01/12; la del plan es 4.050
+    c = _pos("PAMP", 4290, 4050, 5300, "2027-02-26")
+    c["alertas"].append({"tipo": "baja", "nivel": 4520, "creada": "2026-12-01", "nota": "Stop (lo subiste el 01/12): salir."})
+    inf = rm.armar([c], _estado(PAMP=4467.5), date(2026, 12, 2))
+    assert "VENDER" not in inf["lineas"][0] and "REVISAR" in inf["lineas"][0]
+    assert "4.520" in inf["lineas"][0] and "4.050" in inf["lineas"][0]
+
+
+def test_alarma_subida_igual_vende_si_tambien_perfora_la_del_plan():
+    c = _pos("EDN", 1087, 817.5)
+    c["alertas"].append({"tipo": "baja", "nivel": 1152, "nota": "Stop (lo subiste el 01/12): salir."})
+    inf = rm.armar([c], _estado(EDN=800), date(2026, 12, 2))
+    assert "VENDER" in inf["lineas"][0]

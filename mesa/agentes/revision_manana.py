@@ -74,8 +74,14 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     cab = f"{tk} {_p(precio)}" + (f" ({'+' if res >= 0 else ''}{_n(res, 1)}%)" if res is not None else "")
     if grupo not in ("acciones", "cedears") and not seg:
         return cab, 0, grupo or "renta_fija"
-    alarmas = [float(a["nivel"]) for a in c.get("alertas") or [] if a.get("tipo") == "baja" and a.get("nivel")]
+    bajas = [a for a in c.get("alertas") or [] if a.get("tipo") == "baja" and a.get("nivel")]
+    alarmas = [float(a["nivel"]) for a in bajas]
     al = max(alarmas) if alarmas else None
+    # 02/12: la alarma subida desde el cartel "Decidir" (nota "lo subiste") para asegurar ganancia no es la del plan.
+    # Si es la que manda y hay una del plan más abajo, el aviso dice REVISAR (no VENDER) y muestra las dos.
+    del_plan = [float(a["nivel"]) for a in bajas if "lo subiste" not in str(a.get("nota") or "")]
+    plan_al = max(del_plan) if del_plan else None
+    subida = next((a for a in bajas if float(a["nivel"]) == al and "lo subiste" in str(a.get("nota") or "")), None)
     obj = c.get("objetivo_idea") or seg.get("objetivo")
     vence = c.get("vence") or seg.get("vence")
     news = _noticias(estado, tk)
@@ -87,6 +93,10 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     bal_malo = bal.get("nuevo") and bal.get("veredicto") == "malo"
     if al and precio <= al and largo:
         acc, nivel = f"MANTENER (largo plazo, decidiste no vender) · está {_n((1 - precio / al) * 100, 1)}% debajo de tu alarma de revisión ({_p(al)})", 0
+    elif al and precio <= al and subida and plan_al and plan_al < al and precio > plan_al:
+        cuando = _f(subida.get("creada"), hoy) if subida.get("creada") else ""
+        acc, nivel = (f"REVISAR: cerró debajo de la alarma que subiste{' el ' + cuando if cuando else ''} ({_p(al)}), "
+                      f"pero arriba de la del plan ({_p(plan_al)}). Si no querés asegurar ganancia, volvé a la del plan"), 2
     elif al and precio <= al:
         acc, nivel = f"VENDER: cerró debajo de tu alarma de {_p(al)}", 3
     elif vence and vence <= hoy.isoformat() and not largo:
