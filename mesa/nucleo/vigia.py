@@ -32,9 +32,16 @@ def en_horario(ag: str, hora: str) -> bool:
     return not hora or desde <= hora[:5] <= hasta
 
 
-def umbral(x: dict) -> int:
+# 02/12 (Oportunidades (corto), "28 rondas sin decir nada" a las 16:10): habla solo si hay un setup que Riesgo no frena,
+# y en los logs de rondas calló días enteros sin estar caído (26/11 y 30/11: 31 y 35 rondas). Ese silencio se había perdido
+# con el borrado de antes del 01/12, así que acá queda anotado el silencio normal visto en los logs, por si la cuenta se
+# pierde de nuevo. El aprendido (max_sin) lo reemplaza cuando es más largo.
+SILENCIO_CONOCIDO = {"oportunidades_corto": 40, "oportunidades_mediano": 40, "acciones": 26}
+
+
+def umbral(x: dict, ag: str = "") -> int:
     """Rondas de silencio para avisar: 6, o el doble del silencio normal más largo de ese agente."""
-    return max(RONDAS_MUDO, 2 * int(x.get("max_sin", 0)))
+    return max(RONDAS_MUDO, 2 * max(int(x.get("max_sin", 0)), SILENCIO_CONOCIDO.get(ag, 0)))
 
 
 def actualizar(previo: dict | None, hablaron: set[str], hoy: str, hora: str, libres: set[str] | None = None) -> tuple[dict, list[dict]]:
@@ -62,14 +69,14 @@ def actualizar(previo: dict | None, hablaron: set[str], hoy: str, hora: str, lib
             x["tasa_antes"] = x.get("tasa", 1.0)  # lo habitual que era justo antes de callarse
         x["sin"] = x.get("sin", 0) + 1
         x["tasa"] = round((1 - SUAVE) * x.get("tasa", 1.0), 3)
-        if (x["sin"] >= umbral(x) and x.get("tasa_antes", 0) >= HABITUAL and x["rondas"] >= MIN_RONDAS
+        if (x["sin"] >= umbral(x, ag) and x.get("tasa_antes", 0) >= HABITUAL and x["rondas"] >= MIN_RONDAS
                 and x.get("dias", 0) >= MIN_DIAS and x.get("avisado") != hoy):
             x["avisado"] = hoy
             avisos.append(aviso(ag, x, hoy, hora))
     # los que se fueron hace mucho (agentes dados de baja) dejan de contarse
     ags = {k: v for k, v in ags.items() if k in hablaron or _vigente(v, hoy)}
     return {"fecha": hoy, "hora": hora, "agentes": ags,
-            "mudos": sorted(k for k, v in ags.items() if v.get("sin", 0) >= umbral(v) and v.get("tasa_antes", 0) >= HABITUAL
+            "mudos": sorted(k for k, v in ags.items() if v.get("sin", 0) >= umbral(v, k) and v.get("tasa_antes", 0) >= HABITUAL
                             and v.get("dias", 0) >= MIN_DIAS and en_horario(k, hora) and k not in (libres or ()))}, avisos
 
 

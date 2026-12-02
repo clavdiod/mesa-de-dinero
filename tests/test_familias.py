@@ -268,3 +268,16 @@ def test_vigia_borra_al_agente_dado_de_baja():
         est, _ = vigia.actualizar(est, {"viejo", "historiador"}, "2026-11-10", f"14:{i:02d}")
     est, _ = vigia.actualizar(est, {"historiador"}, "2026-11-25", "14:00")
     assert "viejo" not in est["agentes"]
+
+
+def test_vigia_oportunidades_corto_calla_un_dia_sin_avisar():
+    """02/12: Oportunidades (corto) habla solo cuando hay un setup; un día entero callado (28 rondas a las 16:10) es normal."""
+    est, ags = None, {"oportunidades_corto", "historiador"}
+    for d in ("2026-11-27", "2026-11-30", "2026-12-01"):
+        for i in range(30):
+            est, _ = vigia.actualizar(est, ags, d, f"14:{i:02d}")
+    avisos = []
+    for i in range(30):
+        est, av = vigia.actualizar(est, {"historiador"}, "2026-12-02", f"15:{i:02d}")
+        avisos += av
+    assert not avisos and est["mudos"] == []
