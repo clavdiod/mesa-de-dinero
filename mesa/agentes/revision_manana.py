@@ -48,9 +48,18 @@ def _noticias(estado: dict, tk: str) -> list[dict]:
     return unicas[:2]
 
 
+def _resumen_buffett(q: dict | None) -> str:
+    from .biblioteca import resumen_buffett
+    try:
+        return resumen_buffett(q)
+    except Exception:
+        return ""
+
+
 def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple[str, int, str]:
     """(línea del papel, nivel 0 mantener / 1 atento / 2 revisar / 3 vender, grupo).
-    `info` = {"debate": ..., "balance": ...} del papel (01/12): el debate alcista/bajista y el último balance."""
+    `info` = {"debate": ..., "balance": ..., "buffett": ...} del papel (01/12): el debate alcista/bajista, el último
+    balance y (02/12) lo que diría Buffett: ventaja duradera y precio. Buffett es lectura: no cambia la acción del día."""
     tk = str(c.get("ticker") or "").upper()
     pr_info = (estado.get("precios") or {}).get(tk) or {}
     seg = (estado.get("seguimiento_cartera") or {}).get(tk) or {}
@@ -115,6 +124,9 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
                      + (f" ({'recién presentado, ' if bal.get('nuevo') else ''}{_f(f, hoy)})" if f else ""))
     if deb.get("pesa"):
         extra.append("⚖️ " + {"alcista": "pesa lo alcista", "bajista": "pesa lo bajista", "parejo": "alcistas y bajistas parejos"}[deb["pesa"]])
+    bf = _resumen_buffett((info or {}).get("buffett"))
+    if bf:
+        extra.append(bf)
     linea = f"{cab}: {acc}." + (" " + ". ".join(e.rstrip(".") for e in extra) + "." if extra else "")
     return linea, nivel, grupo
 
@@ -164,6 +176,8 @@ def _lista(lista: list, estado: dict, hoy: date, extras: dict | None = None) -> 
             news.append("📊 balance " + {"bueno": "bueno", "malo": "flojo", "mixto": "mixto"}[ex["balance"]["veredicto"]])
         if (ex.get("debate") or {}).get("pesa"):
             news.append("⚖️ " + {"alcista": "pesa lo alcista", "bajista": "pesa lo bajista", "parejo": "alcistas y bajistas parejos"}[ex["debate"]["pesa"]])
+        if _resumen_buffett(ex.get("buffett")):
+            news.append(_resumen_buffett(ex.get("buffett")))
         out.append(f"🔭 {cab}: {acc}." + (" " + ". ".join(n.rstrip(".") for n in news) + "." if news else ""))
     return out
 
@@ -201,10 +215,13 @@ def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = No
 
 
 def _papel(tk: str, linea: str, nivel: int, ex: dict, de: str) -> dict:
-    """Detalle de un papel para la app: la línea, el debate alcista/bajista y el último balance."""
+    """Detalle de un papel para la app: la línea, el debate alcista/bajista, el último balance y Buffett (02/12)."""
+    from .biblioteca import frase_buffett
     from .debate_cartera import linea as linea_debate
-    deb, bal = ex.get("debate") or None, ex.get("balance") or None
+    deb, bal, bf = ex.get("debate") or None, ex.get("balance") or None, ex.get("buffett") or None
     return {"ticker": tk, "linea": linea, "nivel": nivel, "de": de,
             "debate": ({k: deb.get(k) for k in ("alcista", "bajista", "pesa", "por_que", "fuente")} if deb else None),
             "debate_txt": linea_debate(deb) if deb else "",
-            "balance": (bal.get("frase") if bal else None), "balance_veredicto": (bal.get("veredicto") if bal else None)}
+            "balance": (bal.get("frase") if bal else None), "balance_veredicto": (bal.get("veredicto") if bal else None),
+            "buffett": (frase_buffett(bf) or None) if bf else None, "buffett_foso": (bool(bf.get("foso")) if bf else None),
+            "buffett_margen": (bf.get("margen_pct") if bf else None)}

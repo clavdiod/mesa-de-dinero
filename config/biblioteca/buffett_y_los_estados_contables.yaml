@@ -1,0 +1,44 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/12 (pedido de Clau: libros de Buffett). Es el que mejor se convierte en números: la mesa lo mide con la SEC.
+titulo: Buffett y la interpretación de los estados contables (Warren Buffett and the Interpretation of Financial Statements)
+autor: 'Mary Buffett y David Clark (2008)'
+en_una_frase: 'La ventaja duradera de una empresa se ve en el balance: márgenes altos, pocos gastos, poca deuda, poca inversión obligada y ganancias que suben año tras año.'
+ideas:
+  - clave: margen_bruto
+    idea: 'Las empresas con ventaja duradera se quedan con buena parte de cada venta: margen bruto de 40% o más, sostenido. Por debajo de 20% suele ser un negocio donde se compite solo por precio.'
+    en_criollo: 'Si de cada 100 que vende le quedan 40 después de pagar lo que cuesta hacerlo, tiene algo que los demás no.'
+    en_la_mesa: 'Señal 1 de 8 del analista 🎩 Buffett (promedio de los últimos 3 años).'
+    medible: foso_buffett
+    situaciones: [compra, valuacion]
+  - clave: gastos_y_intereses
+    idea: 'Los gastos de vender y administrar deberían comerse menos del 30% del margen bruto, y los intereses de la deuda menos del 15% de la ganancia operativa.'
+    en_criollo: 'Una empresa con foso no necesita gastar fortunas para vender ni pedir prestado para vivir.'
+    en_la_mesa: 'Señales 2 y 3 de 8.'
+    medible: foso_buffett
+    situaciones: [compra, valuacion]
+  - clave: margen_neto_y_ganancia_pareja
+    idea: 'Margen neto de 20% o más y ganancias que suben de forma pareja durante 10 años son la marca de un negocio que no depende de la suerte.'
+    en_criollo: 'Si gana todos los años y cada vez un poco más, no es casualidad.'
+    en_la_mesa: 'Señales 4 y 5 de 8 (la 5: sin pérdidas en los años publicados y el último año arriba del primero).'
+    medible: foso_buffett
+    situaciones: [compra, largo_plazo]
+  - clave: deuda_en_anios
+    idea: 'La deuda de largo plazo debería poder pagarse con no más de 3 o 4 años de ganancia.'
+    en_criollo: 'Si con lo que gana en 4 años cancela todo lo que debe, la deuda no la va a ahogar.'
+    en_la_mesa: 'Señal 6 de 8.'
+    medible: foso_buffett
+    situaciones: [compra, caida_fuerte]
+  - clave: inversion_obligada
+    idea: 'Si la empresa tiene que gastar casi toda la ganancia en fábricas y máquinas para no quedarse atrás, al dueño le queda poco. Las de ventaja duradera invierten menos de la mitad de lo que ganan (las mejores, menos de un cuarto).'
+    en_criollo: 'Ganar plata que después hay que volver a poner en el negocio no es ganar del todo.'
+    en_la_mesa: 'Señal 7 de 8 (inversión en bienes de uso de 3 años sobre ganancia de 3 años).'
+    medible: foso_buffett
+    situaciones: [compra, valuacion]
+  - clave: retorno_patrimonio_alto
+    idea: 'Ganar mucho sobre lo que pusieron los dueños (15% o más, año tras año) sin apoyarse en deuda.'
+    en_criollo: 'Por cada 100 de los dueños, que gane 15 o más todos los años.'
+    en_la_mesa: 'Señal 8 de 8 (ya probada con "El estilo Buffett": +2,6% contra el S&P a un año).'
+    medible: foso_buffett
+    situaciones: [compra, elegir_acciones]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/e/economicmoat.asp

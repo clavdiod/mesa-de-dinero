@@ -689,7 +689,8 @@ def mensual() -> dict:
 
 def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
     """01/12 (pedido de Clau): analista de balances (último informe de resultados) y debate alcista/bajista de cada
-    acción y CEDEAR que tenés o seguís. Si algo falla, la revisión sale igual, sin esto."""
+    acción y CEDEAR que tenés o seguís; 02/12: lo que diría Buffett (solo CEDEARs: los datos salen de la SEC).
+    Si algo falla, la revisión sale igual, sin esto."""
     from .agentes import balances, debate_cartera, fundamentos
     from .nucleo.ia import IA
     precios, seg = estado.get("precios") or {}, estado.get("seguimiento_cartera") or {}
@@ -703,19 +704,32 @@ def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
     except Exception as ex:
         print(f"[mañana] balances: {ex}")
         bal = {}
+    # 02/12 (Clau: libros de Buffett): ventaja duradera, rendimiento para el dueño y valor de cada CEDEAR (SEC, semanal)
+    buf = {}
+    try:
+        from .agentes import biblioteca
+        ced = [t for t, _ in papeles if (precios.get(t) or {}).get("grupo") == "cedears"]
+        bases = list(dict.fromkeys(t[:-1] if t[-1:] in ("D", "C") and len(t) > 3 else t for t in ced))
+        if bases:
+            biblioteca.actualizar(a, bases, hoy, maximo=12, solo=True)
+        buf = {t: q for t in ced if (q := biblioteca.buffett_de(a, t))}
+    except Exception as ex:
+        print(f"[mañana] buffett: {ex}")
     fund = {}
     for t, _ in papeles:
         try:
             fund[t] = fundamentos.frase(fundamentos.de(a, t))
         except Exception:
             pass
+        if buf.get(t):
+            fund[t] = (fund.get(t, "") + " " + biblioteca.frase_buffett(buf[t])).strip()
     try:
         deb = debate_cartera.armar(papeles, estado, bal, fund, IA())
     except Exception as ex:
         print(f"[mañana] debate: {ex}")
         deb = {}
-    print(f"[mañana] balances {len(bal)}, debates {len(deb)} ({sum(1 for d in deb.values() if d.get('fuente') == 'ia')} con IA)")
-    return {t: {"debate": deb.get(t), "balance": bal.get(t)} for t, _ in papeles}
+    print(f"[mañana] balances {len(bal)}, debates {len(deb)} ({sum(1 for d in deb.values() if d.get('fuente') == 'ia')} con IA), buffett {len(buf)}")
+    return {t: {"debate": deb.get(t), "balance": bal.get(t), "buffett": buf.get(t)} for t, _ in papeles}
 
 
 def manana(simular: bool = False) -> dict:

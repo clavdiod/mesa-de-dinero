@@ -1,0 +1,23 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/12 (pedido de Clau: libros de Buffett). El libro de los maestros de Buffett en Columbia.
+titulo: Análisis de valores (Security Analysis)
+autor: 'Benjamin Graham y David Dodd (1934, varias ediciones)'
+en_una_frase: 'Analizá los números de la empresa de varios años, no de uno; separá lo que vale de lo que cotiza, y exigí margen de seguridad.'
+ideas:
+  - clave: promedio_de_varios_anios
+    idea: 'Un año bueno o malo engaña: hay que mirar la ganancia promedio de varios años (5 a 10) para saber cuánto gana de verdad la empresa.'
+    en_criollo: 'No te enamores de un balance récord ni te asustes por uno malo: mirá la película, no la foto.'
+    en_la_mesa: 'Graham usa la ganancia de 3 años; Buffett mira 3 años de márgenes y 10 de ganancia pareja.'
+    situaciones: [valuacion, compra]
+  - clave: valor_intrinseco
+    idea: 'Cada empresa tiene un valor que surge de sus ganancias, sus activos y su solidez. No se calcula exacto, pero alcanza con saber si el precio está muy lejos, para arriba o para abajo.'
+    en_criollo: 'No hace falta saber el peso exacto de alguien para ver si es gordo.'
+    en_la_mesa: 'Número de Graham y valor de Buffett: la mesa los muestra juntos.'
+    situaciones: [valuacion]
+  - clave: el_mercado_corto_y_largo
+    idea: 'En el corto plazo el mercado es una máquina de votar (popularidad); en el largo, una balanza (pesa lo que el negocio gana).'
+    en_criollo: 'Si el negocio es bueno, con el tiempo el precio lo refleja; mientras tanto puede hacer cualquier cosa.'
+    en_la_mesa: 'Por eso el foso y el valor son mirada de un año o más, y no cambian MANTENER/VENDER del día.'
+    situaciones: [largo_plazo, euforia, caida_fuerte]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/s/securityanalysis.asp
