@@ -1,0 +1,23 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/12 (pedido de Clau: libros de Buffett). La biografía autorizada: lecciones de cómo piensa, no fórmulas.
+titulo: La bola de nieve (The Snowball)
+autor: 'Alice Schroeder (2008), biografía de Warren Buffett'
+en_una_frase: 'La riqueza es una bola de nieve: nieve húmeda (buenos negocios que rinden) y una pendiente larga (mucho tiempo sin interrumpir el interés compuesto).'
+ideas:
+  - clave: nieve_humeda_y_pendiente_larga
+    idea: 'El interés compuesto necesita dos cosas: algo que rinda bien y mucho tiempo sin cortarlo. Las salidas y entradas seguidas cortan la bola.'
+    en_criollo: 'Lo que más suma no es la operación genial, es no interrumpir lo que viene funcionando.'
+    en_la_mesa: 'Va con tus posiciones a meses: dejar correr lo que sigue bien.'
+    situaciones: [largo_plazo, cartera]
+  - clave: esperar_la_pelota
+    idea: 'En la bolsa no hay "strikes": podés dejar pasar todas las oportunidades que quieras y esperar la que te queda cómoda.'
+    en_criollo: 'No estás obligado a comprar algo hoy. Esperar también es una decisión.'
+    en_la_mesa: 'Mi lista para entrar: se mira todas las mañanas y se entra solo cuando hay señal clara.'
+    situaciones: [compra, perseguir, entrada]
+  - clave: reputacion
+    idea: 'Buffett cuida la reputación más que la plata: se tarda años en construirla y minutos en perderla. En una empresa, los gerentes honestos valen tanto como los números.'
+    en_criollo: 'Si los que manejan la empresa te mienten una vez, salí.'
+    en_la_mesa: 'Un hecho relevante grave de los gerentes (fraude, balances corregidos) es motivo de revisar la posición.'
+    situaciones: [noticias, cartera]
+fuentes_resumen:
+  - https://www.investopedia.com/articles/01/071801.asp

@@ -98,7 +98,9 @@ def con_ia(ia, exp: dict) -> dict | None:
                "SOLO los datos del expediente (no inventes números ni noticias). El ALCISTA da el mejor argumento para que "
                "suba en las próximas semanas; el BAJISTA, el mejor argumento para que baje (qué puede salir mal). Cada uno, "
                "máximo 2 oraciones, en castellano rioplatense simple, sin jerga. Después decí qué pesa más hoy: "
-               "'alcista', 'bajista' o 'parejo', y por qué en una oración. Es una lectura, no una orden de venta. " + REGLAS_CLAU +
+               "'alcista', 'bajista' o 'parejo', y por qué en una oración. Si los fundamentos traen lo que diría Buffett "
+               "(ventaja duradera, rendimiento para el dueño, valor), usalo como argumento de fondo, no de semanas. "
+               "Es una lectura, no una orden de venta. " + REGLAS_CLAU +
                ' Formato: {"alcista": "...", "bajista": "...", "pesa": "alcista|bajista|parejo", "por_que": "..."}')
     r = ia.json(sistema, json.dumps(exp, ensure_ascii=False, default=str)[:5000], rapido=True, max_tokens=500)
     if not isinstance(r, dict) or not r.get("alcista") or not r.get("bajista"):

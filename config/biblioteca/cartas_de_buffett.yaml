@@ -1,0 +1,51 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/12 (pedido de Clau: "incorporá los libros de Warren Buffett más importantes").
+titulo: Las cartas de Buffett a los accionistas de Berkshire (The Essays of Warren Buffett)
+autor: 'Warren Buffett (cartas anuales desde 1965); ordenadas por tema por Lawrence Cunningham (1997, varias ediciones)'
+en_una_frase: 'Comprá pedazos de buenos negocios como si fueras dueño, con ventaja duradera y buenos gerentes, a un precio que deje margen, y quedátelos mientras el negocio siga siendo bueno.'
+ideas:
+  - clave: pensar_como_duenio
+    idea: 'Una acción es una parte de un negocio, no un papelito que sube y baja. Lo que importa es cuánto va a ganar la empresa en los próximos años, no lo que haga la cotización la semana que viene.'
+    en_criollo: 'Antes de comprar, preguntate: ¿compraría la empresa entera a este precio si pudiera? Si no, no compres un pedazo.'
+    en_la_mesa: 'El analista 🎩 Buffett mira el negocio (márgenes, deuda, cuánto gana sobre lo que pusieron los dueños), no el gráfico.'
+    situaciones: [compra, largo_plazo, elegir_acciones]
+  - clave: foso
+    idea: 'Los mejores negocios tienen un foso alrededor del castillo: una marca, un costo bajo o una costumbre de los clientes que la competencia no puede copiar. Ese foso se ve en los números: márgenes altos y parejos año tras año.'
+    en_criollo: 'Si una empresa puede subir precios sin perder clientes, tiene foso. Si tiene que bajar precios para vender, no.'
+    en_la_mesa: 'Se mide con 8 señales del balance (ver "Buffett y los estados contables"): margen bruto, gastos, intereses, margen neto, ganancia pareja, deuda, inversión que necesita y retorno sobre el patrimonio.'
+    medible: foso_buffett
+    situaciones: [compra, elegir_acciones, valuacion]
+  - clave: circulo_de_competencia
+    idea: 'No hace falta entender todo: alcanza con conocer bien unos pocos negocios y saber dónde termina lo que uno entiende. Lo que queda afuera, se deja pasar.'
+    en_criollo: 'Si no podés explicar en dos frases cómo gana plata la empresa, no es para vos (por ahora).'
+    en_la_mesa: 'Coincide con Lynch (la historia de dos minutos). La mesa prefiere CEDEARs de negocios simples para las posiciones a meses.'
+    situaciones: [compra, elegir_acciones, especulacion]
+  - clave: senor_mercado_buffett
+    idea: 'El mercado está para servirte, no para guiarte. Las caídas generales son el momento de comprar buenos negocios más baratos; la euforia, el momento de no apurarse.'
+    en_criollo: 'Tené miedo cuando todos están contentos y animate cuando todos tienen miedo.'
+    en_la_mesa: 'Va con el termómetro del ciclo (Marks) y la fase de pánico (Kostolany): si el negocio no cambió y el precio cayó, es oportunidad, no motivo para vender.'
+    situaciones: [panico, caida_fuerte, euforia]
+  - clave: rendimiento_del_duenio
+    idea: 'Lo que gana de verdad el dueño es la ganancia más las amortizaciones, menos lo que la empresa tiene que invertir todos los años para seguir en pie. Ese rendimiento, comparado con el precio, hay que ponerlo al lado de lo que paga un bono del Tesoro.'
+    en_criollo: 'Si la empresa te deja menos por año que un bono sin riesgo, estás pagando caro, salvo que crezca mucho.'
+    en_la_mesa: 'El analista 🎩 Buffett calcula el rendimiento para el dueño (promedio de 3 años) sobre lo que vale la empresa en bolsa y lo compara con el bono a 10 años de EEUU.'
+    medible: rendimiento_duenio
+    situaciones: [valuacion, compra]
+  - clave: quedarse_mucho_tiempo
+    idea: 'El plazo favorito para tener un buen negocio es "para siempre". Vender un gran negocio para asegurar una ganancia chica es cortar las flores y regar los yuyos.'
+    en_criollo: 'Si el negocio sigue bien, no lo vendas solo porque subió.'
+    en_la_mesa: 'Coincide con tu criterio: las posiciones a meses se venden solo por alarma, objetivo (y se deja correr), fin de plazo o un hecho relevante; nunca para asegurar ganancia.'
+    situaciones: [cartera, largo_plazo, euforia]
+  - clave: gerentes_y_recompras
+    idea: 'Buenos gerentes usan la ganancia que no reparten mejor de lo que lo harían los dueños; recompran acciones solo cuando están baratas. Cada peso retenido debería crear al menos un peso de valor en bolsa.'
+    en_criollo: 'Si la empresa se guarda la plata y en 5 años no vale más, mejor que la reparta.'
+    en_la_mesa: 'Lynch ya marca las recompras; Buffett suma que el patrimonio rinda alto y parejo.'
+    situaciones: [cartera, valuacion]
+  - clave: no_perder
+    idea: 'Regla 1: no perder plata. Regla 2: no olvidarse de la regla 1. Se logra comprando con margen de seguridad y sin deuda que obligue a vender en el peor momento.'
+    en_criollo: 'Es más fácil ganar cuando no tenés que recuperarte de una pérdida grande.'
+    en_la_mesa: 'Por eso cada idea arriesga poco (1,5% del capital) y tiene alarma.'
+    situaciones: [recuperar_perdida, especulacion, panico]
+fuentes_resumen:
+  - https://www.berkshirehathaway.com/letters/letters.html
+  - https://www.investopedia.com/articles/financial-theory/08/buffetts-road-to-riches.asp

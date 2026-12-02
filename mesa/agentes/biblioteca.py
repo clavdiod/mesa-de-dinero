@@ -78,6 +78,11 @@ def datos_sec(cik: str) -> dict | None:
         xs = [_instantes(u(k)) for k in ks]
         xs = [x for x in xs if x]
         return max(xs, key=lambda x: x[-1][0]) if xs else []
+
+    def anual_reciente(*ks):  # 02/12: igual que `reciente`, para datos anuales
+        xs = [_anuales(u(k)) for k in ks]
+        xs = [x for x in xs if x]
+        return max(xs, key=lambda x: (x[-1][0], len(x))) if xs else []
     s = {
         "eps": _anuales(prim("EarningsPerShareDiluted", "EarningsPerShareBasic", un="USD/shares")),
         # 20/11: la ganancia total (no por acción) para estabilidad y crecimiento: la ganancia por acción publicada no se
@@ -96,6 +101,15 @@ def datos_sec(cik: str) -> dict | None:
         "ppe": reciente("PropertyPlantAndEquipmentNet"),
         # 20/11 (Lynch): caja para la "caja neta por acción"
         "caja": reciente("CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsAndShortTermInvestments", "Cash"),
+        # 02/12 (Buffett: cartas, Buffett y los estados contables, Buffettología): márgenes, gastos, intereses,
+        # amortizaciones e inversión en bienes de uso, para la ventaja duradera y el rendimiento para el dueño
+        "bruto": anual_reciente("GrossProfit"),
+        "costo": anual_reciente("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"),
+        "gastos_adm": anual_reciente("SellingGeneralAndAdministrativeExpense", "GeneralAndAdministrativeExpense"),
+        "intereses": anual_reciente("InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt", "InterestPaidNet"),
+        "amortizacion": anual_reciente("DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
+                                       "DepreciationAmortizationAndAccretionNet", "Depreciation"),
+        "capex": anual_reciente("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"),
     }
     return s if len(s["eps"]) >= 3 else None
 
@@ -163,8 +177,9 @@ def frase(ev: dict | None) -> str:
                 " Es una mirada de un año, no de semanas: dato, no voto.")
 
 
-def actualizar(a, universo: list[str], hoy: date, maximo: int = 25) -> dict:
-    """Semanal por empresa (la SEC pide no abusar). Usa el precio en dólares que ya guardó fundamentos."""
+def actualizar(a, universo: list[str], hoy: date, maximo: int = 25, solo: bool = False) -> dict:
+    """Semanal por empresa (la SEC pide no abusar). Usa el precio en dólares que ya guardó fundamentos.
+    `solo`=True (02/12, revisión de la mañana): solo los de `universo`, sin sumar los del panel."""
     from concurrent.futures import ThreadPoolExecutor
     from .fundamentos import NO_EMPRESA, _ciks
     from ..datos.gratis import yahoo_varios
@@ -172,7 +187,7 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 25) -> dict:
     fund = a.get("fundamentos/cedears") or {}
     # 20/11: también los CEDEARs del panel que no están en el universo de fundamentos (NVDA, MU, KO, MSFT faltaban)
     pan = (a.get("ui/panel") or {}).get("titulos") or {}
-    extra = [t for t, x in pan.items() if x and len(x) > 4 and x[4] == "cedears" and t.isalpha() and not t.endswith(("D", "C"))] if universo else []
+    extra = [t for t, x in pan.items() if x and len(x) > 4 and x[4] == "cedears" and t.isalpha() and not t.endswith(("D", "C"))] if universo and not solo else []
     emp = list(dict.fromkeys([t for t in list(universo) + extra if t not in NO_EMPRESA]))
     viejo = (hoy - timedelta(days=7)).isoformat()
     pend = [t for t in emp if (tabla.get(t) or {}).get("sec_fecha", "") < viejo][:maximo]
@@ -191,6 +206,7 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 25) -> dict:
                 print(f"[biblioteca] {t}: {ex}")
                 return t, False
         faltan = [t for t in pend if not (fund.get(t) or {}).get("precio_usd")]
+        bono = tasa_bono_eeuu()
         px = {k: v.get("precio") for k, v in (yahoo_varios(faltan) if faltan else {}).items()}
         with ThreadPoolExecutor(4) as ex:
             for t, s in ex.map(uno, pend):
@@ -200,9 +216,11 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 25) -> dict:
                 ev = evaluar(s, pr) if s and pr else None
                 ly = evaluar_lynch(s, pr, ticker=t) if s and pr else None
                 qa = evaluar_calidad(s, pr, ticker=t) if s and pr else None
+                bf = evaluar_buffett(s, pr, ticker=t, tasa_bono=bono) if s and pr else None
                 tabla[t] = {"sec_fecha": hoy.isoformat(), **({"ev": ev, "frase": frase(ev)} if ev else {"sin_datos": True}),
                             **({"lynch": ly, "frase_lynch": frase_lynch(ly)} if ly else {}),
-                            **({"calidad": qa, "frase_calidad": frase_calidad(qa)} if qa else {})}
+                            **({"calidad": qa, "frase_calidad": frase_calidad(qa)} if qa else {}),
+                            **({"buffett": bf, "frase_buffett": frase_buffett(bf)} if bf else {})}
     a.put(CLAVE, tabla)
     print(f"[biblioteca] Graham: {len(pend)} empresas revisadas")
     return tabla
@@ -212,7 +230,15 @@ def de(a, ticker: str) -> str:
     t = ticker.upper()
     tabla = a.get(CLAVE) or {}
     x = tabla.get(t) or (tabla.get(t[:-1]) if t[-1:] in ("D", "C") else None) or {}
-    return " ".join(f for f in (x.get("frase"), x.get("frase_lynch"), x.get("frase_calidad")) if f)
+    return " ".join(f for f in (x.get("frase"), x.get("frase_lynch"), x.get("frase_calidad"), x.get("frase_buffett")) if f)
+
+
+def buffett_de(a, ticker: str) -> dict | None:
+    """02/12: lo que dice el analista 🎩 Buffett de un CEDEAR (acepta el símbolo con D o C al final)."""
+    t = ticker.upper()
+    tabla = a.get(CLAVE) or {}
+    x = tabla.get(t) or (tabla.get(t[:-1]) if t[-1:] in ("D", "C") else None) or {}
+    return x.get("buffett")
 
 
 def leccion(situaciones: list[str], semana: int) -> dict | None:
@@ -386,3 +412,159 @@ def frase_calidad(q: dict | None) -> str:
         p.append(f"📚 Buffett: gana {str(q['roe_min']).replace('.', ',')}%+ sobre su patrimonio los últimos 3 años y debe poco;"
                  " probado: le ganaron al S&P 54 de cada 100 años (+2,6%)")
     return (". ".join(p) + ".") if p else ""
+
+
+# ---------------- 🎩 Buffett (02/12, pedido de Clau: "incorporá los libros de Warren Buffett más importantes") ----------------
+# Las cartas a los accionistas de Berkshire (The Essays of Warren Buffett), Buffett y la interpretación de los estados
+# contables y Buffettología, resumidos en config/biblioteca/. Lo medible:
+# - la VENTAJA DURADERA (el "foso"): 8 señales del balance, con umbrales de los libros;
+# - el RENDIMIENTO PARA EL DUEÑO (ganancia + amortizaciones - inversión en bienes de uso) sobre lo que vale en bolsa,
+#   al lado del bono a 10 años de EEUU;
+# - un VALOR estimado con supuestos prudentes, para decir si hay margen de seguridad.
+# Es mirada de un año o más: dato, no voto. No cambia MANTENER/VENDER (las posiciones a meses se venden solo por alarma,
+# objetivo, plazo o hecho relevante).
+FOSO = {  # señal: (texto si cumple, texto si no)
+    "margen_bruto": ("margen bruto alto", "margen bruto bajo"),
+    "gastos": ("pocos gastos de venta y administración", "muchos gastos de venta y administración"),
+    "intereses": ("paga pocos intereses", "paga muchos intereses"),
+    "margen_neto": ("margen neto alto", "margen neto bajo"),
+    "ganancia_pareja": ("gana todos los años y cada vez más", "ganancia irregular"),
+    "deuda": ("deuda que paga en menos de 4 años", "deuda grande para lo que gana"),
+    "inversion": ("necesita invertir poco", "tiene que reinvertir mucho"),
+    "roe": ("gana 15%+ sobre su patrimonio", "gana poco sobre su patrimonio"),
+}
+TASA_BONO = 4.3        # respaldo si no hay dato del bono a 10 años de EEUU (% anual)
+DESCUENTO = 0.10       # tasa exigente para traer a hoy (Buffettología usa algo parecido)
+CREC_TOPE = 0.12       # crecimiento máximo que se supone los primeros 10 años
+CREC_FINAL = 0.03      # después, como la economía
+
+
+def tasa_bono_eeuu() -> float:
+    """El bono a 10 años de EEUU (Yahoo ^TNX), en % anual."""
+    try:
+        from ..datos.gratis import yahoo_vivo
+        v = float(yahoo_vivo("^TNX").get("precio") or 0)
+        return round(v, 2) if 0.5 < v < 15 else TASA_BONO
+    except Exception:
+        return TASA_BONO
+
+
+def _por_anio(xs: list[tuple[str, float]]) -> dict[str, float]:
+    return {e[:4]: v for e, v in xs}
+
+
+def evaluar_buffett(s: dict, precio: float, hasta: str | None = None, ticker: str | None = None,
+                    tasa_bono: float | None = None) -> dict | None:
+    """Ventaja duradera (8 señales), rendimiento para el dueño y valor estimado, con lo publicado hasta `hasta`."""
+    h = hasta or "9999"
+    pub = lambda k: [(e, v) for e, f, v in s.get(k) or [] if f <= h]
+    ult = lambda k: (pub(k) or [(None, None)])[-1][1]
+    gan_s, ven_s = pub("ganancia"), pub("ventas")
+    acc = ult("acciones")
+    if len(gan_s) < 3 or not acc or not precio:
+        return None
+    gan = [v for _, v in gan_s]
+    G, V, B_, C = _por_anio(gan_s), _por_anio(ven_s), _por_anio(pub("bruto")), _por_anio(pub("costo"))
+    GA, I, E = _por_anio(pub("gastos_adm")), _por_anio(pub("intereses")), _por_anio(pub("ebit"))
+    D, K = _por_anio(pub("amortizacion")), _por_anio(pub("capex"))
+    anios = sorted(G)[-3:]  # los 3 últimos años con ganancia publicada
+    for y in anios:  # el margen bruto, si no viene, sale de ventas - costo
+        if y not in B_ and y in V and y in C:
+            B_[y] = V[y] - C[y]
+    tot = lambda d, ys: sum(d[y] for y in ys) if ys and all(y in d for y in ys) else None
+    ven3, bru3, gan3 = tot(V, anios), tot(B_, anios), tot(G, anios)
+    financiera = (ticker or "").upper() in FINANCIERA_PROPIA or not (ult("act_corr") and ult("pas_corr"))
+    sen: dict[str, bool] = {}
+    if ven3 and ven3 > 0 and bru3 is not None and not financiera:
+        sen["margen_bruto"] = bru3 / ven3 >= 0.40
+        ga3 = tot(GA, anios)
+        if ga3 is not None and bru3 > 0:
+            sen["gastos"] = ga3 / bru3 <= 0.30
+    e3, i3 = tot(E, anios), tot(I, anios)
+    dlp = ult("deuda_lp") or 0
+    if e3 and e3 > 0 and not financiera:
+        if i3 is not None:
+            sen["intereses"] = i3 / e3 <= 0.15
+        elif not I and dlp == 0:  # no informa intereses y no debe nada
+            sen["intereses"] = True
+    if ven3 and ven3 > 0 and gan3 is not None:
+        sen["margen_neto"] = gan3 / ven3 >= 0.20
+    g10 = gan[-10:]
+    if len(g10) >= 5:
+        sen["ganancia_pareja"] = all(v > 0 for v in g10) and g10[-1] > g10[0]
+    if gan[-1] > 0 and not financiera:
+        sen["deuda"] = dlp <= 4 * gan[-1]
+    elif not financiera:
+        sen["deuda"] = dlp == 0
+    k3 = tot(K, anios)
+    if k3 is not None and gan3 and gan3 > 0 and not financiera:
+        sen["inversion"] = k3 <= 0.5 * gan3
+    pats = [v for _, v in pub("patrimonio")][-3:]
+    roes = [g / p for g, p in zip(gan[-3:], pats) if p and p > 0] if len(pats) == 3 else []
+    if len(roes) == 3:
+        sen["roe"] = min(roes) >= 0.15
+    # rendimiento para el dueño (promedio de 3 años) sobre lo que vale en bolsa
+    d3 = tot(D, anios)
+    cap = precio * acc
+    oe = (gan3 + d3 - k3) / len(anios) if gan3 is not None and d3 is not None and k3 is not None and not financiera else None
+    rinde = oe / cap * 100 if oe is not None and cap > 0 else None
+    # crecimiento de la ganancia de hasta 5 años (con tope) y valor estimado: 10 años creciendo y después 3%, al 10%
+    g5 = gan[-6:]
+    crec = (g5[-1] / g5[0]) ** (1 / (len(g5) - 1)) - 1 if len(g5) >= 4 and g5[0] > 0 and g5[-1] > 0 else None
+    valor = margen = None
+    if oe and oe > 0:
+        g = min(max(crec or 0.0, 0.0), CREC_TOPE)
+        flujo, vp = oe, 0.0
+        for n in range(1, 11):
+            flujo *= 1 + g
+            vp += flujo / (1 + DESCUENTO) ** n
+        vp += flujo * (1 + CREC_FINAL) / (DESCUENTO - CREC_FINAL) / (1 + DESCUENTO) ** 10
+        valor = vp / acc
+        margen = (valor / precio - 1) * 100
+    tb = tasa_bono if tasa_bono else TASA_BONO
+    return {"senales": sen, "cumple": sum(sen.values()), "evaluadas": len(sen),
+            "foso": len(sen) >= 6 and sum(sen.values()) >= 6,
+            "margen_bruto_pct": round(bru3 / ven3 * 100) if ven3 and bru3 is not None and ven3 > 0 else None,
+            "margen_neto_pct": round(gan3 / ven3 * 100) if ven3 and gan3 is not None and ven3 > 0 else None,
+            "roe_min": round(min(roes) * 100, 1) if len(roes) == 3 else None,
+            "rinde_duenio": round(rinde, 1) if rinde is not None else None, "tasa_bono": tb,
+            "crec_pct": round(crec * 100, 1) if crec is not None else None,
+            "valor": round(valor, 2) if valor else None, "margen_pct": round(margen) if margen is not None else None,
+            "financiera": financiera, "al": gan_s[-1][0]}
+
+
+def resumen_buffett(q: dict | None) -> str:
+    """Corto, para la línea de la revisión de la mañana: '🎩 Buffett: con foso (7/8), precio razonable'."""
+    if not q or not q.get("evaluadas"):
+        return ""
+    t = f"🎩 Buffett: {'con ventaja duradera' if q.get('foso') else 'sin ventaja duradera clara'} ({q['cumple']}/{q['evaluadas']})"
+    m = q.get("margen_pct")
+    if m is not None:
+        t += (f", con margen de seguridad ({m}% abajo de lo que valdría)" if m >= 25 else
+              ", precio razonable" if m >= 0 else f", cara ({abs(m)}% arriba de lo que valdría)" if m > -50 else ", muy cara para lo que deja")
+    return t
+
+
+def frase_buffett(q: dict | None) -> str:
+    """En criollo, para la ficha en frío, el debate y el detalle de la revisión de la mañana."""
+    if not q or not q.get("evaluadas"):
+        return ""
+    c = lambda x: str(x).replace(".", ",")
+    si = [FOSO[k][0] for k, v in q["senales"].items() if v]
+    no = [FOSO[k][1] for k, v in q["senales"].items() if not v]
+    t = (f"🎩 Buffett (sus cartas y \"Buffett y los estados contables\"): {q['cumple']} de {q['evaluadas']} señales de ventaja duradera"
+         + (" → tiene foso" if q.get("foso") else "") + (f" (sí: {', '.join(si)}" if si else " (")
+         + (f"; no: {', '.join(no)})" if no and si else f"no: {', '.join(no)})" if no else ")"))
+    if q.get("financiera"):
+        t += ". Es banco o financiera: los márgenes y la deuda no se leen igual"
+    if q.get("rinde_duenio") is not None:
+        r, b = q["rinde_duenio"], q.get("tasa_bono") or TASA_BONO
+        t += (f". Rendimiento para el dueño: {c(r)}% por año sobre lo que vale en bolsa, contra {c(b)}% del bono de EEUU a 10 años"
+              + (" (le gana al bono)" if r >= b else " (el bono rinde más: tiene que crecer para justificar el precio)"))
+    if q.get("margen_pct") is not None:
+        m = q["margen_pct"]
+        t += (f". Valor estimado (Buffettología, crecimiento {c(q['crec_pct'] if q.get('crec_pct') is not None else 0)}% con tope 12%, descontado al 10%): "
+              + (f"valdría {m}% más que el precio: hay margen de seguridad" if m >= 25 else
+                 f"valdría {m}% más que el precio: poco margen" if m >= 0 else
+                 f"el precio está {abs(m)}% arriba de lo que valdría"))
+    return t + ". Mirada de un año o más: dato, no voto."
