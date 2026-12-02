@@ -44,6 +44,7 @@ def test_empresa_con_foso():
     assert q["margen_pct"] is not None and q["margen_pct"] > 0
     f = B.frase_buffett(q)
     assert "8 de 8 señales de ventaja duradera → tiene foso" in f and "le gana al bono" in f and "dato, no voto" in f
+    assert "Probado: con foso y precio razonable" in f
 
 
 def test_empresa_sin_foso():

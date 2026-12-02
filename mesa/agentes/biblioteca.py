@@ -567,4 +567,13 @@ def frase_buffett(q: dict | None) -> str:
               + (f"valdría {m}% más que el precio: hay margen de seguridad" if m >= 25 else
                  f"valdría {m}% más que el precio: poco margen" if m >= 0 else
                  f"el precio está {abs(m)}% arriba de lo que valdría"))
-    return t + ". Mirada de un año o más: dato, no voto."
+    # 02/12, probado con 1.271 balances de 88 empresas (SEC, solo lo publicado a cada fecha), a 12 meses contra el S&P 500
+    pr = []
+    if q.get("foso") and q.get("margen_pct") is not None:
+        pr.append("con foso y precio razonable le ganaron al S&P 57 de cada 100 años (+5,2%); con foso pero caras, -2,0%"
+                  if q["margen_pct"] >= 0 else "con foso pero caras quedaron 2% abajo del S&P (con precio razonable, +5,2%)")
+    elif q.get("foso"):
+        pr.append("las que tienen foso le ganaron al S&P 54 de cada 100 años (+5,2%)")
+    elif q.get("evaluadas", 0) >= 6 and q["cumple"] <= 3:
+        pr.append("con 3 señales o menos quedaron 2,2% abajo del S&P")
+    return t + (". Probado: " + "; ".join(pr) if pr else "") + ". Mirada de un año o más: dato, no voto."

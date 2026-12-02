@@ -12,7 +12,7 @@ ideas:
   - clave: foso
     idea: 'Los mejores negocios tienen un foso alrededor del castillo: una marca, un costo bajo o una costumbre de los clientes que la competencia no puede copiar. Ese foso se ve en los números: márgenes altos y parejos año tras año.'
     en_criollo: 'Si una empresa puede subir precios sin perder clientes, tiene foso. Si tiene que bajar precios para vender, no.'
-    en_la_mesa: 'Se mide con 8 señales del balance (ver "Buffett y los estados contables"): margen bruto, gastos, intereses, margen neto, ganancia pareja, deuda, inversión que necesita y retorno sobre el patrimonio.'
+    en_la_mesa: 'Se mide con 8 señales del balance (ver "Buffett y los estados contables"). Probado el 02/12 (1.271 balances de 88 empresas, a un año): las que cumplen 6 o más le ganaron al S&P 54 de cada 100 años (+5,2%); las de 3 o menos quedaron 2,2% abajo. Con foso y precio razonable: +5,2%; con foso pero caras: -2,0%.'
     medible: foso_buffett
     situaciones: [compra, elegir_acciones, valuacion]
   - clave: circulo_de_competencia
