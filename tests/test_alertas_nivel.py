@@ -42,3 +42,38 @@ def test_respaldo_atrasado_no_corre_con_el_mercado_cerrado():
     assert ronda.respaldo_tarde(datetime(2026, 11, 25, 19, 26))
     assert not ronda.respaldo_tarde(datetime(2026, 11, 25, 17, 52))
     assert not ronda.respaldo_tarde(datetime(2026, 11, 25, 12, 0))
+
+
+def test_alarma_subida_a_mano_avisa_para_revisar_no_para_salir():
+    """02/12: METR "bajó de $1.834 (ahora $1.832). Stop (lo subiste el 30/11): salir." con la alarma del plan en 1.252,5."""
+    class C(Ctx):
+        def titulo(self, tk):
+            return {"METR": {"ultimo": 1832, "minimo": 1830, "maximo": 1900}}.get(tk)
+    al = A({"registro/propuestas": [{"id": "p1", "plan": {"stop": 1252.5}}]})
+    cart = [{"ticker": "METR", "propuesta_id": "p1", "alertas": [
+        {"id": "s", "tipo": "baja", "nivel": 1834, "moneda": "ARS", "creada": "2026-11-30", "nota": "Stop (lo subiste el 30/11): salir."}]}]
+    out = ronda._alertas_niveles(C(), cart, al, False)
+    assert len(out) == 1 and "salir" not in out[0]["texto"] and "Stop" not in out[0]["texto"]
+    assert "subiste el 30/11" in out[0]["texto"] and "1.252,5" in out[0]["texto"]
+
+
+def test_alarma_subida_a_mano_debajo_del_plan_sigue_diciendo_salir():
+    class C(Ctx):
+        def titulo(self, tk):
+            return {"METR": {"ultimo": 1200, "minimo": 1200, "maximo": 1210}}.get(tk)
+    cart = [{"ticker": "METR", "alertas": [
+        {"id": "p", "tipo": "baja", "nivel": 1252.5, "moneda": "ARS", "nota": "Alarma de venta del plan."},
+        {"id": "s", "tipo": "baja", "nivel": 1834, "moneda": "ARS", "creada": "2026-11-30", "nota": "Stop (lo subiste el 30/11): salir."}]}]
+    out = ronda._alertas_niveles(C(), cart, A(), False)
+    assert any("salir" in x["texto"] for x in out if x["id"] == "s")
+
+
+def test_alarma_subida_al_llegar_al_objetivo_es_del_plan_y_dice_salir():
+    class C(Ctx):
+        def titulo(self, tk):
+            return {"COME": {"ultimo": 36, "minimo": 36, "maximo": 37}}.get(tk)
+    cart = [{"ticker": "COME", "alertas": [
+        {"id": "p", "tipo": "baja", "nivel": 25.68, "moneda": "ARS", "nota": "Alarma de venta del plan."},
+        {"id": "s", "tipo": "baja", "nivel": 36.09, "moneda": "ARS", "nota": "Stop (lo subiste el 02/12): salir.", "dejar_correr": True}]}]
+    out = ronda._alertas_niveles(C(), cart, A(), False)
+    assert any("salir" in x["texto"] for x in out if x["id"] == "s")
