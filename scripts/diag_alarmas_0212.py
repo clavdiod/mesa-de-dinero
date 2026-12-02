@@ -15,4 +15,9 @@ for c in cart:
     info = {"precio": c.get("precio"), "fecha": c.get("fecha"), "largo": c.get("largo_plazo"), "plan_stop": plan.get("stop"),
             "plan_txt": c.get("plan_texto"), "obj": c.get("objetivo_idea") or c.get("objetivo_usuario"), "piso_seg": s.get("piso"),
             "ahora": s.get("precio"), "vence": s.get("vence"), "bajas": bajas}
-    print(f"::notice title={tk}::" + json.dumps(info, ensure_ascii=False)[:1800])
+    info["tk"] = tk
+    print("::notice::" + json.dumps(info, ensure_ascii=False)[:1800])
+d = a.get("alertas/disparadas") or {}
+print("::notice::disparadas " + json.dumps({k: v for k, v in d.items() if str(k).startswith("stop-mx")}, ensure_ascii=False)[:1500])
+dec = a.get("usuario/decisiones_cartera") or {}
+print("::notice::decisiones " + json.dumps(dec, ensure_ascii=False)[:2500])
