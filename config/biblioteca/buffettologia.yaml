@@ -13,7 +13,7 @@ ideas:
   - clave: valor_por_flujos
     idea: 'El valor de una empresa es lo que va a dejar a sus dueños de acá en adelante, traído a hoy. Se estima con supuestos prudentes: crecimiento moderado y una tasa de descuento exigente.'
     en_criollo: 'Si para que valga lo que cuesta tiene que crecer como nunca creció, está cara.'
-    en_la_mesa: 'El analista 🎩 Buffett estima el valor con el rendimiento para el dueño, su crecimiento de 5 años (con tope de 12%), 10 años de crecimiento y después 3%, descontado al 10% anual. Con eso dice si hay margen de seguridad. Es una estimación gruesa: dato, no voto.'
+    en_la_mesa: 'El analista 🎩 Buffett estima el valor con el rendimiento para el dueño, su crecimiento de 5 años (con tope de 12%), 10 años de crecimiento y después 3%, descontado al 10% anual. Con eso dice si hay margen de seguridad. Probado el 02/12: el valor solo no separó ganadoras (margen 25%+: +1,1%; caras: +0,9%), pero junto con el foso sí: foso y precio razonable +5,2% contra foso y cara -2,0%. Dato, no voto.'
     medible: valor_buffett
     situaciones: [valuacion, compra]
   - clave: comprar_en_malas_noticias

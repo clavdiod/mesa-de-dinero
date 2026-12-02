@@ -28,7 +28,7 @@ ideas:
   - clave: rendimiento_del_duenio
     idea: 'Lo que gana de verdad el dueño es la ganancia más las amortizaciones, menos lo que la empresa tiene que invertir todos los años para seguir en pie. Ese rendimiento, comparado con el precio, hay que ponerlo al lado de lo que paga un bono del Tesoro.'
     en_criollo: 'Si la empresa te deja menos por año que un bono sin riesgo, estás pagando caro, salvo que crezca mucho.'
-    en_la_mesa: 'El analista 🎩 Buffett calcula el rendimiento para el dueño (promedio de 3 años) sobre lo que vale la empresa en bolsa y lo compara con el bono a 10 años de EEUU.'
+    en_la_mesa: 'El analista 🎩 Buffett calcula el rendimiento para el dueño (promedio de 3 años) sobre lo que vale la empresa en bolsa y lo compara con el bono a 10 años de EEUU. Probado el 02/12: sola separa poco (rinde 5%+: +0,8% contra el S&P; menos de 2%: -2,2%).'
     medible: rendimiento_duenio
     situaciones: [valuacion, compra]
   - clave: quedarse_mucho_tiempo
