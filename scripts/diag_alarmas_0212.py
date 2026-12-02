@@ -1,17 +1,14 @@
-"""Diagnóstico 02/12: de dónde salen las alarmas de PAMP, EDN e IREN (solo lectura)."""
+"""Diagnóstico 02/12: plan original de cada posición (solo lectura)."""
 import json
 
 from mesa.nucleo.almacen import almacen_por_defecto
 
 a = almacen_por_defecto()
-cart = a.get("usuario/cartera") or []
-est = a.get("ui/estado") or {}
-for tk in ("PAMP", "EDN", "IREN", "GGAL", "TGSU2"):
-    c = next((x for x in cart if str(x.get("ticker")).upper() == tk), {})
-    sin = {k: v for k, v in c.items() if k not in ("alertas",)}
-    print(f"::notice title={tk} cartera::" + json.dumps(sin, ensure_ascii=False)[:1500])
-    for al in c.get("alertas") or []:
-        print(f"::notice title={tk} alerta::" + json.dumps(al, ensure_ascii=False)[:600])
-    seg = (est.get("seguimiento_cartera") or {}).get(tk)
-    print(f"::notice title={tk} seg::" + json.dumps(seg, ensure_ascii=False)[:2500])
-    print(f"::notice title={tk} precio::" + json.dumps((est.get("precios") or {}).get(tk), ensure_ascii=False)[:600])
+props = a.get("registro/propuestas") or []
+for pid in ("ee059e426b", "138abba6e4", "fa7fda7dc1", "bceb78f8c2"):
+    p = next((x for x in props if x.get("id") == pid), None)
+    if p:
+        print(f"::notice title={pid}::" + json.dumps({k: p.get(k) for k in ("ticker", "fecha", "hora", "plan", "decision", "ruedas")}, ensure_ascii=False)[:1200])
+    else:
+        print(f"::notice title={pid}::no está")
+print("::notice title=decisiones::" + json.dumps(a.get("usuario/decisiones") or {}, ensure_ascii=False)[:2500])
