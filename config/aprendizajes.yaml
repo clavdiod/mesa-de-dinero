@@ -1,6 +1,11 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
 - fecha: '2026-12-03'
+  caso: 'BBAR: un rebote que no era rebote (-15% en 4 ruedas)'
+  que_paso: 'El 27/11 11:20 la línea de posiciones propuso BBAR como rebote en dólares (cayó 37% desde su máximo de 3 meses). Se compró a $5.697; el 03/12 cerró en $4.830. Revisando: la caída venía del balance del 25/11 (márgenes en baja, ROE 4,9%, el ADR cayó 10%), y las noticias lo marcaron sin impacto claro. La ficha en frío dijo que no: en 17 momentos parecidos de BBAR el caso típico fue -14,2% a un mes y tocó el stop 24% de las veces contra 12% el objetivo, pero en esta línea era solo un dato. El riesgo país estaba en 1.067, arriba del tope de 670 para bancos que el Comité sí respeta. Desde entonces el riesgo país pasó los 1.000 y los bancos encabezaron las bajas.'
+  leccion: 'Una línea nueva no puede saltearse los controles que costaron aprender (lo mismo que con YPFD: todos los controles, no casi todos). Y no toda caída es miedo: si la empresa gana menos, el precio más bajo puede ser el justo.'
+  cambio: 'Los rebotes y pánicos en acciones argentinas no se proponen si: el riesgo país supera el tope y es un banco o soberano; los titulares de la empresa son de un balance malo; o la historia del propio papel (10+ casos) da caso típico en baja y más stops que objetivos. Las dos pruebas con el caso real quedan en las pruebas automáticas.'
+- fecha: '2026-12-03'
   caso: 'Compras grandes: seguirlas solas para aprender (CADO)'
   que_paso: 'Ronda 15:00: alguien compró unas 40.000 CADO a $530 (unas 10 veces el volumen normal, unos US$13.000). La mesa dijo no entrar: 2,5% entre puntas y pegada a un piso (514) que se perforó en noviembre. Clau pidió seguirla un mes desde $529 y hacer lo mismo con cada movimiento así, para aprender entre todos.'
   leccion: 'Un veredicto que no se controla no enseña nada: hay que ver qué pasó después también con lo que la mesa decidió no hacer.'
