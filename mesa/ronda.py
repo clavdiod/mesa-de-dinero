@@ -1153,6 +1153,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         print(f"[proyeccion] {ex}")
 
     seg_cartera, avisos_cartera = {}, []
+    from .agentes import seguimiento_compras as _sc
+    try:  # 03/12: compras grandes que la mesa sigue sola (sección de Resultados)
+        seg_compras = _sc.cargar(almacen) if not simular else []
+    except Exception as ex:
+        print(f"[compras grandes] {ex}")
+        seg_compras = []
     try:  # seguimiento diario de cada cosa que tenés: plazo, qué cambió hoy y opciones (la decisión es tuya)
         from .agentes import seguimiento_cartera as segc, salida as _salida
         foto = {} if simular else (almacen.get("cartera/foto") or {})
@@ -1199,6 +1205,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                     compras_rev.append(_rc.revisar(ctx, almacen, cg_, noticias_de=lambda tks: _noticias_papeles(ctx, almacen, hoy, tks, simular)))
                 except Exception as ex_rc:
                     print(f"[revision compra] {ex_rc}")
+            # 03/12 (Clau, CADO): cada compra grande revisada se sigue sola un mes para aprender si la mesa acertó;
+            # el aviso dice cómo le fue antes a la mesa con el mismo veredicto
+            for r_ in compras_rev:
+                r_["texto"] = (r_.get("texto") or "") + _sc.frase_aviso(seg_compras, bool(r_.get("entrar")))
+            if not simular and (_sc.anotar(seg_compras, compras_rev, hoy, ctx.hora) or almacen.get("papel/compras_grandes") is None):
+                almacen.put("papel/compras_grandes", seg_compras)
         except Exception as ex_v:
             print(f"[volumen cartera] {ex_v}")
         fb_ = [] if simular else (almacen.get("usuario/feedback_avisos") or [])
@@ -1236,6 +1248,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "oportunidades": {k: [o for o in v if o["mesa"]["aprobada"]] for k, v in ops.items()},
         "oportunidades_observadas": sum(1 for v in ops.values() for o in v if not o["mesa"]["aprobada"]),
         "aprendizajes": _aprendizajes(),
+        "compras_grandes": _compras_grandes(ctx, seg_compras),
         "opinion_cartera": opinion_cartera,
         "economista": ctx.extra.get("regimen"),
         "wallstreet": ctx.extra.get("wallstreet"),
@@ -1434,6 +1447,20 @@ def _ws_vivo(ctx, almacen, cartera, ya, hoy, simular) -> dict | None:
     except Exception as ex:
         print(f"[ws vivo] {ex}")
         return None
+
+
+def _compras_grandes(ctx, lista: list) -> list[dict]:
+    """03/12: sección "Compras grandes" de Resultados: cada caso seguido, con su precio de referencia y cómo va."""
+    out = []
+    for x in sorted(lista or [], key=lambda y: y.get("fecha", ""), reverse=True)[:40]:
+        t = ctx.titulo(x.get("ticker")) or {}
+        ahora = t.get("ultimo") or (list((x.get("cierres") or {}).values()) or [None])[-1]
+        ref = x.get("precio_ref")
+        out.append({"ticker": x.get("ticker"), "fecha": x.get("fecha"), "hora": x.get("hora"), "entrar": x.get("entrar"),
+                    "motivos": x.get("motivos") or [], "precio_ref": ref, "ahora": ahora,
+                    "dif_pct": round((ahora / ref - 1) * 100, 2) if ahora and ref else None,
+                    "ruedas": len(x.get("cierres") or {}), "resultados": x.get("resultados") or {}})
+    return out
 
 
 def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos, elegidos, cupo, cartera) -> dict:

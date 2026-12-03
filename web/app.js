@@ -265,6 +265,7 @@ function pintarEstado() {
   pintarMundo();
   pintarCobros();
   pintarPronosticos();
+  try { pintarComprasGrandes(); } catch (_) {}
   pintarCripto();
   pintarADR();
   pintarSenales();
@@ -1350,6 +1351,24 @@ document.querySelectorAll("#cal-vista button").forEach((b) => b.addEventListener
 
 // ---------- aprendizajes ----------
 let APR_TODOS = false;
+// ---------- 🔍 compras grandes que la mesa sigue sola (03/12, Clau con CADO) ----------
+function pintarComprasGrandes() {
+  const box = $("#compras-grandes");
+  if (!box) return;
+  const xs = ESTADO.estado?.compras_grandes || [];
+  if (!xs.length) { box.innerHTML = '<p class="tenue">Todavía no hay compras grandes en seguimiento.</p>'; return; }
+  const color = (d) => (d == null || d === 0 ? "" : `style="color:var(--${d > 0 ? "verde" : "rojo"})"`);
+  const plazo = (x, k) => { const r = (x.resultados || {})[k]; return r ? `<span ${color(r.dif_pct)}>${pct(r.dif_pct, 1)}</span> ${r.acerto ? "✅" : "❌"}` : "—"; };
+  const filas = xs.map((x) => `<tr><td><span class="link" data-cg-debate="${esc(x.ticker)}">${esc(x.ticker)}</span><br><span class="tenue">${esc(fecha(x.fecha))} ${esc(x.hora || "")}</span></td>
+    <td>${x.entrar ? '<span class="chip verde">entrar</span>' : '<span class="chip">no entrar</span>'}</td>
+    <td class="n">$${num(x.precio_ref)}</td><td class="n">${x.ahora ? "$" + num(x.ahora) : "—"}</td>
+    <td class="n" ${color(x.dif_pct)}>${x.dif_pct != null ? pct(x.dif_pct, 1) : "—"}</td>
+    <td class="n">${plazo(x, "5")}</td><td class="n">${plazo(x, "20")}</td></tr>`).join("");
+  box.innerHTML = `<div class="card"><div class="tabla-scroll"><table><tr><th>Papel</th><th>La mesa dijo</th><th class="n">Precio de referencia</th><th class="n">Ahora</th><th class="n">Variación</th><th class="n">A la semana</th><th class="n">Al mes</th></tr>${filas}</table></div>
+    <p class="tenue" style="margin-top:.6em">✅ la mesa acertó, ❌ se equivocó (contando 1,2% de comisión): un "no entrar" acierta si comprando no se ganaba nada; un "entrar", si se ganaba.</p></div>`;
+  box.querySelectorAll("[data-cg-debate]").forEach((e) => (e.onclick = () => abrirDebate(e.dataset.cgDebate)));
+}
+
 function pintarAprendizajes() {
   const xs = [...(ESTADO.estado?.aprendizajes || [])].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
   if (!xs.length) { $("#aprendizajes").innerHTML = '<p class="tenue">Todavía no hay aprendizajes registrados.</p>'; return; }

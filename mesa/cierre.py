@@ -417,9 +417,18 @@ def diario(simular: bool = False) -> dict:
     consumo.guardar()
     a.put("ui/cierre", {"fecha": hoy.isoformat(), "velas_agregadas": agregadas, "cambios": len(cambios),
                         "esperanza": reg.esperanza_mesa(), "consumo_iol": consumo.resumen()})
+    nov_cg = []
+    if not simular:
+        try:  # 03/12 (Clau, CADO): las compras grandes revisadas se siguen solas; a la semana y al mes se dice si la mesa acertó
+            from .agentes import seguimiento_compras as _sc
+            lista_cg = _sc.cargar(a)
+            nov_cg = _sc.actualizar(lista_cg, precios, hoy)
+            a.put("papel/compras_grandes", lista_cg)
+        except Exception as ex:
+            print(f"[cierre] compras grandes: {ex}")
     try:  # 16/11: revisión diaria: avisa SOLO si pasó algo que valga la pena (si no, no escribe)
         from .agentes import revision_diaria as _rd
-        _pts = _rd.armar(a, hoy, (a.get("ui/panel") or {}).get("titulos") or {})
+        _pts = _rd.armar(a, hoy, (a.get("ui/panel") or {}).get("titulos") or {}) + nov_cg
         print(f"[cierre] revisión del día: {len(_pts)} puntos" + (": " + " | ".join(_pts) if _pts else " (sin novedades, no se avisa)"))
         _rd.avisar(a, hoy, _pts)
     except Exception as ex:

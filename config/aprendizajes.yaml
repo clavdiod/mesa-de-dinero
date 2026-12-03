@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-03'
+  caso: 'Compras grandes: seguirlas solas para aprender (CADO)'
+  que_paso: 'Ronda 15:00: alguien compró unas 40.000 CADO a $530 (unas 10 veces el volumen normal, unos US$13.000). La mesa dijo no entrar: 2,5% entre puntas y pegada a un piso (514) que se perforó en noviembre. Clau pidió seguirla un mes desde $529 y hacer lo mismo con cada movimiento así, para aprender entre todos.'
+  leccion: 'Un veredicto que no se controla no enseña nada: hay que ver qué pasó después también con lo que la mesa decidió no hacer.'
+  cambio: 'Cada compra grande revisada (entrar o no entrar) se sigue sola un mes desde la punta vendedora, sin comprar. Resultados muestra la sección Compras grandes; la revisión del día avisa a la semana y al mes si la mesa acertó; el aviso nuevo dice cuántas veces acertó antes; y el informe del viernes avisa si con 10 casos los no entrar fallan más de lo que aciertan.'
 - fecha: '2026-11-20'
   caso: 'El Bibliotecario suma 7 libros más: Greenblatt, Clason, Malkiel, Bernstein, Housel, Hagstrom (Buffett) y Soros'
   que_paso: 'Clau pasó una lista de 10 libros; faltaban 7. Probado con la SEC (982 balances, 72 empresas, 2009-2025, 12 meses contra el S&P): la fórmula mágica de Greenblatt +3,4% (le ganan 56 de cada 100); el retorno sobre patrimonio de Buffett (15%+ tres años y poca deuda) +2,6% (54 de cada 100); las dos juntas +4,6% (48 casos). Bernstein, con SPY e IEF 2002-2026: rebalancear cada año bajó un poco la peor caída (60/40: -33% contra -37%) pero también el rendimiento (5,9% contra 7,0%). Malkiel coincide con Bogle y con lo que la mesa ya midió (las operaciones cortas y las señales técnicas famosas no ganan). Clason, Housel y Soros son lecciones de comportamiento y de ciclo, sin regla nueva para medir.'
