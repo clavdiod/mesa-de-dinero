@@ -227,3 +227,28 @@ def test_posicion_larga_no_sugiere_subir_la_alarma_para_asegurar_ganancia():
     pr["BYMA"]["consejo"] = ""
     out, av = S.armar([corta], pr, {}, [], [], {}, {}, hoy, "10:50", [], {})
     assert any(o["accion"] == "subir_stop" for o in out["BYMA"]["opciones"])
+
+
+def test_rebote_bbar_2711_no_se_propone():
+    """03/12: BBAR comprada el 27/11 como 'rebote en dólares' perdió 15% en 4 ruedas. La línea de posiciones se salteaba
+    el tope de riesgo país para bancos, leyó el balance malo del 25/11 como 'sin impacto claro' e ignoró su ficha en frío."""
+    from mesa.agentes.posiciones import frenos_caida
+    ficha = {"historia": {"casos": 17, "mediana_pct": -14.2, "arriba": 29, "llega_obj": 12, "toca_stop": 24}}
+    nots = ("Noticias de BBVA Argentina en los últimos 3 días (12), sin impacto claro: «Resultados: BBVA Argentina registró "
+            "caídas de sus márgenes pero logró reducir la morosidad»; «Banco BBVA Argentina Q3 2026 Earnings Call Is Live")
+    m = frenos_caida("rebote", "bancos", "acciones", 1067, 670, ficha, nots)
+    assert len(m) == 3
+    assert any("riesgo país" in x for x in m) and any("balance malo" in x for x in m) and any("-14.2%" in x for x in m)
+
+
+def test_rebote_sin_frenos_se_sigue_proponiendo():
+    from mesa.agentes.posiciones import frenos_caida
+    ficha = {"historia": {"casos": 17, "mediana_pct": 3.1, "arriba": 58, "llega_obj": 20, "toca_stop": 10}}
+    assert frenos_caida("rebote", "energia", "acciones", 1067, 670, ficha, "YPF anunció una nueva inversión en Vaca Muerta") == []
+    # pocos casos parecidos: la historia del papel no alcanza para frenar
+    assert frenos_caida("rebote", "energia", "acciones", 600, 670, {"historia": {"casos": 4, "mediana_pct": -9, "llega_obj": 0, "toca_stop": 50}}) == []
+    # un balance bueno no frena
+    assert frenos_caida("rebote", "bancos", "acciones", 600, 670, None, "Resultados: el banco mejoró sus márgenes y su ganancia") == []
+    # los CEDEARs y las posiciones de 12 meses no pasan por estos frenos
+    assert frenos_caida("rebote", "bancos", "cedears", 1067, 670, None, "") == []
+    assert frenos_caida("graham", "bancos", "acciones", 1067, 670, None, "") == []
