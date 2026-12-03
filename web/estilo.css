@@ -227,3 +227,9 @@ details.reglas li { margin: 6px 0; }
 /* 01/12: revisión de la mañana, un renglón por papel */
 .rev-lineas { margin: 6px 0 2px; padding-left: 0; list-style: none; }
 .rev-lineas li { padding: 6px 0; border-top: 1px solid var(--borde, rgba(127,127,127,.2)); line-height: 1.4; }
+
+/* 03/12: tarjetas de "Para decidir" cortas, el detalle plegado */
+.prop-corta .ver-mas { margin-top: 8px; }
+.prop-corta .ver-mas > summary { cursor: pointer; color: var(--azul, inherit); font-size: 14px; }
+.decididas > summary { cursor: pointer; }
+.decididas .card { margin: 8px 0 0; }
