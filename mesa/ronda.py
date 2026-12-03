@@ -1297,12 +1297,19 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
             ex_ = {} if simular else _va.extras_de(almacen, tk_, hoy)
             deb_ = _va.armar_debate(tk_, it_, est_va, ex_, None if simular else ia)
             return _va.analizar(tk_, it_, p_, nivel_, est_va, ex_, deb_)
-        alertas_niv = _alertas_niveles(ctx, lista + [c for c in cartera if c.get("alertas")], almacen, simular,
+        # 03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
+        # las alarmas de tu cartera ya no mandan avisos. Solo avisan las de Mi lista (para entrar).
+        alertas_niv = _alertas_niveles(ctx, lista, almacen, simular,
                                        de_lista={id(x) for x in lista if isinstance(x, dict)} - {id(c) for c in cartera},
                                        analisis=_analisis)
     except Exception as ex:
         print(f"[alertas de nivel] {ex}")
         alertas_niv = []
+    try:
+        avisos_cartera, avisos_ver = _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est_va, ia, simular)
+        alertas_niv += avisos_ver
+    except Exception as ex:
+        print(f"[veredicto del día] {ex}")
     # 02/11: a vos solo te llega lo que es tuyo (cartera y Mi lista), tus cobros y las compras que aprueba el Comité.
     # El radar del resto del mercado lo usan los agentes por dentro y se ve en Hoy › Más del mercado, sin aviso.
     tuyos_ = {str(c.get("ticker", "")).upper() for c in cartera} | {str((x.get("ticker") if isinstance(x, dict) else x) or "").upper() for x in lista or []}
@@ -1728,6 +1735,97 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
     if cambio and not simular:
         almacen.put("alertas/disparadas", disparadas)
     return out
+
+
+CAIDA_FUERTE = -8.0  # % en el día: dispara el análisis en el momento (no vende solo)
+
+
+def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est, ia, simular):
+    """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias
+    que pueden influir"). Para cada acción o CEDEAR que tenés:
+    - todas las rondas: "Decidir" ya no sugiere subir alarmas, y no pide vender si el análisis (analistas + noticias, con
+      el supervisor) no da el ok para salir;
+    - una vez por día, desde las 13:00 (con precios reales): veredicto del día de cada papel, con debate (IA si hay),
+      balance y Buffett. Avisa con el resumen;
+    - en cualquier ronda desde las 11: un hecho grave de la empresa o una caída de más de 8% en el día dispara el
+      análisis de ese papel en el momento (una vez por día).
+    Devuelve (avisos_cartera filtrados, avisos nuevos)."""
+    from .agentes import veredicto_alarma as va
+    hora = ctx.hora or ""
+    tks = {}
+    for c in cartera or []:
+        tk = str(c.get("ticker", "")).upper()
+        t = ctx.titulo(tk) or {}
+        if t.get("ultimo") and (t.get("grupo") in ("acciones", "cedears") or tk in (seg_cartera or {})):
+            tks[tk] = (c, t)
+    # 1) la sugerencia de cada ronda: sin alarmas y sin vender sin el ok del supervisor
+    rapido = {tk: va.diario(tk, c, float(t["ultimo"]), est) for tk, (c, t) in tks.items()}
+    vender_ok = set()
+    for tk, g in (seg_cartera or {}).items():
+        v = rapido.get(tk)
+        if not v:
+            continue
+        if g.get("sugerida") == "subir_stop" or (g.get("sugerida") in ("vender_mitad", "vender_todo") and v["veredicto"] != "salir"):
+            antes = g.get("sugerida")
+            g["sugerida"] = "mantener"
+            g["por_que"] = v["texto"] + (" (las reglas pedían vender, pero los analistas y las noticias no lo confirman)"
+                                         if antes != "subir_stop" else "")
+            for o in g.get("opciones") or []:
+                o["sugerida"] = o.get("accion") == "mantener"
+            g["titular"] = "MANTENER · " + v["linea"].split(". ", 1)[1].rstrip(".")
+            g["color"] = "verde"
+        elif g.get("sugerida") in ("vender_mitad", "vender_todo"):
+            vender_ok.add(tk)
+            g["por_que"] = (g.get("por_que") or "") + " " + v["texto"]
+    base = lambda a: str(a.get("ticker", "")).split(" ")[0].upper()
+    avisos_cartera = [a for a in avisos_cartera or [] if not ("(" in str(a.get("ticker", "")) and base(a) in rapido and base(a) not in vender_ok)]
+    if simular or hora < "11:00":
+        return avisos_cartera, []
+    dia = almacen.get("cartera/veredicto_dia") or {}
+    if dia.get("fecha") != hoy.isoformat():
+        dia = {"fecha": hoy.isoformat(), "hecho": False, "disparos": {}, "ver": {}}
+    dia.setdefault("disparos", {}), dia.setdefault("ver", {})
+    out = []
+
+    def completo(tk, motivo=""):
+        c, t = tks[tk]
+        ex = va.extras_de(almacen, tk, hoy)
+        deb = va.armar_debate(tk, c, est, ex, ia)
+        return va.diario(tk, c, float(t["ultimo"]), est, ex, deb, motivo)
+    # 2) en CADA ronda (03/12, Clau: "si a las 13:15 sale una noticia y me la avisan a las 15, ahí perdí"): cualquier
+    #    noticia nueva de la empresa (a favor o en contra), una caída fuerte, o que el análisis pase a SALIR, se analiza
+    #    completo y se avisa en el momento. Cada noticia una sola vez; cada cambio de veredicto una vez por día.
+    for tk, (c, t) in tks.items():
+        motivos = []
+        if t.get("variacion") is not None and float(t["variacion"]) <= CAIDA_FUERTE and "caida" not in dia["disparos"].get(tk, ""):
+            motivos.append(("caida", f"Cae {va._m(float(t['variacion']), 1)}% en el día."))
+        for s_ in est.get("senales") or []:
+            if (s_.get("ticker") in (tk, va._base(tk)) and s_.get("agente") in ("hechos_emisor", "noticias", "calificadoras")
+                    and abs(s_.get("direccion") or 0) and (s_.get("fuerza") or 0) >= 0.4):
+                k = "n:" + str(s_.get("texto") or "")[:50]
+                if k not in dia["disparos"].get(tk, ""):
+                    motivos.append((k, ("🔴 " if (s_.get("direccion") or 0) < 0 else "🟢 ") + "Noticia nueva: " + str(s_.get("texto") or "")[:160]))
+        if rapido.get(tk, {}).get("veredicto") == "salir" and "salir" not in dia["disparos"].get(tk, "") and dia["ver"].get(tk) != "salir":
+            motivos.append(("salir", "Los analistas pasaron a ver motivos para salir."))
+        if not motivos:
+            continue
+        v = completo(tk, " ".join(m for _, m in motivos) + " La mesa lo analizó ahora:")
+        dia["disparos"][tk] = dia["disparos"].get(tk, "") + "|" + "|".join(k for k, _ in motivos) + ("|salir" if v["veredicto"] == "salir" else "")
+        dia["ver"][tk] = v["veredicto"]
+        out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": f"{tk} (análisis)", "tipo": "veredicto",
+                    "texto": ("🚨 " if v["veredicto"] == "salir" else "🧑‍⚖️ ") + v["texto"]})
+    # 3) veredicto del día, una vez, desde las 13:00
+    if hora >= "13:00" and not dia.get("hecho") and tks:
+        vs = sorted((completo(tk) for tk in tks), key=lambda v: {"salir": 0, "atento": 1, "mantener": 2}[v["veredicto"]])
+        dia["hecho"], dia["ver"] = True, {v["ticker"]: v["veredicto"] for v in vs}
+        salir = [v["ticker"] for v in vs if v["veredicto"] == "salir"]
+        cab = (f"🚨 Salir: {', '.join(salir)}." if salir else "Todo para mantener.")
+        out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🧑‍⚖️ Veredicto del día", "tipo": "veredicto",
+                    "texto": (cab + " " + " ".join(("🚨 " if v["veredicto"] == "salir" else "👀 " if v["veredicto"] == "atento" else "• ")
+                                                    + (v["texto"] if v["veredicto"] != "mantener" else v["linea"]) for v in vs))[:6000]})
+    if out:
+        almacen.put("cartera/veredicto_dia", dia)
+    return avisos_cartera, out
 
 
 def _segunda_pendiente(previa) -> bool:

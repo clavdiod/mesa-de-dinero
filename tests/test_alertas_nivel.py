@@ -134,3 +134,69 @@ def test_largo_plazo_no_dice_salir():
     from mesa.agentes import veredicto_alarma as va
     v = va.analizar("YPFD", {"ticker": "YPFD", "largo_plazo": True}, 40000, 41000)
     assert not v["ok"] and v["veredicto"] == "mantener"
+
+
+class _CtxV:
+    fecha = date(2026, 12, 3)
+    def __init__(self, hora, var=-4.2, ultimo=1360):
+        self.hora, self.var, self.ultimo = hora, var, ultimo
+    def titulo(self, tk):
+        return {"DGCU2": {"ultimo": self.ultimo, "variacion": self.var, "grupo": "acciones"}}.get(tk)
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _sin_red(monkeypatch):
+    from mesa.agentes import veredicto_alarma as va
+    monkeypatch.setattr(va, "extras_de", lambda almacen, tk, hoy: {})
+
+
+def _est_dgcu2(**kw):
+    e = {"senales": [], "opinion_cartera": {"DGCU2": {"a_favor": ["Técnico"], "en_contra": []}},
+         "proyeccion_cartera": {"DGCU2": {"potencial_pct": 23.5, "objetivo": 1680, "fuente_objetivo": "técnico"}},
+         "seguimiento_cartera": {}}
+    e.update(kw)
+    return e
+
+
+def test_alarmas_de_la_cartera_no_avisan_y_decidir_no_sugiere_subirlas():
+    """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias")."""
+    seg = {"DGCU2": {"sugerida": "subir_stop", "opciones": [{"accion": "mantener"}, {"accion": "subir_stop", "sugerida": True}]}}
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    av, nuevos = ronda._veredictos_cartera(_CtxV("12:40"), A(), cart, date(2026, 12, 3), seg,
+                                           [{"ticker": "DGCU2 (decidir)", "texto": "subí la alarma"}], _est_dgcu2(), None, False)
+    assert seg["DGCU2"]["sugerida"] == "mantener" and av == [] and nuevos == []
+    assert "le ven +24% de recorrido" in seg["DGCU2"]["por_que"]
+
+
+def test_noticia_de_la_empresa_se_avisa_en_la_misma_ronda_una_vez():
+    """Clau: "si a las 13:15 sale una noticia y me la avisan a las 15, ahí perdí"."""
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    est = _est_dgcu2(senales=[{"agente": "hechos_emisor", "ticker": "DGCU2", "direccion": 1, "fuerza": 0.5, "texto": "ENARGAS aprueba suba de tarifas"}])
+    al = A()
+    _, n1 = ronda._veredictos_cartera(_CtxV("12:15"), al, cart, date(2026, 12, 3), {}, [], est, None, False)
+    assert len(n1) == 1 and "ENARGAS" in n1[0]["texto"] and "MANTENER" in n1[0]["texto"]
+    _, n2 = ronda._veredictos_cartera(_CtxV("12:25"), al, cart, date(2026, 12, 3), {}, [], est, None, False)
+    assert n2 == []
+
+
+def test_caida_fuerte_dispara_el_analisis_y_veredicto_del_dia_a_las_13():
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    al = A()
+    _, n1 = ronda._veredictos_cartera(_CtxV("12:15", var=-9), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert len(n1) == 1 and "Cae -9,0%" in n1[0]["texto"]
+    _, n2 = ronda._veredictos_cartera(_CtxV("13:05", var=-9), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert len(n2) == 1 and n2[0]["ticker"] == "🧑‍⚖️ Veredicto del día" and "Todo para mantener" in n2[0]["texto"]
+
+
+def test_salir_solo_con_ok_del_supervisor_y_se_avisa():
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    est = _est_dgcu2(opinion_cartera={"DGCU2": {"a_favor": [], "en_contra": ["Técnico", "Volumen"]}},
+                     proyeccion_cartera={"DGCU2": {"potencial_pct": -2, "objetivo": 1330}})
+    seg = {"DGCU2": {"sugerida": "vender_todo", "por_que": "x", "opciones": []}}
+    av, n = ronda._veredictos_cartera(_CtxV("12:15"), A(), cart, date(2026, 12, 3), seg,
+                                      [{"ticker": "DGCU2 (VENDER)", "texto": "🚨"}], est, None, False)
+    assert seg["DGCU2"]["sugerida"] == "vender_todo" and len(av) == 1
+    assert len(n) == 1 and n[0]["texto"].startswith("🚨") and "SALIR (✅ ok del supervisor)" in n[0]["texto"]

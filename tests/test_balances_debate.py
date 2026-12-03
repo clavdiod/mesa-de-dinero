@@ -114,15 +114,19 @@ def test_revision_muestra_debate_y_balance_sin_cambiar_la_accion():
                    "balance": {"veredicto": "bueno", "fecha": "2026-11-19", "nuevo": False, "frase": "Último balance: bueno."}}}
     inf = rm.armar([_pos("NVDA", 10780, 9000)], _estado(), HOY, extras=ex)
     l = inf["lineas"][0]
-    assert "MANTENER" in l and "📊 balance bueno (19/11)" in l and "⚖️ pesa lo bajista" in l
+    assert "MANTENER" in l and "VENDER" not in l and "📊 balance bueno (19/11)" in l and "⚖️ pesa lo bajista" in l
     p = inf["papeles"][0]
     assert p["debate"]["pesa"] == "bajista" and p["balance"] == "Último balance: bueno." and p["de"] == "cartera"
 
 
 def test_balance_flojo_nuevo_pide_revisar_pero_no_vender():
     ex = {"NVDA": {"balance": {"veredicto": "malo", "fecha": "2026-11-28", "nuevo": True, "frase": "f"}}}
-    inf = rm.armar([_pos("NVDA", 10780, 9000)], _estado(), HOY, extras=ex)
+    est = {**_estado(), "senales": []}
+    inf = rm.armar([_pos("NVDA", 10780, 9000)], est, HOY, extras=ex)
     assert "REVISAR: presentó un balance flojo" in inf["lineas"][0] and "VENDER" not in inf["lineas"][0]
+    # 03/12: balance flojo y China en contra, pero técnico y Wall Street a favor: el supervisor no da el ok para vender
+    inf = rm.armar([_pos("NVDA", 10780, 9000)], _estado(), HOY, extras=ex)
+    assert "VENDER" not in inf["lineas"][0]
     # largo plazo (como YPFD): solo atento
     est = {"precios": {"YPFD": {"ultimo": 60000, "grupo": "acciones"}}}
     inf = rm.armar([_pos("YPFD", 55000, 40000, largo=True)], est, HOY, extras={"YPFD": ex["NVDA"]})
