@@ -281,3 +281,37 @@ def test_vigia_oportunidades_corto_calla_un_dia_sin_avisar():
         est, av = vigia.actualizar(est, {"historiador"}, "2026-12-02", f"15:{i:02d}")
         avisos += av
     assert not avisos and est["mudos"] == []
+
+
+def test_vigia_soberanos_habla_solo_algunos_dias_sin_avisar():
+    """03/12: Soberanos habla solo los días en que sube el riesgo país. Habló todo el 01/12 y calló el 02 y el 03: no está caído."""
+    est = None
+    for i in range(30):
+        est, _ = vigia.actualizar(est, {"soberanos", "historiador"}, "2026-12-01", f"14:{i:02d}")
+    avisos = []
+    for d in ("2026-12-02", "2026-12-03"):
+        for i in range(38):
+            est, av = vigia.actualizar(est, {"historiador"}, d, f"15:{i:02d}")
+            avisos += av
+    assert not avisos and est["mudos"] == []
+
+
+def test_vigia_avisa_si_el_que_habla_todos_los_dias_se_cae():
+    """El que habló todos los días anteriores y hoy calla desde temprano sí avisa (una fuente caída de verdad)."""
+    est = None
+    for d in ("2026-11-26", "2026-11-27", "2026-11-30"):
+        for i in range(30):
+            est, _ = vigia.actualizar(est, {"macro_dolar", "historiador"}, d, f"14:{i:02d}")
+    avisos = []
+    for i in range(10):
+        est, av = vigia.actualizar(est, {"historiador"}, "2026-12-01", f"15:{i:02d}")
+        avisos += av
+    assert [a["agente"] for a in avisos] == ["macro_dolar"] and est["mudos"] == ["macro_dolar"]
+
+
+def test_vigia_estado_viejo_sin_dias_hablo_no_avisa_de_entrada():
+    """El estado guardado antes del 03/12 no tiene la cuenta de días con voz: se vuelve a contar y no avisa de entrada."""
+    viejo = {"agentes": {"soberanos": {"tasa": 0.2, "rondas": 200, "sin": 38, "tasa_antes": 1.0, "dias": 5, "dia": "2026-12-03",
+                                       "ultima": "2026-12-01 16:55", "avisado": "2026-12-03"}}}
+    est, av = vigia.actualizar(viejo, {"historiador"}, "2026-12-04", "11:00")
+    assert not av and est["mudos"] == []
