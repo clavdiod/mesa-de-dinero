@@ -46,29 +46,36 @@ function tarjeta(p) {
   const seg = p.seguimiento || {};
   const estadoSeg = seg.estado === "pendiente" ? "Esperando entrada" : seg.estado === "abierta" ? `Abierta · ${num(seg.r_actual, 2)}R`
     : seg.r !== undefined ? `Cerrada (${seg.estado}) · ${num(seg.r_neto, 2)}R neto` : seg.estado;
-  return `<div class="card" data-tarjeta="${esc(p.id)}">
+  // 03/12 (Clau): tarjeta corta (qué hacer, precios y una línea de por qué); lo largo, plegado en "Ver más"
+  const resumen = String(p.resumen_jefe || ""), corto = resumen.length > 120 ? resumen.slice(0, 119).replace(/\s+\S*$/, "") + "…" : resumen;
+  const vf = p.ficha_frio?.veredicto, colF = vf === "acompañan" ? "verde" : ["en contra", "cara"].includes(vf) ? "rojo" : "amar";
+  return `<div class="card prop-corta" data-tarjeta="${esc(p.id)}">
     <div class="fila"><div><span class="tenue">${esc(fecha(p.fecha))} ${esc(p.hora)} · ${esc(p.sector || "")}</span>
-      ${rankTxt(p) ? `<div class="chip verde" style="margin:2px 0">${rankTxt(p)}</div>` : ""}
-      <div style="font-size:18px;font-weight:600">${esc(p.ticker)}${p.linea === "posicion" ? ` <span class="chip verde">📅 posición ${esc(p.meses)} meses</span>` : ""}</div></div>
+      <div style="font-size:18px;font-weight:600">${esc(p.ticker)}${p.linea === "posicion" ? ` <span class="chip verde">📅 ${esc(p.meses)} meses</span>` : ""}</div>
+      ${rankTxt(p) ? `<div class="tenue" style="font-size:13px">${rankTxt(p)}</div>` : ""}</div>
       <span class="chip ${p.decision === "aprobada" ? "verde" : p.decision === "rechazada" ? "rojo" : ""}">${esc(p.decision)}</span></div>
     ${seg.consejo ? `<div class="consejo ${CONSEJO_COL[seg.consejo.accion] || ""}"><b>${esc(CONSEJO_TXT[seg.consejo.accion] || seg.consejo.accion)}</b> ${esc(seg.consejo.texto)} <span class="tenue">(${esc(seg.consejo.hora || "")})</span></div>` : ""}
-    <p>${esc(p.resumen_jefe || "")} <span class="chip ${p.confianza === "alta" ? "verde" : "amar"}">confianza ${esc(p.confianza)}</span></p>
-    ${(p.libros || []).length ? `<div class="ficha-frio duda"><b>📚 Lo que dicen los libros:</b> ${p.libros.map(esc).join(" · ")}</div>` : ""}
-    ${p.ficha_txt ? `<div class="ficha-frio ${p.ficha_frio?.veredicto === "acompañan" ? "ok" : ["en contra", "cara"].includes(p.ficha_frio?.veredicto) ? "mal" : "duda"}"><b>🧊 En frío, antes de comprar:</b> ${esc(p.ficha_txt)}</div>` : ""}
+    <p style="margin:6px 0">${esc(corto)} <span class="chip ${p.confianza === "alta" ? "verde" : "amar"}">confianza ${esc(p.confianza)}</span>${vf ? ` <span class="chip ${colF}">🧊 en frío: ${esc(vf)}</span>` : ""}</p>
     <div class="grilla">
       <div class="met"><span>${p.precio_al_proponer && p.precio_al_proponer > pl.entrada * 1.005 ? `Compra solo si baja a (al proponer: ${num(p.precio_al_proponer)})` : "Compra límite"}</span><b>${num(pl.entrada)}</b></div>
       <div class="met"><span>Objetivo</span><b style="color:var(--verde)">${num(pl.objetivo)}</b></div>
       <div class="met"><span>Stop</span><b style="color:var(--rojo)">${num(pl.stop)}</b></div>
       <div class="met"><span>Tamaño · R neto</span><b>${num(pl.tamano_r, 1)}R · ${num(p.riesgo?.r_neto, 2)}</b></div>
     </div>
-    <p class="tenue">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? " — la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. ${p.principal ? `Plazo ${p.ruedas >= 40 ? "~" + Math.round(p.ruedas / 20) + " meses" : p.ruedas + " ruedas"} (idea de ${esc(nombreAg(p.principal))}): vence ${esc(fecha(pl.vence))}.` : `Vence ${esc(pl.vence)}.`} ${esc((p.riesgo?.avisos || []).join(" "))}</p>
-    ${p.debate ? `<div class="debate"><b>Alcista:</b> ${esc(p.debate.alcista)}</div><div class="debate baj"><b>Bajista:</b> ${esc(p.debate.bajista)}</div>` : ""}
-    <details><summary>Lo que dijo cada agente</summary>${sen || '<p class="tenue">Sin detalle.</p>'}</details>
-    <button class="chico" data-abrir-debate="${esc(p.ticker)}">Ver debate completo</button>
-    <p class="tenue">Seguimiento en prueba: ${esc(estadoSeg)}</p>
+    <p class="tenue" style="margin:6px 0">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? ", la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. Vence ${esc(fecha(pl.vence))}.</p>
     ${ok ? `<div class="grilla" style="grid-template-columns:1fr 1fr"><button data-dec="rechazada" data-id="${esc(p.id)}">Rechazar</button>
       <button class="prim" data-dec="aprobada" data-id="${esc(p.id)}">Aprobar</button></div>
-      <p class="tenue">Aprobar solo la anota: la orden la cargás vos en tu broker.</p>` : ""}
+      <p class="tenue" style="margin:4px 0">Aprobar solo la anota: la orden la cargás vos en tu broker.</p>` : ""}
+    <details class="ver-mas"><summary>Ver más: por qué, libros, en frío y debate</summary>
+      ${corto !== resumen ? `<p>${esc(resumen)}</p>` : ""}
+      ${(p.libros || []).length ? `<div class="ficha-frio duda"><b>📚 Lo que dicen los libros:</b> ${p.libros.map(esc).join(" · ")}</div>` : ""}
+      ${p.ficha_txt ? `<div class="ficha-frio ${colF === "verde" ? "ok" : colF === "rojo" ? "mal" : "duda"}"><b>🧊 En frío, antes de comprar:</b> ${esc(p.ficha_txt)}</div>` : ""}
+      <p class="tenue">${p.principal ? `Plazo ${p.ruedas >= 40 ? "~" + Math.round(p.ruedas / 20) + " meses" : p.ruedas + " ruedas"} (idea de ${esc(nombreAg(p.principal))}). ` : ""}${esc((p.riesgo?.avisos || []).join(" "))}</p>
+      ${p.debate ? `<div class="debate"><b>Alcista:</b> ${esc(p.debate.alcista)}</div><div class="debate baj"><b>Bajista:</b> ${esc(p.debate.bajista)}</div>` : ""}
+      <details><summary>Lo que dijo cada agente</summary>${sen || '<p class="tenue">Sin detalle.</p>'}</details>
+      <button class="chico" data-abrir-debate="${esc(p.ticker)}">Ver debate completo</button>
+      <p class="tenue">Seguimiento en prueba: ${esc(estadoSeg)}</p>
+    </details>
   </div>`;
 }
 
@@ -85,7 +92,11 @@ function pintarPropuestas() {
   const activas = PROPS.filter((p) => p.fecha === hoy || p.seguimiento?.estado === "pendiente" || p.seguimiento?.estado === "abierta")
     .sort((a, b) => esPendiente(b) - esPendiente(a) || gm(b) - gm(a));
   ORDEN = new Map(activas.filter(esPendiente).map((p, i) => [p.id, i + 1]));
-  $("#lista-propuestas").innerHTML = activas.length ? activas.map(tarjeta).join("") : '<div class="vacio">Nada para decidir ahora. Elegir no operar también es una decisión de la mesa.</div>';
+  // 03/12 (Clau): en "Para decidir" quedan solo las que esperan tu decisión; las ya decididas (compradas o
+  // rechazadas) y las que sigue en prueba van abajo, plegadas
+  const pend = activas.filter(esPendiente), resto = activas.filter((p) => !esPendiente(p));
+  $("#lista-propuestas").innerHTML = (pend.length ? pend.map(tarjeta).join("") : '<div class="vacio">Nada para decidir ahora. Elegir no operar también es una decisión de la mesa.</div>')
+    + (resto.length ? `<details class="card decididas"><summary><b>Ya decididas y en seguimiento</b> <span class="tenue">· ${resto.length}: ${resto.map((p) => esc(p.ticker)).join(", ")}</span></summary>${resto.map(tarjeta).join("")}</details>` : "");
   const cerradas = PROPS.filter((p) => !activas.includes(p)).slice(0, 40);
   $("#registro").innerHTML = cerradas.length ? `<div class="tabla-scroll"><table><tr><th>Fecha</th><th>Ticker</th><th>Decisión</th><th>Resultado</th><th class="n">R neto</th></tr>
     ${cerradas.map((p) => `<tr><td>${esc(fecha(p.fecha))}</td><td>${esc(p.ticker)}</td><td>${esc(p.decision)}</td><td>${esc(p.seguimiento?.estado)}</td><td class="n">${num(p.seguimiento?.r_neto, 2)}</td></tr>`).join("")}</table></div>`
@@ -320,6 +331,7 @@ function pintarResumenHoy() {
       <button class="met ir" data-ir="propuestas|#titulo-decidir"><span>Para decidir ›</span><b>${pend}</b></button>
       <button class="met ir" data-ir="propuestas|#titulo-ops|ops"><span>Oportunidades ›</span><b>${ops}</b></button>
       <button class="met ir" data-ir="propuestas|#radar-ganadores"><span>🎯 Posibles ganadores ›</span><b>${radarGanadores().filter((x) => x.n >= 2).length || radarGanadores().length}</b></button>
+      <button class="met ir" data-ir="ranking|#titulo-compras-grandes"><span>🔍 Compras grandes ›</span><b>${(est.compras_grandes || []).length}</b></button>
       <button class="met ir" data-ir="ranking|#simulacion"><span>Simulación (cerradas) ›</span><b style="color:var(--${(t.ganancia || 0) >= 0 ? "verde" : "rojo"})">${t.cerradas ? plata(t.ganancia) : "—"}</b></button>
       <button class="met ir" data-ir="ranking|#simulacion"><span>Abiertas en papel ›</span><b>${SIM_RES ? SIM_RES.abiertas || 0 : "—"}</b></button>
     </div></div>`;
@@ -841,7 +853,7 @@ function pintarAviso() {
   AVISADOS = ids;
   box.querySelectorAll("[data-visto]").forEach((b) => b.onclick = () => { VISTOS.add(b.dataset.visto); guardarVistos(); pintarAviso(); });
   box.querySelectorAll("[data-ir-radar]").forEach((b) => b.onclick = () => { irA("propuestas"); setTimeout(() => $("#radar")?.scrollIntoView({ behavior: "smooth" }), 100); });
-  box.querySelectorAll("[data-ir-prop]").forEach((b) => b.onclick = () => { irA("propuestas"); setTimeout(() => document.querySelector(`[data-tarjeta="${b.dataset.irProp}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100); });
+  box.querySelectorAll("[data-ir-prop]").forEach((b) => b.onclick = () => { irA("propuestas"); setTimeout(() => { const t = document.querySelector(`[data-tarjeta="${b.dataset.irProp}"]`); const d = t?.closest("details.decididas"); if (d) d.open = true; t?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100); });
 }
 
 // ---------- anticipos ----------
