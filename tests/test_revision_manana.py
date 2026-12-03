@@ -118,3 +118,17 @@ def test_alarma_subida_sin_la_del_plan_cargada_usa_el_piso_de_la_proyeccion():
     est["proyeccion_cartera"] = {"METR": {"piso": 1252.5}}
     inf = rm.armar([c], est, date(2026, 12, 2))
     assert "VENDER" not in inf["lineas"][0] and "1.252,5" in inf["lineas"][0]
+
+
+def test_alarma_tocada_sin_ok_del_supervisor_dice_revisar_no_vender():
+    """03/12 (Clau: "antes de salir, análisis de todos los agentes y ok del supervisor")."""
+    from datetime import date
+    from mesa.agentes import revision_manana as rm
+    c = {"ticker": "DGCU2", "precio": 1205, "alertas": [{"tipo": "baja", "nivel": 1358.3, "dejar_correr": True, "nota": "Stop (lo subiste el 03/12): salir."}]}
+    est = {"precios": {"DGCU2": {"ultimo": 1350, "grupo": "acciones"}},
+           "seguimiento_cartera": {"DGCU2": {"salida": {"a_favor": ["MACD positivo", "gráfico alcista"], "en_contra": []}}},
+           "opinion_cartera": {"DGCU2": {"a_favor": ["Técnico"], "en_contra": []}}}
+    linea, nivel, _ = rm._accion(c, est, date(2026, 12, 4), {"debate": {"pesa": "alcista", "alcista": "a", "bajista": "b"}})
+    assert nivel == 2 and "REVISAR" in linea and "VENDER" not in linea and "supervisor" in linea
+    linea, nivel, _ = rm._accion(c, {"precios": est["precios"]}, date(2026, 12, 4), {})
+    assert nivel == 3 and "VENDER" in linea and "supervisor da el ok" in linea

@@ -1285,8 +1285,21 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     previas = almacen.get("ui/alertas") or []
     ya_avisadas = {(a["fecha"], a["ticker"]) for a in previas}
     try:
+        # 03/12: si suena una alarma de venta de tu cartera, todos los agentes analizan el papel y el supervisor da o no el ok
+        from .agentes import veredicto_alarma as _va
+        est_va = {"senales": [s_.dict() for s_ in senales], "seguimiento_cartera": seg_cartera, "opinion_cartera": opinion_cartera,
+                  "proyeccion_cartera": proy_cartera, "precios": {tk_: {"ultimo": t_.get("ultimo"), "grupo": t_.get("grupo")}
+                                                                   for c_ in cartera if (t_ := ctx.titulo(str(c_.get("ticker", "")).upper()))
+                                                                   for tk_ in [str(c_.get("ticker", "")).upper()]}}
+
+        def _analisis(it_, p_, nivel_):
+            tk_ = str(it_.get("ticker", "")).upper()
+            ex_ = {} if simular else _va.extras_de(almacen, tk_, hoy)
+            deb_ = _va.armar_debate(tk_, it_, est_va, ex_, None if simular else ia)
+            return _va.analizar(tk_, it_, p_, nivel_, est_va, ex_, deb_)
         alertas_niv = _alertas_niveles(ctx, lista + [c for c in cartera if c.get("alertas")], almacen, simular,
-                                       de_lista={id(x) for x in lista if isinstance(x, dict)} - {id(c) for c in cartera})
+                                       de_lista={id(x) for x in lista if isinstance(x, dict)} - {id(c) for c in cartera},
+                                       analisis=_analisis)
     except Exception as ex:
         print(f"[alertas de nivel] {ex}")
         alertas_niv = []
@@ -1631,7 +1644,8 @@ def _lectura_alarma(ctx: Contexto, tk: str) -> str:
         return "La mesa no pudo revisarlo ahora: miralo antes de decidir."
 
 
-def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, de_lista: set[int] | None = None) -> list[dict]:
+def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, de_lista: set[int] | None = None,
+                     analisis=None) -> list[dict]:
     """Alertas de nivel que cargás en la app para cada favorito: "avisame si baja de X / sube de Y",
     en pesos (precio de BYMA) o en dólares (precio de la acción en EE.UU., para CEDEARs). Cada una avisa una vez.
     24/11: las de Mi lista (papeles que no tenés) no traen un veredicto escrito de antemano: al sonar, la mesa corre
@@ -1641,14 +1655,18 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
         return []
     disparadas = almacen.get("alertas/disparadas") or {}
     usd_tks = {it["ticker"][:-1] if it["ticker"][-1:] in ("D", "C") and ctx.titulo(it["ticker"][:-1]) else it["ticker"]
-               for it, al in items if al.get("moneda") == "USD" and al["id"] not in disparadas}
+               for it, al in items if al.get("moneda") == "USD" and (al["id"] not in disparadas or _segunda_pendiente(disparadas.get(al["id"])))}
     vivo = {} if simular or not usd_tks else gratis.yahoo_varios(list(usd_tks), prepost=False)
     out, cambio = [], False
     for it, al in items:
-        if al["id"] in disparadas:
-            continue
         tk = it["ticker"]
         nivel = float(al["nivel"])
+        previa = disparadas.get(al["id"])
+        if previa:
+            # 03/12: si el supervisor no dio el ok, la mesa vuelve a analizar (una vez) si baja hasta la segunda línea
+            if not _segunda_pendiente(previa):
+                continue
+            nivel = float(previa["segunda"])
         if al.get("moneda") != "USD" and (ctx.hora or "11:00") < "11:00":
             continue  # 25/11: antes de las 11 el precio de BYMA es el de ayer ("bajó de $7.000 (ahora $7.000)" a las 10:45)
         if al.get("moneda") == "USD":
@@ -1667,7 +1685,10 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
             continue
         toca = lo <= nivel if al.get("tipo") == "baja" else hi >= nivel
         if toca:
-            disparadas[al["id"]] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
+            if previa:
+                previa["segunda_avisada"] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
+            else:
+                disparadas[al["id"]] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
             cambio = True
             plan_al = _alarma_del_plan(it, almacen) if al.get("tipo") == "baja" and alarma_subida(al) else None
             if de_lista and id(it) in de_lista:
@@ -1678,6 +1699,27 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
                 cuando = str(al.get("creada") or "")[8:10] + "/" + str(al.get("creada") or "")[5:7] if al.get("creada") else ""
                 extra = (f" Es la alarma que subiste{' el ' + cuando if cuando else ''}; la del plan es {mon}{_ar(plan_al)}."
                          " Revisá si querés asegurar la ganancia o seguir con el plan.")
+            elif al.get("tipo") == "baja":
+                # 03/12 (DGCU2 "Stop (lo subiste el 03/12): salir."; Clau: "antes de salir merece un análisis detallado de
+                # todos los agentes y ok del supervisor, y aviso con o sin ok, pero no salir y listo"): ninguna alarma de venta
+                # de tu cartera dice "salir" sola. La mesa analiza el papel con todos los agentes y el supervisor da o no el ok.
+                from .agentes import veredicto_alarma as _va
+                try:
+                    v = analisis(it, p, nivel) if analisis else _va.analizar(tk, it, p, nivel)
+                except Exception as ex_v:
+                    print(f"[veredicto alarma] {tk}: {ex_v}")
+                    v = None
+                if v:
+                    plan_txt = (" Es la segunda línea (3% debajo de la alarma de " + mon + _ar(float(al["nivel"])) + "), ya sin otra revisión: decidís vos."
+                                if previa else " Es la alarma de tu plan para dejar correr." if al.get("dejar_correr") else
+                                " Es la alarma de venta de tu plan.")
+                    if previa and v.get("segunda"):
+                        v["texto"] = v["texto"].replace(f" Si baja a {_va._p(v['segunda'])}, la mesa vuelve a analizar y te avisa.", "")
+                    extra = f" {v['corto']}.{plan_txt} {v['texto']}"
+                    if v.get("segunda") and not previa:
+                        disparadas[al["id"]]["segunda"] = v["segunda"]
+                else:
+                    extra = " La mesa no pudo analizarlo ahora: revisalo antes de vender (la alarma sola no alcanza)."
             else:
                 extra = f" {al['nota']}" if al.get("nota") else ""
             out.append({"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "ticker": tk, "id": al["id"],
@@ -1686,6 +1728,10 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
     if cambio and not simular:
         almacen.put("alertas/disparadas", disparadas)
     return out
+
+
+def _segunda_pendiente(previa) -> bool:
+    return bool(isinstance(previa, dict) and previa.get("segunda") and not previa.get("segunda_avisada"))
 
 
 def alarma_subida(a: dict) -> bool:

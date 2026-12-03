@@ -99,7 +99,26 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
         acc, nivel = (f"REVISAR: cerró debajo de la alarma que subiste{' el ' + cuando if cuando else ''} ({_p(al)}), "
                       f"pero arriba de la del plan ({_p(plan_al)}). Si no querés asegurar ganancia, volvé a la del plan"), 2
     elif al and precio <= al:
-        acc, nivel = f"VENDER: cerró debajo de tu alarma de {_p(al)}", 3
+        # 03/12 (Clau: "antes de salir, análisis de todos los agentes y ok del supervisor"): la alarma sola no dice VENDER
+        from .veredicto_alarma import supervisor
+        op = (estado.get("opinion_cartera") or {}).get(tk) or {}
+        salir_ = (["noticia en contra"] if any((s.get("direccion") or 0) < 0 for s in news) else []) \
+            + (["balance flojo"] if bal.get("veredicto") == "malo" else []) + (["pesa lo bajista"] if deb.get("pesa") == "bajista" else []) \
+            + (["más agentes en contra"] if len(op.get("en_contra") or []) > len(op.get("a_favor") or []) else [])
+        seguir_ = (["noticia a favor"] if any((s.get("direccion") or 0) > 0 for s in news) else []) \
+            + (["balance bueno"] if bal.get("veredicto") == "bueno" else []) + (["pesa lo alcista"] if deb.get("pesa") == "alcista" else []) \
+            + (["más agentes a favor"] if len(op.get("a_favor") or []) > len(op.get("en_contra") or []) else [])
+        sal_ = seg.get("salida") or {}
+        if len(sal_.get("a_favor") or []) > len(sal_.get("en_contra") or []):
+            seguir_.append("el análisis de salida ve recorrido")
+        elif len(sal_.get("en_contra") or []) > len(sal_.get("a_favor") or []):
+            salir_.append("el análisis de salida ve más riesgo")
+        if supervisor(salir_, seguir_)["ok"]:
+            acc, nivel = (f"VENDER: cerró debajo de tu alarma de {_p(al)} y el supervisor da el ok"
+                          + (f" ({', '.join(salir_)})" if salir_ else " (nadie ve motivos fuertes para quedarse)"), 3)
+        else:
+            acc, nivel = (f"REVISAR: cerró debajo de tu alarma de {_p(al)}, pero el supervisor no da el ok para salir "
+                          f"({', '.join(seguir_)}). Si baja a {_p(round(al * 0.97, 2))}, la mesa vuelve a analizar"), 2
     elif vence and vence <= hoy.isoformat() and not largo:
         acc, nivel = "REVISAR: hoy vence el plazo (decidí si salir o estirarlo)", 2
         if deb.get("pesa") == "alcista":

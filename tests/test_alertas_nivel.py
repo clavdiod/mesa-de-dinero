@@ -77,3 +77,60 @@ def test_alarma_subida_al_llegar_al_objetivo_es_del_plan_y_dice_salir():
         {"id": "s", "tipo": "baja", "nivel": 36.09, "moneda": "ARS", "nota": "Stop (lo subiste el 02/12): salir.", "dejar_correr": True}]}]
     out = ronda._alertas_niveles(C(), cart, A(), False)
     assert any("salir" in x["texto"] for x in out if x["id"] == "s")
+
+
+def _dgcu2(ultimo):
+    class C(Ctx):
+        fecha = date(2026, 12, 3)
+        def titulo(self, tk):
+            return {"DGCU2": {"ultimo": ultimo, "minimo": ultimo, "maximo": 1370}}.get(tk)
+    cart = [{"ticker": "DGCU2", "precio": 1205, "alertas": [
+        {"id": "p", "tipo": "baja", "nivel": 1110, "moneda": "ARS", "creada": "2026-11-19", "nota": "Alarma de venta (-7,9% de tu compra)."},
+        {"id": "s", "tipo": "baja", "nivel": 1358.3, "moneda": "ARS", "creada": "2026-12-03", "nota": "Stop (lo subiste el 03/12): salir.",
+         "dejar_correr": True}]}]
+    return C(), cart
+
+
+def test_alarma_no_dice_salir_sin_el_analisis_y_el_supervisor():
+    """03/12 (DGCU2 "bajó de $1.358,30 (ahora $1.350,00). Stop (lo subiste el 03/12): salir."; Clau: "antes de salir merece
+    un análisis detallado de todos los agentes y ok del supervisor, y aviso con o sin ok, pero no salir y listo")."""
+    from mesa.agentes import veredicto_alarma as va
+    ctx, cart = _dgcu2(1350)
+    est = {"opinion_cartera": {"DGCU2": {"a_favor": ["Técnico", "Acciones", "Historiador"], "en_contra": []}}}
+    deb = {"alcista": "Sigue en tendencia", "bajista": "Puede devolver", "pesa": "alcista", "por_que": "más a favor"}
+    out = ronda._alertas_niveles(ctx, cart, A(), False, analisis=lambda it, p, n: va.analizar("DGCU2", it, p, n, est, {}, deb))
+    t = out[0]["texto"]
+    assert "Stop (lo subiste" not in t and "sin ok" in t and "Supervisor" in t
+    assert "+12" in t and "Técnico" in t and "pesa más lo alcista" in t  # explica qué miró y cuánto va ganando
+    assert "1.317,55" in t  # segunda línea: 3% debajo
+
+
+def test_sin_ok_vuelve_a_analizar_en_la_segunda_linea():
+    from mesa.agentes import veredicto_alarma as va
+    est = {"opinion_cartera": {"DGCU2": {"a_favor": ["Técnico", "Acciones"], "en_contra": []}}}
+    deb = {"alcista": "a", "bajista": "b", "pesa": "alcista"}
+    an = lambda it, p, n: va.analizar("DGCU2", it, p, n, est, {}, deb)
+    al = A()
+    ctx, cart = _dgcu2(1350)
+    assert len(ronda._alertas_niveles(ctx, cart, al, False, analisis=an)) == 1
+    assert ronda._alertas_niveles(ctx, cart, al, False, analisis=an) == []        # no repite en el mismo nivel
+    ctx2, _ = _dgcu2(1310)
+    out = ronda._alertas_niveles(ctx2, cart, al, False, analisis=an)
+    assert len(out) == 1 and "segunda línea" in out[0]["texto"] and "1.358,30" in out[0]["texto"] and "vuelve a analizar" not in out[0]["texto"]
+    assert ronda._alertas_niveles(ctx2, cart, al, False, analisis=an) == []       # y una sola vez
+
+
+def test_con_motivos_para_bajar_el_supervisor_da_el_ok():
+    from mesa.agentes import veredicto_alarma as va
+    ctx, cart = _dgcu2(1350)
+    est = {"opinion_cartera": {"DGCU2": {"a_favor": [], "en_contra": ["Técnico", "Volumen"]}},
+           "senales": [{"agente": "hechos_emisor", "ticker": "DGCU2", "direccion": -1, "fuerza": 0.6, "texto": "Renunció el directorio"}]}
+    out = ronda._alertas_niveles(ctx, cart, A(), False, analisis=lambda it, p, n: va.analizar("DGCU2", it, p, n, est, {}, None))
+    t = out[0]["texto"]
+    assert "ok para salir" in t and "Renunció el directorio" in t and "Es la alarma de tu plan para dejar correr" in t
+
+
+def test_largo_plazo_no_dice_salir():
+    from mesa.agentes import veredicto_alarma as va
+    v = va.analizar("YPFD", {"ticker": "YPFD", "largo_plazo": True}, 40000, 41000)
+    assert not v["ok"] and v["veredicto"] == "mantener"

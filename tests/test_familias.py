@@ -154,7 +154,7 @@ def test_adr_en_vivo_tras_feriado_usa_base_local():
 
 def test_alarma_de_mi_lista_opina_al_sonar(almacen):
     """24/11 (NVDA): la alarma de Mi lista no trae un "no es momento" escrito de antemano; la mesa mira al sonar.
-    Las de tu cartera (alarma de venta) siguen con su nota."""
+    Las de tu cartera (alarma de venta): desde el 03/12 pasan por el análisis de los agentes y el supervisor."""
     from mesa.ronda import _alertas_niveles
     from tests.conftest import serie
     vs = serie(300)
@@ -170,7 +170,7 @@ def test_alarma_de_mi_lista_opina_al_sonar(almacen):
     out = _alertas_niveles(ctx, lista + cart, almacen, False, de_lista={id(lista[0])})
     t = {o["ticker"]: o["texto"] for o in out}
     assert "no es momento" not in t["NVDA"] and "La mesa lo mira ahora" in t["NVDA"]
-    assert "Alarma de venta" in t["GGAL"] and "La mesa" not in t["GGAL"]
+    assert "Supervisor" in t["GGAL"] and "La mesa lo mira ahora" not in t["GGAL"]
 
 
 def test_posicion_respeta_la_alarma_del_plan():
