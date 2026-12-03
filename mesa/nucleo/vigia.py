@@ -44,6 +44,18 @@ def umbral(x: dict, ag: str = "") -> int:
     return max(RONDAS_MUDO, 2 * max(int(x.get("max_sin", 0)), SILENCIO_CONOCIDO.get(ag, 0)))
 
 
+# 03/12 (Soberanos, "38 rondas sin decir nada", última vez el 01/12 16:55): Soberanos habla solo los días en que el
+# riesgo país sube 20 puntos o más (17, 20, 25/11 y 01/12 sí; el resto de los días calla entero). El 01/12 habló todo el
+# día y el Vigía, que había perdido la cuenta con el borrado de antes del 01/12, lo tomó por habitual. Oportunidades
+# (corto) dejó de hablar a la misma hora (16:55 es la última ronda del día) por lo mismo, no por una fuente caída: el
+# riesgo país siguió llegando (985 el 02/12, 969 el 03/12). Ahora, además, el agente tiene que haber hablado en 8 de
+# cada 10 días anteriores: el que calla días enteros habla por eventos y su silencio no dice que esté caído.
+def habla_a_diario(x: dict, hoy: str) -> bool:
+    previos = x.get("dias", 0) - 1  # los días vistos antes de hoy
+    hablo = x.get("dias_hablo", 0) - (1 if x.get("dia_hablo") == hoy else 0)
+    return previos >= MIN_DIAS - 1 and hablo >= HABITUAL * previos
+
+
 def actualizar(previo: dict | None, hablaron: set[str], hoy: str, hora: str, libres: set[str] | None = None) -> tuple[dict, list[dict]]:
     """previo: el estado de la ronda anterior. hablaron: agentes que dejaron alguna señal en esta ronda (aunque sea
     "sin novedades"). libres: agentes que hoy callan con razón (27/11: Noche de Nueva York después de un feriado allá);
@@ -54,10 +66,14 @@ def actualizar(previo: dict | None, hablaron: set[str], hoy: str, hora: str, lib
         if ag not in hablaron and (not en_horario(ag, hora) or ag in (libres or ())):
             continue  # fuera de su franja (o sin datos nuevos por un feriado): callarse es lo normal
         x = ags.setdefault(ag, {"tasa": 0.5, "rondas": 0, "sin": 0})  # nuevo: tiene que demostrar que habla seguido
+        if "dias_hablo" not in x:  # 03/12: estado de antes, sin la cuenta de días con voz; los días se cuentan de nuevo
+            x["dias_hablo"], x["dias"], x["dia"] = 0, 0, None
         x["rondas"] = x.get("rondas", 0) + 1
         if x.get("dia") != hoy:
             x["dia"], x["dias"] = hoy, x.get("dias", 0) + 1
         if ag in hablaron:
+            if x.get("dia_hablo") != hoy:
+                x["dia_hablo"], x["dias_hablo"] = hoy, x.get("dias_hablo", 0) + 1
             if x.get("sin", 0):
                 x["max_sin"] = max(x.get("max_sin", 0), x["sin"])  # un silencio que terminó solo, el mismo día: era normal
             x["tasa"] = round((1 - SUAVE) * x.get("tasa", 1.0) + SUAVE, 3)
@@ -70,14 +86,14 @@ def actualizar(previo: dict | None, hablaron: set[str], hoy: str, hora: str, lib
         x["sin"] = x.get("sin", 0) + 1
         x["tasa"] = round((1 - SUAVE) * x.get("tasa", 1.0), 3)
         if (x["sin"] >= umbral(x, ag) and x.get("tasa_antes", 0) >= HABITUAL and x["rondas"] >= MIN_RONDAS
-                and x.get("dias", 0) >= MIN_DIAS and x.get("avisado") != hoy):
+                and x.get("dias", 0) >= MIN_DIAS and habla_a_diario(x, hoy) and x.get("avisado") != hoy):
             x["avisado"] = hoy
             avisos.append(aviso(ag, x, hoy, hora))
     # los que se fueron hace mucho (agentes dados de baja) dejan de contarse
     ags = {k: v for k, v in ags.items() if k in hablaron or _vigente(v, hoy)}
     return {"fecha": hoy, "hora": hora, "agentes": ags,
             "mudos": sorted(k for k, v in ags.items() if v.get("sin", 0) >= umbral(v, k) and v.get("tasa_antes", 0) >= HABITUAL
-                            and v.get("dias", 0) >= MIN_DIAS and en_horario(k, hora) and k not in (libres or ()))}, avisos
+                            and v.get("dias", 0) >= MIN_DIAS and habla_a_diario(v, hoy) and en_horario(k, hora) and k not in (libres or ()))}, avisos
 
 
 def _vigente(x: dict, hoy: str) -> bool:
