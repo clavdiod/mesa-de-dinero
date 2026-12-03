@@ -33,6 +33,7 @@ def revisar(ctx, almacen, aviso: dict, noticias_de=None) -> dict:
     vel = ctx.cache.velas(tk) if ctx.cache else []
     if not pr or len(vel) < 120:
         base["ticker"] = f"{tk}: compra grande → no entrar"
+        base["precio_ref"], base["motivos"] = pr, ["faltan datos para revisarla"]
         base["texto"] = "La mesa no pudo revisarla (faltan datos de precio o historia), así que no la propone. " + aviso.get("texto", "")
         return base
     motivos = []
@@ -78,6 +79,8 @@ def revisar(ctx, almacen, aviso: dict, noticias_de=None) -> dict:
     if cant * entrada > tope:
         cant = int(tope / entrada)
     nota_n = (" Noticias: " + nots[0]["texto"][:140] + ".") if nots else ""
+    # 03/12: precio al que la hubieras comprado (punta vendedora), para seguirla sola y aprender (seguimiento_compras)
+    base["precio_ref"], base["motivos"] = (v_ or pr), motivos
     if motivos:
         base["ticker"] = f"{tk}: compra grande → no entrar"
         base["texto"] = (f"La mesa la revisó y NO conviene entrar: " + "; ".join(motivos) + f". Precio {_n(pr, 2)}." + nota_n
