@@ -19,17 +19,25 @@ def _pos(tk, compra, alarma=None, obj=None, vence=None):
     return c
 
 
-def test_mantener_con_alarma_y_objetivo():
+def test_mantener_con_objetivo_sin_hablar_de_la_alarma():
+    """03/12 (Clau: "no me interesan mis alarmas"): la línea no se arma con la alarma."""
     inf = rm.armar([_pos("PAMP", 4290, 4050, 5300, "2027-02-26")], _estado(PAMP=4545), HOY)
     assert inf["atencion"] == 0 and "Nada que hacer" in inf["corto"]
-    assert "MANTENER hasta el 26/02/27" in inf["lineas"][0] and "alarma 4.050" in inf["lineas"][0]
+    assert "MANTENER hasta el 26/02/27" in inf["lineas"][0] and "alarma" not in inf["lineas"][0]
 
 
-def test_vender_solo_por_alarma_y_va_primero():
+def test_la_alarma_sola_no_pide_vender():
     inf = rm.armar([_pos("EDN", 1087, 817.5), _pos("YPFD", 11000, 8000)], _estado(EDN=1200, YPFD=7900), HOY)
-    assert inf["lineas"][0].startswith("🚨 YPFD") and "VENDER" in inf["lineas"][0]
-    assert "MANTENER" in inf["lineas"][1] and inf["urgente"]
-    assert "YPFD" in inf["corto"] and "EDN" not in inf["corto"]
+    assert not any("VENDER" in l for l in inf["lineas"]) and not inf["urgente"]
+
+
+def test_vender_cuando_analistas_y_noticias_lo_confirman_y_va_primero():
+    est = _estado(EDN=1200, YPFD=7900)
+    est["senales"] = [{"agente": "hechos_emisor", "ticker": "YPFD", "direccion": -1, "fuerza": 0.7, "texto": "Hecho relevante: pierde la concesión"}]
+    est["opinion_cartera"] = {"YPFD": {"a_favor": [], "en_contra": ["Técnico", "Volumen"]}}
+    inf = rm.armar([_pos("EDN", 1087), _pos("YPFD", 11000)], est, HOY, extras={"YPFD": {"debate": {"pesa": "bajista", "alcista": "a", "bajista": "b"}}})
+    assert inf["lineas"][0].startswith("🚨 YPFD") and "VENDER (✅ ok del supervisor)" in inf["lineas"][0] and "concesión" in inf["lineas"][0]
+    assert inf["urgente"] and "EDN" not in inf["corto"]
 
 
 def test_llego_al_objetivo_deja_correr():
@@ -96,39 +104,14 @@ def test_lista_para_entrar():
     assert inf["atencion"] == 0
 
 
-def test_alarma_subida_desde_decidir_no_pide_vender_si_esta_arriba_del_plan():
-    # 02/12: PAMP cerró 4.467,5 bajo la alarma 4.520 que se subió desde "Decidir" el 01/12; la del plan es 4.050
-    c = _pos("PAMP", 4290, 4050, 5300, "2027-02-26")
-    c["alertas"].append({"tipo": "baja", "nivel": 4520, "creada": "2026-12-01", "nota": "Stop (lo subiste el 01/12): salir."})
-    inf = rm.armar([c], _estado(PAMP=4467.5), date(2026, 12, 2))
-    assert "VENDER" not in inf["lineas"][0] and "REVISAR" in inf["lineas"][0]
-    assert "4.520" in inf["lineas"][0] and "4.050" in inf["lineas"][0]
-
-
-def test_alarma_subida_igual_vende_si_tambien_perfora_la_del_plan():
-    c = _pos("EDN", 1087, 817.5)
-    c["alertas"].append({"tipo": "baja", "nivel": 1152, "nota": "Stop (lo subiste el 01/12): salir."})
-    inf = rm.armar([c], _estado(EDN=800), date(2026, 12, 2))
-    assert "VENDER" in inf["lineas"][0]
-
-
-def test_alarma_subida_sin_la_del_plan_cargada_usa_el_piso_de_la_proyeccion():
-    c = {"ticker": "METR", "precio": 1668, "alertas": [{"tipo": "baja", "nivel": 1834, "creada": "2026-11-30", "nota": "Stop (lo subiste el 30/11): salir."}]}
-    est = _estado(METR=1832)
-    est["proyeccion_cartera"] = {"METR": {"piso": 1252.5}}
-    inf = rm.armar([c], est, date(2026, 12, 2))
-    assert "VENDER" not in inf["lineas"][0] and "1.252,5" in inf["lineas"][0]
-
-
-def test_alarma_tocada_sin_ok_del_supervisor_dice_revisar_no_vender():
-    """03/12 (Clau: "antes de salir, análisis de todos los agentes y ok del supervisor")."""
+def test_dgcu2_alarma_tocada_con_analistas_a_favor_mantener():
+    """03/12: DGCU2 tocó 1.358,30; los analistas la ven para seguir: MANTENER, la alarma no cuenta."""
     from datetime import date
-    from mesa.agentes import revision_manana as rm
     c = {"ticker": "DGCU2", "precio": 1205, "alertas": [{"tipo": "baja", "nivel": 1358.3, "dejar_correr": True, "nota": "Stop (lo subiste el 03/12): salir."}]}
     est = {"precios": {"DGCU2": {"ultimo": 1350, "grupo": "acciones"}},
            "seguimiento_cartera": {"DGCU2": {"salida": {"a_favor": ["MACD positivo", "gráfico alcista"], "en_contra": []}}},
            "opinion_cartera": {"DGCU2": {"a_favor": ["Técnico"], "en_contra": []}}}
     linea, nivel, _ = rm._accion(c, est, date(2026, 12, 4), {"debate": {"pesa": "alcista", "alcista": "a", "bajista": "b"}})
-    assert nivel == 2 and "REVISAR" in linea and "VENDER" not in linea and "supervisor" in linea
+    assert nivel == 0 and "MANTENER" in linea and "VENDER" not in linea
     linea, nivel, _ = rm._accion(c, {"precios": est["precios"]}, date(2026, 12, 4), {})
-    assert nivel == 3 and "VENDER" in linea and "supervisor da el ok" in linea
+    assert nivel == 0 and "VENDER" not in linea  # sin nadie en contra, tampoco

@@ -53,15 +53,21 @@ def supervisor(motivos_salir: list[str], motivos_seguir: list[str], largo: bool 
                       "Tocó la alarma del plan y nadie en la mesa ve un motivo fuerte para quedarse.")}
 
 
-def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None = None, extras: dict | None = None,
-             debate: dict | None = None) -> dict:
-    """{ok, veredicto, texto, segunda} para una alarma de venta que tocó. `estado` = lo que dejó la ronda (senales como
-    dicts, seguimiento_cartera, opinion_cartera, proyeccion_cartera, precios). `extras` = {"balance", "buffett"}."""
+def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict | None, debate: dict | None,
+             nivel: float | None = None) -> tuple[list, list, list, bool]:
+    """(motivos para salir, motivos para seguir, lo que miró la mesa, hay un hecho grave de la empresa). `estado` = lo que
+    dejó la ronda (senales como dicts, seguimiento_cartera, opinion_cartera, proyeccion_cartera, precios)."""
     estado, extras = estado or {}, extras or {}
     tk = str(tk).upper()
     salir, seguir, detalle = [], [], []
     op = (estado.get("opinion_cartera") or {}).get(tk) or {}
     fav, con = op.get("a_favor") or [], op.get("en_contra") or []
+    if not op:  # sin la opinión armada (revisión de la mañana vieja): las señales de los agentes sobre el papel
+        from .revision import NOMBRES
+        ss = [x for x in estado.get("senales") or [] if x.get("ticker") in (tk, _base(tk)) and (x.get("fuerza") or 0) >= 0.2
+              and x.get("agente") not in ("hechos_emisor", "noticias")]
+        fav = sorted({NOMBRES.get(x["agente"], x["agente"]) for x in ss if (x.get("direccion") or 0) > 0})
+        con = sorted({NOMBRES.get(x["agente"], x["agente"]) for x in ss if (x.get("direccion") or 0) < 0})
     if fav or con:
         detalle.append(f"Agentes: {len(fav)} a favor" + (f" ({', '.join(fav[:3])})" if fav else "")
                        + f", {len(con)} en contra" + (f" ({', '.join(con[:3])})" if con else ""))
@@ -79,8 +85,10 @@ def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None 
             seguir.append("el análisis de salida ve recorrido")
         elif len(sc) > len(sf):
             salir.append("el análisis de salida ve más riesgo")
+    grave = False
     for s in _noticias(estado, tk):
         d = s.get("direccion") or 0
+        grave = grave or (d < 0 and (s.get("fuerza") or 0) >= 0.5 and s.get("agente") in ("hechos_emisor", "noticias"))
         detalle.append(("🔴 " if d < 0 else "🟢 ") + "Empresa: " + str(s.get("texto") or "")[:140])
         (salir if d < 0 else seguir).append("noticia de la empresa " + ("en contra" if d < 0 else "a favor"))
     bal = extras.get("balance") or {}
@@ -97,10 +105,19 @@ def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None 
         except Exception:
             pass  # Buffett es lectura de fondo: no suma ni resta para la salida de hoy
     proy = (estado.get("proyeccion_cartera") or {}).get(tk) or {}
+    # 03/12 (Clau: "si recupero el 10% y puedo ganar el 20 y pico en un mes, me conviene no salir"): cuánto le ven de recorrido
+    pot, obj_ = proy.get("potencial_pct"), proy.get("objetivo")
+    if pot is not None and obj_:
+        detalle.append(f"Recorrido que le ven: {'+' if pot >= 0 else ''}{_m(float(pot), 1)}% hasta {_p(float(obj_))}"
+                       + (f" ({proy['fuente_objetivo']})" if proy.get("fuente_objetivo") else ""))
+        if float(pot) >= 10:
+            seguir.append(f"le ven +{_m(float(pot), 0)}% de recorrido")
+        elif float(pot) <= 0:
+            salir.append("no le ven más recorrido")
     r1 = proy.get("rango_1m")
     if r1 and len(r1) == 2 and precio:
         detalle.append(f"Rango normal a un mes: {_p(r1[0])} a {_p(r1[1])}")
-        if r1[1] < nivel:
+        if nivel and r1[1] < nivel:
             salir.append("ni el techo del rango a un mes vuelve a la alarma")
     if debate:
         from .debate_cartera import linea
@@ -109,6 +126,14 @@ def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None 
             seguir.append("en el debate pesa lo alcista")
         elif debate.get("pesa") == "bajista":
             salir.append("en el debate pesa lo bajista")
+    return salir, seguir, detalle, grave
+
+
+def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None = None, extras: dict | None = None,
+             debate: dict | None = None) -> dict:
+    """{ok, veredicto, texto, segunda} para una alarma de venta que tocó. `extras` = {"balance", "buffett"}."""
+    tk = str(tk).upper()
+    salir, seguir, detalle, _ = _motivos(tk, c, precio, estado or {}, extras or {}, debate, nivel)
     sup = supervisor(salir, seguir, bool(c.get("largo_plazo")))
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
@@ -158,3 +183,40 @@ def extras_de(almacen, tk: str, hoy) -> dict:
     except Exception:
         pass
     return out
+
+
+def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo: bool = False, grave: bool = False) -> dict:
+    """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
+    sin alarma de por medio, se sale solo si hay un hecho grave de la empresa o si los motivos para salir superan
+    claramente (2 o más) a los de seguir. Si no, mantener."""
+    if largo:
+        return {"ok": False, "veredicto": "mantener", "frase": "Posición de largo plazo que decidiste no vender."}
+    if grave and len(motivos_salir) >= 2 and len(motivos_salir) > len(motivos_seguir):
+        return {"ok": True, "veredicto": "salir", "frase": "Hay un hecho relevante de la empresa en contra y la mesa lo confirma."}
+    if grave:
+        return {"ok": False, "veredicto": "atento", "frase": "Hay un hecho relevante de la empresa en contra: mirá si cambia la idea."}
+    if len(motivos_salir) >= len(motivos_seguir) + 2:
+        return {"ok": True, "veredicto": "salir", "frase": "Los analistas y las noticias ven claramente más motivos para que baje."}
+    if motivos_salir and len(motivos_salir) > len(motivos_seguir):
+        return {"ok": False, "veredicto": "atento", "frase": "Hay algo más en contra que a favor, pero no alcanza para salir."}
+    return {"ok": False, "veredicto": "mantener",
+            "frase": ("Pesa más seguir." if motivos_seguir else "Nadie en la mesa ve motivos fuertes para salir.")}
+
+
+def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: dict | None = None,
+           debate: dict | None = None, motivo: str = "") -> dict:
+    """Veredicto del día de un papel tuyo, sin mirar tus alarmas: {veredicto, ok, linea, texto}."""
+    tk = str(tk).upper()
+    salir, seguir, detalle, grave = _motivos(tk, c, precio, estado or {}, extras or {}, debate)
+    sup = supervisor_diario(salir, seguir, bool(c.get("largo_plazo")), grave)
+    compra = float(c.get("precio") or 0)
+    res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
+    va = f" ({'+' if res >= 0 else ''}{_m(res, 1)}%)" if res is not None else ""
+    nom = {"salir": "SALIR (✅ ok del supervisor)", "atento": "ATENTO", "mantener": "MANTENER"}[sup["veredicto"]]
+    linea = f"{tk} {_p(precio)}{va}: {nom}. {sup['frase']}"
+    motivos = (" Para salir: " + (", ".join(salir) if salir else "nada fuerte") + "."
+               + " Para seguir: " + (", ".join(seguir) if seguir else "nada fuerte") + ".")
+    texto = (motivo + " " if motivo else "") + linea + motivos + (" Lo que miró la mesa: " + " · ".join(x.rstrip(".") for x in detalle) + "."
+                                                                  if detalle else "")
+    return {"ticker": tk, "veredicto": sup["veredicto"], "ok": sup["ok"], "linea": linea, "texto": texto.strip(),
+            "motivos_salir": salir, "motivos_seguir": seguir}

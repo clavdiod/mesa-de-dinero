@@ -92,33 +92,14 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     deb, bal = (info or {}).get("debate") or {}, (info or {}).get("balance") or {}
     # 01/12: un balance flojo recién presentado es un hecho de la empresa: se mira (no vende solo)
     bal_malo = bal.get("nuevo") and bal.get("veredicto") == "malo"
-    if al and precio <= al and largo:
-        acc, nivel = f"MANTENER (largo plazo, decidiste no vender) · está {_n((1 - precio / al) * 100, 1)}% debajo de tu alarma de revisión ({_p(al)})", 0
-    elif al and precio <= al and subida and plan_al and plan_al < al and precio > plan_al:
-        cuando = _f(subida.get("creada"), hoy) if subida.get("creada") else ""
-        acc, nivel = (f"REVISAR: cerró debajo de la alarma que subiste{' el ' + cuando if cuando else ''} ({_p(al)}), "
-                      f"pero arriba de la del plan ({_p(plan_al)}). Si no querés asegurar ganancia, volvé a la del plan"), 2
-    elif al and precio <= al:
-        # 03/12 (Clau: "antes de salir, análisis de todos los agentes y ok del supervisor"): la alarma sola no dice VENDER
-        from .veredicto_alarma import supervisor
-        op = (estado.get("opinion_cartera") or {}).get(tk) or {}
-        salir_ = (["noticia en contra"] if any((s.get("direccion") or 0) < 0 for s in news) else []) \
-            + (["balance flojo"] if bal.get("veredicto") == "malo" else []) + (["pesa lo bajista"] if deb.get("pesa") == "bajista" else []) \
-            + (["más agentes en contra"] if len(op.get("en_contra") or []) > len(op.get("a_favor") or []) else [])
-        seguir_ = (["noticia a favor"] if any((s.get("direccion") or 0) > 0 for s in news) else []) \
-            + (["balance bueno"] if bal.get("veredicto") == "bueno" else []) + (["pesa lo alcista"] if deb.get("pesa") == "alcista" else []) \
-            + (["más agentes a favor"] if len(op.get("a_favor") or []) > len(op.get("en_contra") or []) else [])
-        sal_ = seg.get("salida") or {}
-        if len(sal_.get("a_favor") or []) > len(sal_.get("en_contra") or []):
-            seguir_.append("el análisis de salida ve recorrido")
-        elif len(sal_.get("en_contra") or []) > len(sal_.get("a_favor") or []):
-            salir_.append("el análisis de salida ve más riesgo")
-        if supervisor(salir_, seguir_)["ok"]:
-            acc, nivel = (f"VENDER: cerró debajo de tu alarma de {_p(al)} y el supervisor da el ok"
-                          + (f" ({', '.join(salir_)})" if salir_ else " (nadie ve motivos fuertes para quedarse)"), 3)
-        else:
-            acc, nivel = (f"REVISAR: cerró debajo de tu alarma de {_p(al)}, pero el supervisor no da el ok para salir "
-                          f"({', '.join(seguir_)}). Si baja a {_p(round(al * 0.97, 2))}, la mesa vuelve a analizar"), 2
+    # 03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
+    # el VENDER sale del análisis de todos los analistas y noticias con ok del supervisor, no de la alarma.
+    from .veredicto_alarma import diario
+    ver = diario(tk, c, precio, estado, {"balance": bal, "buffett": (info or {}).get("buffett")}, deb or None)
+    if ver["veredicto"] == "salir" and not largo:
+        acc, nivel = "VENDER (✅ ok del supervisor): " + ver["linea"].split(". ", 1)[1].rstrip("."), 3
+        if ver["motivos_salir"]:
+            acc += f" ({', '.join(ver['motivos_salir'])})"
     elif vence and vence <= hoy.isoformat() and not largo:
         acc, nivel = "REVISAR: hoy vence el plazo (decidí si salir o estirarlo)", 2
         if deb.get("pesa") == "alcista":
@@ -129,18 +110,15 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
         acc, nivel = ("ATENTO: presentó un balance flojo (largo plazo: no se vende por esto)", 1) if largo else \
             ("REVISAR: presentó un balance flojo (mirá si cambia la idea; no vende solo)", 2)
     elif obj and precio >= float(obj):
-        lvl = max(x for x in (sube, al) if x) if (sube or al) else None
-        acc, nivel = "LLEGÓ AL OBJETIVO: dejala correr" + (f", alarma en {_p(lvl)}" if lvl else ""), 1 if sube and al and sube > al else 0
-        if sube and al and sube > al:
-            acc += " (subila desde " + _p(al) + ")"
-    elif al and precio <= al * 1.03 and not largo:
-        acc, nivel = f"ATENTO: a {_n((precio / al - 1) * 100, 1)}% de la alarma ({_p(al)})", 1
+        acc, nivel = "LLEGÓ AL OBJETIVO: dejala correr", 0
+    elif ver["veredicto"] == "atento":
+        acc, nivel = f"ATENTO: {ver['linea'].split('. ', 1)[1].rstrip('.')} ({', '.join(ver['motivos_salir'])})", 1
     elif vence and ruedas_entre(hoy, date.fromisoformat(vence)) <= 2:
         acc, nivel = f"ATENTO: el plazo vence el {_f(vence, hoy)}", 1
     else:
-        acc, nivel = "MANTENER" + (f" hasta el {_f(vence, hoy)}" if vence else ""), 0
-        if al:
-            acc += f" · alarma {_p(al)} ({_n((precio / al - 1) * 100, 1)}% abajo)"
+        acc, nivel = ("MANTENER (largo plazo, decidiste no vender)" if largo else "MANTENER" + (f" hasta el {_f(vence, hoy)}" if vence else "")), 0
+        if ver["motivos_seguir"] and not largo:
+            acc += f" ({', '.join(ver['motivos_seguir'])})"
         if obj:
             acc += f" · objetivo {_p(float(obj))} (+{_n((float(obj) / precio - 1) * 100, 1)}%)"
     extra = []
