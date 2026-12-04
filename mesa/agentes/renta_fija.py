@@ -20,9 +20,9 @@ MIN_TIR, MAX_TIR = 3.0, 16.0
 
 
 def _habil(d: date) -> date:
-    while d.weekday() >= 5:
-        d += timedelta(days=1)
-    return d
+    """Si cae fin de semana o día sin rueda (04/12: los de config, ej. 7 y 8/12), pasa al próximo hábil."""
+    from ..nucleo.reloj import siguiente_habil
+    return siguiente_habil(d)
 
 
 def liquidacion(hoy: date) -> date:
