@@ -200,3 +200,37 @@ def test_salir_solo_con_ok_del_supervisor_y_se_avisa():
                                       [{"ticker": "DGCU2 (VENDER)", "texto": "🚨"}], est, None, False)
     assert seg["DGCU2"]["sugerida"] == "vender_todo" and len(av) == 1
     assert len(n) == 1 and n[0]["texto"].startswith("🚨") and "SALIR (✅ ok del supervisor)" in n[0]["texto"]
+
+
+def _est_bbar_salir():
+    # los analistas ven claramente más motivos para salir (como BBAR el 03/12)
+    return _est_dgcu2(opinion_cartera={"DGCU2": {"a_favor": [], "en_contra": ["Técnico", "Volumen"]}},
+                      proyeccion_cartera={"DGCU2": {"potencial_pct": -2, "objetivo": 1330}})
+
+
+def test_hasta_recuperar_no_dice_salir_antes_de_recuperar():
+    """03/12 (Clau, BBAR): "la voy a mantener hasta recuperar"."""
+    from mesa.agentes import veredicto_alarma as va
+    c = {"ticker": "DGCU2", "precio": 1205, "cantidad": 100, "gastos_compra": 300, "hasta_recuperar": True}
+    assert va.precio_recupero(c) == 1208  # compra + gastos por acción
+    v = va.diario("DGCU2", c, 1100, _est_bbar_salir())
+    assert v["veredicto"] == "mantener" and "hasta recuperar" in v["texto"]
+    seg = {"DGCU2": {"sugerida": "vender_todo", "por_que": "x", "opciones": []}}
+    av, n = ronda._veredictos_cartera(_CtxV("12:15", var=-2, ultimo=1100), A(), [c], date(2026, 12, 3), seg,
+                                      [{"ticker": "DGCU2 (VENDER)", "texto": "🚨"}], _est_bbar_salir(), None, False)
+    assert seg["DGCU2"]["sugerida"] == "mantener" and av == [] and not any("🚨" in x["texto"] for x in n)
+    # una noticia grave de la empresa se avisa igual (ATENTO, no salir)
+    v2 = va.supervisor_diario(["más agentes en contra", "x"], [], False, True, 1208)
+    assert v2["veredicto"] == "atento" and not v2["ok"]
+
+
+def test_hasta_recuperar_avisa_al_recuperar_y_sigue_como_el_resto():
+    """El día que recupera: análisis completo y aviso; desde ahí la marca se saca y decide el análisis diario."""
+    c = {"ticker": "DGCU2", "precio": 1205, "cantidad": 100, "hasta_recuperar": True}
+    al = A()
+    al.put("usuario/cartera", [dict(c)])
+    _, n = ronda._veredictos_cartera(_CtxV("12:15", var=3, ultimo=1210), al, [c], date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    rec = [x for x in n if x["ticker"] == "DGCU2 (recuperó)"]
+    assert len(rec) == 1 and "Recuperó tu compra" in rec[0]["texto"] and "SALIR" in rec[0]["texto"]
+    guardada = al.get("usuario/cartera")[0]
+    assert "hasta_recuperar" not in guardada and guardada["recuperada"] == "2026-12-03"

@@ -1822,7 +1822,21 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
     # 2) en CADA ronda (03/12, Clau: "si a las 13:15 sale una noticia y me la avisan a las 15, ahí perdí"): cualquier
     #    noticia nueva de la empresa (a favor o en contra), una caída fuerte, o que el análisis pase a SALIR, se analiza
     #    completo y se avisa en el momento. Cada noticia una sola vez; cada cambio de veredicto una vez por día.
+    recuperadas = []
     for tk, (c, t) in tks.items():
+        # 03/12 (Clau, BBAR: "la mantengo hasta recuperar, pero si el análisis de ese día es bueno para tenerla seguimos
+        # como con el resto"): el día que recupera la compra, análisis completo y aviso; desde ahí sigue como las demás.
+        rec = va.precio_recupero(c)
+        if rec and float(t["ultimo"]) >= rec:
+            c_ = {k: v for k, v in c.items() if k != "hasta_recuperar"}
+            tks[tk] = (c_, t)
+            v = completo(tk, f"🎯 Recuperó tu compra ({va._p(rec)}). Como decidiste, desde hoy sigue como el resto de la cartera."
+                             " La mesa la analizó ahora:")
+            dia["ver"][tk] = v["veredicto"]
+            out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": f"{tk} (recuperó)", "tipo": "veredicto",
+                        "texto": ("🚨 " if v["veredicto"] == "salir" else "🎯 ") + v["texto"]})
+            recuperadas.append(tk)
+            continue
         motivos = []
         if t.get("variacion") is not None and float(t["variacion"]) <= CAIDA_FUERTE and "caida" not in dia["disparos"].get(tk, ""):
             motivos.append(("caida", f"Cae {va._m(float(t['variacion']), 1)}% en el día."))
@@ -1850,6 +1864,16 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
         out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🧑‍⚖️ Veredicto del día", "tipo": "veredicto",
                     "texto": (cab + " " + " ".join(("🚨 " if v["veredicto"] == "salir" else "👀 " if v["veredicto"] == "atento" else "• ")
                                                     + (v["texto"] if v["veredicto"] != "mantener" else v["linea"]) for v in vs))[:6000]})
+    if recuperadas:  # se saca la marca de la cartera guardada: desde ahora la decide el análisis de cada día
+        try:
+            cart = almacen.get("usuario/cartera") or []
+            for x in cart:
+                if str(x.get("ticker", "")).upper() in recuperadas and x.get("hasta_recuperar"):
+                    x.pop("hasta_recuperar", None)
+                    x["recuperada"] = hoy.isoformat()
+            almacen.put("usuario/cartera", cart)
+        except Exception as ex:
+            print(f"[recuperó] {ex}")
     if out:
         almacen.put("cartera/veredicto_dia", dia)
     return avisos_cartera, out

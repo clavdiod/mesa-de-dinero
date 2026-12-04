@@ -40,6 +40,27 @@ def _noticias(estado: dict, tk: str) -> list[dict]:
         return []
 
 
+def precio_recupero(c: dict) -> float | None:
+    """03/12 (Clau, BBAR: "la voy a mantener hasta recuperar, pero si el análisis de ese día es bueno para tenerla
+    seguimos como con el resto"): el precio en que recupera lo que puso (compra + gastos de compra por acción).
+    None si la posición no está marcada para esperar."""
+    m = c.get("hasta_recuperar")
+    if not m:
+        return None
+    if isinstance(m, (int, float)) and not isinstance(m, bool) and m > 0:
+        return float(m)
+    compra, cant = float(c.get("precio") or 0), float(c.get("cantidad") or 0)
+    if not compra:
+        return None
+    return round(compra + (float(c.get("gastos_compra") or 0) / cant if cant else 0), 2)
+
+
+def esperando(c: dict, precio: float | None) -> bool:
+    """La posición se mantiene sin pedir salir hasta recuperar la compra."""
+    r = precio_recupero(c)
+    return bool(r and precio and float(precio) < r)
+
+
 def supervisor(motivos_salir: list[str], motivos_seguir: list[str], largo: bool = False) -> dict:
     """El ok del supervisor. La alarma ya es un motivo para salir (es del plan): sin ok solo si seguir pesa CLARAMENTE más."""
     if largo:
@@ -134,7 +155,9 @@ def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None 
     """{ok, veredicto, texto, segunda} para una alarma de venta que tocó. `extras` = {"balance", "buffett"}."""
     tk = str(tk).upper()
     salir, seguir, detalle, _ = _motivos(tk, c, precio, estado or {}, extras or {}, debate, nivel)
-    sup = supervisor(salir, seguir, bool(c.get("largo_plazo")))
+    sup = supervisor(salir, seguir, bool(c.get("largo_plazo")) or esperando(c, precio))
+    if esperando(c, precio) and not c.get("largo_plazo"):
+        sup["frase"] = f"Decidiste mantenerla hasta recuperar tu compra ({_p(precio_recupero(c))}): la alarma te avisa, no te saca."
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
     va = f" Vas {'+' if res >= 0 else ''}{_m(res, 1)}% de tu compra ({_p(compra)})." if res is not None else ""
@@ -185,12 +208,18 @@ def extras_de(almacen, tk: str, hoy) -> dict:
     return out
 
 
-def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo: bool = False, grave: bool = False) -> dict:
+def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo: bool = False, grave: bool = False,
+                      recupero: float | None = None) -> dict:
     """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
     sin alarma de por medio, se sale solo si hay un hecho grave de la empresa o si los motivos para salir superan
     claramente (2 o más) a los de seguir. Si no, mantener."""
     if largo:
         return {"ok": False, "veredicto": "mantener", "frase": "Posición de largo plazo que decidiste no vender."}
+    if recupero:  # 03/12 (BBAR): hasta recuperar la compra no se pide salir; una noticia grave se avisa igual
+        if grave:
+            return {"ok": False, "veredicto": "atento",
+                    "frase": f"Hay un hecho relevante de la empresa en contra: mirá si cambia la idea (decidiste esperar a {_p(recupero)})."}
+        return {"ok": False, "veredicto": "mantener", "frase": f"Decidiste mantenerla hasta recuperar tu compra ({_p(recupero)})."}
     if grave and len(motivos_salir) >= 2 and len(motivos_salir) > len(motivos_seguir):
         return {"ok": True, "veredicto": "salir", "frase": "Hay un hecho relevante de la empresa en contra y la mesa lo confirma."}
     if grave:
@@ -208,7 +237,8 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
     """Veredicto del día de un papel tuyo, sin mirar tus alarmas: {veredicto, ok, linea, texto}."""
     tk = str(tk).upper()
     salir, seguir, detalle, grave = _motivos(tk, c, precio, estado or {}, extras or {}, debate)
-    sup = supervisor_diario(salir, seguir, bool(c.get("largo_plazo")), grave)
+    sup = supervisor_diario(salir, seguir, bool(c.get("largo_plazo")), grave,
+                            precio_recupero(c) if esperando(c, precio) else None)
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
     va = f" ({'+' if res >= 0 else ''}{_m(res, 1)}%)" if res is not None else ""

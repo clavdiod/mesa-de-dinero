@@ -89,6 +89,9 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     mala = next((s for s in news if (s.get("direccion") or 0) < 0 and (s.get("fuerza") or 0) >= 0.4), None)
     sube = next((o.get("nivel") for o in seg.get("opciones") or [] if o.get("accion") == "subir_stop" and o.get("nivel")), None)
     largo = bool(c.get("largo_plazo"))  # 01/12: Clau decidió mantenerla (YPFD): la alarma no pide vender
+    from .veredicto_alarma import esperando, precio_recupero
+    espera = esperando(c, precio)  # 03/12 (BBAR): la mantiene hasta recuperar la compra
+    largo = largo or espera
     deb, bal = (info or {}).get("debate") or {}, (info or {}).get("balance") or {}
     # 01/12: un balance flojo recién presentado es un hecho de la empresa: se mira (no vende solo)
     bal_malo = bal.get("nuevo") and bal.get("veredicto") == "malo"
@@ -116,7 +119,8 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     elif vence and ruedas_entre(hoy, date.fromisoformat(vence)) <= 2:
         acc, nivel = f"ATENTO: el plazo vence el {_f(vence, hoy)}", 1
     else:
-        acc, nivel = ("MANTENER (largo plazo, decidiste no vender)" if largo else "MANTENER" + (f" hasta el {_f(vence, hoy)}" if vence else "")), 0
+        acc, nivel = (f"MANTENER hasta recuperar tu compra ({_p(precio_recupero(c))}, decidiste esperar)" if espera else
+                      "MANTENER (largo plazo, decidiste no vender)" if largo else "MANTENER" + (f" hasta el {_f(vence, hoy)}" if vence else "")), 0
         if ver["motivos_seguir"] and not largo:
             acc += f" ({', '.join(ver['motivos_seguir'])})"
         if obj:
