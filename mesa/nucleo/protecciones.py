@@ -22,9 +22,10 @@ NOMBRE_ORIGEN = {"jefe": "Propuesta del Jefe", "anticipador": "Anticipador", "an
 
 
 def _ruedas_atras(hoy: date, n: int) -> list[str]:
-    out, d = [], hoy
+    from .reloj import dias_sin_mercado_fijos
+    fijos, out, d = dias_sin_mercado_fijos(), [], hoy
     while len(out) < n:
-        if d.weekday() < 5:
+        if d.weekday() < 5 and d.isoformat() not in fijos:  # 04/12: los feriados no cuentan como rueda
             out.append(d.isoformat())
         d -= timedelta(days=1)
     return out

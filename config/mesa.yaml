@@ -5,6 +5,11 @@ mercado:
   cierre: "17:00"
   zona: "America/Argentina/Buenos_Aires"
   plazo: "t1"            # t1 = 24 hs, t0 = contado inmediato
+  # Días sin rueda que la mesa respeta siempre, además de los feriados que trae la API (por si la API no los tiene o
+  # el almacén se borra). 04/12 (Clau): lunes 7 (día no laborable) y martes 8 de diciembre (Inmaculada Concepción).
+  dias_sin_mercado:
+    - "2026-12-07"
+    - "2026-12-08"
 
 frecuencia:
   # Cada cuántos minutos corre una ronda según el momento del día.
