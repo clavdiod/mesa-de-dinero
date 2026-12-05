@@ -177,6 +177,11 @@ def armar(a, hoy: date, panel: dict, velas, sector, flujos: dict, macro: dict, a
                            f"({_n(st_m['suma_ret'] / st_m['casos'], 2)}% promedio a una semana). Vota recién con 10 casos y si acierta.")
         except Exception as ex_:
             print(f"[informe] papel: {ex_}")
+        try:  # 05/12 (Clau: la salida es tan clave como la entrada): juicios de salida y prueba de reglas
+            from . import reglas_historia as _rh
+            lin += _rh.lineas_informe(a.get(_rh.CLAVE), a.get(_rh.CLAVE_EVAL), hoy)
+        except Exception as ex_:
+            print(f"[informe] salidas: {ex_}")
         cf = a.get("revision/frio") or {}  # 19/11: control semanal de la revisión en frío
         if cf.get("fecha") and cf["fecha"] >= lunes.isoformat():
             if cf.get("alertas"):

@@ -596,10 +596,11 @@ def entrenar() -> dict:
         if m_arg.get("w"):
             a.put("anticipo_arg/modelo", m_arg)
         ced_e = {tk: f for tk, f in ohlcv.items() if grupos.get(tk) != "acciones"}
-        try:  # 05/12: prueba histórica de las reglas de salida, una vez por mes con los datos que ya bajó la capacitación
+        try:  # 05/12: prueba histórica de las reglas de salida, cada viernes con los datos que ya bajó la capacitación
             from .agentes import reglas_historia as _RH
             _prev = a.get(_RH.CLAVE) or {}
-            if str(_prev.get("fecha") or "") <= (ahora().date() - timedelta(days=28)).isoformat():
+            # 05/12 (Clau: la salida es tan clave como la entrada): todos los viernes, no una vez por mes
+            if str(_prev.get("fecha") or "") <= (ahora().date() - timedelta(days=6)).isoformat():
                 from .nucleo.config import config as _cfg_rh
                 _rh = _RH.armar(acc_u, ced_e, ahora().date(), float(_cfg_rh()["capital"]["comision_ida_vuelta_pct"]))
                 _rh["fuente"] = f"acciones argentinas {anios_arg} años (en dólares CCL), CEDEARs 5 años"
@@ -683,6 +684,11 @@ def informe_semana(a=None, cache=None, macro=None) -> dict:
     hoy = ahora().date()
     panel = (a.get("ui/panel") or {}).get("titulos") or {}
     aps = _y.safe_load((_R / "config" / "aprendizajes.yaml").read_text(encoding="utf-8")) or []
+    try:  # 05/12: ¿acertaron los juicios de salida de cada día? (a 5 ruedas)
+        from .agentes import reglas_historia as _rh
+        a.put(_rh.CLAVE_EVAL, {"fecha": hoy.isoformat(), **_rh.evaluar(a.get(_rh.CLAVE_JUICIOS) or [], cache.velas)})
+    except Exception as ex:
+        print(f"[informe] juicios de salida: {ex}")
     inf = _inf.armar(a, hoy, panel, cache.velas, _sector, flujos_bonos(a), macro, aps)
     a.put("informe/semanal", inf)
     al = a.get("ui/alertas") or []
@@ -764,7 +770,8 @@ def manana(simular: bool = False) -> dict:
     if not simular and not es_dia_habil(hoy, a):
         return {"corrio": False, "motivo": "día no hábil"}
     cartera, estado, lista = a.get("usuario/cartera") or [], a.get("ui/estado") or {}, a.get("usuario/lista") or []
-    estado = {**estado, "reglas_historia": a.get("historia/reglas_salida")}  # 05/12: prueba histórica de las reglas
+    estado = {**estado, "reglas_historia": a.get("historia/reglas_salida"),  # 05/12: prueba histórica de las reglas
+              "juicios_eval": a.get("historia/juicios_eval")}
     extras = _extras_manana(a, cartera, estado, lista, hoy)
     inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras, a.get("renta_fija/propuestas"))
     if not inf:
@@ -773,6 +780,12 @@ def manana(simular: bool = False) -> dict:
     if simular:
         return inf
     a.put("cartera/revision_manana", inf)
+    try:  # 05/12: el juicio de salida de cada papel queda anotado para medir los viernes si acertó
+        from .agentes import reglas_historia as _rh
+        if inf.get("juicios"):
+            a.put(_rh.CLAVE_JUICIOS, _rh.anotar(a.get(_rh.CLAVE_JUICIOS), inf["fecha"], inf["juicios"]))
+    except Exception as ex:
+        print(f"[mañana] juicios de salida: {ex}")
     al = [x for x in (a.get("ui/alertas") or []) if not (x.get("tipo") == "informe" and x.get("ticker") == inf["ticker"] and x.get("fecha") == inf["fecha"])]
     a.put("ui/alertas", ([{k: inf[k] for k in ("fecha", "hora", "ticker", "tipo", "texto", "lineas")}] + al)[:60])
     r = push.avisar(a, inf["ticker"], inf["corto"], importante=inf["urgente"])

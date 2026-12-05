@@ -96,3 +96,69 @@ def test_los_analistas_lo_leen_como_dato_sin_votar():
     assert "📜 Prueba histórica" in inf["lineas"][0]
     largo = rm.armar([{**c, "largo_plazo": True}], {**est, "reglas_historia": res}, date(2026, 12, 1))
     assert "📜" not in largo["lineas"][0]
+
+
+# ---------- juicio de salida diario y aprendizaje semanal ----------
+def test_juicio_segun_el_caso():
+    res = _res()
+    c = {"ticker": "EDN", "precio": 1000, "objetivo_idea": 1250}
+    assert R.juicio(res, c, 1300, "acciones")["juicio"] == "dejar_correr"
+    assert R.juicio(res, c, 1300, "acciones", pesa="bajista")["juicio"] == "atento"
+    assert R.juicio(res, c, 1050, "acciones", ruedas_al_vencer=2, pesa="alcista")["juicio"] == "estirar"
+    assert R.juicio(res, c, 1050, "acciones", ruedas_al_vencer=2)["juicio"] == "salir_al_vencer"
+    assert R.juicio(res, c, 820, "acciones")["juicio"] == "atento"
+    j = R.juicio(res, c, 1050, "acciones")
+    assert j["juicio"] == "seguir" and "📜 En la historia" in j["frase"]
+    # "salir ya" solo con el ok del supervisor
+    assert R.juicio(res, c, 820, "acciones", veredicto="salir")["juicio"] == "salir"
+    assert all(R.juicio(res, c, p, "acciones")["juicio"] != "salir" for p in (500, 800, 1000, 1300))
+    # largo plazo (YPFD) y renta fija: sin juicio de salida
+    assert R.juicio(res, {**c, "largo_plazo": True}, 820, "acciones") is None
+    assert R.juicio(res, c, 820, "letras") is None
+
+
+def test_tipo_de_la_posicion():
+    assert R.tipo_de({"plazo_motivo": "Posición de 3 meses (rebote en dólares)"}) == "rebote"
+    assert R.tipo_de({"plazo_motivo": "pánico de Kostolany"}) == "panico"
+    assert R.tipo_de({}) == "cualquiera"
+
+
+def test_bbar_esperando_recuperar_no_recibe_juicio():
+    est = {"precios": {"BBAR": {"ultimo": 4800, "grupo": "acciones"}}, "senales": [], "seguimiento_cartera": {},
+           "proyeccion_cartera": {}, "reglas_historia": _res()}
+    c = {"ticker": "BBAR", "precio": 5696.59, "cantidad": 22, "hasta_recuperar": True}
+    assert va.esperando(c, 4800)
+    assert va.diario("BBAR", c, 4800, est)["juicio"] is None
+
+
+def test_anotar_y_evaluar_los_juicios():
+    j = R.anotar([], "2026-11-20", [{"ticker": "AAA", "juicio": "seguir", "precio": 100, "grupo": "acciones"},
+                                    {"ticker": "BBB", "juicio": "atento", "precio": 100, "grupo": "acciones"}])
+    j = R.anotar(j, "2026-11-20", [{"ticker": "AAA", "juicio": "seguir", "precio": 101, "grupo": "acciones"}])
+    assert len(j) == 2 and next(x for x in j if x["ticker"] == "AAA")["precio"] == 101
+    def velas(tk):
+        p = 110 if tk == "AAA" else 105
+        return [{"fecha": f"2026-11-{d}", "cierre": p} for d in range(21, 30)]
+    ev = R.evaluar(j, velas)["por_juicio"]
+    assert ev["seguir"] == {"casos": 1, "acierto": 100, "mov_prom": 8.91}
+    assert ev["atento"]["acierto"] == 0  # dijo atento y subió
+    lin = R.lineas_informe(_res(), {"por_juicio": ev}, date(2026, 12, 4))
+    assert lin[0].startswith("🚪 Salidas") and any("📜 Prueba de reglas" in l for l in lin)
+
+
+def test_en_vivo_se_suma_al_juicio_con_casos_suficientes():
+    ev = {"por_juicio": {"seguir": {"casos": 12, "acierto": 58, "mov_prom": 1.0}}}
+    j = R.juicio(_res(), {"ticker": "X", "precio": 100}, 101, "cedears", ev=ev)
+    assert "En vivo, este juicio acertó 58 de cada 100" in j["frase"]
+
+
+def test_revision_de_la_manana_trae_y_anota_el_juicio():
+    est = {"precios": {"PAMP": {"ultimo": 4545, "grupo": "acciones"}, "YPFD": {"ultimo": 7900, "grupo": "acciones"}},
+           "senales": [], "seguimiento_cartera": {}, "proyeccion_cartera": {}, "reglas_historia": _res()}
+    inf = rm.armar([{"ticker": "PAMP", "precio": 4290, "objetivo_idea": 5300},
+                    {"ticker": "YPFD", "precio": 11000, "largo_plazo": True}], est, date(2026, 12, 1))
+    pamp = next(l for l in inf["lineas"] if "PAMP" in l)
+    ypfd = next(l for l in inf["lineas"] if "YPFD" in l)
+    assert "🚪 Salida: SEGUIR" in pamp and "🚪" not in ypfd
+    assert [x["ticker"] for x in inf["juicios"]] == ["PAMP"] and inf["juicios"][0]["juicio"] == "seguir"
+    assert "MANTENER" in pamp  # el juicio no cambia la acción del día

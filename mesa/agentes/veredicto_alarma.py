@@ -142,7 +142,7 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
             salir.append("ni el techo del rango a un mes vuelve a la alarma")
     # 05/12: la prueba histórica de las reglas de salida (reglas_historia) como dato para la situación del papel
     rh = estado.get("reglas_historia")
-    if rh and precio:
+    if rh and precio and nivel:  # al sonar una alarma; el análisis diario usa el juicio de salida completo (diario)
         from .reglas_historia import situacion, dato
         d = dato(rh, ((estado.get("precios") or {}).get(tk) or {}).get("grupo"), situacion(c, precio, alarma_toco=bool(nivel)))
         if d:
@@ -253,7 +253,26 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
     linea = f"{tk} {_p(precio)}{va}: {nom}. {sup['frase']}"
     motivos = (" Para salir: " + (", ".join(salir) if salir else "nada fuerte") + "."
                + " Para seguir: " + (", ".join(seguir) if seguir else "nada fuerte") + ".")
-    texto = (motivo + " " if motivo else "") + linea + motivos + (" Lo que miró la mesa: " + " · ".join(x.rstrip(".") for x in detalle) + "."
-                                                                  if detalle else "")
+    jz = None
+    if not esperando(c, precio):  # 05/12: juicio de salida de cada día (seguir / dejar correr / estirar / salir), con la historia
+        try:
+            from . import reglas_historia as _rh
+            from .seguimiento_cartera import ruedas_entre
+            from ..nucleo.reloj import ahora
+            st = estado or {}
+            proy = (st.get("proyeccion_cartera") or {}).get(tk) or {}
+            vence = c.get("vence") or ((st.get("seguimiento_cartera") or {}).get(tk) or {}).get("vence")
+            hoy = ahora().date()
+            rv = None
+            if vence:
+                from datetime import date as _d
+                v_ = _d.fromisoformat(str(vence)[:10])
+                rv = ruedas_entre(hoy, v_) if v_ >= hoy else 0
+            jz = _rh.juicio(st.get("reglas_historia"), c, precio, ((st.get("precios") or {}).get(tk) or {}).get("grupo"),
+                            sup["veredicto"], (debate or {}).get("pesa"), proy.get("potencial_pct"), rv, st.get("juicios_eval"))
+        except Exception as ex:
+            print(f"[veredicto] juicio de salida {tk}: {ex}")
+    texto = (motivo + " " if motivo else "") + linea + motivos + (" " + jz["frase"] if jz else "") + (
+        " Lo que miró la mesa: " + " · ".join(x.rstrip(".") for x in detalle) + "." if detalle else "")
     return {"ticker": tk, "veredicto": sup["veredicto"], "ok": sup["ok"], "linea": linea, "texto": texto.strip(),
-            "motivos_salir": salir, "motivos_seguir": seguir}
+            "motivos_salir": salir, "motivos_seguir": seguir, "juicio": jz}
