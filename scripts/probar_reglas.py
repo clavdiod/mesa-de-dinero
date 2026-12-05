@@ -29,7 +29,7 @@ for m in ("acciones", "cedears"):
             t = r.get(cual) or {}
             if not (t.get("plan_fijo") or {}).get("casos"):
                 continue
-            filas = " | ".join(f"{k} {v['promedio']:+.1f}% (gana {v['ganadoras']}%, peor10 {v['peor10']:+.0f}%, {v['por_mes']:+.2f}%/mes)"
+            filas = " | ".join(f"{k} {v['promedio']:+.1f}% (med {v['mediana']:+.1f}%, gana {v['ganadoras']}%, peor10 {v['peor10']:+.0f}%, {v['por_mes']:+.2f}%/mes)"
                                for k, v in t.items() if v.get("casos"))
             print(f"::notice::{m} {tipo} {cual} ({t['plan_fijo']['casos']} casos): {filas}")
         print(f"::notice::{m} {tipo} situaciones: {r['situaciones']}")

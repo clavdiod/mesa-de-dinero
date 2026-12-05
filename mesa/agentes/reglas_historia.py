@@ -179,7 +179,8 @@ def probar(series: dict[str, list[dict]], tipos: tuple = ("rebote", "panico", "c
                     sit["tocaron_alarma"].append({"al_toque": pf["ret"], "con_analisis": res["con_analisis"]["ret"],
                                                   "arriba_al_vencer": fin > v["c"][i], "sobre_alarma": fin > v["c"][i] * STOP})
                 elif pf["motivo"] == "objetivo":
-                    sit["objetivo"].append({"vender": pf["ret"], "dejar_correr": res["dejar_correr"]["ret"]})
+                    sit["objetivo"].append({"vender": pf["ret"], "dejar_correr": res["dejar_correr"]["ret"],
+                                            "hasta_plazo": res["solo_plazo"]["ret"]})
                 if res["estirar_si_sube"]["estirada"]:  # seguía abierta al vencer y en suba: vender ahí o estirar
                     sit["al_vencer_en_suba"].append({"vender": pf["ret"], "estirar": res["estirar_si_sube"]["ret"]})
         ta, ob, ve = sit["tocaron_alarma"], sit["objetivo"], sit["al_vencer_en_suba"]
@@ -191,7 +192,9 @@ def probar(series: dict[str, list[dict]], tipos: tuple = ("rebote", "panico", "c
                 "tocaron_alarma": {"casos": len(ta), "arriba_al_vencer": round(sum(x["arriba_al_vencer"] for x in ta) / len(ta) * 100) if ta else None,
                                    "sobre_alarma": round(sum(x["sobre_alarma"] for x in ta) / len(ta) * 100) if ta else None,
                                    "al_toque": prom(ta, "al_toque"), "con_analisis": prom(ta, "con_analisis")},
-                "objetivo": {"casos": len(ob), "vender": prom(ob, "vender"), "dejar_correr": prom(ob, "dejar_correr")},
+                "objetivo": {"casos": len(ob), "vender": prom(ob, "vender"), "dejar_correr": prom(ob, "dejar_correr"),
+                             "hasta_plazo": prom(ob, "hasta_plazo"),
+                             "hasta_plazo_debajo": round(sum(x["hasta_plazo"] < x["vender"] for x in ob) / len(ob) * 100) if ob else None},
                 "al_vencer_en_suba": {"casos": len(ve), "vender": prom(ve, "vender"), "estirar": prom(ve, "estirar")},
             },
         }
@@ -275,7 +278,9 @@ def dato(res: dict | None, grupo: str | None, situacion: str, tipo: str = "cualq
         if (x.get("casos") or 0) < 15:
             return ""
         return (f"📜 Prueba histórica ({nom}, {x['casos']} casos que llegaron a +25%): vender en el objetivo dejó {_s(x['vender'])}%, "
-                f"dejarla correr con alarma 10% bajo el máximo {_s(x['dejar_correr'])}%.")
+                f"dejarla correr con alarma 10% bajo el máximo {_s(x['dejar_correr'])}%"
+                + (f", y tenerla hasta el plazo sin alarma {_s(x['hasta_plazo'])}% (terminó peor que vendiendo {x['hasta_plazo_debajo']} de cada 100 veces)"
+                   if x.get("hasta_plazo") is not None else "") + ".")
     if situacion == "vence":
         x = s.get("al_vencer_en_suba") or {}
         if (x.get("casos") or 0) < 15:
