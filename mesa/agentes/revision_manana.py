@@ -139,6 +139,11 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     bf = _resumen_buffett((info or {}).get("buffett"))
     if bf:
         extra.append(bf)
+    if estado.get("reglas_historia") and not largo:  # 05/12: lo que dice la prueba histórica de las reglas para este caso
+        from .reglas_historia import situacion, dato
+        d = dato(estado["reglas_historia"], grupo, situacion(c, precio, vence_ya=bool(vence and ruedas_entre(hoy, date.fromisoformat(vence)) <= 2)))
+        if d:
+            extra.append(d)
     linea = f"{cab}: {acc}." + (" " + ". ".join(e.rstrip(".") for e in extra) + "." if extra else "")
     return linea, nivel, grupo
 

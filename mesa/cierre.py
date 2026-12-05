@@ -596,6 +596,17 @@ def entrenar() -> dict:
         if m_arg.get("w"):
             a.put("anticipo_arg/modelo", m_arg)
         ced_e = {tk: f for tk, f in ohlcv.items() if grupos.get(tk) != "acciones"}
+        try:  # 05/12: prueba histórica de las reglas de salida, una vez por mes con los datos que ya bajó la capacitación
+            from .agentes import reglas_historia as _RH
+            _prev = a.get(_RH.CLAVE) or {}
+            if str(_prev.get("fecha") or "") <= (ahora().date() - timedelta(days=28)).isoformat():
+                from .nucleo.config import config as _cfg_rh
+                _rh = _RH.armar(acc_u, ced_e, ahora().date(), float(_cfg_rh()["capital"]["comision_ida_vuelta_pct"]))
+                _rh["fuente"] = f"acciones argentinas {anios_arg} años (en dólares CCL), CEDEARs 5 años"
+                a.put(_RH.CLAVE, _rh)
+                print(f"[entrenar] reglas de salida: {len(_rh['conclusiones'])} conclusiones")
+        except Exception as ex:
+            print(f"[entrenar] reglas de salida: {ex}")
         g5 = {k: {f: c for f, c in gratis.yahoo(sym, "5y")} for k, sym in _A.GLOBALES.items()}
         e5 = {e: {f: c for f, c in gratis.yahoo(e, "5y")} for e in _pro3.NOMBRE_SECTOR}
         sect_e = {k: v for k, v in (a.get("profesionales/sectores") or {}).items() if v}
@@ -753,6 +764,7 @@ def manana(simular: bool = False) -> dict:
     if not simular and not es_dia_habil(hoy, a):
         return {"corrio": False, "motivo": "día no hábil"}
     cartera, estado, lista = a.get("usuario/cartera") or [], a.get("ui/estado") or {}, a.get("usuario/lista") or []
+    estado = {**estado, "reglas_historia": a.get("historia/reglas_salida")}  # 05/12: prueba histórica de las reglas
     extras = _extras_manana(a, cartera, estado, lista, hoy)
     inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras, a.get("renta_fija/propuestas"))
     if not inf:
