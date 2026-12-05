@@ -139,11 +139,11 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     bf = _resumen_buffett((info or {}).get("buffett"))
     if bf:
         extra.append(bf)
-    if estado.get("reglas_historia") and not largo:  # 05/12: lo que dice la prueba histórica de las reglas para este caso
-        from .reglas_historia import situacion, dato
-        d = dato(estado["reglas_historia"], grupo, situacion(c, precio, vence_ya=bool(vence and ruedas_entre(hoy, date.fromisoformat(vence)) <= 2)))
-        if d:
-            extra.append(d)
+    jz = ver.get("juicio")  # 05/12: juicio de salida del día con lo que dice la historia (no vende nada)
+    if jz and not largo:
+        extra.append(jz["frase"])
+        if info is not None:
+            info["_juicio"] = {"ticker": tk, "juicio": jz["juicio"], "precio": precio, "grupo": grupo}
     linea = f"{cab}: {acc}." + (" " + ". ".join(e.rstrip(".") for e in extra) + "." if extra else "")
     return linea, nivel, grupo
 
@@ -228,11 +228,13 @@ def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = No
     `extras` = {ticker: {"debate": ..., "balance": ...}} (01/12): debate alcista/bajista y último balance de cada papel."""
     if not cartera:
         return None
-    filas, papeles = [], []
+    filas, papeles, juicios = [], [], []
     for c in cartera:
         tk = str(c.get("ticker") or "").upper()
-        ex = (extras or {}).get(tk) or {}
+        ex = dict((extras or {}).get(tk) or {})
         linea, nivel, grupo = _accion(c, estado, hoy, ex)
+        if ex.get("_juicio"):
+            juicios.append(ex["_juicio"])
         if grupo not in ("acciones", "cedears") and not ((estado.get("seguimiento_cartera") or {}).get(str(c.get("ticker") or "").upper())):
             linea, nivel = _renta_fija(c, estado, hoy, flujos or {}, renta, {str(x.get("ticker") or "").upper() for x in cartera})
         marca = {3: "🚨 ", 2: "⚠️ ", 1: "👀 "}.get(nivel, "• ")
@@ -251,7 +253,8 @@ def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = No
     lineas = [l for _, l in filas] + (["Tu lista para entrar:"] + vigilar if vigilar else [])
     return {"fecha": hoy.isoformat(), "ticker": "🌅 Revisión de la mañana", "tipo": "informe",
             "texto": (corto + " " + " ".join(lineas))[:6000], "lineas": lineas,
-            "atencion": len(mirar), "corto": corto, "urgente": any(n >= 2 for n, _ in filas), "papeles": papeles}
+            "atencion": len(mirar), "corto": corto, "urgente": any(n >= 2 for n, _ in filas), "papeles": papeles,
+            "juicios": juicios}
 
 
 def _papel(tk: str, linea: str, nivel: int, ex: dict, de: str) -> dict:

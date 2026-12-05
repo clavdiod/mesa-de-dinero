@@ -288,3 +288,119 @@ def dato(res: dict | None, grupo: str | None, situacion: str, tipo: str = "cualq
         return (f"📜 Prueba histórica ({nom}, {x['casos']} casos que vencían en suba): vender al vencer dejó {_s(x['vender'])}%, "
                 f"estirar 2 meses con alarma 10% bajo el máximo {_s(x['estirar'])}%.")
     return ""
+
+
+# ---------- 05/12 (Clau: "la salida es tan clave como la entrada: si salgo antes no maximizo la ganancia y si salgo
+# tarde puedo perder; quiero seguirlo a diario en cada activo y en el aprendizaje semanal") ----------
+CLAVE_JUICIOS = "historia/juicios_salida"
+CLAVE_EVAL = "historia/juicios_eval"
+HORIZONTE_EVAL = 5      # ruedas después del juicio para ver si acertó
+JUICIOS = {"seguir": "SEGUIR", "dejar_correr": "DEJAR CORRER", "estirar": "ESTIRAR EL PLAZO", "atento": "ATENTO",
+           "salir_al_vencer": "SALIR AL VENCER", "salir": "SALIR YA"}
+A_FAVOR_DE_SEGUIR = {"seguir", "dejar_correr", "estirar"}
+
+
+def tipo_de(c: dict) -> str:
+    """De qué tipo de entrada viene la posición (para leer la parte de la historia que le corresponde)."""
+    t = " ".join(str(c.get(k) or "") for k in ("tipo_idea", "plazo_motivo", "idea", "nota")).lower()
+    if "rebote" in t:
+        return "rebote"
+    if "pánico" in t or "panico" in t or "kostolany" in t:
+        return "panico"
+    return "cualquiera"
+
+
+def _vivo(ev: dict | None, j: str) -> str:
+    x = ((ev or {}).get("por_juicio") or {}).get(j) or {}
+    if (x.get("casos") or 0) < 10:
+        return ""
+    return f" En vivo, este juicio acertó {x['acierto']} de cada 100 veces ({x['casos']} casos, a {HORIZONTE_EVAL} ruedas)."
+
+
+def juicio(res: dict | None, c: dict, precio: float, grupo: str | None, veredicto: str = "mantener",
+           pesa: str | None = None, potencial: float | None = None, ruedas_al_vencer: int | None = None,
+           ev: dict | None = None) -> dict | None:
+    """Juicio de salida de un papel de la cartera, todos los días: seguir, dejar correr, estirar, atento,
+    salir al vencer o salir ya. NO vende nada: "salir ya" solo aparece si el supervisor ya dio el ok (veredicto="salir").
+    Las posiciones de largo plazo (YPFD) y las que esperan recuperar la compra (BBAR) no reciben juicio de salida.
+    Devuelve {juicio, nombre, frase} o None (renta fija, sin precio o largo plazo)."""
+    if _mercado(grupo) is None or not precio or c.get("largo_plazo"):
+        return None
+    compra = float(c.get("precio") or 0)
+    r = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
+    obj = float(c.get("objetivo_idea") or 0) or (compra * OBJ if compra else 0)
+    tipo = tipo_de(c)
+    m = _mercado(grupo)
+    t = (((res or {}).get(m) or {}).get(tipo) or {})
+    alcista = pesa == "alcista" or (potencial is not None and potencial >= 10)
+    bajista = pesa == "bajista" or (potencial is not None and potencial <= 0)
+    if veredicto == "salir":
+        j, por = "salir", "el análisis del día y el supervisor dieron el ok para salir"
+        hist = dato(res, grupo, "alarma", tipo) if r is not None and r <= -15 else ""
+    elif obj and precio >= obj:
+        j = "atento" if bajista else "dejar_correr"
+        por = ("llegó al objetivo pero la mesa ya no le ve recorrido: si el análisis se da vuelta, tomar la ganancia"
+               if bajista else "llegó al objetivo: venderla ahí corta la ganancia")
+        hist = dato(res, grupo, "objetivo", tipo)
+    elif ruedas_al_vencer is not None and ruedas_al_vencer <= 5:
+        j = "estirar" if alcista and not bajista else "salir_al_vencer"
+        por = ("el plazo vence y la mesa le ve suba" if j == "estirar" else
+               "el plazo vence y nadie le ve más recorrido: el plan era salir ahí")
+        hist = dato(res, grupo, "vence", tipo)
+    elif r is not None and r <= -15:
+        j, por = "atento", f"pierde {abs(r):.0f}%: si el análisis confirma que sigue en contra, conviene no esperar".replace(".", ",")
+        hist = dato(res, grupo, "alarma", tipo)
+    else:
+        j = "atento" if veredicto == "atento" else "seguir"
+        por = "hay más en contra que a favor; todavía no alcanza para salir" if j == "atento" else "sigue dentro del plan"
+        tod = t.get("todas") or {}
+        pf, sp = tod.get("plan_fijo") or {}, tod.get("solo_plazo") or {}
+        hist = (f"📜 En la historia ({'rebotes' if tipo == 'rebote' else 'pánicos' if tipo == 'panico' else 'cualquier momento'}, "
+                f"{pf['casos']} casos): tenerla hasta el plazo dejó {_s(sp['promedio'])}% contra {_s(pf['promedio'])}% vendiendo en el objetivo o la alarma."
+                if (pf.get("casos") or 0) >= 30 and sp.get("casos") else "")
+    frase = f"🚪 Salida: {JUICIOS[j]} ({por})." + (" " + hist if hist else "") + _vivo(ev, j)
+    return {"juicio": j, "nombre": JUICIOS[j], "frase": frase, "tipo": tipo}
+
+
+def anotar(previos: list | None, fecha: str, juicios: list[dict], dias: int = 120) -> list:
+    """Guarda el juicio de cada papel una vez por día ({fecha, ticker, juicio, precio}); deja los últimos `dias`."""
+    hoy_ = {(fecha, x["ticker"]) for x in juicios}
+    desde = (date.fromisoformat(fecha) - timedelta(days=dias)).isoformat()
+    out = [x for x in previos or [] if x.get("fecha", "") >= desde and (x.get("fecha"), x.get("ticker")) not in hoy_]
+    return out + [{"fecha": fecha, **{k: x.get(k) for k in ("ticker", "juicio", "precio", "grupo")}} for x in juicios]
+
+
+def evaluar(juicios: list[dict], velas) -> dict:
+    """¿Acertó el juicio? A HORIZONTE_EVAL ruedas: seguir/dejar correr/estirar aciertan si el precio subió (más que la
+    comisión de venta no hace falta: es no vender); atento/salir aciertan si bajó. `velas(tk)` = velas con fecha y cierre."""
+    por: dict = {}
+    for x in juicios:
+        vs = [v for v in velas(x["ticker"]) or [] if v.get("cierre") and v.get("fecha", "") > x["fecha"]]
+        if len(vs) < HORIZONTE_EVAL or not x.get("precio"):
+            continue
+        mov = (vs[HORIZONTE_EVAL - 1]["cierre"] / float(x["precio"]) - 1) * 100
+        if not -60 < mov < 150:
+            continue  # split o dato roto
+        ok = mov > 0 if x["juicio"] in A_FAVOR_DE_SEGUIR else mov < 0
+        d = por.setdefault(x["juicio"], {"casos": 0, "aciertos": 0, "suma": 0.0})
+        d["casos"] += 1
+        d["aciertos"] += int(ok)
+        d["suma"] += mov
+    return {"por_juicio": {j: {"casos": d["casos"], "acierto": round(d["aciertos"] / d["casos"] * 100),
+                               "mov_prom": round(d["suma"] / d["casos"], 2)} for j, d in por.items()}}
+
+
+def lineas_informe(res: dict | None, ev: dict | None, hoy: date) -> list[str]:
+    """Para el informe del viernes: cómo vienen los juicios de salida y qué dice la prueba de reglas."""
+    lin = []
+    pj = (ev or {}).get("por_juicio") or {}
+    if pj:
+        lin.append("🚪 Salidas, juicio diario a " + str(HORIZONTE_EVAL) + " ruedas: " + "; ".join(
+            f"{JUICIOS.get(j, j)} acertó {x['acierto']}% ({x['casos']} casos, el precio se movió {_s(x['mov_prom'])}%)"
+            for j, x in sorted(pj.items(), key=lambda kv: -kv[1]["casos"])) + ".")
+        malos = [JUICIOS.get(j, j) for j, x in pj.items() if x["casos"] >= 10 and x["acierto"] < 50]
+        if malos:
+            lin.append("⚠️ Aciertan menos de la mitad: " + ", ".join(malos) + ". Hay que revisar ese criterio de salida.")
+    if res and res.get("conclusiones"):
+        lin.append(f"📜 Prueba de reglas de salida ({res.get('fecha', '')[8:10]}/{res.get('fecha', '')[5:7]}): " + " ".join(res["conclusiones"][:2]))
+    return lin

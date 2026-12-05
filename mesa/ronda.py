@@ -1301,7 +1301,8 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         # 03/12: si suena una alarma de venta de tu cartera, todos los agentes analizan el papel y el supervisor da o no el ok
         from .agentes import veredicto_alarma as _va
         est_va = {"senales": [s_.dict() for s_ in senales], "seguimiento_cartera": seg_cartera, "opinion_cartera": opinion_cartera,
-                  "proyeccion_cartera": proy_cartera, "reglas_historia": almacen.get("historia/reglas_salida"), "precios": {tk_: {"ultimo": t_.get("ultimo"), "grupo": t_.get("grupo")}
+                  "proyeccion_cartera": proy_cartera, "reglas_historia": almacen.get("historia/reglas_salida"),
+                  "juicios_eval": almacen.get("historia/juicios_eval"), "precios": {tk_: {"ultimo": t_.get("ultimo"), "grupo": t_.get("grupo")}
                                                                    for c_ in cartera if (t_ := ctx.titulo(str(c_.get("ticker", "")).upper()))
                                                                    for tk_ in [str(c_.get("ticker", "")).upper()]}}
 
@@ -1864,6 +1865,13 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
         out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🧑‍⚖️ Veredicto del día", "tipo": "veredicto",
                     "texto": (cab + " " + " ".join(("🚨 " if v["veredicto"] == "salir" else "👀 " if v["veredicto"] == "atento" else "• ")
                                                     + (v["texto"] if v["veredicto"] != "mantener" else v["linea"]) for v in vs))[:6000]})
+    # 4) 05/12 (Clau: "un día antes con el cierre me gustaría saber si tengo que salir de algún activo, y si al día
+    #    siguiente cambió algo con la apertura me frenás y me decís no vendas, o si no vendé hoy a tanto"):
+    #    al cierre, aviso de salida para mañana; a la apertura siguiente, confirmación con precio o freno.
+    try:
+        out += _salida_anticipada(almacen, tks, rapido, completo, dia, hoy, hora)
+    except Exception as ex:
+        print(f"[salida anticipada] {ex}")
     if recuperadas:  # se saca la marca de la cartera guardada: desde ahora la decide el análisis de cada día
         try:
             cart = almacen.get("usuario/cartera") or []
@@ -1874,9 +1882,69 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
             almacen.put("usuario/cartera", cart)
         except Exception as ex:
             print(f"[recuperó] {ex}")
-    if out:
+    if out or dia.get("cierre_hecho"):
         almacen.put("cartera/veredicto_dia", dia)
     return avisos_cartera, out
+
+
+HORA_PREAVISO = "16:40"     # última hora de rueda: con el precio casi de cierre
+HORA_CONFIRMA = "11:05"     # el mercado abre a las 11: primera ronda con precios de hoy
+CLAVE_SALIDA_MANANA = "cartera/salida_manana"
+
+
+def _quiere_salir(v: dict) -> bool:
+    """Salir solo con el ok del supervisor, o porque vence el plazo y nadie le ve más recorrido (el plan era salir ahí)."""
+    return v.get("veredicto") == "salir" or ((v.get("juicio") or {}).get("juicio") == "salir_al_vencer" and not v.get("motivos_seguir"))
+
+
+def _salida_anticipada(almacen, tks: dict, rapido: dict, completo, dia: dict, hoy, hora: str) -> list[dict]:
+    """Pre-aviso al cierre y confirmación a la apertura del día siguiente. Nunca vende: avisa."""
+    from .agentes import veredicto_alarma as va
+    out = []
+    sm = almacen.get(CLAVE_SALIDA_MANANA) or {}
+    # a) a la apertura: ¿sigue en pie lo que se avisó ayer al cierre?
+    if (hora >= HORA_CONFIRMA and sm.get("papeles") and sm.get("fecha", "") < hoy.isoformat() and not sm.get("confirmado")
+            and sm.get("fecha", "") >= (hoy - timedelta(days=5)).isoformat()):
+        lineas = []
+        for tk, ayer in sm["papeles"].items():
+            if tk not in tks:
+                lineas.append(f"• {tk}: ya no está en tu cartera.")
+                continue
+            c, t = tks[tk]
+            v = completo(tk)
+            pr = float(t.get("compra") or 0) or float(t["ultimo"])
+            cambio = (pr / float(ayer["precio"]) - 1) * 100 if ayer.get("precio") else None
+            ab = f" (abrió {'+' if cambio >= 0 else ''}{va._m(cambio, 1)}% contra el cierre de ayer)" if cambio is not None else ""
+            if _quiere_salir(v):
+                lineas.append(f"✅ {tk}: VENDÉ HOY a ${va._p(pr)} o más (orden límite en la punta compradora de ahora){ab}. "
+                              f"Se confirma lo de ayer: {v['linea'].split('. ', 1)[1] if '. ' in v['linea'] else v['linea']}")
+            else:
+                lineas.append(f"✋ {tk}: NO VENDAS. Cambió con la apertura{ab}: {v['linea'].split('. ', 1)[1] if '. ' in v['linea'] else v['linea']}"
+                              + (f" Para seguir: {', '.join(v['motivos_seguir'])}." if v.get("motivos_seguir") else ""))
+        sm["confirmado"] = hoy.isoformat()
+        almacen.put(CLAVE_SALIDA_MANANA, sm)
+        vender = [l.split(":")[0][2:] for l in lineas if l.startswith("✅")]
+        cab = f"🔔 Apertura: vendé hoy {', '.join(vender)}." if vender else "🔔 Apertura: no vendas, cambió lo de ayer."
+        out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🔔 Confirmación de salida", "tipo": "veredicto",
+                    "texto": (cab + " " + " ".join(lineas))[:6000]})
+    # b) al cierre: ¿de qué conviene salir mañana?
+    if hora >= HORA_PREAVISO and not dia.get("cierre_hecho") and tks:
+        dia["cierre_hecho"] = True
+        cand = [tk for tk, v in rapido.items() if tk in tks and (v.get("veredicto") in ("salir", "atento")
+                or (v.get("juicio") or {}).get("juicio") in ("salir", "salir_al_vencer"))]
+        papeles, lineas = {}, []
+        for tk in cand:
+            v = completo(tk)
+            if not _quiere_salir(v):
+                continue
+            papeles[tk] = {"precio": float(tks[tk][1]["ultimo"]), "juicio": (v.get("juicio") or {}).get("juicio"), "veredicto": v["veredicto"]}
+            lineas.append(f"🚨 {tk}: " + v["texto"])
+        almacen.put(CLAVE_SALIDA_MANANA, {"fecha": hoy.isoformat(), "hora": hora, "papeles": papeles})
+        if papeles:
+            out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🌇 Salida para mañana", "tipo": "veredicto",
+                        "texto": (f"🌇 Con el cierre, conviene salir mañana de: {', '.join(papeles)}. Mañana a la apertura te confirmo: "
+                                  "vendé hoy a cuánto, o no vendas si algo cambió. " + " ".join(lineas))[:6000]})
+    return out
 
 
 def _segunda_pendiente(previa) -> bool:
