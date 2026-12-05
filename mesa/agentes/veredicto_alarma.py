@@ -140,6 +140,13 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
         detalle.append(f"Rango normal a un mes: {_p(r1[0])} a {_p(r1[1])}")
         if nivel and r1[1] < nivel:
             salir.append("ni el techo del rango a un mes vuelve a la alarma")
+    # 05/12: la prueba histórica de las reglas de salida (reglas_historia) como dato para la situación del papel
+    rh = estado.get("reglas_historia")
+    if rh and precio:
+        from .reglas_historia import situacion, dato
+        d = dato(rh, ((estado.get("precios") or {}).get(tk) or {}).get("grupo"), situacion(c, precio, alarma_toco=bool(nivel)))
+        if d:
+            detalle.append(d)
     if debate:
         from .debate_cartera import linea
         detalle.append(linea(debate))

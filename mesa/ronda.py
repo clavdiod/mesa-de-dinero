@@ -1301,7 +1301,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         # 03/12: si suena una alarma de venta de tu cartera, todos los agentes analizan el papel y el supervisor da o no el ok
         from .agentes import veredicto_alarma as _va
         est_va = {"senales": [s_.dict() for s_ in senales], "seguimiento_cartera": seg_cartera, "opinion_cartera": opinion_cartera,
-                  "proyeccion_cartera": proy_cartera, "precios": {tk_: {"ultimo": t_.get("ultimo"), "grupo": t_.get("grupo")}
+                  "proyeccion_cartera": proy_cartera, "reglas_historia": almacen.get("historia/reglas_salida"), "precios": {tk_: {"ultimo": t_.get("ultimo"), "grupo": t_.get("grupo")}
                                                                    for c_ in cartera if (t_ := ctx.titulo(str(c_.get("ticker", "")).upper()))
                                                                    for tk_ in [str(c_.get("ticker", "")).upper()]}}
 
