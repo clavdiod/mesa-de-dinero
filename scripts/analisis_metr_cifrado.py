@@ -54,4 +54,6 @@ out["historia"] = {"ruedas": len(cl), "desde": vs[0]["fecha"] if vs else None, "
 dat = json.dumps(out, ensure_ascii=False, default=str).encode()
 f = Fernet.generate_key()
 ck = serialization.load_pem_public_key(PUB).encrypt(f, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
-print("::notice::CIFRADO " + base64.b64encode(ck).decode() + "." + Fernet(f).encrypt(dat).decode())
+tot = base64.b64encode(ck).decode() + "." + Fernet(f).encrypt(dat).decode()
+for i in range(0, len(tot), 900):  # el log corta las líneas largas
+    print(f"CIFRADO{i // 900:03d} " + tot[i:i + 900])
