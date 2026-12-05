@@ -50,7 +50,8 @@ def stats(idx):
             "cae_10_pct": round(cae / len(t) * 100), "ret_mediana_pct": round(sorted(cl[i + 21] / cl[i] - 1 for i in t)[len(t) // 2] * 100, 1)}
 r20 = cl[-1] / cl[-21] - 1 if len(cl) > 21 else None
 out["historia"] = {"ruedas": len(cl), "desde": vs[0]["fecha"] if vs else None, "meta_pct": round((ratio - 1) * 100, 1), "r20_hoy_pct": round(r20 * 100, 1) if r20 is not None else None,
-                   "todas": stats(range(20, len(cl))), "tras_subir_10": stats([i for i in range(20, len(cl)) if cl[i] / cl[i - 20] - 1 >= 0.10])}
+                   "todas": stats(range(20, len(cl))), "tras_subir_10": stats([i for i in range(20, len(cl)) if cl[i] / cl[i - 20] - 1 >= 0.10]),
+                   "tras_caer_10": stats([i for i in range(20, len(cl)) if cl[i] / cl[i - 20] - 1 <= -0.10])}
 dat = json.dumps(out, ensure_ascii=False, default=str).encode()
 f = Fernet.generate_key()
 ck = serialization.load_pem_public_key(PUB).encrypt(f, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
