@@ -234,3 +234,51 @@ def test_hasta_recuperar_avisa_al_recuperar_y_sigue_como_el_resto():
     assert len(rec) == 1 and "Recuperó tu compra" in rec[0]["texto"] and "SALIR" in rec[0]["texto"]
     guardada = al.get("usuario/cartera")[0]
     assert "hasta_recuperar" not in guardada and guardada["recuperada"] == "2026-12-03"
+
+
+# ---------- 05/12: aviso de salida al cierre y confirmación a la apertura ----------
+def _salida(n):
+    return [x for x in n if x["ticker"] in ("🌇 Salida para mañana", "🔔 Confirmación de salida")]
+
+
+def test_al_cierre_avisa_de_que_salir_y_a_la_apertura_confirma_con_precio():
+    """Clau: "un día antes con el cierre me avisás si tengo que salir, y al día siguiente con la apertura me frenás
+    y me decís no vendas, o si no vendé hoy a tanto"."""
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    al = A()
+    _, n0 = ronda._veredictos_cartera(_CtxV("16:30", var=-2), al, cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    assert _salida(n0) == []  # antes del cierre no hay pre-aviso
+    _, n1 = ronda._veredictos_cartera(_CtxV("16:45", var=-2), al, cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    s1 = _salida(n1)
+    assert len(s1) == 1 and s1[0]["ticker"] == "🌇 Salida para mañana" and "DGCU2" in s1[0]["texto"]
+    _, n1b = ronda._veredictos_cartera(_CtxV("16:55", var=-2), al, cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    assert _salida(n1b) == []  # una vez por día
+    # al día siguiente, antes de la apertura no confirma; después, sí y una sola vez
+    _, n2 = ronda._veredictos_cartera(_CtxV("11:00", var=0, ultimo=1340), al, cart, date(2026, 12, 4), {}, [], _est_bbar_salir(), None, False)
+    assert _salida(n2) == []
+    _, n3 = ronda._veredictos_cartera(_CtxV("11:10", var=0, ultimo=1340), al, cart, date(2026, 12, 4), {}, [], _est_bbar_salir(), None, False)
+    s3 = _salida(n3)
+    assert len(s3) == 1 and "VENDÉ HOY a $1.340" in s3[0]["texto"] and s3[0]["texto"].startswith("🔔 Apertura: vendé hoy DGCU2")
+    _, n4 = ronda._veredictos_cartera(_CtxV("11:20", var=0, ultimo=1340), al, cart, date(2026, 12, 4), {}, [], _est_bbar_salir(), None, False)
+    assert _salida(n4) == []
+
+
+def test_si_cambia_a_la_apertura_frena_la_venta():
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    al = A()
+    ronda._veredictos_cartera(_CtxV("16:45", var=-2), al, cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    _, n = ronda._veredictos_cartera(_CtxV("11:10", var=3, ultimo=1400), al, cart, date(2026, 12, 4), {}, [], _est_dgcu2(), None, False)
+    s = _salida(n)
+    assert len(s) == 1 and "NO VENDAS" in s[0]["texto"] and "VENDÉ" not in s[0]["texto"]
+
+
+def test_sin_motivos_para_salir_no_hay_aviso_al_cierre():
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158}]
+    _, n = ronda._veredictos_cartera(_CtxV("16:45", var=1), A(), cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert _salida(n) == []
+
+
+def test_largo_plazo_nunca_recibe_aviso_de_salida():
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158, "largo_plazo": True}]
+    _, n = ronda._veredictos_cartera(_CtxV("16:45", var=-2), A(), cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    assert _salida(n) == []
