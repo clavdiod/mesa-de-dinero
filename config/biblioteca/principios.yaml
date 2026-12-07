@@ -1,0 +1,45 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau: "Suma este"). No es un libro de fórmulas: es un método para decidir mejor y aprender de
+# los errores. Lo que enseña, la mesa ya lo hace en parte (revisión semanal, bitácora, pruebas con historia).
+titulo: Principios (Principles)
+autor: 'Ray Dalio (2017), fundador de Bridgewater Associates'
+en_una_frase: 'Cada error es una lección: anotalo, entendé por qué pasó y convertilo en una regla escrita, así la próxima vez decidís mejor sin depender del humor del día.'
+ideas:
+  - clave: error_a_regla
+    idea: 'Dalio armó su fondo anotando cada error, buscando la causa de fondo y escribiendo una regla para no repetirlo. Las reglas se prueban con datos y se corrigen cuando fallan.'
+    en_criollo: 'Si perdiste plata, no alcanza con lamentarse: escribí qué regla te hubiera salvado y usala desde mañana.'
+    en_la_mesa: 'Es lo que hace la mesa con cada caso que sale mal (BBAR por rebote, los falsos VENDER): se busca la causa, se cambia la regla y se agrega una prueba para que no vuelva a pasar.'
+    situaciones: [recuperar_perdida, cartera]
+  - clave: dolor_mas_reflexion
+    idea: 'Dolor más reflexión es igual a progreso. El momento de una pérdida es incómodo, pero es cuando más se aprende si uno se para a pensar en vez de reaccionar.'
+    en_criollo: 'Después de un golpe, no operes en caliente: primero pensá qué pasó.'
+    en_la_mesa: 'Por eso ninguna alarma decide sola: el supervisor y el análisis del día miran antes de decir salir.'
+    situaciones: [caida_fuerte, panico, recuperar_perdida]
+  - clave: realidad_sin_maquillaje
+    idea: 'Aceptá la realidad como es, no como te gustaría. Lo que importa es lo que muestran los datos, aunque contradiga lo que uno pensaba o lo que ya compró.'
+    en_criollo: 'Que vos la tengas no la hace mejor. Si los números cambiaron, cambiá de opinión.'
+    en_la_mesa: 'Mantener o salir sale del análisis diario y las noticias, no del precio de compra ni de las ganas de recuperar.'
+    situaciones: [cartera, noticias, recuperar_perdida]
+  - clave: decisiones_por_credibilidad
+    idea: 'Dalio pesa las opiniones según quién viene acertando: el que tiene historia de buenos resultados en un tema pesa más; el que no, se escucha pero pesa menos.'
+    en_criollo: 'No todos los consejos valen lo mismo: fijate quién viene acertando.'
+    en_la_mesa: 'La revisión semanal hace eso con los analistas: el que acierta más gana peso por una semana, el que erra pierde, y nadie vota sin estar probado con historia.'
+    situaciones: [cartera, especulacion]
+  - clave: buscar_al_que_no_piensa_igual
+    idea: 'Para no engañarse, hay que buscar a propósito a gente inteligente que piense distinto y escuchar sus razones antes de decidir.'
+    en_criollo: 'Si todos te dicen que sí, buscá al que dice que no y escuchalo.'
+    en_la_mesa: 'Es el debate alcista/bajista de la revisión de la mañana: cada compra tiene que pasar por el que busca por qué sale mal.'
+    situaciones: [compra, euforia, perseguir]
+  - clave: diversificar_sin_correlacion
+    idea: 'El santo grial de Dalio: 15 o más apuestas buenas que no se muevan juntas bajan mucho el riesgo sin bajar la ganancia esperada. Diez papeles que caen todos el mismo día son en realidad uno solo.'
+    en_criollo: 'Tener muchas cosas no sirve si todas dependen de lo mismo (el dólar, el riesgo país, la tecnología).'
+    en_la_mesa: 'Al mirar la cartera conviene ver cuánto depende de un mismo factor: bancos y energía argentinos se mueven juntos con el riesgo país.'
+    situaciones: [cartera, rebalanceo, largo_plazo]
+  - clave: ciclos_de_deuda
+    idea: 'La economía se mueve en ciclos de crédito, cortos y largos: cuando la deuda crece más rápido que los ingresos, tarde o temprano viene el ajuste. Entender en qué parte del ciclo estamos ayuda a no sorprenderse.'
+    en_criollo: 'Cuando todo el mundo se endeuda para comprar, prepará la billetera para la vuelta.'
+    en_la_mesa: 'Va con el termómetro del ciclo (Marks) y lo que mira el economista de la mesa.'
+    situaciones: [ciclo, euforia, panico]
+fuentes_resumen:
+  - https://www.principles.com/
+  - https://www.investopedia.com/terms/r/ray-dalio.asp
