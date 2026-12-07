@@ -1,0 +1,35 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). Estudio de las acciones de EEUU que multiplicaron por 100 su valor (1962-2014).
+titulo: 100 Baggers (acciones que se multiplicaron por 100)
+autor: 'Christopher W. Mayer (2015)'
+en_una_frase: 'Las acciones que se multiplican por 100 son empresas que crecen muchos años ganando mucho sobre su capital, compradas a precio razonable y aguantadas décadas sin venderlas.'
+ideas:
+  - clave: los_dos_motores
+    idea: 'Una acción se multiplica por dos motores juntos: que la ganancia por acción crezca mucho y que el mercado pase a pagar un múltiplo más alto por ella. Comprar caro apaga el segundo motor.'
+    en_criollo: 'Lo ideal es una empresa que crece mucho y que todavía no está de moda.'
+    en_la_mesa: 'Va con el PEG de Lynch (crece + precio razonable) que ya mide la mesa.'
+    medible: peg
+    situaciones: [compra, valuacion, elegir_acciones]
+  - clave: crecer_ganando_mucho
+    idea: 'Casi todas las del estudio ganaban mucho sobre su capital y podían reinvertir a ese ritmo durante años. El crecimiento sin buen retorno no multiplica nada.'
+    en_criollo: 'Crecer no alcanza: tiene que crecer ganando bien.'
+    en_la_mesa: 'Coincide con "Quality Investing" y el retorno sobre patrimonio que mide 🎩 Buffett.'
+    medible: buffett
+    situaciones: [elegir_acciones, largo_plazo]
+  - clave: comprar_y_aguantar
+    idea: 'El obstáculo más grande es uno mismo: la mayoría vende después de duplicar o en la primera caída fuerte. Las del estudio tardaron en promedio más de 20 años y tuvieron caídas grandes en el camino.'
+    en_criollo: 'Para multiplicar por 100 hay que aguantar años y caídas del 50% sin vender si el negocio sigue bien.'
+    en_la_mesa: 'Coincide con tu criterio: no vender para asegurar ganancia y dejar correr con proyección de suba (Lynch, Fisher, Buffett).'
+    situaciones: [largo_plazo, cartera, caida_fuerte, euforia]
+  - clave: duenios_al_mando
+    idea: 'Muchas tenían un dueño o fundador manejando la empresa, con mucha plata propia adentro: piensan a largo plazo y cuidan cada peso.'
+    en_criollo: 'Si el que maneja la empresa tiene su fortuna en ella, sus intereses son los tuyos.'
+    en_la_mesa: 'Va con Thorndike y Munger (incentivos): las noticias de ventas de acciones de los dueños son hechos a mirar.'
+    situaciones: [elegir_acciones, noticias]
+  - clave: empezar_chico
+    idea: 'Es mucho más fácil multiplicar por 100 desde una empresa chica que desde una gigante; la mayoría de las del estudio empezaron valiendo poco.'
+    en_criollo: 'Una empresa que ya vale billones difícilmente se multiplique por 100.'
+    en_la_mesa: 'Ojo: lo chico también es más riesgoso; la mesa lo trata como especulación con tamaño chico.'
+    situaciones: [especulacion, elegir_acciones]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/t/tenbagger.asp

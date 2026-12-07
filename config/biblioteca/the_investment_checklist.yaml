@@ -1,0 +1,34 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). Una lista de preguntas para investigar una empresa antes de comprar.
+titulo: The Investment Checklist (la lista para investigar antes de invertir)
+autor: 'Michael Shearn (2011)'
+en_una_frase: 'Antes de comprar, respondé una lista fija de preguntas sobre el negocio, los clientes, los gerentes, los números y el precio: la lista te frena los atajos y los sesgos.'
+ideas:
+  - clave: usar_una_lista
+    idea: 'Como los pilotos antes de despegar, el inversor debería repasar siempre las mismas preguntas. La lista no reemplaza el criterio, pero evita olvidarse de lo obvio cuando uno está entusiasmado.'
+    en_criollo: 'Tené tu lista de preguntas y no te saltees ninguna, sobre todo cuando algo te encanta.'
+    en_la_mesa: 'Es la ficha en frío: cada compra pasa por los mismos puntos (balance, riesgo país, foso, noticias, alarmas) antes de proponerse.'
+    situaciones: [compra, perseguir, euforia]
+  - clave: entender_al_cliente
+    idea: 'Para entender un negocio hay que entender a su cliente: por qué compra, qué tan difícil le resulta irse y si el producto le resuelve algo importante.'
+    en_criollo: 'Si no sabés por qué los clientes eligen esa empresa, todavía no la entendés.'
+    en_la_mesa: 'Va con Fisher (preguntar a clientes y competidores) y con Lynch (invertir en lo que conocés).'
+    situaciones: [elegir_acciones, compra]
+  - clave: evaluar_a_los_gerentes
+    idea: 'Mirá a los gerentes por lo que hacen, no por lo que dicen: cómo cobran, si tienen acciones propias, si cuentan los errores, cómo usaron la plata en el pasado.'
+    en_criollo: 'Leé lo que prometieron hace 3 años y fijate si lo cumplieron.'
+    en_la_mesa: 'Coincide con Thorndike (asignación del capital) y Munger (incentivos).'
+    situaciones: [elegir_acciones, noticias]
+  - clave: senales_de_alerta
+    idea: 'Algunas cosas piden cuidado extra: ganancias que crecen pero la caja no, cambios seguidos de auditor o de criterio contable, mucha emisión de acciones, compras de empresas para tapar un negocio que no crece.'
+    en_criollo: 'Si la ganancia sube pero no entra plata, desconfiá.'
+    en_la_mesa: 'El analista de balances y el rendimiento para el dueño de 🎩 Buffett miran la caja además de la ganancia.'
+    medible: rendimiento_duenio
+    situaciones: [valuacion, compra, noticias]
+  - clave: anotar_los_errores
+    idea: 'Revisar las compras que salieron mal, y por qué, es parte de la lista: así cada error mejora la siguiente decisión.'
+    en_criollo: 'Cada error que anotás es una pregunta nueva para tu lista.'
+    en_la_mesa: 'Coincide con Dalio: cada caso que sale mal en la mesa termina en una regla y una prueba nuevas.'
+    situaciones: [recuperar_perdida, cartera]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/d/duediligence.asp
