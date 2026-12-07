@@ -1990,10 +1990,12 @@ function pintarBusqueda() {
   $("#buscar-res").innerHTML = BUSCAR_RES.map((r, i) => {
     const cl = `buscar-op${i === BUSCAR_SEL ? " sel" : ""}`;
     if (r.tipo === "sec") return `<button type="button" class="${cl}" data-bi="${i}"><span>${esc(r.s.t)}</span><span class="tenue">sección</span></button>`;
-    const t = PANEL?.titulos?.[r.tk], pr = t ? `${num(t[0])} <span class="chip ${t[1] > 0 ? "verde" : t[1] < 0 ? "rojo" : ""}">${pct(t[1])}</span>` : "";
+    const t = PANEL?.titulos?.[r.tk], pr = t ? `<span style="white-space:nowrap">${num(t[0])} <span class="chip ${t[1] > 0 ? "verde" : t[1] < 0 ? "rojo" : ""}">${pct(t[1])}</span></span>`
+      : PANEL ? '<span class="tenue">sin precio</span>' : "";
     const eti = r.nuevo ? "pedir debate" : [...r.e].sort((a, b) => ORDEN_ETI.indexOf(a) - ORDEN_ETI.indexOf(b)).join(" · ");
     return `<button type="button" class="${cl}" data-bi="${i}"><span><b>${esc(r.tk)}</b> <span class="tenue">${esc(eti)}</span></span><span>${pr}</span></button>`;
   }).join("") || '<p class="tenue">Nada con eso.</p>';
+  $("#buscar-fecha").textContent = PANEL?.fecha ? `Precios de la última ronda: ${fecha(PANEL.fecha)} ${PANEL.hora || ""}.` : "Cargando precios…";
 }
 function elegirBusqueda(r) {
   if (!r) return; abrirBuscar(false);
