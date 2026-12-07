@@ -1,0 +1,39 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). Un inversor indio que junta lo aprendido de Buffett, Munger y otros, y lo lleva a la vida:
+# se componen la plata, el conocimiento y el carácter.
+titulo: Los placeres del interés compuesto (The Joys of Compounding)
+autor: 'Gautam Baid (2020)'
+en_una_frase: 'El interés compuesto no es solo de la plata: también se acumulan el conocimiento, los buenos hábitos y la paciencia, y el inversor que no corta ninguno de los tres termina ganando.'
+ideas:
+  - clave: componer_el_conocimiento
+    idea: 'Leer y aprender todos los días suma como el interés compuesto: cada idea nueva se apoya en las anteriores. Los mejores inversores son, ante todo, lectores constantes.'
+    en_criollo: 'Un poco cada día rinde más que mucho de golpe. Lo que aprendés hoy te sirve para entender lo de mañana.'
+    en_la_mesa: 'Es el papel del Bibliotecario: cada libro nuevo se suma a los anteriores y la lección de la semana elige la idea que encaja con lo que pasó.'
+    situaciones: [largo_plazo]
+  - clave: arbitraje_de_tiempo
+    idea: 'La mayoría mira el trimestre que viene. El que puede esperar tres o cinco años compra cuando otros venden por un problema pasajero: esa paciencia es una ventaja que no se puede copiar.'
+    en_criollo: 'Si los demás venden por una mala noticia de corto plazo y el negocio sigue bien, tu paciencia es tu ventaja.'
+    en_la_mesa: 'Va con tus posiciones a meses: una caída por algo pasajero no es motivo de venta si el análisis diario no cambia.'
+    situaciones: [caida_fuerte, panico, largo_plazo]
+  - clave: no_interrumpir
+    idea: 'El interés compuesto necesita no ser interrumpido: una sola pérdida enorme, una deuda que obliga a vender o una apuesta desesperada puede borrar años. Primero sobrevivir, después ganar.'
+    en_criollo: 'No arriesgues todo lo que juntaste por ganar un poco más rápido.'
+    en_la_mesa: 'Cada idea arriesga poco del capital y tiene alarma; la mesa no opera con préstamo.'
+    situaciones: [especulacion, recuperar_perdida, cartera]
+  - clave: diario_de_decisiones
+    idea: 'Anotá por qué comprás, qué esperás y qué te haría cambiar de idea. Así, después, se puede ver si acertaste por buenas razones o por suerte, y aprender de los errores sin engañarte.'
+    en_criollo: 'Escribí el motivo de cada compra. Dentro de unos meses vas a agradecer tenerlo.'
+    en_la_mesa: 'Cada compra de la mesa queda con su motivo y su plan, y la revisión semanal mide quién acertó (coincide con Dalio).'
+    situaciones: [compra, cartera]
+  - clave: caracter_de_los_gerentes
+    idea: 'La honestidad y la forma de pensar de los que manejan la empresa se componen igual que las ganancias: buenos gerentes suman valor año tras año, y los deshonestos terminan destruyéndolo.'
+    en_criollo: 'Invertí con gente en la que confiarías tu plata en persona.'
+    en_la_mesa: 'Las noticias de los gerentes (cambios, balances corregidos, emisiones) son hechos relevantes para revisar la posición.'
+    situaciones: [noticias, elegir_acciones]
+  - clave: hacer_menos
+    idea: 'Mucha actividad da sensación de control pero suma costos y errores. La mayor parte del tiempo, lo mejor es no hacer nada y esperar las pocas ocasiones claras.'
+    en_criollo: 'No mover nada también es una decisión, y muchas veces la mejor.'
+    en_la_mesa: 'Mi lista se mira cada mañana, pero se entra solo con señal clara.'
+    situaciones: [operacion_corta, perseguir, entrada]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/c/compoundinterest.asp
