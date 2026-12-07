@@ -1,0 +1,31 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). El método del fondo AKO Capital para invertir en empresas de calidad.
+titulo: Quality Investing (invertir en calidad)
+autor: 'Lawrence A. Cunningham, Torkell T. Eide y Patrick Hargreaves (2016), con AKO Capital'
+en_una_frase: 'Comprá empresas que ganan mucho sobre el capital que usan, que pueden reinvertir a esa misma tasa durante años y que tienen con qué defenderlo; y vigilá lo que puede romper esa calidad.'
+ideas:
+  - clave: retorno_sobre_capital
+    idea: 'La marca de una empresa de calidad es ganar mucho, y en forma pareja, sobre el capital que necesita para operar. Si encima puede reinvertir la ganancia a esa misma tasa, el valor se compone solo.'
+    en_criollo: 'Buscá empresas que con poca plata invertida ganen mucho, y que tengan dónde seguir poniendo plata a ese ritmo.'
+    en_la_mesa: 'El analista 🎩 Buffett y el criterio de "El estilo Buffett" miden que el patrimonio rinda 15% o más varios años seguidos y con poca deuda.'
+    medible: buffett
+    situaciones: [elegir_acciones, compra, valuacion]
+  - clave: de_donde_sale_la_calidad
+    idea: 'La calidad se apoya en cosas concretas: poder subir precios sin perder clientes, ingresos que se repiten (suscripciones, repuestos, servicios), clientes que no tienen motivo para irse y una escala que los rivales no alcanzan.'
+    en_criollo: 'Preguntá: ¿esta empresa puede subir el precio el año que viene sin que se le vayan los clientes?'
+    en_la_mesa: 'Va con las fuentes del foso de Dorsey; los márgenes altos y parejos lo muestran en el balance.'
+    medible: foso_buffett
+    situaciones: [elegir_acciones, compra]
+  - clave: riesgos_de_la_calidad
+    idea: 'La calidad no es para siempre: la tecnología, un cambio en los clientes o una mala compra de otra empresa pueden romperla. Hay que buscar activamente qué podría erosionarla.'
+    en_criollo: 'Una gran empresa de hoy puede no serlo en 10 años. Revisá qué la puede cambiar.'
+    en_la_mesa: 'Las noticias de la empresa y la revisión diaria buscan señales de que la ventaja se achica (márgenes que caen, clientes que se van).'
+    situaciones: [cartera, noticias]
+  - clave: calidad_tambien_tiene_precio
+    idea: 'Pagar un precio alto por calidad puede estar bien porque el negocio compone durante años, pero hay un límite: pagar cualquier precio deja sin ganancia aun con la mejor empresa.'
+    en_criollo: 'Se puede pagar un poco más por lo bueno, pero no cualquier cosa.'
+    en_la_mesa: 'Prueba del 02/12 del analista 🎩 Buffett: con foso y precio razonable +5,2% contra el S&P; con foso pero caras -2,0%.'
+    medible: valor_buffett
+    situaciones: [valuacion, euforia]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/q/quality-investing.asp
