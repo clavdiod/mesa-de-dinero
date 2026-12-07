@@ -1,0 +1,39 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). Libro de culto de un inversor en valor muy prudente (fondo Baupost); agotado hace años.
+titulo: Margen de seguridad (Margin of Safety)
+autor: 'Seth Klarman (1991), fundador del fondo Baupost'
+en_una_frase: 'Invertir en valor es, antes que nada, evitar perder: comprá solo con un descuento grande sobre lo que vale el negocio, aceptá que ese valor es aproximado y tené paciencia (y caja) para esperar las gangas.'
+ideas:
+  - clave: evitar_perder_primero
+    idea: 'El objetivo no es ganar lo máximo sino no perder plata en forma permanente. Quien se enfoca en el riesgo, las ganancias llegan solas; quien persigue ganancias, termina encontrando el riesgo.'
+    en_criollo: 'Antes de pensar cuánto podés ganar, pensá cuánto podés perder.'
+    en_la_mesa: 'Coincide con Graham, Buffett y Marks: cada idea arriesga poco del capital y se mira primero por dónde se rompe.'
+    situaciones: [compra, especulacion, recuperar_perdida]
+  - clave: valor_es_un_rango
+    idea: 'Lo que vale una empresa no es un número exacto sino un rango, y cambia con la economía y las tasas. Por eso el margen tiene que ser grande: cubre los errores de la estimación, no solo la mala suerte.'
+    en_criollo: 'Si para que la compra salga bien necesitás que tu cálculo sea perfecto, el precio no tiene margen.'
+    en_la_mesa: 'El valor estimado del analista 🎩 Buffett es una referencia aproximada (supone crecimiento con tope y descuenta al 10%); se lee como "con o sin margen", no como precio exacto.'
+    medible: valor_buffett
+    situaciones: [valuacion, compra]
+  - clave: invertir_vs_especular_klarman
+    idea: 'El inversor compra algo por lo que el negocio genera; el especulador compra esperando que alguien pague más después. Muchos que se creen inversores en realidad especulan, sobre todo en las modas.'
+    en_criollo: 'Si no sabés qué genera lo que comprás y solo esperás que suba, estás especulando.'
+    en_la_mesa: 'Va con Graham: las operaciones cortas de la mesa se tratan como especulación, con tamaño chico y alarma.'
+    situaciones: [especulacion, euforia, ipo]
+  - clave: caja_es_una_opcion
+    idea: 'Tener caja sin invertir no es perder el tiempo: es la opción de comprar barato cuando los demás venden. Klarman acepta rendir menos en las épocas de euforia para tener munición en las caídas.'
+    en_criollo: 'No hace falta estar siempre todo invertido. Lo que guardás hoy es lo que vas a poder comprar barato mañana.'
+    en_la_mesa: 'Coincide con Munger (sin deuda y con caja) y con no comprar si no hay señal clara.'
+    situaciones: [euforia, panico, cartera]
+  - clave: presion_del_corto_plazo
+    idea: 'Muchos profesionales tienen que mostrar resultados cada trimestre, así que compran lo que sube y venden lo que baja. Eso crea gangas para el que puede esperar.'
+    en_criollo: 'Lo que los fondos venden apurados para que no les quede feo en el informe puede ser tu oportunidad.'
+    en_la_mesa: 'Va con el arbitraje de tiempo (Baid) y con las posiciones a meses.'
+    situaciones: [caida_fuerte, largo_plazo]
+  - clave: vender_cuando_llega_al_valor
+    idea: 'Una compra por descuento termina cuando el precio alcanza lo que vale: ahí ya no hay margen y conviene pasar a otra ganga. Pero si el valor del negocio crece, el punto de venta también se mueve.'
+    en_criollo: 'Si compraste barato y ya no está barato, revisá si tiene sentido seguir.'
+    en_la_mesa: 'La mesa no vende para asegurar ganancia: lo revisa el análisis diario y, con proyección de suba, se deja correr.'
+    situaciones: [cartera, euforia]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/m/marginofsafety.asp
