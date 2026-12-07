@@ -1,0 +1,30 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). Libro corto de un analista técnico argentino; resumido a partir de la descripción pública
+# del libro (editorial y Google Books), así que tiene menos ideas que los demás.
+titulo: El poder de los mercados (claves para entender su mensaje)
+autor: 'Roberto Ruarte (Turmalina, 2013), analista técnico argentino con más de 25 años de experiencia'
+en_una_frase: 'Los precios se mueven por el estado de ánimo de la gente, en ciclos que se pueden medir, y la bolsa se adelanta a la economía: hay que leer lo que dice el mercado antes que las noticias.'
+ideas:
+  - clave: el_mercado_se_adelanta
+    idea: 'Los ciclos de la bolsa anticipan lo que después le pasa al resto de la economía. Cuando la economía da buenas noticias, el mercado muchas veces ya subió; y empieza a bajar antes de que se vean los problemas.'
+    en_criollo: 'Cuando las noticias confirman algo, el precio suele haberlo hecho antes. Mirá el mercado, no solo el diario.'
+    en_la_mesa: 'Va con el termómetro del ciclo (Marks) y con mirar la tendencia del precio además de las noticias de la empresa.'
+    situaciones: [ciclo, noticias, euforia]
+  - clave: humor_social
+    idea: 'El precio refleja el humor de los que deciden todos los días, su miedo o su optimismo sobre la economía y la política, más que los datos en sí. Por eso los extremos de euforia y de desconfianza suelen marcar los giros.'
+    en_criollo: 'Cuando todos están eufóricos o todos desconfían, prestá atención: el giro suele estar cerca.'
+    en_la_mesa: 'Coincide con Kostolany (fases de pánico) y Marks (el riesgo aparece cuando nadie lo ve).'
+    situaciones: [euforia, panico, caida_fuerte]
+  - clave: ondas_de_elliott
+    idea: 'Ruarte mide esos ciclos de ánimo con las ondas de Elliott: el mercado avanza en cinco tramos a favor de la tendencia y corrige en tres. Sirve para ubicarse en qué parte del movimiento está el precio.'
+    en_criollo: 'Las subas y bajadas no son al azar: suelen ir en escalones que se repiten.'
+    en_la_mesa: 'La mesa no usa Elliott para votar (no está probado con historia en la mesa); el análisis técnico que usa sale de Murphy y de las reglas probadas.'
+    situaciones: [operacion_corta, entrada]
+  - clave: argentina_ciclica
+    idea: 'El libro repasa crisis argentinas y de la región (Convertibilidad, Efecto Tequila, devaluaciones, inflación y tasas) para mostrar que los ciclos se repiten y que el que los entiende aprovecha la bonanza y se cuida antes de la caída.'
+    en_criollo: 'En Argentina los ciclos son más cortos y más fuertes: no te enamores de la buena racha.'
+    en_la_mesa: 'Va con lo que mira la mesa en acciones argentinas: riesgo país, tasas y dólar se mueven juntos.'
+    situaciones: [ciclo, cartera, caida_fuerte]
+fuentes_resumen:
+  - https://www.editorialturmalina.com/archivos/509
+  - https://books.google.com/books/about/El_poder_de_los_mercados.html?id=KmCAAgAAQBAJ
