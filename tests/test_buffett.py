@@ -115,3 +115,9 @@ def test_the_outsiders_en_la_biblioteca():
     """07/12 (Clau): The Outsiders de Thorndike, asignación del capital."""
     lb = next(lb for lb in B.libros() if lb["titulo"] == "The Outsiders")
     assert "Thorndike" in lb["autor"] and any(i["clave"] == "asignar_el_capital" for i in lb["ideas"])
+
+
+def test_las_5_reglas_de_dorsey_en_la_biblioteca():
+    """07/12 (Clau): Las 5 reglas para invertir con éxito (Pat Dorsey, Morningstar)."""
+    lb = next(lb for lb in B.libros() if "Five Rules" in lb["titulo"])
+    assert "Dorsey" in lb["autor"] and len(lb["ideas"]) >= 5
