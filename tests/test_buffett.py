@@ -78,7 +78,7 @@ def test_cara_y_margen_de_seguridad():
 
 def test_libros_de_buffett_en_la_biblioteca():
     titulos = " ".join(lb["titulo"] for lb in B.libros())
-    for t in ("cartas de Buffett", "estados contables", "Buffettología", "Security Analysis", "Common Stocks", "The Snowball"):
+    for t in ("cartas de Buffett", "estados contables", "Buffettología", "Security Analysis", "Common Stocks", "The Snowball", "Buffett and Munger Unscripted"):
         assert t in titulos
     ideas = [i for lb in B.libros() for i in lb.get("ideas") or []]
     assert all(i.get("idea") and i.get("en_criollo") and i.get("en_la_mesa") for i in ideas)

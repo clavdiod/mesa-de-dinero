@@ -1,0 +1,51 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau: "Agrega este libro"). Treinta años de preguntas y respuestas en las juntas de Berkshire,
+# ordenadas por tema. Suma sobre todo la mirada de Munger; lo medible ya lo mide el analista 🎩 Buffett.
+titulo: La sabiduría de Buffett y Munger (Buffett and Munger Unscripted)
+autor: 'Alex W. Morris (2021); las respuestas de Warren Buffett y Charlie Munger en las juntas de accionistas de Berkshire Hathaway'
+en_una_frase: 'Comprá negocios maravillosos a precio justo, esperá con paciencia las pocas ocasiones claras, evitá las tonterías antes que buscar genialidades y no dejes que la deuda ni la ansiedad te obliguen a vender.'
+ideas:
+  - clave: maravilloso_a_precio_justo
+    idea: 'Munger convenció a Buffett de que es mejor una empresa maravillosa a un precio justo que una empresa mediocre muy barata. El buen negocio trabaja a favor del dueño con el tiempo; el malo barato hay que venderlo rápido antes de que el tiempo lo coma.'
+    en_criollo: 'Lo barato sale caro si el negocio es malo. Pagá un poco más por calidad y quedátela.'
+    en_la_mesa: 'Va con la prueba del 02/12 del analista 🎩 Buffett: el foso separa (6 o más señales: +5,2% contra el S&P), el valor solo no. Pero con foso y muy caras dio -2,0%: precio justo, no cualquier precio.'
+    medible: foso_buffett
+    situaciones: [compra, elegir_acciones, valuacion]
+  - clave: invertir_el_problema
+    idea: 'Munger da vuelta las preguntas: en vez de buscar cómo ganar, pregunta cómo se pierde y lo evita. La mayor parte del éxito viene de no cometer errores grandes, más que de aciertos brillantes.'
+    en_criollo: 'Antes de comprar, preguntate qué tendría que pasar para que pierdas mucho. Si es fácil que pase, no entres.'
+    en_la_mesa: 'Es el papel del analista bajista en el debate de la mañana y de la ficha en frío: buscar primero por dónde se rompe la idea.'
+    situaciones: [compra, especulacion, recuperar_perdida]
+  - clave: paciencia_y_pocas_apuestas
+    idea: 'Las grandes ganancias vinieron de unas pocas decisiones, hechas con convicción cuando la ocasión era clara. El resto del tiempo, la tarea es esperar sin hacer nada; operar mucho es un costo, no un mérito.'
+    en_criollo: 'No hace falta hacer algo todos los días. Cuando aparece una oportunidad muy clara, ahí sí poné más.'
+    en_la_mesa: 'Mi lista para entrar se mira cada mañana, pero se entra solo con señal clara; no comprar también es una decisión.'
+    situaciones: [compra, entrada, perseguir, operacion_corta]
+  - clave: costo_de_oportunidad
+    idea: 'Cada compra nueva se compara con la mejor que ya tenés: si no es mejor que lo que ya está en la cartera, no vale la pena. Munger dice que así se piensa toda inversión.'
+    en_criollo: 'Antes de sumar algo, preguntate si no es mejor poner más en lo que ya tenés y conocés.'
+    en_la_mesa: 'Al proponer una compra, la mesa la pone al lado de las posiciones que ya tenés, y la renta fija al lado de lo que paga un bono.'
+    situaciones: [compra, cartera, rebalanceo]
+  - clave: sin_deuda_para_aguantar
+    idea: 'Los dos repiten que la deuda es lo que convierte una caída pasajera en una pérdida permanente: te obliga a vender en el peor momento. Berkshire siempre tiene caja de sobra para aprovechar los pánicos.'
+    en_criollo: 'Invertí solo plata que no vas a necesitar y sin pedir prestado: así una caída no te saca del juego.'
+    en_la_mesa: 'La mesa no opera con préstamo, cada idea arriesga poco y la plata de cobros y vencimientos queda para vos, no se cuenta para invertir.'
+    situaciones: [panico, caida_fuerte, cartera]
+  - clave: caidas_son_normales
+    idea: 'Las acciones de Berkshire cayeron a la mitad varias veces. Si no podés ver caer 50% lo que tenés sin desesperarte, no deberías tener acciones. La caída de un buen negocio es para comprar más, no para huir.'
+    en_criollo: 'Si el negocio no cambió y solo bajó el precio, no es motivo para vender.'
+    en_la_mesa: 'Va con tu criterio: mantener o salir sale del análisis diario y las noticias de la empresa, no de la caída sola.'
+    situaciones: [caida_fuerte, panico, largo_plazo]
+  - clave: incentivos_y_gerentes
+    idea: 'Munger insiste en que los incentivos explican casi todo: mirá cómo cobran los gerentes y qué les conviene. Gerentes honestos, que piensan como dueños y no inflan los números, valen tanto como el negocio.'
+    en_criollo: 'Mostrame cómo cobra el que maneja la empresa y te digo qué va a hacer.'
+    en_la_mesa: 'Las noticias de la empresa (cambios de gerentes, balances corregidos, emisiones de acciones) son hechos relevantes para revisar la posición.'
+    situaciones: [noticias, cartera]
+  - clave: modelos_mentales
+    idea: 'Munger propone mirar cada decisión con ideas de varias disciplinas (psicología, matemática, historia) y conocer los sesgos propios: la envidia, el miedo a quedarse afuera, el apego a lo que uno ya compró.'
+    en_criollo: 'Que algo haya subido mucho o que todos lo compren no es una razón. Y que vos ya lo tengas tampoco.'
+    en_la_mesa: 'Por eso el debate alcista/bajista de la mañana y que ninguna alarma decida sola sin análisis.'
+    situaciones: [euforia, perseguir, ipo]
+fuentes_resumen:
+  - https://www.berkshirehathaway.com/
+  - https://www.investopedia.com/terms/c/charlie-munger.asp
