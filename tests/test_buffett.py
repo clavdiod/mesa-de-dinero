@@ -102,3 +102,10 @@ def test_revision_de_la_manana_muestra_buffett_sin_cambiar_la_accion():
     # y en la lista para entrar
     inf = rm.armar([c], est, HOY, lista=[{"ticker": "MSFT"}], extras={"MSFT": {"buffett": B.evaluar_buffett(_con_foso(), 40.0)}})
     assert "🎩 Buffett: con ventaja duradera (8/8)" in inf["lineas"][-1]
+
+
+def test_libros_de_decisiones_en_la_biblioteca():
+    """07/12 (Clau): Principios de Ray Dalio."""
+    lb = next(lb for lb in B.libros() if "Principles" in lb["titulo"])
+    assert "Dalio" in lb["autor"] and any(i["clave"] == "error_a_regla" for i in lb["ideas"])
+    assert B.leccion(["ciclo"], 0)  # sus situaciones entran en la lección de la semana
