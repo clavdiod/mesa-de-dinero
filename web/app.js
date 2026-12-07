@@ -1934,3 +1934,91 @@ function pintarOpciones() {
     <p class="tenue">Expertos solo de opciones: Volatilidad, Lanzador cubierto, Protector, Liquidez y Riesgo. Consultan a la mesa principal por la dirección del papel. Todo en papel hasta que los números demuestren que funciona. 1 contrato = 100 acciones. En Cocos solo se puede comprar calls y puts (perfil agresivo, sin comisión de Cocos).</p>
     ${filas}${res}</div>`;
 }
+
+// ---------- buscador de un renglón (07/12/2026) ----------
+// Idea tomada de las terminales "todo con una línea de comando": escribís un ticker o una sección y vas directo.
+// Un ticker abre el Debate del papel (precio, supervisor, analistas, memoria); una palabra lleva a su sección.
+const SECCIONES = [
+  { k: ["hoy", "inicio"], t: "Hoy", v: "propuestas" },
+  { k: ["decidir", "para decidir", "pendientes"], t: "Para decidir", v: "propuestas", s: "#titulo-decidir" },
+  { k: ["oportunidades", "ops"], t: "Oportunidades confirmadas", v: "propuestas", s: "#titulo-ops" },
+  { k: ["mercado", "panel"], t: "Mercado", v: "mercado" },
+  { k: ["señales", "senales", "analistas"], t: "Señales de los analistas", v: "mercado", s: "#senales" },
+  { k: ["noticias", "mundo"], t: "Noticias del mundo", v: "mercado", s: "#mundo" },
+  { k: ["cripto", "bitcoin", "btc"], t: "Cripto", v: "mercado", s: "#cripto" },
+  { k: ["debate", "asistente", "chat"], t: "Debate", v: "asistente" },
+  { k: ["cartera", "tengo", "lo que tengo", "posiciones"], t: "Lo que tengo", v: "lista", s: "#cartera" },
+  { k: ["favoritos", "lista", "mi lista"], t: "Mis favoritos", v: "lista" },
+  { k: ["cobros", "calendario", "vencimientos"], t: "Calendario de cobros", v: "lista", s: "#cal-vista" },
+  { k: ["eventos", "balances"], t: "Eventos de la semana", v: "lista", s: "#cal-vista", extra: "eventos" },
+  { k: ["pronosticos", "pronósticos"], t: "¿Se dan los pronósticos?", v: "ranking", s: "#titulo-pronosticos" },
+  { k: ["compras grandes", "grandes"], t: "Compras grandes", v: "ranking", s: "#titulo-compras-grandes" },
+  { k: ["resultados", "ranking", "agentes"], t: "Resultados y ranking", v: "ranking" },
+  { k: ["aprendizajes", "lecciones"], t: "Aprendizajes", v: "ranking", s: "#aprendizajes" },
+  { k: ["avisos", "alertas", "campanita"], t: "Avisos", avisos: true },
+  { k: ["ajustes", "configuracion", "configuración"], t: "Ajustes", v: "ajustes" },
+];
+const sinTilde = (x) => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function tickersConocidos() {
+  const m = new Map();
+  const add = (tk, etiqueta) => { tk = String(tk || "").toUpperCase().trim(); if (!tk) return;
+    if (!m.has(tk)) m.set(tk, new Set()); if (etiqueta) m.get(tk).add(etiqueta); };
+  (USUARIO.cartera || []).forEach((c) => add(c.ticker, "lo tenés"));
+  (USUARIO.lista || []).forEach((c) => add(c.ticker, "en tu lista"));
+  document.querySelectorAll("#debates-disp option").forEach((o) => add(o.value, "con debate"));
+  Object.keys(PANEL?.titulos || {}).forEach((tk) => add(tk));
+  return m;
+}
+const ORDEN_ETI = ["lo tenés", "en tu lista", "con debate"];
+function resultadosBusqueda(q) {
+  const qs = sinTilde(q.trim());
+  if (!qs) return [...tickersConocidos()].filter(([, e]) => e.has("lo tenés")).map(([tk, e]) => ({ tipo: "tk", tk, e }))
+    .concat(SECCIONES.slice(0, 4).map((s) => ({ tipo: "sec", s })));
+  const secs = SECCIONES.filter((s) => s.k.some((k) => sinTilde(k).startsWith(qs)) || sinTilde(s.t).includes(qs)).map((s) => ({ tipo: "sec", s }));
+  const QU = q.trim().toUpperCase();
+  const peso = (tk, e) => (tk === QU ? 0 : tk.startsWith(QU) ? 1 : 2) * 10 + (ORDEN_ETI.findIndex((x) => e.has(x)) + 4) % 4;
+  const tks = [...tickersConocidos()].filter(([tk]) => tk.includes(QU))
+    .sort((a, b) => peso(...a) - peso(...b) || a[0].localeCompare(b[0])).slice(0, 12).map(([tk, e]) => ({ tipo: "tk", tk, e }));
+  const out = tks[0]?.tk === QU ? tks.concat(secs) : secs.concat(tks);
+  // un ticker que la mesa no conoce igual se puede abrir: el Debate ofrece pedirlo para la próxima ronda
+  if (/^[A-Z0-9.]{2,10}$/.test(QU) && !tks.some((r) => r.tk === QU)) out.push({ tipo: "tk", tk: QU, e: new Set(), nuevo: true });
+  return out;
+}
+let BUSCAR_RES = [], BUSCAR_SEL = 0;
+function pintarBusqueda() {
+  BUSCAR_RES = resultadosBusqueda($("#buscar-txt").value); BUSCAR_SEL = Math.min(BUSCAR_SEL, Math.max(0, BUSCAR_RES.length - 1));
+  $("#buscar-res").innerHTML = BUSCAR_RES.map((r, i) => {
+    const cl = `buscar-op${i === BUSCAR_SEL ? " sel" : ""}`;
+    if (r.tipo === "sec") return `<button type="button" class="${cl}" data-bi="${i}"><span>${esc(r.s.t)}</span><span class="tenue">sección</span></button>`;
+    const t = PANEL?.titulos?.[r.tk], pr = t ? `${num(t[0])} <span class="chip ${t[1] > 0 ? "verde" : t[1] < 0 ? "rojo" : ""}">${pct(t[1])}</span>` : "";
+    const eti = r.nuevo ? "pedir debate" : [...r.e].sort((a, b) => ORDEN_ETI.indexOf(a) - ORDEN_ETI.indexOf(b)).join(" · ");
+    return `<button type="button" class="${cl}" data-bi="${i}"><span><b>${esc(r.tk)}</b> <span class="tenue">${esc(eti)}</span></span><span>${pr}</span></button>`;
+  }).join("") || '<p class="tenue">Nada con eso.</p>';
+}
+function elegirBusqueda(r) {
+  if (!r) return; abrirBuscar(false);
+  if (r.tipo === "tk") { abrirDebate(r.tk); return; }
+  if (r.s.avisos) { abrirAvisos(true); return; }
+  if (r.s.extra === "eventos") document.querySelector('#cal-vista [data-cal="eventos"]')?.click();
+  if (r.s.s) irYResaltar(r.s.v, r.s.s); else irA(r.s.v);
+}
+function abrirBuscar(si = true) {
+  $("#buscar-fondo").style.display = si ? "grid" : "none";
+  if (!si) return;
+  const i = $("#buscar-txt"); i.value = ""; BUSCAR_SEL = 0; pintarBusqueda(); i.focus();
+  panel().then(() => { if ($("#buscar-fondo").style.display !== "none") pintarBusqueda(); }).catch(() => {});
+}
+$("#btn-buscar").addEventListener("click", () => abrirBuscar(true));
+$("#buscar-txt").addEventListener("input", () => { BUSCAR_SEL = 0; pintarBusqueda(); });
+$("#buscar-txt").addEventListener("keydown", (ev) => {
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault();
+    BUSCAR_SEL = (BUSCAR_SEL + (ev.key === "ArrowDown" ? 1 : -1) + BUSCAR_RES.length) % (BUSCAR_RES.length || 1); pintarBusqueda(); }
+  else if (ev.key === "Enter") { ev.preventDefault(); elegirBusqueda(BUSCAR_RES[BUSCAR_SEL]); }
+  else if (ev.key === "Escape") abrirBuscar(false);
+});
+$("#buscar-res").addEventListener("click", (ev) => { const b = ev.target.closest("[data-bi]"); if (b) elegirBusqueda(BUSCAR_RES[+b.dataset.bi]); });
+$("#buscar-fondo").addEventListener("click", (ev) => { if (ev.target.id === "buscar-fondo") abrirBuscar(false); });
+document.addEventListener("keydown", (ev) => {
+  const escribiendo = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "");
+  if ((ev.key === "/" && !escribiendo) || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k")) { ev.preventDefault(); abrirBuscar(true); }
+});
