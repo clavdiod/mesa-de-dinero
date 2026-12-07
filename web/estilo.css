@@ -12,7 +12,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--txt); font-size: 15px; line-height: 1.5;
   padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-.barra h1 { white-space: nowrap; }
+.barra h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
   gap: 12px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--borde); }
 h1 { font-size: 18px; margin: 0; } h2 { font-size: 15px; margin: 22px 0 8px; }

@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="estilo.css?v=20261207a">
+<link rel="stylesheet" href="estilo.css?v=20261207b">
 </head>
 <body>
 <header class="barra">
@@ -27,7 +27,7 @@
 <div id="buscar-fondo" class="buscar-fondo" style="display:none"><div class="buscar card" role="dialog" aria-label="Buscar">
   <input id="buscar-txt" placeholder="Ticker o sección (YPFD, cobros…)" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <div id="buscar-res"></div>
-  <p class="tenue" style="margin:8px 0 0;font-size:12px">Un ticker abre todo lo que la mesa sabe de ese papel. Enter elige el primero.</p>
+  <p class="tenue" style="margin:8px 0 0;font-size:12px"><span id="buscar-fecha"></span> Un ticker abre todo lo que la mesa sabe de ese papel. Enter elige el primero.</p>
 </div></div>
 <div id="decidir-fondo" class="decidir-fondo" style="display:none"><div id="decidir" class="decidir card" role="dialog" aria-label="Decidir"></div></div>
 <div id="panel-avisos" class="panel-avisos" style="display:none" role="dialog" aria-label="Avisos">
@@ -266,6 +266,6 @@
 </nav>
 
 <div id="toast" role="status"></div>
-<script src="app.js?v=20261207a"></script>
+<script src="app.js?v=20261207b"></script>
 </body>
 </html>
