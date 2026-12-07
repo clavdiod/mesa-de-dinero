@@ -1,9 +1,15 @@
 # Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
 # 02/12 (pedido de Clau: libros de Buffett). Buffett dijo que era "85% Graham y 15% Fisher".
-titulo: Acciones comunes y ganancias extraordinarias (Common Stocks and Uncommon Profits)
+titulo: Acciones comunes y ganancias extraordinarias / Acciones ordinarias y beneficios extraordinarios (Common Stocks and Uncommon Profits)
 autor: 'Philip Fisher (1958)'
 en_una_frase: 'Encontrá pocas empresas excelentes que puedan crecer muchos años, conocelas a fondo y quedatelas.'
 ideas:
+  - clave: empresa_excepcional
+    idea: 'Fisher arma una lista de preguntas para reconocer una empresa excepcional: productos con mercado para que las ventas crezcan muchos años, gerentes decididos a seguir lanzando productos nuevos (investigación y desarrollo que rinde), márgenes altos y que mejoran, buena relación con empleados y clientes, y gerentes que cuentan los problemas igual que los éxitos. Si cumple, la idea es quedársela años, no meses.'
+    en_criollo: 'Buscá empresas que puedan vender cada año más durante mucho tiempo, con buenos márgenes y gerentes honestos. Cuando la encontrás, no la sueltes.'
+    en_la_mesa: 'Las señales de foso del analista 🎩 Buffett miden la parte de números (márgenes altos y parejos, ganancia creciente); lo cualitativo entra por las noticias de la empresa.'
+    medible: foso_buffett
+    situaciones: [elegir_acciones, compra, largo_plazo]
   - clave: investigar_a_fondo
     idea: 'Además de los números, averiguá qué dicen clientes, proveedores y competidores de la empresa (el "rumor" del mercado): eso muestra si el producto y los gerentes son buenos.'
     en_criollo: 'Preguntá a los que usan el producto y a los que compiten con él: saben más que el balance.'
