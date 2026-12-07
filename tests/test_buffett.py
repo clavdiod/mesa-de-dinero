@@ -109,3 +109,9 @@ def test_libros_de_decisiones_en_la_biblioteca():
     lb = next(lb for lb in B.libros() if "Principles" in lb["titulo"])
     assert "Dalio" in lb["autor"] and any(i["clave"] == "error_a_regla" for i in lb["ideas"])
     assert B.leccion(["ciclo"], 0)  # sus situaciones entran en la lección de la semana
+
+
+def test_the_outsiders_en_la_biblioteca():
+    """07/12 (Clau): The Outsiders de Thorndike, asignación del capital."""
+    lb = next(lb for lb in B.libros() if lb["titulo"] == "The Outsiders")
+    assert "Thorndike" in lb["autor"] and any(i["clave"] == "asignar_el_capital" for i in lb["ideas"])

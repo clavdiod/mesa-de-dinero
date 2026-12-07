@@ -1,0 +1,36 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau, el 10 de la lista de libros). Ocho directivos poco conocidos (entre ellos Henry Singleton,
+# Tom Murphy y el propio Buffett) que hicieron rendir el capital de sus empresas mucho más que el promedio.
+titulo: The Outsiders
+autor: 'William N. Thorndike (2012)'
+en_una_frase: 'Mirá qué hace el que maneja la empresa con la plata, no lo que dice: los mejores la reparten entre reinvertir, comprar otras empresas, pagar deuda, dividendos o recompras según qué rinde más para cada acción.'
+ideas:
+  - clave: asignar_el_capital
+    idea: 'El trabajo más importante de un directivo es decidir qué hacer con la plata que genera la empresa: reinvertirla en el negocio, comprar otras empresas, pagar deuda, repartir dividendos o recomprar acciones. Los ocho del libro elegían según qué rendía más, no por costumbre ni para hacer crecer el tamaño.'
+    en_criollo: 'Fijate a dónde va la plata que gana la empresa. Eso dice más que cualquier discurso del CEO.'
+    en_la_mesa: 'El analista 🎩 Buffett ya mira si la ganancia retenida rinde (patrimonio que gana alto y parejo) y la ficha marca si la empresa recompra; las noticias de compras grandes y emisiones de acciones son hechos relevantes.'
+    situaciones: [elegir_acciones, cartera, noticias]
+  - clave: por_accion_no_por_tamanio
+    idea: 'Lo que importa es cuánto vale cada acción, no qué tan grande es la empresa. Una empresa que crece comprando otras o emitiendo acciones puede ser más grande y valer menos por acción.'
+    en_criollo: 'Que la empresa crezca no te sirve si cada vez hay más acciones repartiendo la torta.'
+    en_la_mesa: 'Por eso se mira la ganancia total dividida por las acciones de hoy, y emitir muchas acciones cada año es señal en contra (como en el caso Lemonade).'
+    situaciones: [valuacion, elegir_acciones]
+  - clave: recomprar_cuando_esta_barata
+    idea: 'Varios de estos directivos recompraron grandes porciones de su empresa cuando la bolsa la pagaba poco, y nunca cuando estaba cara. Recomprar caro destruye valor igual que comprar mal otra empresa.'
+    en_criollo: 'La recompra es buena si la acción está barata. Si la hacen siempre, a cualquier precio, no dice nada.'
+    en_la_mesa: 'Va con la prueba del 20/11 (Lynch): recomprar solo no le ganó al S&P (-2,7%). La mesa lo toma como dato, no como voto; pesa más si además la empresa tiene foso y precio razonable.'
+    medible: recompra
+    situaciones: [compra, valuacion]
+  - clave: caja_mas_que_ganancia
+    idea: 'Estos directivos miraban la caja que deja el negocio, no la ganancia contable que se publica. La caja no se maquilla tan fácil y es la que se puede repartir o reinvertir.'
+    en_criollo: 'La plata que entra de verdad importa más que la ganancia del balance.'
+    en_la_mesa: 'Es el rendimiento para el dueño que calcula el analista 🎩 Buffett (ganancia más amortizaciones menos lo que hay que invertir para seguir).'
+    medible: rendimiento_duenio
+    situaciones: [valuacion, compra]
+  - clave: independencia_y_austeridad
+    idea: 'Ninguno seguía la moda: gastaban poco en oficinas, delegaban la operación en cada negocio y se juntaban con pocos consejeros. Pensaban distinto al resto y no les importaba quedar mal un tiempo.'
+    en_criollo: 'Desconfiá del CEO que sale en todas las tapas; el bueno suele estar callado haciendo números.'
+    en_la_mesa: 'Coincide con el pensamiento de segundo nivel (Marks) y con buscar gerentes que piensan como dueños (Buffett y Munger).'
+    situaciones: [elegir_acciones, euforia]
+fuentes_resumen:
+  - https://www.investopedia.com/terms/c/capital-allocation.asp
