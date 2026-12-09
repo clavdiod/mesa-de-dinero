@@ -24,6 +24,40 @@ from .nucleo.reloj import ahora, es_dia_habil
 from .ronda import cargar_paneles
 
 
+def anticipo_arg(a, cache, hoy) -> int:
+    """Arma la lista del Anticipador ARG (09/12: separada para poder rehacerla, p. ej. tras el cierre de las 2 AM)."""
+    try:
+        from .agentes import anticipadores as _A
+        ma = a.get("anticipo_arg/modelo") or {}
+        if ma.get("w"):
+            from .datos import gratis as _g3
+            pan = (a.get("ui/panel") or {}).get("titulos") or {}
+            acc = {}
+            for tk in cache.indice:
+                if (pan.get(tk) or [None] * 5)[4] == "acciones":
+                    vs = cache.velas(tk)
+                    if len(vs) > 120:
+                        acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
+                                    "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
+            mv = {f: c for f, c in _g3.yahoo("^MERV", "6mo")}
+            mac = (a.get("macro/series") or {}).get("series") or {}
+            ccl_m = mac.get("ccl") or {}
+            if str(ma.get("version", "")).startswith("usd"):  # el modelo aprendió en dólares CCL: la lista también
+                acc, mv = _A.a_dolares(acc, ccl_m), _A.merval_dolares(mv, ccl_m)
+            from .agentes import volatil as _V
+            mv_u = mv if str(ma.get("version", "")).startswith("usd") else _A.merval_dolares(mv, ccl_m)
+            vh, vpor = _V.hoy_volatil("arg", mv_u, mac.get("riesgo_pais") or {}, (ma.get("volatil") or {}).get("umbral_vol"))
+            ma_d = _V.modelo_del_dia(ma, vh)
+            la = _A.lista_arg(ma_d, acc, mv, mac.get("riesgo_pais") or {}, ccl_m, hoy.isoformat())
+            a.put("anticipo_arg/lista", {"fecha": hoy.isoformat(), "activo": ma.get("activo"), "umbral": ma_d.get("umbral"),
+                                         "horizonte": ma.get("horizonte") or 5, "meta": ma.get("meta") or 5.0,
+                                         "prueba": ma.get("prueba"), "volatil": _V.estado_lista(ma, vh, vpor),
+                                         "lista": [x for x in la if x["prob"] >= (ma_d.get("umbral") or 1)][:10]})
+    except Exception as ex:
+        print(f"[cierre] anticipador arg: {ex}")
+    return len(((a.get("anticipo_arg/lista") or {}).get("lista")) or [])
+
+
 def diario(simular: bool = False) -> dict:
     a = almacen_por_defecto()
     hoy = ahora().date()
@@ -229,35 +263,7 @@ def diario(simular: bool = False) -> dict:
 
     # Anticipador ARG: acciones argentinas con el contexto de acá (Merval, riesgo país, CCL)
     if not simular:
-        try:
-            from .agentes import anticipadores as _A
-            ma = a.get("anticipo_arg/modelo") or {}
-            if ma.get("w"):
-                from .datos import gratis as _g3
-                pan = (a.get("ui/panel") or {}).get("titulos") or {}
-                acc = {}
-                for tk in cache.indice:
-                    if (pan.get(tk) or [None] * 5)[4] == "acciones":
-                        vs = cache.velas(tk)
-                        if len(vs) > 120:
-                            acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
-                                        "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
-                mv = {f: c for f, c in _g3.yahoo("^MERV", "6mo")}
-                mac = (a.get("macro/series") or {}).get("series") or {}
-                ccl_m = mac.get("ccl") or {}
-                if str(ma.get("version", "")).startswith("usd"):  # el modelo aprendió en dólares CCL: la lista también
-                    acc, mv = _A.a_dolares(acc, ccl_m), _A.merval_dolares(mv, ccl_m)
-                from .agentes import volatil as _V
-                mv_u = mv if str(ma.get("version", "")).startswith("usd") else _A.merval_dolares(mv, ccl_m)
-                vh, vpor = _V.hoy_volatil("arg", mv_u, mac.get("riesgo_pais") or {}, (ma.get("volatil") or {}).get("umbral_vol"))
-                ma_d = _V.modelo_del_dia(ma, vh)
-                la = _A.lista_arg(ma_d, acc, mv, mac.get("riesgo_pais") or {}, ccl_m, hoy.isoformat())
-                a.put("anticipo_arg/lista", {"fecha": hoy.isoformat(), "activo": ma.get("activo"), "umbral": ma_d.get("umbral"),
-                                             "horizonte": ma.get("horizonte") or 5, "meta": ma.get("meta") or 5.0,
-                                             "prueba": ma.get("prueba"), "volatil": _V.estado_lista(ma, vh, vpor),
-                                             "lista": [x for x in la if x["prob"] >= (ma_d.get("umbral") or 1)][:10]})
-        except Exception as ex:
-            print(f"[cierre] anticipador arg: {ex}")
+        anticipo_arg(a, cache, hoy)
 
     # 16/11: cronogramas oficiales de bonos y ONs y dividendos, de BYMA Educa (una vez por día)
     if not simular:
