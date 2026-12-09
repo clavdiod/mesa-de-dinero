@@ -792,6 +792,19 @@ def manana(simular: bool = False) -> dict:
     return {"corrio": True, "papeles": len(a.get("usuario/cartera") or []), "para_mirar": inf["atencion"], "enviadas": r.get("enviadas", 0)}
 
 
+# 09/12: franja (hora ART, desde-hasta en minutos) en la que todavía sirve un respaldo de GitHub de cada tarea
+FRANJA_RESPALDO = {"manana": (7 * 60, 10 * 60 + 45), "calificadoras": (9 * 60 + 30, 17 * 60),
+                   "diario": (17 * 60, 23 * 60 + 59), "semanal": (17 * 60, 23 * 60 + 59), "entrenar": (17 * 60, 23 * 60 + 59)}
+
+
+def respaldo_en_hora(tarea: str, dt) -> bool:
+    fr = FRANJA_RESPALDO.get(tarea)
+    if not fr:
+        return True
+    m = dt.hour * 60 + dt.minute
+    return fr[0] <= m <= fr[1]
+
+
 if __name__ == "__main__":
     tarea = sys.argv[1] if len(sys.argv) > 1 else "diario"
     fn = {"diario": diario, "calificadoras": calificadoras, "semanal": semanal, "mensual": mensual, "entrenar": entrenar,
@@ -807,6 +820,11 @@ if __name__ == "__main__":
         sys.exit(0)
     if os.environ.get("RESPALDO") and tarea in ("semanal", "entrenar") and (_hechas.get(tarea) or "") >= (ahora().date() - timedelta(days=ahora().date().weekday())).isoformat():
         print(f"::notice::{tarea}: ya se hizo esta semana")
+        sys.exit(0)
+    # 09/12: el schedule de GitHub llega con horas de atraso (la de la mañana llegó 19:26; un cierre corrió a las 2 AM).
+    # Un respaldo fuera de su franja ya no sirve: no corre.
+    if os.environ.get("RESPALDO") and not respaldo_en_hora(tarea, ahora()):
+        print(f"::notice::{tarea}: el respaldo llegó fuera de hora ({ahora():%H:%M}), no se hace nada")
         sys.exit(0)
     if os.environ.get("RESPALDO") and _hechas.get(tarea) == _hoy:
         print(f"::notice::{tarea}: ya se hizo hoy (respaldo sin trabajo)")
