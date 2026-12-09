@@ -9,6 +9,7 @@ Qué mira:
 from __future__ import annotations
 
 from datetime import date
+from ..nucleo.reloj import ahora
 
 
 def _base(tk: str) -> str:
@@ -84,7 +85,7 @@ def avisar(a, hoy: date, puntos: list[str]) -> bool:
     from ..nucleo import push
     al = a.get("ui/alertas") or []
     al = [x for x in al if not (x.get("tipo") == "revision" and x.get("fecha") == hoy.isoformat())]
-    a.put("ui/alertas", ([{"fecha": hoy.isoformat(), "hora": "17:15", "ticker": "🔎 Revisión del día", "tipo": "revision",
+    a.put("ui/alertas", ([{"fecha": hoy.isoformat(), "hora": ahora().strftime("%H:%M"), "ticker": "🔎 Revisión del día", "tipo": "revision",
                            "texto": " ".join(puntos)}] + al)[:60])
     push.avisar(a, "🔎 Revisión del día", " ".join(puntos), True)
     return True
