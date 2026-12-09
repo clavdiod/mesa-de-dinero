@@ -489,6 +489,7 @@ async function reloj(evento, env) {
   const hm = d.getUTCHours() * 60 + d.getUTCMinutes(), dia = d.getUTCDay();
   if (dia >= 1 && dia <= 5 && await habil(env, d)) {
     if (hm >= 13 * 60 + 30 && hm <= 20 * 60) await disparar(env, "ronda.yml", { forzar: "false" }); // 10:30-17:00 ART
+    if (hm === 11 * 60 + 15) await disparar(env, "tareas.yml", { tarea: "manana" });                    // 8:15 ART (09/12)
     if (hm === 13 * 60) await disparar(env, "tareas.yml", { tarea: "calificadoras" });                  // 10:00 ART
     if (hm === 20 * 60 + 10) await disparar(env, "tareas.yml", { tarea: "diario" });                    // 17:10 ART
     if (hm === 20 * 60 + 30 && await ultimoHabilSemana(env, d)) await disparar(env, "tareas.yml", { tarea: "semanal" });  // 17:30

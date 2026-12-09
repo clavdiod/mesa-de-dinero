@@ -20,4 +20,5 @@ GITHUB_REPO = "clavdiod/mesa-de-dinero"
 # Reloj propio: cada 5 min de 13:00 a 21:00 UTC (10:00-18:00 ART) de lunes a viernes. OJO: en Cloudflare el día 1 es DOMINGO;
 # con "1-5" no corría los viernes (lección del 23/10): por eso se escribe MON-FRI.
 [triggers]
-crons = ["*/5 13-21 * * MON-FRI", "0 21 1-3 * *"]
+# 09/12: 11:15 UTC = 8:15 ART, revisión de la mañana (el schedule de GitHub llegaba con horas de atraso)
+crons = ["*/5 13-21 * * MON-FRI", "15 11 * * MON-FRI", "0 21 1-3 * *"]
