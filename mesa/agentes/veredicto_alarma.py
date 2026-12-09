@@ -83,12 +83,17 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
     salir, seguir, detalle = [], [], []
     op = (estado.get("opinion_cartera") or {}).get(tk) or {}
     fav, con = op.get("a_favor") or [], op.get("en_contra") or []
+    from .revision import NOMBRES
+    from .revision_manana import AGENTES_NOTICIAS
     if not op:  # sin la opinión armada (revisión de la mañana vieja): las señales de los agentes sobre el papel
-        from .revision import NOMBRES
         ss = [x for x in estado.get("senales") or [] if x.get("ticker") in (tk, _base(tk)) and (x.get("fuerza") or 0) >= 0.2
-              and x.get("agente") not in ("hechos_emisor", "noticias")]
+              and x.get("agente") not in AGENTES_NOTICIAS]
         fav = sorted({NOMBRES.get(x["agente"], x["agente"]) for x in ss if (x.get("direccion") or 0) > 0})
         con = sorted({NOMBRES.get(x["agente"], x["agente"]) for x in ss if (x.get("direccion") or 0) < 0})
+    # 09/12 (NVDA): las noticias de la empresa se cuentan abajo como motivo propio; si también entran en "más agentes en
+    # contra" (el Corresponsal está en la opinión de la cartera), un mismo titular suma dos veces.
+    _nn = {NOMBRES.get(a, a) for a in AGENTES_NOTICIAS} | set(AGENTES_NOTICIAS)
+    fav, con = [x for x in fav if x not in _nn], [x for x in con if x not in _nn]
     if fav or con:
         detalle.append(f"Agentes: {len(fav)} a favor" + (f" ({', '.join(fav[:3])})" if fav else "")
                        + f", {len(con)} en contra" + (f" ({', '.join(con[:3])})" if con else ""))
@@ -150,7 +155,12 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
     if debate:
         from .debate_cartera import linea
         detalle.append(linea(debate))
-        if debate.get("pesa") == "alcista":
+        # 09/12 (METR, NVDA): el debate por reglas (sin IA) sale de las mismas señales que "más agentes en contra/a favor":
+        # contarlo otra vez convertía un solo analista en contra en "SALIR con ok". Solo el debate con IA (que pesa
+        # también balance, proyección y fundamentos) es una opinión aparte.
+        if debate.get("fuente") == "reglas":
+            pass
+        elif debate.get("pesa") == "alcista":
             seguir.append("en el debate pesa lo alcista")
         elif debate.get("pesa") == "bajista":
             salir.append("en el debate pesa lo bajista")
