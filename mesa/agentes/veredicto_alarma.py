@@ -83,12 +83,17 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
     salir, seguir, detalle = [], [], []
     op = (estado.get("opinion_cartera") or {}).get(tk) or {}
     fav, con = op.get("a_favor") or [], op.get("en_contra") or []
+    from .revision import NOMBRES
+    from .revision_manana import AGENTES_NOTICIAS
     if not op:  # sin la opinión armada (revisión de la mañana vieja): las señales de los agentes sobre el papel
-        from .revision import NOMBRES
         ss = [x for x in estado.get("senales") or [] if x.get("ticker") in (tk, _base(tk)) and (x.get("fuerza") or 0) >= 0.2
-              and x.get("agente") not in ("hechos_emisor", "noticias")]
+              and x.get("agente") not in AGENTES_NOTICIAS]
         fav = sorted({NOMBRES.get(x["agente"], x["agente"]) for x in ss if (x.get("direccion") or 0) > 0})
         con = sorted({NOMBRES.get(x["agente"], x["agente"]) for x in ss if (x.get("direccion") or 0) < 0})
+    # 09/12 (NVDA): las noticias de la empresa se cuentan abajo como motivo propio; si también entran en "más agentes en
+    # contra" (el Corresponsal está en la opinión de la cartera), un mismo titular suma dos veces.
+    _nn = {NOMBRES.get(a, a) for a in AGENTES_NOTICIAS} | set(AGENTES_NOTICIAS)
+    fav, con = [x for x in fav if x not in _nn], [x for x in con if x not in _nn]
     if fav or con:
         detalle.append(f"Agentes: {len(fav)} a favor" + (f" ({', '.join(fav[:3])})" if fav else "")
                        + f", {len(con)} en contra" + (f" ({', '.join(con[:3])})" if con else ""))
@@ -150,7 +155,12 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
     if debate:
         from .debate_cartera import linea
         detalle.append(linea(debate))
-        if debate.get("pesa") == "alcista":
+        # 09/12 (METR, NVDA): el debate por reglas (sin IA) sale de las mismas señales que "más agentes en contra/a favor":
+        # contarlo otra vez convertía un solo analista en contra en "SALIR con ok". Solo el debate con IA (que pesa
+        # también balance, proyección y fundamentos) es una opinión aparte.
+        if debate.get("fuente") == "reglas":
+            pass
+        elif debate.get("pesa") == "alcista":
             seguir.append("en el debate pesa lo alcista")
         elif debate.get("pesa") == "bajista":
             salir.append("en el debate pesa lo bajista")
@@ -216,7 +226,7 @@ def extras_de(almacen, tk: str, hoy) -> dict:
 
 
 def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo: bool = False, grave: bool = False,
-                      recupero: float | None = None) -> dict:
+                      recupero: float | None = None, decidido: str | None = None) -> dict:
     """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
     sin alarma de por medio, se sale solo si hay un hecho grave de la empresa o si los motivos para salir superan
     claramente (2 o más) a los de seguir. Si no, mantener."""
@@ -227,6 +237,13 @@ def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo
             return {"ok": False, "veredicto": "atento",
                     "frase": f"Hay un hecho relevante de la empresa en contra: mirá si cambia la idea (decidiste esperar a {_p(recupero)})."}
         return {"ok": False, "veredicto": "mantener", "frase": f"Decidiste mantenerla hasta recuperar tu compra ({_p(recupero)})."}
+    if decidido:  # 09/12 (Clau, METR y NVDA: "mantengo"): no se vuelve a pedir salir por el conteo; una noticia grave se avisa
+        f = str(decidido)[:10]
+        f = f"{f[8:10]}/{f[5:7]}" if len(f) == 10 else f
+        if grave:
+            return {"ok": False, "veredicto": "atento",
+                    "frase": f"Hay un hecho relevante de la empresa en contra: mirá si cambia la idea (el {f} decidiste mantenerla)."}
+        return {"ok": False, "veredicto": "mantener", "frase": f"El {f} decidiste mantenerla; la mesa avisa si aparece algo nuevo de la empresa."}
     if grave and len(motivos_salir) >= 2 and len(motivos_salir) > len(motivos_seguir):
         return {"ok": True, "veredicto": "salir", "frase": "Hay un hecho relevante de la empresa en contra y la mesa lo confirma."}
     if grave:
@@ -245,7 +262,7 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
     tk = str(tk).upper()
     salir, seguir, detalle, grave = _motivos(tk, c, precio, estado or {}, extras or {}, debate)
     sup = supervisor_diario(salir, seguir, bool(c.get("largo_plazo")), grave,
-                            precio_recupero(c) if esperando(c, precio) else None)
+                            precio_recupero(c) if esperando(c, precio) else None, c.get("mantener_decidido"))
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
     va = f" ({'+' if res >= 0 else ''}{_m(res, 1)}%)" if res is not None else ""
