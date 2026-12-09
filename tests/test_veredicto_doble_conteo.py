@@ -34,3 +34,12 @@ def test_la_noticia_no_cuenta_tambien_como_agente_en_contra():
 def test_10q_atrasado_y_debilidad_material_son_malas():
     assert NEGATIVO.search("Nvidia delays its 10-Q and reports material weaknesses in its financial controls")
     assert NEGATIVO.search("Nvidia Files Late-Filing Notice for 10-Q")
+
+
+def test_mantener_decidido_no_vuelve_a_pedir_salir():
+    est = {"opinion_cartera": {"NVDA": {"a_favor": [], "en_contra": ["Técnico", "Volumen", "Fuerza relativa"]}}}
+    c = {"ticker": "NVDA", "precio": 10780, "mantener_decidido": "2026-12-09"}
+    v = va.diario("NVDA", c, 9660, est, {}, {"pesa": "bajista", "fuente": "ia", "alcista": "-", "bajista": "-"})
+    assert v["veredicto"] == "mantener" and not v["ok"] and "09/12" in v["linea"]
+    grave = {**est, "senales": [{"agente": "hechos_emisor", "ticker": "NVDA", "direccion": -1, "fuerza": 0.6, "texto": "x"}]}
+    assert va.diario("NVDA", c, 9660, grave, {}, None)["veredicto"] == "atento"

@@ -226,7 +226,7 @@ def extras_de(almacen, tk: str, hoy) -> dict:
 
 
 def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo: bool = False, grave: bool = False,
-                      recupero: float | None = None) -> dict:
+                      recupero: float | None = None, decidido: str | None = None) -> dict:
     """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
     sin alarma de por medio, se sale solo si hay un hecho grave de la empresa o si los motivos para salir superan
     claramente (2 o más) a los de seguir. Si no, mantener."""
@@ -237,6 +237,13 @@ def supervisor_diario(motivos_salir: list[str], motivos_seguir: list[str], largo
             return {"ok": False, "veredicto": "atento",
                     "frase": f"Hay un hecho relevante de la empresa en contra: mirá si cambia la idea (decidiste esperar a {_p(recupero)})."}
         return {"ok": False, "veredicto": "mantener", "frase": f"Decidiste mantenerla hasta recuperar tu compra ({_p(recupero)})."}
+    if decidido:  # 09/12 (Clau, METR y NVDA: "mantengo"): no se vuelve a pedir salir por el conteo; una noticia grave se avisa
+        f = str(decidido)[:10]
+        f = f"{f[8:10]}/{f[5:7]}" if len(f) == 10 else f
+        if grave:
+            return {"ok": False, "veredicto": "atento",
+                    "frase": f"Hay un hecho relevante de la empresa en contra: mirá si cambia la idea (el {f} decidiste mantenerla)."}
+        return {"ok": False, "veredicto": "mantener", "frase": f"El {f} decidiste mantenerla; la mesa avisa si aparece algo nuevo de la empresa."}
     if grave and len(motivos_salir) >= 2 and len(motivos_salir) > len(motivos_seguir):
         return {"ok": True, "veredicto": "salir", "frase": "Hay un hecho relevante de la empresa en contra y la mesa lo confirma."}
     if grave:
@@ -255,7 +262,7 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
     tk = str(tk).upper()
     salir, seguir, detalle, grave = _motivos(tk, c, precio, estado or {}, extras or {}, debate)
     sup = supervisor_diario(salir, seguir, bool(c.get("largo_plazo")), grave,
-                            precio_recupero(c) if esperando(c, precio) else None)
+                            precio_recupero(c) if esperando(c, precio) else None, c.get("mantener_decidido"))
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
     va = f" ({'+' if res >= 0 else ''}{_m(res, 1)}%)" if res is not None else ""
