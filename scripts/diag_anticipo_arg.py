@@ -16,7 +16,7 @@ for tk in cache.indice:
             acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
                         "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
 ult = sorted({v[-1]["fecha"] for v in acc.values() if v})
-mv = {f: c for f, c in _g3.yahoo("^MERV", "6mo")}
+mv = _A.merval_pesos("6mo", a)
 mac = (a.get("macro/series") or {}).get("series") or {}
 ccl_m = mac.get("ccl") or {}
 rp = mac.get("riesgo_pais") or {}

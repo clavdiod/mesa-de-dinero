@@ -30,7 +30,6 @@ def anticipo_arg(a, cache, hoy) -> int:
         from .agentes import anticipadores as _A
         ma = a.get("anticipo_arg/modelo") or {}
         if ma.get("w"):
-            from .datos import gratis as _g3
             pan = (a.get("ui/panel") or {}).get("titulos") or {}
             acc = {}
             for tk in cache.indice:
@@ -39,7 +38,7 @@ def anticipo_arg(a, cache, hoy) -> int:
                     if len(vs) > 120:
                         acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
                                     "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
-            mv = {f: c for f, c in _g3.yahoo("^MERV", "6mo")}
+            mv = _A.merval_pesos("6mo", a)
             mac = (a.get("macro/series") or {}).get("series") or {}
             ccl_m = mac.get("ccl") or {}
             if str(ma.get("version", "")).startswith("usd"):  # el modelo aprendió en dólares CCL: la lista también
@@ -589,7 +588,7 @@ def entrenar() -> dict:
         import re as _re
         _v = _re.search(r"usd_(\d+)a", str((a.get("anticipo_arg/modelo") or {}).get("version", "")))
         anios_arg = int(_v.group(1)) if _v else 10
-        acc_u, mv_u, rp10, ccl10 = _A.datos_arg([tk for tk, g in grupos.items() if g == "acciones"], anios_arg)
+        acc_u, mv_u, rp10, ccl10 = _A.datos_arg([tk for tk, g in grupos.items() if g == "acciones"], anios_arg, a)
         ant_arg = a.get("anticipo_arg/modelo") or {}
         hm_arg = {"horizonte": ant_arg.get("horizonte") or 5, "meta": ant_arg.get("meta") or 5.0}
         m_arg = _A.entrenar_arg(acc_u, mv_u, rp10, ccl10, **hm_arg)
