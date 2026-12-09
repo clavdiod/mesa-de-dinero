@@ -10,13 +10,13 @@ from mesa.nucleo.reloj import ahora
 from mesa.datos.cache import CacheHistorico
 from mesa.agentes import veredicto_alarma as va
 PUB = b"""-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0zhmu0gtJp65RCVMryer
-w8yis10AeyGV+H9rvkZ4WN72p3MYinBHomgm/tvQ3WIPzcBvxqgGJEpVun67FPRA
-oYFNAeyxglDQfHRpAOEywiQokkcVssvZwlUoPAVXMYnN27OMt+d3Mw1AfKOvcLUF
-sD0RcaoP+z18MKB5p2BOC0lOSDsimZUd5dvVwQs39uvA8DqnaofpY1EmDpcL3MUL
-xa4GtNiV7ID0XixBdzNpOBqIwneZOl5WGkNGIwoP4NuPTGJ2P5hCyhkfI4xG17pJ
-hByFfWcYzQneTdC4pNYLKLDIbyLt6lATsHuqAuIebB4coQ0KTYUy8VgOAeoKAYD5
-2wIDAQAB
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxHtF69QL6OfRr/bPr5FF
+9HMj7xGEU6zvO7tA2nHaaiAb+kf0Kn2p/SHv2w3qnctB31CuZ94NYbAcY3XNTodP
+8yB8R4oX4uPUOi1N12764XOi5BSioxgo+NIW+jV38JN/sGV3tGpYsePMnrHJOSC4
+W+isfR+iQCz2xymA3kSd4X0PcctASTxuFbeECoRZ71uBfoKpaxWEfqH1mcakLWlw
+kTkIlh6YOE+9zrV3N5proKFUOFkZhG/eUvkIkpMdYvx2sbLXMh26IvZHuvsixGTa
+O/kX8IKnpbxNnsc7B554pzNqlbulaIUpmvkYEi6GS4uFZEL0deti9w1bRGcB93EW
+/wIDAQAB
 -----END PUBLIC KEY-----"""
 TK, META = "METR", float(os.environ.get("META", "2100"))
 a = almacen_por_defecto(); hoy = ahora().date()
@@ -24,7 +24,8 @@ est = {**(a.get("ui/estado") or {}), "reglas_historia": a.get("historia/reglas_s
 c = next((x for x in a.get("usuario/cartera") or [] if str(x.get("ticker", "")).upper() == TK), {"ticker": TK})
 vs = [v for v in CacheHistorico(a).velas(TK) if v.get("cierre")]
 pr = float(((est.get("precios") or {}).get(TK) or {}).get("ultimo") or vs[-1]["cierre"])
-out = {"precio": pr, "fecha_precio": vs[-1]["fecha"] if vs else None, "compra": c.get("precio"), "vence": c.get("vence"),
+t_ = (a.get("ui/panel") or {}).get("titulos", {}).get(TK) or []
+out = {"panel_hora": (a.get("ui/panel") or {}).get("hora"), "panel": t_[:4], "precio": pr, "fecha_precio": vs[-1]["fecha"] if vs else None, "compra": c.get("precio"), "vence": c.get("vence"),
        "objetivo": c.get("objetivo_idea"), "proyeccion": (est.get("proyeccion_cartera") or {}).get(TK),
        "seguimiento": {k: v for k, v in ((est.get("seguimiento_cartera") or {}).get(TK) or {}).items() if k in ("salida", "sugerida", "titular", "objetivo", "vence")},
        "noticias": [s.get("texto") for s in est.get("senales") or [] if s.get("ticker") == TK and s.get("agente") in ("noticias", "hechos_emisor", "calificadoras")]}
