@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="estilo.css?v=20261207a">
+<link rel="stylesheet" href="estilo.css?v=20261210a">
 </head>
 <body>
 <header class="barra">
@@ -80,6 +80,7 @@
 
   <!-- MERCADO: cómo está el mercado y qué dice cada analista -->
   <section id="v-mercado" class="vista">
+    <button type="button" id="ir-oficina" class="of-entrada"></button>
     <div id="hora-mercado" class="hora-datos"></div>
     <div id="clima" class="tiras"></div>
     <div class="tiras" id="m-grupos"><button class="chico prim" data-gm="todo">Todo</button><button class="chico" data-gm="ar">🇦🇷 Argentina</button><button class="chico" data-gm="ws">🇺🇸 Wall Street</button><button class="chico" data-gm="mundo">🌍 Noticias</button><button class="chico" data-gm="cripto">₿ Cripto</button></div>
@@ -230,6 +231,11 @@
     <div id="capacitacion"></div>
   </section>
 
+  <!-- OFICINA (edificio de arriba): cada analista en su puesto, trabajando o callado -->
+  <section id="v-oficina" class="vista">
+    <div id="oficina"></div>
+  </section>
+
   <!-- AJUSTES (engranaje de arriba) -->
   <section id="v-ajustes" class="vista">
     <h2>Capital de referencia</h2>
@@ -266,6 +272,6 @@
 </nav>
 
 <div id="toast" role="status"></div>
-<script src="app.js?v=20261207a"></script>
+<script src="app.js?v=20261210a"></script>
 </body>
 </html>
