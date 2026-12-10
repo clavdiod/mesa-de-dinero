@@ -13,7 +13,11 @@ from ..nucleo.modelos import Senal
 
 _NEG = re.compile(r"renunci|default|concurso|quiebra|sanci|multa|investigaci|rebaj|downgrade|p[eé]rdida|"
                   r"suspend|imputa|denuncia|incumpl|reestructur", re.I)
-_POS = re.compile(r"recompra|dividendo|mejora|upgrade|ganancia|r[eé]cord|adquiere|acuerdo|aprob", re.I)
+# 10/12 (Clau): empresas que empiezan a invertir en el país por el RIGI (Régimen de Incentivo para Grandes Inversiones).
+# Sin IA, la regla de respaldo no leía esas noticias: ahora un titular que nombra a la empresa y habla de RIGI o de una
+# inversión nueva cuenta como positivo (lo negativo sigue pesando primero: "suspende la inversión" es negativo).
+_POS = re.compile(r"recompra|dividendo|mejora|upgrade|ganancia|r[eé]cord|adquiere|acuerdo|aprob|"
+                  r"\bRIGI\b|grandes inversiones|inversi[oó]n|invertir[aá]?|invierte|ampl[ií]a|expansi[oó]n", re.I)
 
 
 def _tickers_en(texto: str) -> list[str]:

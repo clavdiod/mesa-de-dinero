@@ -261,10 +261,13 @@ details.reglas li { margin: 6px 0; }
 .of-nom { grid-area: nom; font-weight: 600; font-size: 14px; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .of-luz { grid-area: luz; width: 10px; height: 10px; border-radius: 50%; background: var(--borde); }
 .of-trabaja .of-luz { background: var(--verde); box-shadow: 0 0 0 3px var(--verde-bg); }
+.of-consulta { border-bottom-color: var(--azul); }
+.of-consulta .of-luz { background: var(--azul); box-shadow: 0 0 0 3px var(--azul-bg); }
 .of-mudo .of-luz { background: var(--rojo); box-shadow: 0 0 0 3px var(--rojo-bg); }
 .of-txt { grid-area: txt; font-size: 12px; color: var(--tenue); line-height: 1.3; }
 .of-globo { grid-area: globo; font-size: 12px; line-height: 1.35; padding: 6px 8px; border-radius: 10px; background: var(--azul-bg); color: var(--txt);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.of-cuando { grid-area: globo; font-size: 12px; line-height: 1.35; color: var(--tenue); font-style: italic; }
 .of-puesto.noche .of-globo { background: var(--bg); }
 .of-tipea { position: absolute; right: -10px; bottom: -4px; display: flex; gap: 2px; padding: 2px 4px; border-radius: 8px; background: var(--verde-bg); }
 .of-tipea b { width: 4px; height: 4px; border-radius: 50%; background: var(--verde); animation: of-tipea 1.2s infinite; }
