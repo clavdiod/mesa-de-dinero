@@ -2038,7 +2038,25 @@ const OF_CARA = { acciones: "🧑‍💼", soberanos: "🏛️", ons: "🏢", pe
   calificadoras: "🏅", hechos_emisor: "📑", anticipador_arg: "🔭", cedears: "🌎", wallstreet: "🗽", adr: "🌙", profesionales: "🧮",
   ganadores: "🏹", anticipo: "⏩", anticipador: "🔮", anticipador_mundo: "🛰️", cripto: "🪙", tecnico: "📐", fuerza_relativa: "🏋️",
   volumen_flujo: "🌊", panico: "😱", historiador: "📜", oportunidades_corto: "⚡", oportunidades_mediano: "🌱", noticias: "📰", mundo: "🗞️",
-  comite: "🗳️", riesgo: "🛡️", vigia: "👀", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩" };
+  comite: "🗳️", riesgo: "🛡️", vigia: "👀", bibliotecario: "📚", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩" };
+// 10/12 (Clau: "¿por qué tan callado?"): los que hablan solo cuando pasa algo dicen cuándo, así el silencio no parece una falla
+const OF_CUANDO = {
+  noticias: "Está al tanto de todo y todos le consultan: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes le piden las noticias del papel. Vota solo cuando un titular nombra a una empresa argentina con algo claro (dividendo, RIGI, inversión, default, renuncia…).",
+  mundo: "Está al tanto de todo y todos le consultan: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes le piden las noticias del papel. Vota cuando un tema del mundo o una noticia de una empresa mueve precios.",
+  oportunidades_corto: "Habla solo cuando aparece una compra de pocos días que Riesgo deja pasar. Puede callar días enteros.",
+  oportunidades_mediano: "Habla solo cuando aparece una compra a 1-3 meses que Riesgo deja pasar. Puede callar días enteros.",
+  soberanos: "Habla los días en que el riesgo país se mueve fuerte (20 puntos o más).",
+  acciones: "Habla cuando una acción se mueve con volumen (1,5 veces lo normal); a la mañana suele callar.",
+  adr: "Opina hasta las 13 h, con lo que pasó en Nueva York la noche anterior.",
+  calificadoras: "Habla solo cuando una calificadora cambia la nota de un emisor.",
+  hechos_emisor: "Habla solo cuando hay un hecho relevante de una empresa (renuncias, defaults, sanciones).",
+  panico: "Habla solo en caídas fuertes, cuando hay pánico para comprar barato.",
+  ons: "Habla cuando una ON se aparta de su precio o de su tasa normal.",
+  anticipador_arg: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
+  anticipador_mundo: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
+  anticipador: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
+  ganadores: "Habla cuando encuentra papeles que vienen ganando fuerte.",
+};
 let OF_SEL = null;
 const ofHora = (u) => !u ? "" : u.slice(0, 10) === HOY() ? `hoy ${u.slice(11)}` : `el ${fecha(u.slice(0, 10))} ${u.slice(11)}`;
 
@@ -2056,9 +2074,20 @@ function ofPuestos() {
     else if (mudos.has(ag)) { est_ = "mudo"; txt = `Callado hace ${v.sin} rondas: puede haberse caído su fuente`; }
     else if (v.sin) { est_ = "calla"; txt = `En silencio hace ${v.sin} ronda${v.sin > 1 ? "s" : ""}${v.max_sin && v.sin <= v.max_sin ? " (normal en él)" : ""}`; }
     else { est_ = "calla"; txt = "Sin nada para decir en esta ronda"; }
+    // 10/12 (Clau: "las noticias lo mismo, todos tienen que consultar ya que está al tanto de todo"): la Redacción
+    // no calla, atiende consultas: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes
+    // le piden las noticias del papel. Si no votó en la ronda, se muestra disponible con lo que tiene leído.
+    let lineas;
+    if ((ag === "noticias" || ag === "mundo") && est_ !== "trabaja" && est_ !== "mudo") {
+      const mu = est.mundo || {};
+      est_ = "consulta";
+      txt = `Al tanto: ${mu.titulares || 0} titulares leídos${mu.hora ? ` a las ${mu.hora}` : ""}. Todos le consultan`;
+      lineas = (mu.empresas || []).map((e) => ({ ticker: e.ticker, dir: e.dir, texto: e.titulares?.[0]?.titulo || "" }))
+        .concat((mu.temas || []).map((t) => ({ texto: `${t.nombre}: ${t.explica || ""}` })));
+    }
     const p = pesos[ag];
-    return { ag, nombre: nombreAg(ag), cara: OF_CARA[ag] || "🧑‍💻", est: est_, txt, ss, ultima: v.ultima,
-      voto: p ? `voto x${num(p.peso, 1)} · acierta ${p.acierto}%` : "", frase: ss[0]?.texto || "" };
+    return { lineas, ag, nombre: nombreAg(ag), cara: OF_CARA[ag] || "🧑‍💻", est: est_, txt, ss, ultima: v.ultima, cuando: OF_CUANDO[ag] || "",
+      voto: p ? `voto x${num(p.peso, 1)} · acierta ${p.acierto}%` : "", frase: ss[0]?.texto || lineas?.[0]?.texto || "" };
   };
   return salas.map((x) => ({ ...x, puestos: x.ags.map(puesto) }));
 }
@@ -2094,7 +2123,27 @@ function ofReunion() {
     { ag: "vigia", nombre: "Vigía", cara: OF_CARA.vigia, est: mudos.length ? "mudo" : vistos ? "trabaja" : "calla",
       txt: vistos ? `Mira a ${vistos} analistas${mudos.length ? ` · ${mudos.length} callado${mudos.length > 1 ? "s" : ""} de más` : " · todos en orden"}` : "Arranca a contar con el mercado abierto",
       frase: mudos.length ? `Ojo con ${mudos.map(nombreAg).join(", ")}` : "", lineas: mudos.map((a) => ({ texto: `${nombreAg(a)}: ${(vg.agentes[a] || {}).sin} rondas sin hablar` })), voto: "" },
+    ofBibliotecario(),
   ] };
+}
+
+// 10/12 (Clau: "no veo al bibliotecario dando soporte ante las dudas, es el teórico que todos pueden consultar"):
+// las consultas que le hicieron hoy (lo que dicen los libros probados en cada propuesta, Buffett en la revisión de la
+// mañana) y la lección de la semana.
+function ofBibliotecario() {
+  const hoy = HOY(), lineas = [];
+  (PROPS || []).filter((p) => p.fecha === hoy && (p.libros || []).length)
+    .forEach((p) => p.libros.forEach((l) => lineas.push({ ticker: p.ticker, texto: `Le consultó el Comité: ${l}` })));
+  const m = ESTADO.manana;
+  if (m && m.fecha === hoy) (m.papeles || []).filter((p) => p.buffett).forEach((p) => lineas.push({ ticker: p.ticker, texto: `Le consultó la revisión de la mañana: ${p.buffett}` }));
+  const lec = (ESTADO.informe?.secciones || []).find((x) => /lecci[oó]n de la semana/i.test(x.titulo || ""));
+  const idea = (lec?.lineas || []).find((l) => /^La idea:/.test(l));
+  const consultas = new Set(lineas.map((l) => l.ticker)).size;
+  if (lec) lineas.push({ texto: `${lec.titulo.replace(/^📚\s*/, "")}. ${(lec.lineas || []).join(" ")}` });
+  return { ag: "bibliotecario", nombre: "Bibliotecario", cara: OF_CARA.bibliotecario, est: consultas ? "trabaja" : "consulta",
+    txt: consultas ? `Respondió consultas sobre ${consultas} papel${consultas > 1 ? "es" : ""} hoy` : "Disponible: lo consultan en cada propuesta y en la revisión de la mañana",
+    frase: idea ? idea.replace(/^La idea:\s*/, "") : lineas[0]?.texto || "", lineas, voto: "",
+    cuando: "Es el teórico de la mesa: no vota, todos le consultan. Responde con lo que dicen los libros que pasaron la prueba con historia (Graham, Marks, Kostolany, Lynch, Buffett, Bogle…) y cada viernes deja la lección de la semana." };
 }
 
 function pintarOficina() {
@@ -2102,21 +2151,23 @@ function pintarOficina() {
   const est = ESTADO.estado || {};
   const abierto = mercadoAbierto() && est.fecha === HOY();
   const salas = [ofReunion(), ...ofPuestos(), ofManana()].filter(Boolean);
-  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia"].includes(p.ag)));
+  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia", "bibliotecario"].includes(p.ag)));
   const n = (e) => todos.filter((p) => p.est === e).length;
-  const ESTxt = { trabaja: "trabajando", calla: "callado", mudo: "callado de más" };
+  const ESTxt = { trabaja: "trabajando", calla: "callado", mudo: "callado de más", consulta: "atiende consultas" };
   const escritorio = (p, sala) => `<button type="button" class="of-puesto of-${p.est}${OF_SEL === sala + "/" + p.ag ? " sel" : ""}${abierto ? "" : " noche"}" data-of="${esc(sala + "/" + p.ag)}">
       <span class="of-cara">${p.cara}${p.est === "trabaja" && abierto ? '<i class="of-tipea"><b></b><b></b><b></b></i>' : ""}</span>
       <span class="of-nom">${esc(p.nombre)}</span>
       <span class="of-luz" title="${ESTxt[p.est]}"></span>
       <span class="of-txt">${esc(p.txt)}</span>
+      ${!p.frase && p.cuando && p.est === "calla" ? `<span class="of-cuando">💡 ${esc(p.cuando.split(". ")[0].replace(/\.$/, ""))}</span>` : ""}
       ${p.frase ? `<span class="of-globo">“${esc(p.frase.length > 90 ? p.frase.slice(0, 88) + "…" : p.frase)}”</span>` : ""}</button>`;
   const detalle = (p) => {
-    const ls = p.lineas || p.ss.map((s) => ({ ticker: s.ticker, texto: s.texto, dir: s.direccion }));
+    const ls = (p.lineas && p.lineas.length ? p.lineas : null) || (p.ss || []).map((s) => ({ ticker: s.ticker, texto: s.texto, dir: s.direccion }));
     return `<div class="card of-detalle"><div class="fila"><b>${p.cara} ${esc(p.nombre)}</b><button class="chico" data-of-cerrar>Cerrar</button></div>
       <p class="tenue">${esc(p.txt)}${p.voto ? " · " + esc(p.voto) : ""}${p.ultima && p.est !== "trabaja" ? ` · habló por última vez ${esc(ofHora(p.ultima))}` : ""}</p>
       ${ls.length ? ls.slice(0, 30).map((l) => `<div class="agente">${l.ticker ? `<b class="link" data-abrir-debate="${esc(l.ticker)}">${l.dir > 0 ? "▲ " : l.dir < 0 ? "▼ " : ""}${esc(l.ticker)}</b>` : ""}<span>${esc(l.texto)}</span></div>`).join("")
-        : '<p class="tenue">En esta ronda no dejó nada escrito.</p>'}</div>`;
+        : '<p class="tenue">En esta ronda no dejó nada escrito.</p>'}
+      ${p.cuando ? `<p class="tenue">💡 ${esc(p.cuando)}</p>` : ""}</div>`;
   };
   const ent = $("#ir-oficina");
   if (ent) ent.innerHTML = `<span class="of-entrada-ic">🏢</span><span><b>La oficina</b><br><span class="tenue">${n("trabaja")} trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</span></span><span class="of-entrada-ir">Ver cómo trabajan ›</span>`;
@@ -2124,7 +2175,7 @@ function pintarOficina() {
       <p class="tenue">${est.fecha ? `${abierto ? "Última ronda" : "Así quedó en la ronda"} de las <b>${esc(est.hora)}</b>${est.fecha === HOY() ? "" : ` del ${esc(fecha(est.fecha))}`}` : "Todavía no corrió ninguna ronda"}
         · <b style="color:var(--verde)">${n("trabaja")}</b> trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</p>
       ${est.parte?.texto ? `<p style="margin:6px 0 0">📣 ${esc(est.parte.texto)}</p>` : ""}
-      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
+      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · 🔵 atiende consultas de todos (Redacción y Bibliotecario) · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
     ${salas.map((s) => {
       const sel = s.puestos.find((p) => OF_SEL === s.id + "/" + p.ag);
       const activos = s.puestos.filter((p) => p.est === "trabaja").length;
