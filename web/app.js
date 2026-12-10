@@ -286,6 +286,7 @@ function pintarEstado() {
   pintarRadarGanadores();
   pintarCarteraHoy();
   pintarComite();
+  try { pintarOficina(); } catch (_) {}
   $("#evaluados").innerHTML = (est.evaluados || []).map((e) => `<div class="card"><div class="fila"><b>${esc(e.ticker)}</b>
     <span class="chip ${e.riesgo.ok ? "verde" : "rojo"}">${e.riesgo.ok ? "Pasa" : "Rechazada"}</span></div>
     <p class="tenue">Entrada ${num(e.plan.entrada)} · stop ${num(e.plan.stop)} · objetivo ${num(e.plan.objetivo)} · ${num(e.riesgo.r_neto, 2)}R neto</p>
@@ -1953,6 +1954,7 @@ const SECCIONES = [
   { k: ["eventos", "balances"], t: "Eventos de la semana", v: "lista", s: "#cal-vista", extra: "eventos" },
   { k: ["pronosticos", "pronósticos"], t: "¿Se dan los pronósticos?", v: "ranking", s: "#titulo-pronosticos" },
   { k: ["compras grandes", "grandes"], t: "Compras grandes", v: "ranking", s: "#titulo-compras-grandes" },
+  { k: ["oficina", "analistas trabajando", "quien trabaja"], t: "🏢 La oficina", v: "oficina" },
   { k: ["resultados", "ranking", "agentes"], t: "Resultados y ranking", v: "ranking" },
   { k: ["aprendizajes", "lecciones"], t: "Aprendizajes", v: "ranking", s: "#aprendizajes" },
   { k: ["avisos", "alertas", "campanita"], t: "Avisos", avisos: true },
@@ -2021,4 +2023,119 @@ $("#buscar-fondo").addEventListener("click", (ev) => { if (ev.target.id === "bus
 document.addEventListener("keydown", (ev) => {
   const escribiendo = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "");
   if ((ev.key === "/" && !escribiendo) || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k")) { ev.preventDefault(); abrirBuscar(true); }
+});
+
+// ---------- 10/12 (Clau: "¿se puede ver como una oficina cómo trabajan?"): la mesa como una oficina ----------
+// Cada analista es un puesto en su sala. Con lo que la app ya tiene (señales de la última ronda, la cuenta del Vigía,
+// los pesos del Comité y la revisión de la mañana) se ve quién está trabajando, quién está callado y qué dijo.
+const OF_SALAS = [
+  { id: "ar", t: "🇦🇷 Sala Argentina", ags: ["acciones", "soberanos", "ons", "pesos_tasas", "economista", "ministro", "macro_dolar", "calificadoras", "hechos_emisor", "anticipador_arg"] },
+  { id: "ws", t: "🇺🇸 Sala Wall Street", ags: ["cedears", "wallstreet", "adr", "profesionales", "ganadores", "anticipo", "anticipador", "anticipador_mundo", "cripto"] },
+  { id: "graf", t: "📈 Sala de gráficos", ags: ["tecnico", "fuerza_relativa", "volumen_flujo", "panico", "historiador", "oportunidades_corto", "oportunidades_mediano"] },
+  { id: "red", t: "📰 Redacción", ags: ["noticias", "mundo"] },
+];
+const OF_CARA = { acciones: "🧑‍💼", soberanos: "🏛️", ons: "🏢", pesos_tasas: "💵", economista: "👩‍🏫", ministro: "🎙️", macro_dolar: "💱",
+  calificadoras: "🏅", hechos_emisor: "📑", anticipador_arg: "🔭", cedears: "🌎", wallstreet: "🗽", adr: "🌙", profesionales: "🧮",
+  ganadores: "🏹", anticipo: "⏩", anticipador: "🔮", anticipador_mundo: "🛰️", cripto: "🪙", tecnico: "📐", fuerza_relativa: "🏋️",
+  volumen_flujo: "🌊", panico: "😱", historiador: "📜", oportunidades_corto: "⚡", oportunidades_mediano: "🌱", noticias: "📰", mundo: "🗞️",
+  comite: "🗳️", riesgo: "🛡️", vigia: "👀", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩" };
+let OF_SEL = null;
+const ofHora = (u) => !u ? "" : u.slice(0, 10) === HOY() ? `hoy ${u.slice(11)}` : `el ${fecha(u.slice(0, 10))} ${u.slice(11)}`;
+
+function ofPuestos() {
+  const est = ESTADO.estado || {}, vg = est.vigia || {}, va = vg.agentes || {}, mudos = new Set(vg.mudos || []);
+  const pesos = est.comite?.pesos || {}, sen = est.senales || [], por = {};
+  sen.forEach((s) => (por[s.agente] = por[s.agente] || []).push(s));
+  const conocidos = new Set(OF_SALAS.flatMap((x) => x.ags));
+  const otros = [...new Set([...Object.keys(va), ...Object.keys(por)])].filter((a) => !conocidos.has(a) && !["comite", "jefe", "riesgo", "combinaciones"].includes(a));
+  const salas = OF_SALAS.concat(otros.length ? [{ id: "otros", t: "🪑 Otros puestos", ags: otros }] : []);
+  const puesto = (ag) => {
+    const ss = (por[ag] || []).slice().sort((a, b) => (b.fuerza || 0) - (a.fuerza || 0)), v = va[ag] || {};
+    let est_, txt;
+    if (ss.length) { est_ = "trabaja"; txt = `Opinó de ${ss.length} papel${ss.length > 1 ? "es" : ""}`; }
+    else if (mudos.has(ag)) { est_ = "mudo"; txt = `Callado hace ${v.sin} rondas: puede haberse caído su fuente`; }
+    else if (v.sin) { est_ = "calla"; txt = `En silencio hace ${v.sin} ronda${v.sin > 1 ? "s" : ""}${v.max_sin && v.sin <= v.max_sin ? " (normal en él)" : ""}`; }
+    else { est_ = "calla"; txt = "Sin nada para decir en esta ronda"; }
+    const p = pesos[ag];
+    return { ag, nombre: nombreAg(ag), cara: OF_CARA[ag] || "🧑‍💻", est: est_, txt, ss, ultima: v.ultima,
+      voto: p ? `voto x${num(p.peso, 1)} · acierta ${p.acierto}%` : "", frase: ss[0]?.texto || "" };
+  };
+  return salas.map((x) => ({ ...x, puestos: x.ags.map(puesto) }));
+}
+
+function ofManana() {
+  const r = ESTADO.manana; if (!r || !(r.papeles || []).length) return null;
+  const ps = r.papeles, hoy = r.fecha === HOY();
+  const cuando = hoy ? `hoy ${r.hora || "8:15"}` : `el ${fecha(r.fecha)}`;
+  const linea = (p, t) => ({ ticker: p.ticker || (p.linea || "").split(/[ :·]/)[0], texto: t });
+  const mk = (ag, nombre, xs, vacio) => ({ ag, nombre, cara: OF_CARA[ag], est: hoy && xs.length ? "trabaja" : "calla",
+    txt: xs.length ? `Revisó ${xs.length} papel${xs.length > 1 ? "es" : ""} ${cuando}` : vacio, frase: xs[0]?.texto || "", lineas: xs, voto: "" });
+  const deb = ps.filter((p) => p.debate);
+  return { id: "manana", t: `🌅 Sala de la mañana · ${cuando}`, puestos: [
+    mk("alcista", "Alcista", deb.map((p) => linea(p, p.debate.alcista)), "Sin debate hoy"),
+    mk("bajista", "Bajista", deb.map((p) => linea(p, p.debate.bajista)), "Sin debate hoy"),
+    mk("balances", "Balances", ps.filter((p) => p.balance).map((p) => linea(p, p.balance)), "Sin balances para leer"),
+    mk("buffett", "Buffett", ps.filter((p) => p.buffett).map((p) => linea(p, p.buffett)), "Solo mira CEDEARs con historia"),
+  ] };
+}
+
+function ofReunion() {
+  const est = ESTADO.estado || {}, c = est.comite || {}, acta = c.fecha === HOY() ? c.acta || [] : [];
+  const ev = est.evaluados || [], vg = est.vigia || {}, mudos = vg.mudos || [], vistos = Object.keys(vg.agentes || {}).length;
+  const ok = acta.filter((a) => a.aprobada && a.propuesta);
+  return { id: "reunion", t: "🗳️ Sala de reuniones", puestos: [
+    { ag: "comite", nombre: "Comité", cara: OF_CARA.comite, est: acta.length ? "trabaja" : "calla",
+      txt: acta.length ? `Votó ${acta.length} idea${acta.length > 1 ? "s" : ""} · ${ok.length} para comprar` : "Hoy todavía no votó",
+      frase: ok.length ? `Propone ${ok.map((a) => a.ticker).join(", ")}` : acta.length ? "Ninguna pasó todo hoy" : "",
+      lineas: acta.map((a) => ({ ticker: a.ticker, texto: `${a.aprobada ? "✔" : "✕"} a favor ${num(a.favor, 1)} · en contra ${num(a.contra, 1)}${a.aprobada ? "" : " · " + (a.motivo || "")}` })), voto: "" },
+    { ag: "riesgo", nombre: "Riesgo", cara: OF_CARA.riesgo, est: ev.length ? "trabaja" : "calla",
+      txt: ev.length ? `Revisó ${ev.length} plan${ev.length > 1 ? "es" : ""} · ${ev.filter((e) => e.riesgo?.ok).length} pasan` : "Nada llegó a su escritorio",
+      frase: "", lineas: ev.map((e) => ({ ticker: e.ticker, texto: `${e.riesgo?.ok ? "Pasa" : "Rechazada"} · entrada ${num(e.plan?.entrada)} · stop ${num(e.plan?.stop)}${(e.riesgo?.motivos || []).length ? " · " + e.riesgo.motivos[0] : ""}` })), voto: "" },
+    { ag: "vigia", nombre: "Vigía", cara: OF_CARA.vigia, est: mudos.length ? "mudo" : vistos ? "trabaja" : "calla",
+      txt: vistos ? `Mira a ${vistos} analistas${mudos.length ? ` · ${mudos.length} callado${mudos.length > 1 ? "s" : ""} de más` : " · todos en orden"}` : "Arranca a contar con el mercado abierto",
+      frase: mudos.length ? `Ojo con ${mudos.map(nombreAg).join(", ")}` : "", lineas: mudos.map((a) => ({ texto: `${nombreAg(a)}: ${(vg.agentes[a] || {}).sin} rondas sin hablar` })), voto: "" },
+  ] };
+}
+
+function pintarOficina() {
+  const box = $("#oficina"); if (!box) return;
+  const est = ESTADO.estado || {};
+  const abierto = mercadoAbierto() && est.fecha === HOY();
+  const salas = [ofReunion(), ...ofPuestos(), ofManana()].filter(Boolean);
+  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia"].includes(p.ag)));
+  const n = (e) => todos.filter((p) => p.est === e).length;
+  const ESTxt = { trabaja: "trabajando", calla: "callado", mudo: "callado de más" };
+  const escritorio = (p, sala) => `<button type="button" class="of-puesto of-${p.est}${OF_SEL === sala + "/" + p.ag ? " sel" : ""}${abierto ? "" : " noche"}" data-of="${esc(sala + "/" + p.ag)}">
+      <span class="of-cara">${p.cara}${p.est === "trabaja" && abierto ? '<i class="of-tipea"><b></b><b></b><b></b></i>' : ""}</span>
+      <span class="of-nom">${esc(p.nombre)}</span>
+      <span class="of-luz" title="${ESTxt[p.est]}"></span>
+      <span class="of-txt">${esc(p.txt)}</span>
+      ${p.frase ? `<span class="of-globo">“${esc(p.frase.length > 90 ? p.frase.slice(0, 88) + "…" : p.frase)}”</span>` : ""}</button>`;
+  const detalle = (p) => {
+    const ls = p.lineas || p.ss.map((s) => ({ ticker: s.ticker, texto: s.texto, dir: s.direccion }));
+    return `<div class="card of-detalle"><div class="fila"><b>${p.cara} ${esc(p.nombre)}</b><button class="chico" data-of-cerrar>Cerrar</button></div>
+      <p class="tenue">${esc(p.txt)}${p.voto ? " · " + esc(p.voto) : ""}${p.ultima && p.est !== "trabaja" ? ` · habló por última vez ${esc(ofHora(p.ultima))}` : ""}</p>
+      ${ls.length ? ls.slice(0, 30).map((l) => `<div class="agente">${l.ticker ? `<b class="link" data-abrir-debate="${esc(l.ticker)}">${l.dir > 0 ? "▲ " : l.dir < 0 ? "▼ " : ""}${esc(l.ticker)}</b>` : ""}<span>${esc(l.texto)}</span></div>`).join("")
+        : '<p class="tenue">En esta ronda no dejó nada escrito.</p>'}</div>`;
+  };
+  const ent = $("#ir-oficina");
+  if (ent) ent.innerHTML = `<span class="of-entrada-ic">🏢</span><span><b>La oficina</b><br><span class="tenue">${n("trabaja")} trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</span></span><span class="of-entrada-ir">Ver cómo trabajan ›</span>`;
+  box.innerHTML = `<div class="of-cab card"><div class="fila"><b>🏢 La oficina</b><span class="chip ${abierto ? "verde" : ""}">${abierto ? "● Abierta" : "🌙 Cerrada"}</span></div>
+      <p class="tenue">${est.fecha ? `${abierto ? "Última ronda" : "Así quedó en la ronda"} de las <b>${esc(est.hora)}</b>${est.fecha === HOY() ? "" : ` del ${esc(fecha(est.fecha))}`}` : "Todavía no corrió ninguna ronda"}
+        · <b style="color:var(--verde)">${n("trabaja")}</b> trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</p>
+      ${est.parte?.texto ? `<p style="margin:6px 0 0">📣 ${esc(est.parte.texto)}</p>` : ""}
+      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
+    ${salas.map((s) => {
+      const sel = s.puestos.find((p) => OF_SEL === s.id + "/" + p.ag);
+      const activos = s.puestos.filter((p) => p.est === "trabaja").length;
+      return `<div class="of-sala"><div class="of-sala-t"><b>${esc(s.t)}</b><span class="tenue">${activos}/${s.puestos.length} con algo para decir</span></div>
+        <div class="of-piso">${s.puestos.map((p) => escritorio(p, s.id)).join("")}</div>${sel ? detalle(sel) : ""}</div>`;
+    }).join("")}`;
+}
+$("#ir-oficina").addEventListener("click", () => { irA("oficina"); pintarOficina(); });
+$("#oficina").addEventListener("click", (ev) => {
+  if (ev.target.closest("[data-of-cerrar]")) { OF_SEL = null; pintarOficina(); return; }
+  const b = ev.target.closest("[data-of]"); if (!b) return;
+  OF_SEL = OF_SEL === b.dataset.of ? null : b.dataset.of; pintarOficina();
+  if (OF_SEL) document.querySelector(".of-detalle")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
