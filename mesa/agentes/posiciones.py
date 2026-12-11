@@ -87,6 +87,22 @@ def frenos_caida(tipo: str, sec: str | None, grupo: str | None, rp: float | None
     return out
 
 
+# 11/12/2026 (YPFD y SLV): la línea de posiciones proponía compras que la propia mesa rechazaba el mismo día. YPFD salió
+# a las 11:20 con su ficha diciendo "❌ Entrada cara: no paga el riesgo" y el debate de las 11:00 en "Evitar: 0 a favor,
+# 3 en contra". La ficha se mostraba como "mirada de semanas, no frena" y el debate no se consultaba. Clau decide con el
+# análisis diario de todos los analistas: estos dos frenos valen para TODA posición (rebote, pánico, Graham, Lynch...).
+def frenos_mesa(ficha: dict | None, debate: dict | None, hoy_s: str) -> list[str]:
+    """Motivos para NO proponer porque la propia mesa dice que no. Vacío: se puede proponer."""
+    out = []
+    sup = ((debate or {}).get("supervisor") or {}) if (debate or {}).get("fecha") == hoy_s else {}
+    if sup.get("veredicto") == "evitar":
+        det = (sup.get("detalle") or [""])[0]
+        out.append(f"el debate de hoy dice {str(sup.get('titulo') or 'evitar').lower()}" + (f" ({det.split(' (')[0]})" if det else ""))
+    if (ficha or {}).get("veredicto") == "cara":
+        out.append("la ficha en frío dice entrada cara: " + "; ".join((ficha.get("entrada_cara") or [])[:1]))
+    return out
+
+
 CLAVE_KOST = "posiciones/kostolany"
 # ETFs apalancados: pierden valor solos con la volatilidad; no son para posiciones de meses (20/11)
 APALANCADOS = {"TQQQ", "SQQQ", "SPXL", "SPXU", "UPRO", "SOXL", "SOXS", "TNA", "TZA", "LABU", "FAS", "TECL", "NUGT", "UVXY", "SDS", "SSO", "QLD"}
@@ -236,6 +252,10 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
         almacen.put(CLAVE_CAND, cand)
     mias = {c["ticker"] for c in cartera}
     out = []
+    try:
+        debates = almacen.get("ui/debates") or {}
+    except Exception:
+        debates = {}
     # cuando cae todo el mercado salen muchas: primero las más operadas (entrar y salir sin mover el precio)
     orden = {"rebote": 0, "retroceso": 0, "panico": 1}
     lista = sorted(cand.get("lista") or [], key=lambda c: (orden.get(c["tipo"], 2), -((ctx.titulo(c["ticker"]) or {}).get("monto") or 0)))
@@ -345,7 +365,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             pl_ = {"ticker": tk, "entrada": entrada, "stop": stop, "objetivo": objetivo}
             ficha = ficha_frio.ficha(vel_[-400:], entrada, pl_, estructura.leer(vel_[-300:], entrada, t.get("grupo")) or {}, [],
                                      t.get("grupo"), None, nots, t.get("variacion"), _fde(almacen, tk) if t.get("grupo") == "cedears" else None)
-            ficha_txt = ("Mirada de semanas (dato: no frena una posición de meses). " + ficha_frio.texto(ficha)) if ficha else ""
+            ficha_txt = ficha_frio.texto(ficha) if ficha else ""
         except Exception as ex_f:
             print(f"[posiciones] ficha {tk}: {ex_f}")
         try:
@@ -355,6 +375,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             tope_rp = None
         frenos = frenos_caida(c["tipo"], sector(tk), t.get("grupo"), (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), tope_rp,
                               ficha, " ".join(n.get("texto") or "" for n in nots))
+        frenos += frenos_mesa(ficha, debates.get(tk), hoy_s)
         if frenos:
             print(f"[posiciones] {tk}: no se propone: {'; '.join(frenos)}")
             continue

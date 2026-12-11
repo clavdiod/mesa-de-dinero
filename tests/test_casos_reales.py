@@ -252,3 +252,19 @@ def test_rebote_sin_frenos_se_sigue_proponiendo():
     # los CEDEARs y las posiciones de 12 meses no pasan por estos frenos
     assert frenos_caida("rebote", "bancos", "cedears", 1067, 670, None, "") == []
     assert frenos_caida("graham", "bancos", "acciones", 1067, 670, None, "") == []
+
+
+def test_ypfd_slv_1112_no_se_proponen_si_la_mesa_dice_que_no():
+    """11/12: la línea de posiciones propuso YPFD y SLV con la ficha en 'entrada cara' y, en YPFD, el debate de las 11:00
+    en 'Evitar' (0 a favor, 3 en contra). Ninguna posición se propone si la propia mesa la rechaza ese día."""
+    from mesa.agentes.posiciones import frenos_mesa
+    hoy = "2026-12-11"
+    ficha = {"veredicto": "cara", "entrada_cara": ["desde precios así suele subir 14,4% en un mes y arriesgás 14,1% hasta el stop: no paga el riesgo"]}
+    deb = {"fecha": hoy, "supervisor": {"veredicto": "evitar", "titulo": "Evitar: la mayoría de los analistas está en contra",
+                                        "detalle": ["0 a favor, 3 en contra (puntaje -1.26)."]}}
+    m = frenos_mesa(ficha, deb, hoy)
+    assert len(m) == 2 and "evitar" in m[0] and "3 en contra" in m[0] and "entrada cara" in m[1]
+    assert len(frenos_mesa(ficha, None, hoy)) == 1  # SLV: sin debate, igual la frena la ficha
+    # debate de otro día no cuenta; ficha que acompaña y debate neutral no frenan
+    assert frenos_mesa({"veredicto": "acompañan"}, {**deb, "fecha": "2026-12-10"}, hoy) == []
+    assert frenos_mesa({"veredicto": "dudosos"}, {"fecha": hoy, "supervisor": {"veredicto": "neutral"}}, hoy) == []
