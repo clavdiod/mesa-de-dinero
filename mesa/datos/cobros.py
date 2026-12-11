@@ -57,9 +57,11 @@ def asegurar_flujos(almacen, tickers: list[str], hoy: date, maximo: int = 10, ya
             continue
         b = by.get(tk)
         if b and b.get("flujos"):
-            if (guardado.get(tk) or {}).get("fuente") != "BYMA" or guardado[tk].get("bajado") != hoy.isoformat():
+            if ((guardado.get(tk) or {}).get("fuente") != "BYMA" or guardado[tk].get("bajado") != hoy.isoformat()
+                    or guardado[tk].get("flujos") != b["flujos"]):
                 guardado[tk] = {"especie": tk, "moneda": b.get("moneda"), "descripcion": f"{b.get('emisor') or ''} {b.get('descripcion') or ''}".strip(),
-                                "fuente": "BYMA", "flujos": b["flujos"], "bajado": hoy.isoformat()}
+                                "fuente": "BYMA", "flujos": b["flujos"], "bajado": hoy.isoformat(),
+                                **{k: b[k] for k in ("estructura", "indice", "cronograma_corregido") if b.get(k)}}
                 cambio = True
             continue
         g = guardado.get(tk)

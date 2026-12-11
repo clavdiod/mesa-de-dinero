@@ -78,7 +78,12 @@ def frecuencia(flujos: list[dict]) -> str:
         return "pago único al vencimiento"
     gaps = sorted((date.fromisoformat(b) - date.fromisoformat(a)).days for a, b in zip(fs, fs[1:]))
     g = gaps[len(gaps) // 2]
-    return "mensual" if g <= 40 else "trimestral" if g <= 100 else "semestral" if g <= 200 else "anual" if g <= 400 else "irregular"
+    # 11/12 (BAO27: feb, abr, jun, oct): si más de un pago se aparta mucho del resto, las fechas no son parejas
+    # (uno solo puede ser el primer cupón corto o largo)
+    if sum(1 for x in gaps if abs(x - g) > 0.35 * g) > 1:
+        return "irregular"
+    return ("mensual" if g <= 40 else "trimestral" if g <= 100 else "cuatrimestral" if g <= 130 else "semestral" if g <= 200
+            else "anual" if g <= 400 else "irregular")
 
 
 def tipo_tasa(desc: str) -> str:
@@ -99,13 +104,14 @@ def analizar(tk: str, precio: float, flujo: dict, liq: date) -> dict | None:
     if not fl:
         return None
     r = tir(fl, precio, liq)
-    tt = tipo_tasa(flujo.get("descripcion") or "")
+    # 11/12: la descripción no siempre dice la tasa (BAO27 = "Serie I - 2025"); BYMA la trae aparte (estructura e índice)
+    tt = tipo_tasa(" ".join(str(flujo.get(k) or "") for k in ("descripcion", "estructura", "indice")))
     # tasa variable: los cupones futuros todavía no se conocen (dependen de la TAMAR/Badlar): la TIR con los conocidos
     # no sirve; se informa lo que rinde el próximo cupón llevado a un año
     var_txt = None
     if tt in ("variable", "dual") and (r is None or sum(1 for f in fl if f["renta"] == 0) >= len(fl) - 1):
         fr = frecuencia(flujo.get("flujos") or [])
-        n = {"mensual": 12, "trimestral": 4, "semestral": 2, "anual": 1}.get(fr, 0)
+        n = {"mensual": 12, "trimestral": 4, "cuatrimestral": 3, "semestral": 2, "anual": 1}.get(fr, 0)
         if n and fl[0]["renta"]:
             r = round(fl[0]["renta"] * n / precio * 100, 2)
             var_txt = f"tasa variable: el próximo cupón, llevado a un año, rinde ~{r:.1f}%; los siguientes cambian con la tasa"
