@@ -162,6 +162,9 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
     bf = _resumen_buffett((info or {}).get("buffett"))
     if bf:
         extra.append(bf)
+    aud = ver.get("auditor") or {}  # 11/12: el auditor frenó o marcó el salir del supervisor
+    if aud.get("hallazgos"):
+        extra.append(("🕵️ Auditor frenó el VENDER: " if aud.get("frena") else "🕵️ Auditor: ") + "; ".join(aud["hallazgos"]))
     jz = ver.get("juicio")  # 05/12: juicio de salida del día con lo que dice la historia (no vende nada)
     if jz and not largo:
         extra.append(jz["frase"])

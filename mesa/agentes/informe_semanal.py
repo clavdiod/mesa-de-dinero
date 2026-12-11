@@ -182,6 +182,11 @@ def armar(a, hoy: date, panel: dict, velas, sector, flujos: dict, macro: dict, a
             lin += _rh.lineas_informe(a.get(_rh.CLAVE), a.get(_rh.CLAVE_EVAL), hoy)
         except Exception as ex_:
             print(f"[informe] salidas: {ex_}")
+        try:  # 11/12 (Clau): qué reglas se le pasaron al supervisor, al Comité o a la línea de posiciones en la semana
+            from . import auditor as _aud
+            lin += _aud.lineas_informe(a.get(_aud.CLAVE) or [], hoy)
+        except Exception as ex_:
+            print(f"[informe] auditor: {ex_}")
         cf = a.get("revision/frio") or {}  # 19/11: control semanal de la revisión en frío
         if cf.get("fecha") and cf["fecha"] >= lunes.isoformat():
             if cf.get("alertas"):

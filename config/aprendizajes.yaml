@@ -1,6 +1,11 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
 - fecha: '2026-12-11'
+  caso: Reglas que se le pasaban al supervisor, al Comité y a la línea de posiciones
+  que_paso: En dos semanas llegaron propuestas que la ficha o el debate rechazaban (YPFD, SLV), cuatro papeles de chips como si fueran apuestas distintas, BBAR con riesgo país arriba del tope, VENDER falsos (PAMP, EDN, IREN, NBIS, DGCU2, METR, NVDA) y datos en otra escala (SNDK, TTD26). Cada regla existía, pero en un solo camino.
+  leccion: Una regla que vive en un solo lugar se saltea por el camino de al lado. Hace falta alguien que no opine del mercado y vuelva a pasar todas las reglas juntas antes de que algo te llegue.
+  cambio: 'Nuevo Auditor (mesa/agentes/auditor.py): revisa cada propuesta (ficha, debate del día, tope por tema, riesgo país, noticias de la empresa, plan y precio) y cada salir (largo plazo, hasta recuperar, ya decidido, datos de cartera, doble conteo, noticia del país, plazos). Frena o marca, anota en auditor/hallazgos, se ve en La oficina y entra al informe del viernes.'
+- fecha: '2026-12-11'
   caso: 'Las pérdidas de la cartera: siete compras de la línea de posiciones en una semana'
   que_paso: 'Clau mandó su cartera con 9 papeles en rojo y preguntó qué pasó. Siete los propuso la línea de posiciones a las 11:20, por fuera del Comité, entre el 27/11 y el 04/12: BBAR (rebote) y seis pánicos de Kostolany en CEDEARs (NVDA y TSM el 30/11, NBIS el 02/12, MRVL y VIST el 03/12, IBIT el 04/12). Cuatro de esos seis eran chips/IA: una sola apuesta repartida en cuatro papeles, que cayeron juntos cuando el tema siguió bajando. Además la ficha en frío decía entrada cara en TSM, VIST, IBIT y BBAR, pero en esa línea era solo un dato. Hoy van de -5% a -15%, ninguna tocó su alarma de -25% y el plan es a 3 meses. YPFD (-31%) es otra historia: la compra del 29/10 tocó el stop el 02/11 y se dejó como largo plazo. BAF27 no fue una propuesta de la mesa.'
   leccion: 'La estadística de un pánico (+6,8% típico a 3 meses, suben 64 de cada 100) vale para papeles sueltos. Cinco papeles que se mueven juntos no son cinco tiradas de la moneda: son una sola. Y un control que solo se muestra no controla.'

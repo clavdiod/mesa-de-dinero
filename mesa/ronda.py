@@ -1017,6 +1017,20 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         nuevas.sort(key=lambda e: -((e.get("ranking") or {}).get("ganancia_mes_pct") or -99))
     except Exception as ex:
         print(f"[ranking] {ex}")
+    # 11/12 (Clau: "poné un auditor que esté controlando al supervisor por alguna regla que se le pase"): toda propuesta,
+    # del Comité o de la línea de posiciones, vuelve a pasar por TODAS las reglas juntas antes de llegarte.
+    try:
+        from .agentes import auditor as _aud
+        try:
+            deb_aud = {**(almacen.get("ui/debates") or {}), **(nuevos_deb or {})}
+        except NameError:
+            deb_aud = almacen.get("ui/debates") or {}
+        nuevas, _ = _aud.auditar_propuestas(nuevas, hoy, reg.propuestas, cartera or [], deb_aud,
+                                            (getattr(ctx, "riesgo_pais", None) or {}).get("valor"),
+                                            (config().get("riesgo") or {}).get("riesgo_pais_tope_bancos"),
+                                            [s_.dict() for s_ in senales])
+    except Exception as ex:  # el auditor nunca frena la ronda
+        print(f"[auditor] propuestas: {ex}")
     reg.nuevas(nuevas)
 
     # --- simulación en papel: 1.000 nominales de cada oportunidad/propuesta, medida en pesos ---
@@ -1381,7 +1395,18 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     except Exception as ex:
         print(f"[parte] {ex}")
         parte, estado_ui_partes = None, estado_ui.get("partes") or []
-    almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado})
+    auditor_estado = None
+    try:  # 11/12: lo que encontró el auditor en esta ronda queda guardado (La oficina y el informe del viernes)
+        from .agentes import auditor as _aud
+        if simular:
+            _aud._PENDIENTES.clear()
+        else:
+            _aud.volcar(almacen, ctx.hora or "")
+            auditor_estado = _aud.resumen_ui(almacen, hoy)
+    except Exception as ex:
+        print(f"[auditor] {ex}")
+    almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,
+                              "auditor": auditor_estado})
     if alertas_lista:
         almacen.put("ui/alertas", (alertas_lista + previas)[:60])
     consumo.guardar()
@@ -1893,7 +1918,10 @@ CLAVE_SALIDA_MANANA = "cartera/salida_manana"
 
 
 def _quiere_salir(v: dict) -> bool:
-    """Salir solo con el ok del supervisor, o porque vence el plazo y nadie le ve más recorrido (el plan era salir ahí)."""
+    """Salir solo con el ok del supervisor, o porque vence el plazo y nadie le ve más recorrido (el plan era salir ahí).
+    11/12: nunca si el auditor lo frenó."""
+    if (v.get("auditor") or {}).get("frena"):
+        return False
     return v.get("veredicto") == "salir" or ((v.get("juicio") or {}).get("juicio") == "salir_al_vencer" and not v.get("motivos_seguir"))
 
 
