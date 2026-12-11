@@ -1,0 +1,13 @@
+_nota: >-
+  Fechas de pago de renta según el prospecto, para los títulos donde el cronograma de BYMA Educa está incompleto.
+  Van TODAS las fechas (también las ya pagadas: sirven para saber desde cuándo corre cada cupón).
+  Si el título es de tasa variable, el cupón de cada fecha se calcula con la tasa que usa BYMA para el próximo pago
+  (TNA, meses de 30 días) por los meses que cubre: es una estimación que cambia con la tasa.
+titulos:
+  BAO27:
+    # 11/12/2026: BYMA trae solo 1/02, 1/06 y 1/10/2027; el prospecto (y Bull Market) suman el 1/04/2027.
+    fuente: prospecto (Bull Market, 11/12/2026)
+    estructura: Tasa Variable
+    indice: TAMAR
+    frecuencia: irregular
+    fechas_renta: ['2026-02-01', '2026-06-01', '2026-10-01', '2027-02-01', '2027-04-01', '2027-06-01', '2027-10-01']

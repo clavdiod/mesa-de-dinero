@@ -155,7 +155,7 @@ def _parecidos(info: dict, renta: dict | None, tengo: set[str], hoy: date, n: in
         return ""
     mon = str(info.get("moneda") or "").upper()
     pesos = mon in ("ARS", "$", "PESOS") or mon.startswith("PESO")
-    orden = {"mensual": 0, "trimestral": 1, "semestral": 2}
+    orden = {"mensual": 0, "trimestral": 1, "cuatrimestral": 2, "semestral": 2}
     if pesos:
         cand = list(renta.get("pesos") or []) + [x for x in renta.get("lecaps") or [] if 30 <= (x.get("dias") or 0) <= 400]
     else:

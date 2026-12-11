@@ -915,8 +915,10 @@ function pintarRentaFija() {
   if (!l.length) { $("#renta-fija").innerHTML = ""; return; }
   const card = (x) => { const e = x.ejemplo || {}, ars = x.grupo === "pesos";
     const usd = (v) => (ars ? "$ " + num(v, 0) : "US$ " + num(v, 2));
-    const FREC = { mensual: "paga todos los meses", trimestral: "paga cada 3 meses", semestral: "paga cada 6 meses", anual: "paga una vez por año", "pago único al vencimiento": "paga todo junto al vencimiento" };
-    const filas = (e.pagos || []).slice(0, 24).map((p) => `<tr><td>${esc(fecha(p.fecha))}/${esc(p.fecha.slice(2, 4))}</td><td class="n">${p.a_definir ? '<span class="tenue">según la tasa</span>' : usd(p.renta)}</td><td class="n">${p.amortizacion ? usd(p.amortizacion) : "—"}</td><td class="n"><b>${p.a_definir && !p.amortizacion ? "—" : usd(p.total)}</b></td></tr>`).join("");
+    const FREC = { mensual: "paga todos los meses", trimestral: "paga cada 3 meses", cuatrimestral: "paga cada 4 meses", semestral: "paga cada 6 meses", anual: "paga una vez por año", "pago único al vencimiento": "paga todo junto al vencimiento",
+      irregular: x.pagos_por_anio ? `paga ${x.pagos_por_anio} veces en el próximo año` : "paga en fechas irregulares" };
+    const vari = x.tasa === "variable" || x.tasa === "dual";  // 11/12: con tasa variable los cupones son estimados
+    const filas = (e.pagos || []).slice(0, 24).map((p) => `<tr><td>${esc(fecha(p.fecha))}/${esc(p.fecha.slice(2, 4))}</td><td class="n">${p.a_definir ? '<span class="tenue">según la tasa</span>' : (vari && p.renta ? "≈ " : "") + usd(p.renta)}</td><td class="n">${p.amortizacion ? usd(p.amortizacion) : "—"}</td><td class="n"><b>${p.a_definir && !p.amortizacion ? "—" : usd(p.total)}</b></td></tr>`).join("");
     return `<details class="dia-pron"><summary><b>${esc(x.ticker)}</b> <span class="tenue">· ${esc(x.descripcion || x.emisor)}</span><br>
       <span class="chip ${x.tir >= 10 ? "amar" : "verde"}">TIR ${num(x.tir, 1)}%</span> <span class="chip">${esc(FREC[x.frecuencia] || x.frecuencia || "")}</span> ${x.tasa && x.tasa !== "fija" ? `<span class="chip">tasa ${esc(x.tasa)}</span>` : ""} <span class="tenue">vence ${esc(fecha(x.vence))}/${esc(x.vence.slice(0, 4))} · próximo pago ${esc(fecha(x.proximo.fecha))}</span></summary>
       <p class="tenue">Precio de venta hoy <b>${ars ? "$ " + num(x.precio, 2) : "US$ " + num(x.precio, 2)}</b> cada 100 nominales${ars ? " (en pesos)" : " (MEP, línea D)"}. Riesgo ${esc(x.riesgo)}. ${x.tasa_txt ? esc(x.tasa_txt) + "." : ""} ${x.ya_tenes ? "<b>Ya lo tenés.</b>" : ""}
