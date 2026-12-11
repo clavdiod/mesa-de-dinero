@@ -1,7 +1,9 @@
 """Seguimiento activo: en cada ronda, qué hacer con cada posición abierta y qué opina la mesa de lo que tenés.
 
 Para cada propuesta en curso:
-- salir: la idea se rompió (la mesa ahora está en contra o apareció un hecho grave).
+- salir: la idea se rompió (la mesa ahora está en contra o apareció un hecho grave). En las posiciones a meses
+  (linea "posicion") solo un hecho relevante: que la mesa la vea floja por la caída es justamente la tesis
+  (pánico, rebote) y se sale por alarma, objetivo o fin de plazo.
 - antes_balance: presenta balance antes del objetivo; conviene salir o achicar.
 - subir_stop: ya ganó 1R (stop al precio de compra: no puede perder) o 2R (stop a +1R).
 - cerca_stop: le falta poco para tocar el stop.
@@ -35,7 +37,11 @@ def consejo(p: dict, ctx, senales: list, puntaje: float) -> dict:
     entrada = seg.get("precio_entrada") or pl["entrada"]
     riesgo = entrada - pl["stop"]
     r = (ult - entrada) / riesgo if riesgo > 0 else 0
-    if any(s.veto for s in senales) or puntaje <= -0.5:
+    larga = p.get("linea") == "posicion"
+    if larga and any(s.veto for s in senales):  # 02/12 (Clau, NBIS): a meses solo un hecho relevante rompe la idea
+        v = max((s for s in senales if s.veto), key=lambda s: s.fuerza)
+        return {"accion": "salir", "r": round(r, 2), "texto": f"Salir: apareció un hecho relevante. {v.texto}".strip()}
+    if not larga and (any(s.veto for s in senales) or puntaje <= -0.5):
         return {"accion": "salir", "r": round(r, 2),
                 "texto": f"Salir: la idea se rompió. {contra[0].texto if contra else ''}".strip()}
     bal = _balance(ctx, p["ticker"])

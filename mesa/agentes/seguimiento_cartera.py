@@ -125,6 +125,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
     for pos in cartera:
         tk = str(pos.get("ticker") or "").upper()
         x = proy.get(tk)
+        an = None  # análisis de salida de los agentes (si se hizo): lo usa el supervisor cuando suena una alarma (03/12)
         if not tk or not x or x.get("grupo") in RF or not x.get("precio") or not pos.get("cantidad"):
             continue
         precio, compra_p, cant = float(x["precio"]), float(pos.get("precio") or 0) or None, int(float(pos["cantidad"]))
@@ -137,9 +138,29 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         vence_base, plazo_motivo = _vence(pos, tk, propuestas, libreta, compra_d)
         vence, cambios_plazo = replantear_plazo(tk, vence_base, compra_d, hoy, x, opinion.get(tk) or {}, eventos or [], (noticias or {}).get(tk) or [])
         dias = ruedas_entre(compra_d, hoy) if compra_d else None
-        total = ruedas_entre(compra_d, date.fromisoformat(vence)) if compra_d and vence else None
         res = x.get("resultado_pct")
         piso, obj = x.get("piso"), x.get("objetivo")
+        # 01/12 (PAMP: "SALIR MAÑANA · vence el plazo" en +5,9%; Clau: "no quiero salir si hay proyección de que suba, si la
+        # tengo que mantener unos meses está bien"): al llegar al final del plazo los agentes analizan el papel. Si no ven más
+        # motivos para que baje, el plazo se estira 20 ruedas (y se vuelve a revisar al llegar). Si ven más motivos para que
+        # baje, se sale por plazo. Nunca si tocó la alarma de venta: ahí manda la alarma.
+        plazo_agentes = None
+        if vence and compra_d and analizar_salida and (dias or 0) >= 1 and ruedas_entre(hoy, date.fromisoformat(vence)) <= 1 \
+                and not (piso and precio <= piso):
+            try:
+                plazo_agentes = analizar_salida(tk, precio, compra_p, precio, opinion.get(tk) or {})
+            except Exception as ex_p:
+                print(f"[plazo] {tk}: {ex_p}")
+            if plazo_agentes and (plazo_agentes.get("puntaje") or 0) > -1:
+                nv = sumar_ruedas(max(date.fromisoformat(vence), hoy), 20)
+                fav_ = plazo_agentes.get("a_favor") or []
+                vence = nv.isoformat()
+                cambios_plazo = list(cambios_plazo) + [
+                    f"Llegaba al final del plazo, pero los agentes no ven motivos para salir"
+                    + (f" ({'; '.join(fav_[:3])})" if fav_ else "") + f": plazo estirado al {nv.day:02d}/{nv.month:02d}/{str(nv.year)[2:]}. "
+                    "Mandan la alarma de venta y el objetivo; al llegar se vuelve a revisar."]
+                plazo_motivo = (plazo_motivo or "") + " · estirado: los agentes siguen viendo suba"
+        total = ruedas_entre(compra_d, date.fromisoformat(vence)) if compra_d and vence else None
         # cuánto puede subir en los próximos días: el techo normal a 5 ruedas (raíz del tiempo sobre el de 1 mes)
         r1 = x.get("rango_1m")
         techo5 = round(((r1[1] / precio) ** 0.5 - 1) * 100, 1) if r1 and r1[1] else None
@@ -148,8 +169,17 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # 05/11: antes decía "+3,9% (objetivo 1.048)" y mezclaba dos cosas: ahora el techo va en precio y el objetivo aparte, con lo que falta
         ops = [{"accion": "mantener", "texto": "Mantener" + (f": en los próximos días lo normal es que pueda subir hasta +{_m(techo5, 1)}% (unos {_p(precio * (1 + techo5 / 100))})" if techo5 else "")
                 + (f". El objetivo del plan ({_p(obj)}) está {_m((obj / precio - 1) * 100, 1)}% arriba" if obj and precio else "") + "."}]
+        total_base = ruedas_entre(compra_d, date.fromisoformat(vence_base)) if compra_d and vence_base else None
+        plan_largo = bool(total_base and total_base >= 40) or any(p_.get("id") == pos.get("propuesta_id") and p_.get("linea") == "posicion"
+                                                       for p_ in propuestas if pos.get("propuesta_id"))
         nuevo_stop = None
-        if compra_p and riesgo_u and precio >= compra_p + 2 * riesgo_u:
+        # 01/12 (BYMA, posición a 3 meses comprada a 196, stop del plan 147: el 30/11 tocó 209,75 intradía y la mesa sugirió
+        # "subir la alarma a 202,88, la mitad de lo mejor que llegó a ganar"; al día siguiente, con el ir y venir normal,
+        # bajó a 202,25 y avisó "salir"): en una posición a meses no se asegura ganancia por regla (Clau). Mandan el stop y
+        # el objetivo del plan; la alarma se sube solo al llegar al objetivo ("dejar correr") o si lo decide Clau.
+        if plan_largo:
+            pass
+        elif compra_p and riesgo_u and precio >= compra_p + 2 * riesgo_u:
             nuevo_stop = round(compra_p + riesgo_u, 2)
         elif compra_p and riesgo_u and precio >= compra_p + riesgo_u:
             nuevo_stop = round(compra_p, 2)
@@ -158,7 +188,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # 02/11 (Clau: "no quiero no perder, quiero ganar"): desde +5% la alarma asegura la MITAD de lo mejor que llegó
         # a ganar, no el precio de compra. Si sigue subiendo, la alarma sube con el máximo.
         mx_ = max(float(x.get("max_desde_compra") or precio), precio)
-        if compra_p and res is not None and res >= 5:
+        if compra_p and res is not None and res >= 5 and not plan_largo:
             nuevo_stop = max(nuevo_stop or 0, round(compra_p + (mx_ - compra_p) / 2, 2))
         if nuevo_stop and piso and nuevo_stop <= piso:
             nuevo_stop = None  # el stop que tenés ya protege eso
@@ -184,9 +214,6 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # "devolviste la ganancia" no tiene sentido: ahí manda la alarma de venta.
         # 27/11 (EDN, posición a 3 meses: "VENDÉ TODO" al día siguiente de comprarla porque subió 6% y volvió a +1,4%): en una
         # idea larga el ida y vuelta de un día es ruido; ahí mandan la alarma y el objetivo del plan, no esta regla.
-        total_base = ruedas_entre(compra_d, date.fromisoformat(vence_base)) if compra_d and vence_base else None
-        plan_largo = bool(total_base and total_base >= 40) or any(p_.get("id") == pos.get("propuesta_id") and p_.get("linea") == "posicion"
-                                                       for p_ in propuestas if pos.get("propuesta_id"))
         devolviendo = bool(abierto and not plan_largo and gan_max is not None and gan_max >= 5 and res is not None
                            and 0 < res <= gan_max / 2 - 0.5 and (dias or 0) >= 1)
         if devolviendo:
@@ -237,6 +264,11 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
             # 13/11: "tomar ganancia" solo si HAY ganancia (más que las comisiones) y no el mismo día de la compra
             # (COST: a los 12 minutos de comprarla, en -0,3%, decía "vendé la mitad: la mayor parte de la suba ya se dio")
             sug, por_que = "vender_mitad", x.get("motivo")
+        elif plazo_cumplido and plazo_agentes:
+            # 01/12: se cumplió el plazo y los agentes ven más motivos para que baje: se sale (no "vender la mitad" por regla)
+            con_ = plazo_agentes.get("en_contra") or []
+            sug, por_que = "vender_todo", (f"Se cumplió el plazo ({total} ruedas) y los agentes ven más motivos para que baje"
+                                           + (f" ({'; '.join(con_[:3])})" if con_ else "") + ": salí.")
         elif plazo_cumplido:
             sug = "vender_mitad" if (res or 0) > 1.2 else "vender_todo"
             por_que = f"Se cumplió el plazo ({total} ruedas): " + ("asegurá ganancia." if sug == "vender_mitad" else "la idea no se dio en su tiempo.")
@@ -264,6 +296,16 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
                     tope = max(mx or precio, precio)
                     an["alarma"] = round(max(float(pos.get("alarma_escalon") or 0), tope * (1 - float(pos["trailing_pct"]) / 100)), 2)
                     an["objetivo"] = max(float(an.get("objetivo") or 0), round(tope * 1.08, 2))
+                if an and an["accion"] == "vender_mitad":
+                    # 30/11 (TRAN 13:00 y CEPU 15:50: "VENDÉ LA MITAD, los agentes están divididos"): que los agentes estén
+                    # divididos no alcanza para vender una parte (Clau no quiere asegurar ganancia por regla, en ninguna posición).
+                    # Se mantiene con la alarma subida, que ya cuida lo ganado; se vende si los agentes ven más motivos para que
+                    # baje, o si toca la alarma.
+                    an["accion"] = "dejar_correr"
+                    sigue_max = f" (sigue al máximo {_m(float(pos['trailing_pct']), 0)}% abajo)" if pos.get("trailing_pct") else ""
+                    an["texto"] = (f"Pasó tu precio con ganancia y los agentes están divididos: no hace falta vender, se mantiene. "
+                                   f"Subí la alarma de venta a {_p(an['alarma'])}{sigue_max}: si baja hasta ahí, vendés con ganancia. "
+                                   f"Próximo objetivo: {_p(an['objetivo'])}.")
                 if an:
                     detalle = (" A favor de seguir: " + "; ".join(an["a_favor"]) + "." if an["a_favor"] else "") + \
                               (" En contra: " + "; ".join(an["en_contra"]) + "." if an["en_contra"] else "")
@@ -387,7 +429,8 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         out[tk] = {"ticker": tk, "titular": titular, "color": color, "fecha_compra": f_compra, "vence": vence, "plazo_motivo": plazo_motivo, "dias": dias, "total": total,
                    "plazo_cumplido": plazo_cumplido, "cantidad": cant, "precio": precio, "compra": compra_p, "resultado_pct": res,
                    "sugerida": sug, "por_que": por_que, "opciones": ops, "cambios": cambios, "techo5": techo5, "piso": piso, "objetivo": obj,
-                   "compra_punta": x.get("aviso_spread"), "estructura": (x.get("estructura") or {}).get("frase"), "ahora": ahora, "revision": revision, "vence_base": vence_base, "cambios_plazo": cambios_plazo}
+                   "compra_punta": x.get("aviso_spread"), "estructura": (x.get("estructura") or {}).get("frase"), "ahora": ahora, "revision": revision, "vence_base": vence_base, "cambios_plazo": cambios_plazo,
+                   "salida": ({"a_favor": list(an.get("a_favor") or [])[:6], "en_contra": list(an.get("en_contra") or [])[:6]} if an else None)}
     return out, avisos
 
 

@@ -40,38 +40,47 @@ let ESTADO = {}, PROPS = [], USUARIO = { lista: [], cartera: [], ons: {}, capita
 const CONSEJO_TXT = { mantener: "Mantener", subir_stop: "Subir el stop", salir: "Salir", antes_balance: "Ojo, balance", cerca_stop: "Cerca del stop", cancelar: "Cancelar la orden", esperar: "Esperando precio" };
 const CONSEJO_COL = { mantener: "verde", subir_stop: "verde", salir: "rojo", antes_balance: "amar", cerca_stop: "amar", cancelar: "rojo", esperar: "" };
 function tarjeta(p) {
-  const pl = p.plan, ok = p.decision === "pendiente";
+  const pl = p.plan, ok = esPendiente(p);
   const sen = (p.senales || []).filter((s) => s.texto).map((s) =>
     `<div class="agente"><b>${esc(NOMBRES[s.agente] || s.agente)}</b><span>${esc(s.texto)}</span></div>`).join("");
   const seg = p.seguimiento || {};
   const estadoSeg = seg.estado === "pendiente" ? "Esperando entrada" : seg.estado === "abierta" ? `Abierta · ${num(seg.r_actual, 2)}R`
     : seg.r !== undefined ? `Cerrada (${seg.estado}) · ${num(seg.r_neto, 2)}R neto` : seg.estado;
-  return `<div class="card" data-tarjeta="${esc(p.id)}">
+  // 03/12 (Clau): tarjeta corta (qué hacer, precios y una línea de por qué); lo largo, plegado en "Ver más"
+  const resumen = String(p.resumen_jefe || ""), corto = resumen.length > 120 ? resumen.slice(0, 119).replace(/\s+\S*$/, "") + "…" : resumen;
+  const vf = p.ficha_frio?.veredicto, colF = vf === "acompañan" ? "verde" : ["en contra", "cara"].includes(vf) ? "rojo" : "amar";
+  return `<div class="card prop-corta" data-tarjeta="${esc(p.id)}">
     <div class="fila"><div><span class="tenue">${esc(fecha(p.fecha))} ${esc(p.hora)} · ${esc(p.sector || "")}</span>
-      ${rankTxt(p) ? `<div class="chip verde" style="margin:2px 0">${rankTxt(p)}</div>` : ""}
-      <div style="font-size:18px;font-weight:600">${esc(p.ticker)}${p.linea === "posicion" ? ` <span class="chip verde">📅 posición ${esc(p.meses)} meses</span>` : ""}</div></div>
+      <div style="font-size:18px;font-weight:600">${esc(p.ticker)}${p.linea === "posicion" ? ` <span class="chip verde">📅 ${esc(p.meses)} meses</span>` : ""}</div>
+      ${rankTxt(p) ? `<div class="tenue" style="font-size:13px">${rankTxt(p)}</div>` : ""}</div>
       <span class="chip ${p.decision === "aprobada" ? "verde" : p.decision === "rechazada" ? "rojo" : ""}">${esc(p.decision)}</span></div>
     ${seg.consejo ? `<div class="consejo ${CONSEJO_COL[seg.consejo.accion] || ""}"><b>${esc(CONSEJO_TXT[seg.consejo.accion] || seg.consejo.accion)}</b> ${esc(seg.consejo.texto)} <span class="tenue">(${esc(seg.consejo.hora || "")})</span></div>` : ""}
-    <p>${esc(p.resumen_jefe || "")} <span class="chip ${p.confianza === "alta" ? "verde" : "amar"}">confianza ${esc(p.confianza)}</span></p>
-    ${(p.libros || []).length ? `<div class="ficha-frio duda"><b>📚 Lo que dicen los libros:</b> ${p.libros.map(esc).join(" · ")}</div>` : ""}
-    ${p.ficha_txt ? `<div class="ficha-frio ${p.ficha_frio?.veredicto === "acompañan" ? "ok" : ["en contra", "cara"].includes(p.ficha_frio?.veredicto) ? "mal" : "duda"}"><b>🧊 En frío, antes de comprar:</b> ${esc(p.ficha_txt)}</div>` : ""}
+    <p style="margin:6px 0">${esc(corto)} <span class="chip ${p.confianza === "alta" ? "verde" : "amar"}">confianza ${esc(p.confianza)}</span>${vf ? ` <span class="chip ${colF}">🧊 en frío: ${esc(vf)}</span>` : ""}</p>
     <div class="grilla">
       <div class="met"><span>${p.precio_al_proponer && p.precio_al_proponer > pl.entrada * 1.005 ? `Compra solo si baja a (al proponer: ${num(p.precio_al_proponer)})` : "Compra límite"}</span><b>${num(pl.entrada)}</b></div>
       <div class="met"><span>Objetivo</span><b style="color:var(--verde)">${num(pl.objetivo)}</b></div>
       <div class="met"><span>Stop</span><b style="color:var(--rojo)">${num(pl.stop)}</b></div>
       <div class="met"><span>Tamaño · R neto</span><b>${num(pl.tamano_r, 1)}R · ${num(p.riesgo?.r_neto, 2)}</b></div>
     </div>
-    <p class="tenue">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? " — la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. ${p.principal ? `Plazo ${p.ruedas >= 40 ? "~" + Math.round(p.ruedas / 20) + " meses" : p.ruedas + " ruedas"} (idea de ${esc(nombreAg(p.principal))}): vence ${esc(fecha(pl.vence))}.` : `Vence ${esc(pl.vence)}.`} ${esc((p.riesgo?.avisos || []).join(" "))}</p>
-    ${p.debate ? `<div class="debate"><b>Alcista:</b> ${esc(p.debate.alcista)}</div><div class="debate baj"><b>Bajista:</b> ${esc(p.debate.bajista)}</div>` : ""}
-    <details><summary>Lo que dijo cada agente</summary>${sen || '<p class="tenue">Sin detalle.</p>'}</details>
-    <button class="chico" data-abrir-debate="${esc(p.ticker)}">Ver debate completo</button>
-    <p class="tenue">Seguimiento en prueba: ${esc(estadoSeg)}</p>
+    <p class="tenue" style="margin:6px 0">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? ", la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. Vence ${esc(fecha(pl.vence))}.</p>
     ${ok ? `<div class="grilla" style="grid-template-columns:1fr 1fr"><button data-dec="rechazada" data-id="${esc(p.id)}">Rechazar</button>
       <button class="prim" data-dec="aprobada" data-id="${esc(p.id)}">Aprobar</button></div>
-      <p class="tenue">Aprobar solo la anota: la orden la cargás vos en tu broker.</p>` : ""}
+      <p class="tenue" style="margin:4px 0">Aprobar solo la anota: la orden la cargás vos en tu broker.</p>` : ""}
+    <details class="ver-mas"><summary>Ver más: por qué, libros, en frío y debate</summary>
+      ${corto !== resumen ? `<p>${esc(resumen)}</p>` : ""}
+      ${(p.libros || []).length ? `<div class="ficha-frio duda"><b>📚 Lo que dicen los libros:</b> ${p.libros.map(esc).join(" · ")}</div>` : ""}
+      ${p.ficha_txt ? `<div class="ficha-frio ${colF === "verde" ? "ok" : colF === "rojo" ? "mal" : "duda"}"><b>🧊 En frío, antes de comprar:</b> ${esc(p.ficha_txt)}</div>` : ""}
+      <p class="tenue">${p.principal ? `Plazo ${p.ruedas >= 40 ? "~" + Math.round(p.ruedas / 20) + " meses" : p.ruedas + " ruedas"} (idea de ${esc(nombreAg(p.principal))}). ` : ""}${esc((p.riesgo?.avisos || []).join(" "))}</p>
+      ${p.debate ? `<div class="debate"><b>Alcista:</b> ${esc(p.debate.alcista)}</div><div class="debate baj"><b>Bajista:</b> ${esc(p.debate.bajista)}</div>` : ""}
+      <details><summary>Lo que dijo cada agente</summary>${sen || '<p class="tenue">Sin detalle.</p>'}</details>
+      <button class="chico" data-abrir-debate="${esc(p.ticker)}">Ver debate completo</button>
+      <p class="tenue">Seguimiento en prueba: ${esc(estadoSeg)}</p>
+    </details>
   </div>`;
 }
 
+// 30/11 (Clau): lo que no se decidió en su día vence solo (no ejecuta nada, deja de pedir decisión)
+const esPendiente = (p) => p.decision === "pendiente" && p.fecha === HOY();
 let ORDEN = new Map();
 const rankTxt = (p) => { const r = p.ranking || {}, o = ORDEN.get(p.id);
   return (o ? `<b>${o}º</b> ` : "") + (r.ganancia_mes_pct != null ? `~${num(r.ganancia_mes_pct, 1)}% por mes esperado` : "") +
@@ -81,9 +90,13 @@ function pintarPropuestas() {
   // 20/11 (Clau): primero la que más se espera ganar por mes; numeradas 1º, 2º, 3º
   const gm = (p) => p.ranking?.ganancia_mes_pct ?? -99;
   const activas = PROPS.filter((p) => p.fecha === hoy || p.seguimiento?.estado === "pendiente" || p.seguimiento?.estado === "abierta")
-    .sort((a, b) => (b.decision === "pendiente") - (a.decision === "pendiente") || gm(b) - gm(a));
-  ORDEN = new Map(activas.filter((p) => p.decision === "pendiente").map((p, i) => [p.id, i + 1]));
-  $("#lista-propuestas").innerHTML = activas.length ? activas.map(tarjeta).join("") : '<div class="vacio">Nada para decidir ahora. Elegir no operar también es una decisión de la mesa.</div>';
+    .sort((a, b) => esPendiente(b) - esPendiente(a) || gm(b) - gm(a));
+  ORDEN = new Map(activas.filter(esPendiente).map((p, i) => [p.id, i + 1]));
+  // 03/12 (Clau): en "Para decidir" quedan solo las que esperan tu decisión; las ya decididas (compradas o
+  // rechazadas) y las que sigue en prueba van abajo, plegadas
+  const pend = activas.filter(esPendiente), resto = activas.filter((p) => !esPendiente(p));
+  $("#lista-propuestas").innerHTML = (pend.length ? pend.map(tarjeta).join("") : '<div class="vacio">Nada para decidir ahora. Elegir no operar también es una decisión de la mesa.</div>')
+    + (resto.length ? `<details class="card decididas"><summary><b>Ya decididas y en seguimiento</b> <span class="tenue">· ${resto.length}: ${resto.map((p) => esc(p.ticker)).join(", ")}</span></summary>${resto.map(tarjeta).join("")}</details>` : "");
   const cerradas = PROPS.filter((p) => !activas.includes(p)).slice(0, 40);
   $("#registro").innerHTML = cerradas.length ? `<div class="tabla-scroll"><table><tr><th>Fecha</th><th>Ticker</th><th>Decisión</th><th>Resultado</th><th class="n">R neto</th></tr>
     ${cerradas.map((p) => `<tr><td>${esc(fecha(p.fecha))}</td><td>${esc(p.ticker)}</td><td>${esc(p.decision)}</td><td>${esc(p.seguimiento?.estado)}</td><td class="n">${num(p.seguimiento?.r_neto, 2)}</td></tr>`).join("")}</table></div>`
@@ -98,6 +111,8 @@ function pintarPropuestas() {
 
 // ---------- 🔔 avisos: la campanita del encabezado ----------
 let AV_LEIDO = "";
+// 01/12: venís de tocar la notificación de la revisión de la mañana (se abre cuando llegan los datos)
+let ABRIR_REV = false, ABRIR_REV_PEND = /aviso=revision/.test(location.hash);
 try { AV_LEIDO = localStorage.getItem("mesa_avisos_leido") || ""; } catch (_) {}
 const avClave = (a) => `${a.fecha || ""} ${a.hora || ""}`;
 function pintarAvisos() {
@@ -116,6 +131,12 @@ function pintarAvisos() {
     const marcado = (FEEDBACK || []).some((f) => f.fecha === a.fecha && f.hora === a.hora && f.ticker === tk);
     const fb = esVenta ? (marcado ? ' <span class="chip">👎 marcado como error</span>'
       : ` <button class="chico" data-fb="${esc(JSON.stringify({ fecha: a.fecha, hora: a.hora, ticker: tk, texto: t.slice(0, 300) }))}">👎 estaba mal</button>`) : "";
+    // 01/12: la revisión de la mañana se lee entera: un renglón por papel (y se abre sola si venís desde la notificación)
+    if (Array.isArray(a.lineas) && a.lineas.length) {
+      const id = `av-${(a.fecha || "").replace(/-/g, "")}-${(a.hora || "").replace(":", "")}`;
+      return `<details class="${cls}" id="${id}" data-rev="1"${a.fecha === HOY() && ABRIR_REV ? " open" : ""}><summary><span class="av-hora">${esc(a.hora || "")}</span><b>${esc(a.ticker || "")}</b> · ${esc(String(a.texto || "").split(/(?<=\.)\s/)[0])} <span class="tenue">· ver todo</span></summary>`
+        + `<ul class="rev-lineas">${a.lineas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details>`;
+    }
     return corto === resto ? `<div class="${cls}">${cab}${fb}</div>`
       : `<details class="${cls}"><summary>${cab} <span class="tenue">· más</span>${fb}</summary><p class="tenue" style="margin:4px 0 0">${esc(resto.slice(corto.length).replace(/^[;.]\s*/, ""))}</p></details>`;
   };
@@ -138,6 +159,17 @@ function abrirAvisos(abrir) {
   }
 }
 $("#btn-avisos").addEventListener("click", (ev) => { ev.stopPropagation(); abrirAvisos(); });
+// 01/12: tocar la notificación de la revisión de la mañana abre los avisos con la revisión desplegada
+function abrirRevision() {
+  // si la tarjeta de la revisión (con debate y balances) está en Hoy, se va ahí; si no, a la campanita
+  const card = document.querySelector("#revision-manana");
+  if (card && card.innerHTML.trim()) { card.scrollIntoView({ block: "start" }); try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {} return; }
+  ABRIR_REV = true; abrirAvisos(true);
+  const d = document.querySelector("#lista-avisos details[data-rev][open]") || document.querySelector("#lista-avisos details[data-rev]");
+  if (d) { d.open = true; d.scrollIntoView({ block: "start" }); }
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (ev) => { if (ev.data && ev.data.abrir === "revision") abrirRevision(); });
 $("#cerrar-avisos").addEventListener("click", () => abrirAvisos(false));
 document.addEventListener("click", (ev) => {
   const p = $("#panel-avisos");
@@ -215,6 +247,7 @@ function pintarEstado() {
   $("#clima").innerHTML = `<span class="chip ${clima === "malo" ? "rojo" : clima === "bueno" ? "verde" : "amar"}">Clima ${esc(clima)}</span>
     <span class="chip">Riesgo país ${num(rp.valor, 0)}${est.riesgo_pais_ayer ? ` (ayer ${num(est.riesgo_pais_ayer, 0)})` : ""}</span>`;
   pintarAvisos();
+  if (ABRIR_REV_PEND && (ESTADO.alertas || []).length) { ABRIR_REV_PEND = false; setTimeout(abrirRevision, 0); }
   const d = est.dolares || {};
   const mets = [["MEP (AL30)", num(ind.mep_al30)], ["CCL (AL30)", num(ind.ccl_al30)], ["Canje MEP/CCL", pct(ind.canje_pct)],
     ["GD30 vs AL30", pct(ind.spread_gd_al_30)], ["Brecha MEP", pct(ind.brecha_mep_pct)], ["Caución corta TNA", ind.caucion_tna == null ? "—" : num(ind.caucion_tna) + "%"],
@@ -236,12 +269,14 @@ function pintarEstado() {
   pintarAsimetria();
   pintarCurvas();
   pintarInforme();
+  pintarManana();
   pintarMinistro();
   pintarGanadores();
   pintarProfesionales();
   pintarMundo();
   pintarCobros();
   pintarPronosticos();
+  try { pintarComprasGrandes(); } catch (_) {}
   pintarCripto();
   pintarADR();
   pintarSenales();
@@ -251,6 +286,7 @@ function pintarEstado() {
   pintarRadarGanadores();
   pintarCarteraHoy();
   pintarComite();
+  try { pintarOficina(); } catch (_) {}
   $("#evaluados").innerHTML = (est.evaluados || []).map((e) => `<div class="card"><div class="fila"><b>${esc(e.ticker)}</b>
     <span class="chip ${e.riesgo.ok ? "verde" : "rojo"}">${e.riesgo.ok ? "Pasa" : "Rechazada"}</span></div>
     <p class="tenue">Entrada ${num(e.plan.entrada)} · stop ${num(e.plan.stop)} · objetivo ${num(e.plan.objetivo)} · ${num(e.riesgo.r_neto, 2)}R neto</p>
@@ -276,7 +312,7 @@ function cobChip() {
 }
 function pintarResumenHoy() {
   const est = ESTADO.estado || {}, rp = est.riesgo_pais || {}, ind = est.indicadores || {};
-  const pend = PROPS.filter((p) => p.decision === "pendiente" && (p.fecha === est.fecha || ["pendiente", "abierta"].includes(p.seguimiento?.estado))).length;
+  const pend = PROPS.filter(esPendiente).length;
   const ops = Object.values(est.oportunidades || {}).reduce((n, l) => n + l.length, 0);
   const clima = est.clima || "—", t = SIM_RES?.total || {};
   const pr = est.fecha === HOY() ? est.protecciones || {} : {}, pens = Object.entries(pr.penitencia || {});
@@ -296,6 +332,7 @@ function pintarResumenHoy() {
       <button class="met ir" data-ir="propuestas|#titulo-decidir"><span>Para decidir ›</span><b>${pend}</b></button>
       <button class="met ir" data-ir="propuestas|#titulo-ops|ops"><span>Oportunidades ›</span><b>${ops}</b></button>
       <button class="met ir" data-ir="propuestas|#radar-ganadores"><span>🎯 Posibles ganadores ›</span><b>${radarGanadores().filter((x) => x.n >= 2).length || radarGanadores().length}</b></button>
+      <button class="met ir" data-ir="ranking|#titulo-compras-grandes"><span>🔍 Compras grandes ›</span><b>${(est.compras_grandes || []).length}</b></button>
       <button class="met ir" data-ir="ranking|#simulacion"><span>Simulación (cerradas) ›</span><b style="color:var(--${(t.ganancia || 0) >= 0 ? "verde" : "rojo"})">${t.cerradas ? plata(t.ganancia) : "—"}</b></button>
       <button class="met ir" data-ir="ranking|#simulacion"><span>Abiertas en papel ›</span><b>${SIM_RES ? SIM_RES.abiertas || 0 : "—"}</b></button>
     </div></div>`;
@@ -585,7 +622,8 @@ function formDecidir(tk, g, o) {
         const nivel = aNum($("#dec-nivel").value); if (!nivel) return toast("Poné el precio");
         const it = USUARIO.cartera.find((y) => String(y.ticker).toUpperCase() === tk); if (!it) return toast("No está en tu cartera");
         it.alertas = (it.alertas || []).filter((a) => !(a.tipo === "baja" && /stop/i.test(a.nota || "")));
-        it.alertas.push({ id: `stop-${Date.now().toString(36)}`, tipo: "baja", nivel, moneda: "ARS", creada: HOY(), nota: `Stop (lo subiste el ${fecha(HOY())}): salir.` });
+        it.alertas.push({ id: `stop-${Date.now().toString(36)}`, tipo: "baja", nivel, moneda: "ARS", creada: HOY(), nota: `Stop (lo subiste el ${fecha(HOY())}): salir.`,
+          dejar_correr: /dejar correr/i.test(o.texto || "") });  // 02/12: la del objetivo es del plan; la de asegurar ganancia, no
         await put("usuario/cartera", USUARIO.cartera); detalle = `stop en ${num(nivel)}`;
       } else if (o.accion !== "mantener") {
         const n = Math.round(aNum($("#dec-cant").value)), pv = aNum($("#dec-precio").value);
@@ -780,7 +818,7 @@ function sonar() {
 function pintarAviso() {
   const precios = ESTADO.estado?.precios || {};
   // 1) propuestas nuevas del Jefe para decidir  2) consejos de seguimiento importantes de hoy
-  const nuevas = PROPS.filter((p) => p.decision === "pendiente" && p.fecha === HOY() && !VISTOS.has(p.id))
+  const nuevas = PROPS.filter((p) => esPendiente(p) && !VISTOS.has(p.id))
     .sort((a, b) => (b.ranking?.ganancia_mes_pct ?? -99) - (a.ranking?.ganancia_mes_pct ?? -99));
   // 02/11: solo lo tuyo. Las posiciones en papel del Comité y el radar del resto del mercado no te avisan (los usan los agentes).
   const tuyos = new Set([...(USUARIO.cartera || []), ...(USUARIO.lista || [])].map((x) => String(x.ticker || x).toUpperCase()));
@@ -816,7 +854,7 @@ function pintarAviso() {
   AVISADOS = ids;
   box.querySelectorAll("[data-visto]").forEach((b) => b.onclick = () => { VISTOS.add(b.dataset.visto); guardarVistos(); pintarAviso(); });
   box.querySelectorAll("[data-ir-radar]").forEach((b) => b.onclick = () => { irA("propuestas"); setTimeout(() => $("#radar")?.scrollIntoView({ behavior: "smooth" }), 100); });
-  box.querySelectorAll("[data-ir-prop]").forEach((b) => b.onclick = () => { irA("propuestas"); setTimeout(() => document.querySelector(`[data-tarjeta="${b.dataset.irProp}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100); });
+  box.querySelectorAll("[data-ir-prop]").forEach((b) => b.onclick = () => { irA("propuestas"); setTimeout(() => { const t = document.querySelector(`[data-tarjeta="${b.dataset.irProp}"]`); const d = t?.closest("details.decididas"); if (d) d.open = true; t?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100); });
 }
 
 // ---------- anticipos ----------
@@ -877,8 +915,10 @@ function pintarRentaFija() {
   if (!l.length) { $("#renta-fija").innerHTML = ""; return; }
   const card = (x) => { const e = x.ejemplo || {}, ars = x.grupo === "pesos";
     const usd = (v) => (ars ? "$ " + num(v, 0) : "US$ " + num(v, 2));
-    const FREC = { mensual: "paga todos los meses", trimestral: "paga cada 3 meses", semestral: "paga cada 6 meses", anual: "paga una vez por año", "pago único al vencimiento": "paga todo junto al vencimiento" };
-    const filas = (e.pagos || []).slice(0, 24).map((p) => `<tr><td>${esc(fecha(p.fecha))}/${esc(p.fecha.slice(2, 4))}</td><td class="n">${p.a_definir ? '<span class="tenue">según la tasa</span>' : usd(p.renta)}</td><td class="n">${p.amortizacion ? usd(p.amortizacion) : "—"}</td><td class="n"><b>${p.a_definir && !p.amortizacion ? "—" : usd(p.total)}</b></td></tr>`).join("");
+    const FREC = { mensual: "paga todos los meses", trimestral: "paga cada 3 meses", cuatrimestral: "paga cada 4 meses", semestral: "paga cada 6 meses", anual: "paga una vez por año", "pago único al vencimiento": "paga todo junto al vencimiento",
+      irregular: x.pagos_por_anio ? `paga ${x.pagos_por_anio} veces en el próximo año` : "paga en fechas irregulares" };
+    const vari = x.tasa === "variable" || x.tasa === "dual";  // 11/12: con tasa variable los cupones son estimados
+    const filas = (e.pagos || []).slice(0, 24).map((p) => `<tr><td>${esc(fecha(p.fecha))}/${esc(p.fecha.slice(2, 4))}</td><td class="n">${p.a_definir ? '<span class="tenue">según la tasa</span>' : (vari && p.renta ? "≈ " : "") + usd(p.renta)}</td><td class="n">${p.amortizacion ? usd(p.amortizacion) : "—"}</td><td class="n"><b>${p.a_definir && !p.amortizacion ? "—" : usd(p.total)}</b></td></tr>`).join("");
     return `<details class="dia-pron"><summary><b>${esc(x.ticker)}</b> <span class="tenue">· ${esc(x.descripcion || x.emisor)}</span><br>
       <span class="chip ${x.tir >= 10 ? "amar" : "verde"}">TIR ${num(x.tir, 1)}%</span> <span class="chip">${esc(FREC[x.frecuencia] || x.frecuencia || "")}</span> ${x.tasa && x.tasa !== "fija" ? `<span class="chip">tasa ${esc(x.tasa)}</span>` : ""} <span class="tenue">vence ${esc(fecha(x.vence))}/${esc(x.vence.slice(0, 4))} · próximo pago ${esc(fecha(x.proximo.fecha))}</span></summary>
       <p class="tenue">Precio de venta hoy <b>${ars ? "$ " + num(x.precio, 2) : "US$ " + num(x.precio, 2)}</b> cada 100 nominales${ars ? " (en pesos)" : " (MEP, línea D)"}. Riesgo ${esc(x.riesgo)}. ${x.tasa_txt ? esc(x.tasa_txt) + "." : ""} ${x.ya_tenes ? "<b>Ya lo tenés.</b>" : ""}
@@ -979,6 +1019,31 @@ function pintarCurvas() {
     ${(r.breakeven || []).length ? `<p class="tenue" style="margin-top:8px"><b>Inflación que espera el mercado</b> (LECAP contra bono CER de plazo parecido)</p><div class="tabla-scroll"><table><tr><th>Vence</th><th>LECAP</th><th class="n">Tasa por mes</th><th>CER</th><th class="n">Tasa real por mes</th><th class="n">Inflación implícita</th></tr>
       ${r.breakeven.map((p) => `<tr><td>${esc(fecha(p.vence))}</td><td>${esc(p.lecap)}</td><td class="n">${num(p.tem_lecap, 2)}%</td><td>${esc(p.cer)}</td><td class="n">${num(p.tem_real_cer, 2)}%</td><td class="n"><b>${num(p.inflacion_implicita_mensual, 2)}%</b></td></tr>`).join("")}</table></div>` : ""}
     <p class="tenue">Fuentes públicas y gratis: BCRA (dólar mayorista, CER, inflación, tasas), A3 Mercados (dólar futuro), BYMA y data912 (bonos). Se actualiza al cierre de cada día. Solo información: no vota.</p></details>`;
+}
+
+// 01/12: revisión de la mañana (8:15): qué conviene con cada papel, con el debate alcista/bajista y el último balance
+function pintarManana() {
+  const r = ESTADO.manana, el = $("#revision-manana");
+  if (!el) return;
+  if (!r || !(r.papeles || []).length || r.fecha !== HOY()) { el.innerHTML = ""; return; }
+  const PESA = { alcista: ["verde", "pesa lo alcista"], bajista: ["rojo", "pesa lo bajista"], parejo: ["amar", "parejo"] };
+  const BAL = { bueno: "verde", malo: "rojo", mixto: "amar" };
+  const papel = (p) => {
+    const d = p.debate, pe = d && PESA[d.pesa];
+    const chips = (pe ? `<span class="chip ${pe[0]}">⚖️ ${pe[1]}</span> ` : "") + (BAL[p.balance_veredicto] ? `<span class="chip ${BAL[p.balance_veredicto]}">📊 balance ${p.balance_veredicto === "malo" ? "flojo" : esc(p.balance_veredicto)}</span>` : "")
+      + (p.buffett ? ` <span class="chip ${p.buffett_foso ? "verde" : "amar"}">🎩 ${p.buffett_foso ? "con foso" : "sin foso claro"}</span>` : "");
+    if (!d && !p.balance && !p.buffett) return `<p style="margin:4px 0">${esc(p.linea)}</p>`;
+    return `<details style="margin:4px 0"><summary>${esc(p.linea)} ${chips}</summary>
+      ${d ? `<div class="agente"><b>🐂 Alcista</b><span>${esc(d.alcista)}</span></div><div class="agente"><b>🐻 Bajista</b><span>${esc(d.bajista)}</span></div>
+        <p class="tenue">⚖️ ${esc(pe ? pe[1] : "")}${d.por_que ? ": " + esc(d.por_que) : ""}</p>` : ""}
+      ${p.balance ? `<div class="agente"><b>📊 Balances</b><span>${esc(p.balance)}</span></div>` : ""}
+      ${p.buffett ? `<div class="agente"><b>🎩 Buffett</b><span>${esc(p.buffett)}</span></div>` : ""}</details>`;
+  };
+  const car = r.papeles.filter((p) => p.de === "cartera"), lis = r.papeles.filter((p) => p.de === "lista");
+  el.innerHTML = `<details class="card eco"><summary><div class="fila"><b>🌅 Revisión de la mañana</b><span class="tenue">${esc(r.hora || "")}</span></div><span class="tenue">${esc(r.corto)}</span></summary>
+    ${car.map(papel).join("")}
+    ${lis.length ? `<p style="margin:10px 0 4px"><b>Tu lista para entrar</b></p>${lis.map(papel).join("")}` : ""}
+    <p class="tenue" style="margin-top:8px">Tocá cada papel para ver el debate (🐂 alcista contra 🐻 bajista), su último balance (ganancia contra lo que esperaban los analistas, ventas y márgenes) y lo que diría 🎩 Buffett (ventaja duradera y precio, en CEDEARs). Es lectura: las posiciones a meses se venden solo por alarma, objetivo, plazo o un hecho relevante.</p></details>`;
 }
 
 // 14/11: informe de la semana (se arma el viernes después de reentrenar a los analistas)
@@ -1301,6 +1366,24 @@ document.querySelectorAll("#cal-vista button").forEach((b) => b.addEventListener
 
 // ---------- aprendizajes ----------
 let APR_TODOS = false;
+// ---------- 🔍 compras grandes que la mesa sigue sola (03/12, Clau con CADO) ----------
+function pintarComprasGrandes() {
+  const box = $("#compras-grandes");
+  if (!box) return;
+  const xs = ESTADO.estado?.compras_grandes || [];
+  if (!xs.length) { box.innerHTML = '<p class="tenue">Todavía no hay compras grandes en seguimiento.</p>'; return; }
+  const color = (d) => (d == null || d === 0 ? "" : `style="color:var(--${d > 0 ? "verde" : "rojo"})"`);
+  const plazo = (x, k) => { const r = (x.resultados || {})[k]; return r ? `<span ${color(r.dif_pct)}>${pct(r.dif_pct, 1)}</span> ${r.acerto ? "✅" : "❌"}` : "—"; };
+  const filas = xs.map((x) => `<tr><td><span class="link" data-cg-debate="${esc(x.ticker)}">${esc(x.ticker)}</span><br><span class="tenue">${esc(fecha(x.fecha))} ${esc(x.hora || "")}</span></td>
+    <td>${x.entrar ? '<span class="chip verde">entrar</span>' : '<span class="chip">no entrar</span>'}</td>
+    <td class="n">$${num(x.precio_ref)}</td><td class="n">${x.ahora ? "$" + num(x.ahora) : "—"}</td>
+    <td class="n" ${color(x.dif_pct)}>${x.dif_pct != null ? pct(x.dif_pct, 1) : "—"}</td>
+    <td class="n">${plazo(x, "5")}</td><td class="n">${plazo(x, "20")}</td></tr>`).join("");
+  box.innerHTML = `<div class="card"><div class="tabla-scroll"><table><tr><th>Papel</th><th>La mesa dijo</th><th class="n">Precio de referencia</th><th class="n">Ahora</th><th class="n">Variación</th><th class="n">A la semana</th><th class="n">Al mes</th></tr>${filas}</table></div>
+    <p class="tenue" style="margin-top:.6em">✅ la mesa acertó, ❌ se equivocó (contando 1,2% de comisión): un "no entrar" acierta si comprando no se ganaba nada; un "entrar", si se ganaba.</p></div>`;
+  box.querySelectorAll("[data-cg-debate]").forEach((e) => (e.onclick = () => abrirDebate(e.dataset.cgDebate)));
+}
+
 function pintarAprendizajes() {
   const xs = [...(ESTADO.estado?.aprendizajes || [])].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
   if (!xs.length) { $("#aprendizajes").innerHTML = '<p class="tenue">Todavía no hay aprendizajes registrados.</p>'; return; }
@@ -1640,6 +1723,11 @@ async function registrarPush(pedirPermiso) {
   if (!sub) sub = await nueva();
   let r = await post("push/suscribir", sub.toJSON());
   if (r && r.vencida) { await sub.unsubscribe(); sub = await nueva(); r = await post("push/suscribir", sub.toJSON()); }
+  // 01/12: que el service worker revise la suscripción solo cada unas horas (Chrome lo permite en la app instalada)
+  try {
+    if ("periodicSync" in reg && (await navigator.permissions.query({ name: "periodic-background-sync" })).state === "granted")
+      await reg.periodicSync.register("revisar-avisos", { minInterval: 3 * 3600e3 });
+  } catch (_) {}
   return !!(r && r.ok);
 }
 $("#btn-push").addEventListener("click", async () => {
@@ -1849,3 +1937,258 @@ function pintarOpciones() {
     <p class="tenue">Expertos solo de opciones: Volatilidad, Lanzador cubierto, Protector, Liquidez y Riesgo. Consultan a la mesa principal por la dirección del papel. Todo en papel hasta que los números demuestren que funciona. 1 contrato = 100 acciones. En Cocos solo se puede comprar calls y puts (perfil agresivo, sin comisión de Cocos).</p>
     ${filas}${res}</div>`;
 }
+
+// ---------- buscador de un renglón (07/12/2026) ----------
+// Idea tomada de las terminales "todo con una línea de comando": escribís un ticker o una sección y vas directo.
+// Un ticker abre el Debate del papel (precio, supervisor, analistas, memoria); una palabra lleva a su sección.
+const SECCIONES = [
+  { k: ["hoy", "inicio"], t: "Hoy", v: "propuestas" },
+  { k: ["decidir", "para decidir", "pendientes"], t: "Para decidir", v: "propuestas", s: "#titulo-decidir" },
+  { k: ["oportunidades", "ops"], t: "Oportunidades confirmadas", v: "propuestas", s: "#titulo-ops" },
+  { k: ["mercado", "panel"], t: "Mercado", v: "mercado" },
+  { k: ["señales", "senales", "analistas"], t: "Señales de los analistas", v: "mercado", s: "#senales" },
+  { k: ["noticias", "mundo"], t: "Noticias del mundo", v: "mercado", s: "#mundo" },
+  { k: ["cripto", "bitcoin", "btc"], t: "Cripto", v: "mercado", s: "#cripto" },
+  { k: ["debate", "asistente", "chat"], t: "Debate", v: "asistente" },
+  { k: ["cartera", "tengo", "lo que tengo", "posiciones"], t: "Lo que tengo", v: "lista", s: "#cartera" },
+  { k: ["favoritos", "lista", "mi lista"], t: "Mis favoritos", v: "lista" },
+  { k: ["cobros", "calendario", "vencimientos"], t: "Calendario de cobros", v: "lista", s: "#cal-vista" },
+  { k: ["eventos", "balances"], t: "Eventos de la semana", v: "lista", s: "#cal-vista", extra: "eventos" },
+  { k: ["pronosticos", "pronósticos"], t: "¿Se dan los pronósticos?", v: "ranking", s: "#titulo-pronosticos" },
+  { k: ["compras grandes", "grandes"], t: "Compras grandes", v: "ranking", s: "#titulo-compras-grandes" },
+  { k: ["oficina", "analistas trabajando", "quien trabaja"], t: "🏢 La oficina", v: "oficina" },
+  { k: ["resultados", "ranking", "agentes"], t: "Resultados y ranking", v: "ranking" },
+  { k: ["aprendizajes", "lecciones"], t: "Aprendizajes", v: "ranking", s: "#aprendizajes" },
+  { k: ["avisos", "alertas", "campanita"], t: "Avisos", avisos: true },
+  { k: ["ajustes", "configuracion", "configuración"], t: "Ajustes", v: "ajustes" },
+];
+const sinTilde = (x) => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function tickersConocidos() {
+  const m = new Map();
+  const add = (tk, etiqueta) => { tk = String(tk || "").toUpperCase().trim(); if (!tk) return;
+    if (!m.has(tk)) m.set(tk, new Set()); if (etiqueta) m.get(tk).add(etiqueta); };
+  (USUARIO.cartera || []).forEach((c) => add(c.ticker, "lo tenés"));
+  (USUARIO.lista || []).forEach((c) => add(c.ticker, "en tu lista"));
+  document.querySelectorAll("#debates-disp option").forEach((o) => add(o.value, "con debate"));
+  Object.keys(PANEL?.titulos || {}).forEach((tk) => add(tk));
+  return m;
+}
+const ORDEN_ETI = ["lo tenés", "en tu lista", "con debate"];
+function resultadosBusqueda(q) {
+  const qs = sinTilde(q.trim());
+  if (!qs) return [...tickersConocidos()].filter(([, e]) => e.has("lo tenés")).map(([tk, e]) => ({ tipo: "tk", tk, e }))
+    .concat(SECCIONES.slice(0, 4).map((s) => ({ tipo: "sec", s })));
+  const secs = SECCIONES.filter((s) => s.k.some((k) => sinTilde(k).startsWith(qs)) || sinTilde(s.t).includes(qs)).map((s) => ({ tipo: "sec", s }));
+  const QU = q.trim().toUpperCase();
+  const peso = (tk, e) => (tk === QU ? 0 : tk.startsWith(QU) ? 1 : 2) * 10 + (ORDEN_ETI.findIndex((x) => e.has(x)) + 4) % 4;
+  const tks = [...tickersConocidos()].filter(([tk]) => tk.includes(QU))
+    .sort((a, b) => peso(...a) - peso(...b) || a[0].localeCompare(b[0])).slice(0, 12).map(([tk, e]) => ({ tipo: "tk", tk, e }));
+  const out = tks[0]?.tk === QU ? tks.concat(secs) : secs.concat(tks);
+  // un ticker que la mesa no conoce igual se puede abrir: el Debate ofrece pedirlo para la próxima ronda
+  if (/^[A-Z0-9.]{2,10}$/.test(QU) && !tks.some((r) => r.tk === QU)) out.push({ tipo: "tk", tk: QU, e: new Set(), nuevo: true });
+  return out;
+}
+let BUSCAR_RES = [], BUSCAR_SEL = 0;
+function pintarBusqueda() {
+  BUSCAR_RES = resultadosBusqueda($("#buscar-txt").value); BUSCAR_SEL = Math.min(BUSCAR_SEL, Math.max(0, BUSCAR_RES.length - 1));
+  $("#buscar-res").innerHTML = BUSCAR_RES.map((r, i) => {
+    const cl = `buscar-op${i === BUSCAR_SEL ? " sel" : ""}`;
+    if (r.tipo === "sec") return `<button type="button" class="${cl}" data-bi="${i}"><span>${esc(r.s.t)}</span><span class="tenue">sección</span></button>`;
+    const t = PANEL?.titulos?.[r.tk], pr = t ? `${num(t[0])} <span class="chip ${t[1] > 0 ? "verde" : t[1] < 0 ? "rojo" : ""}">${pct(t[1])}</span>` : "";
+    const eti = r.nuevo ? "pedir debate" : [...r.e].sort((a, b) => ORDEN_ETI.indexOf(a) - ORDEN_ETI.indexOf(b)).join(" · ");
+    return `<button type="button" class="${cl}" data-bi="${i}"><span><b>${esc(r.tk)}</b> <span class="tenue">${esc(eti)}</span></span><span>${pr}</span></button>`;
+  }).join("") || '<p class="tenue">Nada con eso.</p>';
+}
+function elegirBusqueda(r) {
+  if (!r) return; abrirBuscar(false);
+  if (r.tipo === "tk") { abrirDebate(r.tk); return; }
+  if (r.s.avisos) { abrirAvisos(true); return; }
+  if (r.s.extra === "eventos") document.querySelector('#cal-vista [data-cal="eventos"]')?.click();
+  if (r.s.s) irYResaltar(r.s.v, r.s.s); else irA(r.s.v);
+}
+function abrirBuscar(si = true) {
+  $("#buscar-fondo").style.display = si ? "grid" : "none";
+  if (!si) return;
+  const i = $("#buscar-txt"); i.value = ""; BUSCAR_SEL = 0; pintarBusqueda(); i.focus();
+  panel().then(() => { if ($("#buscar-fondo").style.display !== "none") pintarBusqueda(); }).catch(() => {});
+}
+$("#btn-buscar").addEventListener("click", () => abrirBuscar(true));
+$("#buscar-txt").addEventListener("input", () => { BUSCAR_SEL = 0; pintarBusqueda(); });
+$("#buscar-txt").addEventListener("keydown", (ev) => {
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault();
+    BUSCAR_SEL = (BUSCAR_SEL + (ev.key === "ArrowDown" ? 1 : -1) + BUSCAR_RES.length) % (BUSCAR_RES.length || 1); pintarBusqueda(); }
+  else if (ev.key === "Enter") { ev.preventDefault(); elegirBusqueda(BUSCAR_RES[BUSCAR_SEL]); }
+  else if (ev.key === "Escape") abrirBuscar(false);
+});
+$("#buscar-res").addEventListener("click", (ev) => { const b = ev.target.closest("[data-bi]"); if (b) elegirBusqueda(BUSCAR_RES[+b.dataset.bi]); });
+$("#buscar-fondo").addEventListener("click", (ev) => { if (ev.target.id === "buscar-fondo") abrirBuscar(false); });
+document.addEventListener("keydown", (ev) => {
+  const escribiendo = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "");
+  if ((ev.key === "/" && !escribiendo) || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k")) { ev.preventDefault(); abrirBuscar(true); }
+});
+
+// ---------- 10/12 (Clau: "¿se puede ver como una oficina cómo trabajan?"): la mesa como una oficina ----------
+// Cada analista es un puesto en su sala. Con lo que la app ya tiene (señales de la última ronda, la cuenta del Vigía,
+// los pesos del Comité y la revisión de la mañana) se ve quién está trabajando, quién está callado y qué dijo.
+const OF_SALAS = [
+  { id: "ar", t: "🇦🇷 Sala Argentina", ags: ["acciones", "soberanos", "ons", "pesos_tasas", "economista", "ministro", "macro_dolar", "calificadoras", "hechos_emisor", "anticipador_arg"] },
+  { id: "ws", t: "🇺🇸 Sala Wall Street", ags: ["cedears", "wallstreet", "adr", "profesionales", "ganadores", "anticipo", "anticipador", "anticipador_mundo", "cripto"] },
+  { id: "graf", t: "📈 Sala de gráficos", ags: ["tecnico", "fuerza_relativa", "volumen_flujo", "panico", "historiador", "oportunidades_corto", "oportunidades_mediano"] },
+  { id: "red", t: "📰 Redacción", ags: ["noticias", "mundo"] },
+];
+const OF_CARA = { acciones: "🧑‍💼", soberanos: "🏛️", ons: "🏢", pesos_tasas: "💵", economista: "👩‍🏫", ministro: "🎙️", macro_dolar: "💱",
+  calificadoras: "🏅", hechos_emisor: "📑", anticipador_arg: "🔭", cedears: "🌎", wallstreet: "🗽", adr: "🌙", profesionales: "🧮",
+  ganadores: "🏹", anticipo: "⏩", anticipador: "🔮", anticipador_mundo: "🛰️", cripto: "🪙", tecnico: "📐", fuerza_relativa: "🏋️",
+  volumen_flujo: "🌊", panico: "😱", historiador: "📜", oportunidades_corto: "⚡", oportunidades_mediano: "🌱", noticias: "📰", mundo: "🗞️",
+  comite: "🗳️", riesgo: "🛡️", vigia: "👀", bibliotecario: "📚", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩" };
+// 10/12 (Clau: "¿por qué tan callado?"): los que hablan solo cuando pasa algo dicen cuándo, así el silencio no parece una falla
+const OF_CUANDO = {
+  noticias: "Está al tanto de todo y todos le consultan: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes le piden las noticias del papel. Vota solo cuando un titular nombra a una empresa argentina con algo claro (dividendo, RIGI, inversión, default, renuncia…).",
+  mundo: "Está al tanto de todo y todos le consultan: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes le piden las noticias del papel. Vota cuando un tema del mundo o una noticia de una empresa mueve precios.",
+  oportunidades_corto: "Habla solo cuando aparece una compra de pocos días que Riesgo deja pasar. Puede callar días enteros.",
+  oportunidades_mediano: "Habla solo cuando aparece una compra a 1-3 meses que Riesgo deja pasar. Puede callar días enteros.",
+  soberanos: "Habla los días en que el riesgo país se mueve fuerte (20 puntos o más).",
+  acciones: "Habla cuando una acción se mueve con volumen (1,5 veces lo normal); a la mañana suele callar.",
+  adr: "Opina hasta las 13 h, con lo que pasó en Nueva York la noche anterior.",
+  calificadoras: "Habla solo cuando una calificadora cambia la nota de un emisor.",
+  hechos_emisor: "Habla solo cuando hay un hecho relevante de una empresa (renuncias, defaults, sanciones).",
+  panico: "Habla solo en caídas fuertes, cuando hay pánico para comprar barato.",
+  ons: "Habla cuando una ON se aparta de su precio o de su tasa normal.",
+  anticipador_arg: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
+  anticipador_mundo: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
+  anticipador: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
+  ganadores: "Habla cuando encuentra papeles que vienen ganando fuerte.",
+};
+let OF_SEL = null;
+const ofHora = (u) => !u ? "" : u.slice(0, 10) === HOY() ? `hoy ${u.slice(11)}` : `el ${fecha(u.slice(0, 10))} ${u.slice(11)}`;
+
+function ofPuestos() {
+  const est = ESTADO.estado || {}, vg = est.vigia || {}, va = vg.agentes || {}, mudos = new Set(vg.mudos || []);
+  const pesos = est.comite?.pesos || {}, sen = est.senales || [], por = {};
+  sen.forEach((s) => (por[s.agente] = por[s.agente] || []).push(s));
+  const conocidos = new Set(OF_SALAS.flatMap((x) => x.ags));
+  const otros = [...new Set([...Object.keys(va), ...Object.keys(por)])].filter((a) => !conocidos.has(a) && !["comite", "jefe", "riesgo", "combinaciones"].includes(a));
+  const salas = OF_SALAS.concat(otros.length ? [{ id: "otros", t: "🪑 Otros puestos", ags: otros }] : []);
+  const puesto = (ag) => {
+    const ss = (por[ag] || []).slice().sort((a, b) => (b.fuerza || 0) - (a.fuerza || 0)), v = va[ag] || {};
+    let est_, txt;
+    if (ss.length) { est_ = "trabaja"; txt = `Opinó de ${ss.length} papel${ss.length > 1 ? "es" : ""}`; }
+    else if (mudos.has(ag)) { est_ = "mudo"; txt = `Callado hace ${v.sin} rondas: puede haberse caído su fuente`; }
+    else if (v.sin) { est_ = "calla"; txt = `En silencio hace ${v.sin} ronda${v.sin > 1 ? "s" : ""}${v.max_sin && v.sin <= v.max_sin ? " (normal en él)" : ""}`; }
+    else { est_ = "calla"; txt = "Sin nada para decir en esta ronda"; }
+    // 10/12 (Clau: "las noticias lo mismo, todos tienen que consultar ya que está al tanto de todo"): la Redacción
+    // no calla, atiende consultas: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes
+    // le piden las noticias del papel. Si no votó en la ronda, se muestra disponible con lo que tiene leído.
+    let lineas;
+    if ((ag === "noticias" || ag === "mundo") && est_ !== "trabaja" && est_ !== "mudo") {
+      const mu = est.mundo || {};
+      est_ = "consulta";
+      txt = `Al tanto: ${mu.titulares || 0} titulares leídos${mu.hora ? ` a las ${mu.hora}` : ""}. Todos le consultan`;
+      lineas = (mu.empresas || []).map((e) => ({ ticker: e.ticker, dir: e.dir, texto: e.titulares?.[0]?.titulo || "" }))
+        .concat((mu.temas || []).map((t) => ({ texto: `${t.nombre}: ${t.explica || ""}` })));
+    }
+    const p = pesos[ag];
+    return { lineas, ag, nombre: nombreAg(ag), cara: OF_CARA[ag] || "🧑‍💻", est: est_, txt, ss, ultima: v.ultima, cuando: OF_CUANDO[ag] || "",
+      voto: p ? `voto x${num(p.peso, 1)} · acierta ${p.acierto}%` : "", frase: ss[0]?.texto || lineas?.[0]?.texto || "" };
+  };
+  return salas.map((x) => ({ ...x, puestos: x.ags.map(puesto) }));
+}
+
+function ofManana() {
+  const r = ESTADO.manana; if (!r || !(r.papeles || []).length) return null;
+  const ps = r.papeles, hoy = r.fecha === HOY();
+  const cuando = hoy ? `hoy ${r.hora || "8:15"}` : `el ${fecha(r.fecha)}`;
+  const linea = (p, t) => ({ ticker: p.ticker || (p.linea || "").split(/[ :·]/)[0], texto: t });
+  const mk = (ag, nombre, xs, vacio) => ({ ag, nombre, cara: OF_CARA[ag], est: hoy && xs.length ? "trabaja" : "calla",
+    txt: xs.length ? `Revisó ${xs.length} papel${xs.length > 1 ? "es" : ""} ${cuando}` : vacio, frase: xs[0]?.texto || "", lineas: xs, voto: "" });
+  const deb = ps.filter((p) => p.debate);
+  return { id: "manana", t: `🌅 Sala de la mañana · ${cuando}`, puestos: [
+    mk("alcista", "Alcista", deb.map((p) => linea(p, p.debate.alcista)), "Sin debate hoy"),
+    mk("bajista", "Bajista", deb.map((p) => linea(p, p.debate.bajista)), "Sin debate hoy"),
+    mk("balances", "Balances", ps.filter((p) => p.balance).map((p) => linea(p, p.balance)), "Sin balances para leer"),
+    mk("buffett", "Buffett", ps.filter((p) => p.buffett).map((p) => linea(p, p.buffett)), "Solo mira CEDEARs con historia"),
+  ] };
+}
+
+function ofReunion() {
+  const est = ESTADO.estado || {}, c = est.comite || {}, acta = c.fecha === HOY() ? c.acta || [] : [];
+  const ev = est.evaluados || [], vg = est.vigia || {}, mudos = vg.mudos || [], vistos = Object.keys(vg.agentes || {}).length;
+  const ok = acta.filter((a) => a.aprobada && a.propuesta);
+  return { id: "reunion", t: "🗳️ Sala de reuniones", puestos: [
+    { ag: "comite", nombre: "Comité", cara: OF_CARA.comite, est: acta.length ? "trabaja" : "calla",
+      txt: acta.length ? `Votó ${acta.length} idea${acta.length > 1 ? "s" : ""} · ${ok.length} para comprar` : "Hoy todavía no votó",
+      frase: ok.length ? `Propone ${ok.map((a) => a.ticker).join(", ")}` : acta.length ? "Ninguna pasó todo hoy" : "",
+      lineas: acta.map((a) => ({ ticker: a.ticker, texto: `${a.aprobada ? "✔" : "✕"} a favor ${num(a.favor, 1)} · en contra ${num(a.contra, 1)}${a.aprobada ? "" : " · " + (a.motivo || "")}` })), voto: "" },
+    { ag: "riesgo", nombre: "Riesgo", cara: OF_CARA.riesgo, est: ev.length ? "trabaja" : "calla",
+      txt: ev.length ? `Revisó ${ev.length} plan${ev.length > 1 ? "es" : ""} · ${ev.filter((e) => e.riesgo?.ok).length} pasan` : "Nada llegó a su escritorio",
+      frase: "", lineas: ev.map((e) => ({ ticker: e.ticker, texto: `${e.riesgo?.ok ? "Pasa" : "Rechazada"} · entrada ${num(e.plan?.entrada)} · stop ${num(e.plan?.stop)}${(e.riesgo?.motivos || []).length ? " · " + e.riesgo.motivos[0] : ""}` })), voto: "" },
+    { ag: "vigia", nombre: "Vigía", cara: OF_CARA.vigia, est: mudos.length ? "mudo" : vistos ? "trabaja" : "calla",
+      txt: vistos ? `Mira a ${vistos} analistas${mudos.length ? ` · ${mudos.length} callado${mudos.length > 1 ? "s" : ""} de más` : " · todos en orden"}` : "Arranca a contar con el mercado abierto",
+      frase: mudos.length ? `Ojo con ${mudos.map(nombreAg).join(", ")}` : "", lineas: mudos.map((a) => ({ texto: `${nombreAg(a)}: ${(vg.agentes[a] || {}).sin} rondas sin hablar` })), voto: "" },
+    ofBibliotecario(),
+  ] };
+}
+
+// 10/12 (Clau: "no veo al bibliotecario dando soporte ante las dudas, es el teórico que todos pueden consultar"):
+// las consultas que le hicieron hoy (lo que dicen los libros probados en cada propuesta, Buffett en la revisión de la
+// mañana) y la lección de la semana.
+function ofBibliotecario() {
+  const hoy = HOY(), lineas = [];
+  (PROPS || []).filter((p) => p.fecha === hoy && (p.libros || []).length)
+    .forEach((p) => p.libros.forEach((l) => lineas.push({ ticker: p.ticker, texto: `Le consultó el Comité: ${l}` })));
+  const m = ESTADO.manana;
+  if (m && m.fecha === hoy) (m.papeles || []).filter((p) => p.buffett).forEach((p) => lineas.push({ ticker: p.ticker, texto: `Le consultó la revisión de la mañana: ${p.buffett}` }));
+  const lec = (ESTADO.informe?.secciones || []).find((x) => /lecci[oó]n de la semana/i.test(x.titulo || ""));
+  const idea = (lec?.lineas || []).find((l) => /^La idea:/.test(l));
+  const consultas = new Set(lineas.map((l) => l.ticker)).size;
+  if (lec) lineas.push({ texto: `${lec.titulo.replace(/^📚\s*/, "")}. ${(lec.lineas || []).join(" ")}` });
+  return { ag: "bibliotecario", nombre: "Bibliotecario", cara: OF_CARA.bibliotecario, est: consultas ? "trabaja" : "consulta",
+    txt: consultas ? `Respondió consultas sobre ${consultas} papel${consultas > 1 ? "es" : ""} hoy` : "Disponible: lo consultan en cada propuesta y en la revisión de la mañana",
+    frase: idea ? idea.replace(/^La idea:\s*/, "") : lineas[0]?.texto || "", lineas, voto: "",
+    cuando: "Es el teórico de la mesa: no vota, todos le consultan. Responde con lo que dicen los libros que pasaron la prueba con historia (Graham, Marks, Kostolany, Lynch, Buffett, Bogle…) y cada viernes deja la lección de la semana." };
+}
+
+function pintarOficina() {
+  const box = $("#oficina"); if (!box) return;
+  const est = ESTADO.estado || {};
+  const abierto = mercadoAbierto() && est.fecha === HOY();
+  const salas = [ofReunion(), ...ofPuestos(), ofManana()].filter(Boolean);
+  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia", "bibliotecario"].includes(p.ag)));
+  const n = (e) => todos.filter((p) => p.est === e).length;
+  const ESTxt = { trabaja: "trabajando", calla: "callado", mudo: "callado de más", consulta: "atiende consultas" };
+  const escritorio = (p, sala) => `<button type="button" class="of-puesto of-${p.est}${OF_SEL === sala + "/" + p.ag ? " sel" : ""}${abierto ? "" : " noche"}" data-of="${esc(sala + "/" + p.ag)}">
+      <span class="of-cara">${p.cara}${p.est === "trabaja" && abierto ? '<i class="of-tipea"><b></b><b></b><b></b></i>' : ""}</span>
+      <span class="of-nom">${esc(p.nombre)}</span>
+      <span class="of-luz" title="${ESTxt[p.est]}"></span>
+      <span class="of-txt">${esc(p.txt)}</span>
+      ${!p.frase && p.cuando && p.est === "calla" ? `<span class="of-cuando">💡 ${esc(p.cuando.split(". ")[0].replace(/\.$/, ""))}</span>` : ""}
+      ${p.frase ? `<span class="of-globo">“${esc(p.frase.length > 90 ? p.frase.slice(0, 88) + "…" : p.frase)}”</span>` : ""}</button>`;
+  const detalle = (p) => {
+    const ls = (p.lineas && p.lineas.length ? p.lineas : null) || (p.ss || []).map((s) => ({ ticker: s.ticker, texto: s.texto, dir: s.direccion }));
+    return `<div class="card of-detalle"><div class="fila"><b>${p.cara} ${esc(p.nombre)}</b><button class="chico" data-of-cerrar>Cerrar</button></div>
+      <p class="tenue">${esc(p.txt)}${p.voto ? " · " + esc(p.voto) : ""}${p.ultima && p.est !== "trabaja" ? ` · habló por última vez ${esc(ofHora(p.ultima))}` : ""}</p>
+      ${ls.length ? ls.slice(0, 30).map((l) => `<div class="agente">${l.ticker ? `<b class="link" data-abrir-debate="${esc(l.ticker)}">${l.dir > 0 ? "▲ " : l.dir < 0 ? "▼ " : ""}${esc(l.ticker)}</b>` : ""}<span>${esc(l.texto)}</span></div>`).join("")
+        : '<p class="tenue">En esta ronda no dejó nada escrito.</p>'}
+      ${p.cuando ? `<p class="tenue">💡 ${esc(p.cuando)}</p>` : ""}</div>`;
+  };
+  const ent = $("#ir-oficina");
+  if (ent) ent.innerHTML = `<span class="of-entrada-ic">🏢</span><span><b>La oficina</b><br><span class="tenue">${n("trabaja")} trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</span></span><span class="of-entrada-ir">Ver cómo trabajan ›</span>`;
+  box.innerHTML = `<div class="of-cab card"><div class="fila"><b>🏢 La oficina</b><span class="chip ${abierto ? "verde" : ""}">${abierto ? "● Abierta" : "🌙 Cerrada"}</span></div>
+      <p class="tenue">${est.fecha ? `${abierto ? "Última ronda" : "Así quedó en la ronda"} de las <b>${esc(est.hora)}</b>${est.fecha === HOY() ? "" : ` del ${esc(fecha(est.fecha))}`}` : "Todavía no corrió ninguna ronda"}
+        · <b style="color:var(--verde)">${n("trabaja")}</b> trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</p>
+      ${est.parte?.texto ? `<p style="margin:6px 0 0">📣 ${esc(est.parte.texto)}</p>` : ""}
+      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · 🔵 atiende consultas de todos (Redacción y Bibliotecario) · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
+    ${salas.map((s) => {
+      const sel = s.puestos.find((p) => OF_SEL === s.id + "/" + p.ag);
+      const activos = s.puestos.filter((p) => p.est === "trabaja").length;
+      return `<div class="of-sala"><div class="of-sala-t"><b>${esc(s.t)}</b><span class="tenue">${activos}/${s.puestos.length} con algo para decir</span></div>
+        <div class="of-piso">${s.puestos.map((p) => escritorio(p, s.id)).join("")}</div>${sel ? detalle(sel) : ""}</div>`;
+    }).join("")}`;
+}
+$("#ir-oficina").addEventListener("click", () => { irA("oficina"); pintarOficina(); });
+$("#oficina").addEventListener("click", (ev) => {
+  if (ev.target.closest("[data-of-cerrar]")) { OF_SEL = null; pintarOficina(); return; }
+  const b = ev.target.closest("[data-of]"); if (!b) return;
+  OF_SEL = OF_SEL === b.dataset.of ? null : b.dataset.of; pintarOficina();
+  if (OF_SEL) document.querySelector(".of-detalle")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});

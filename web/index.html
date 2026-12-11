@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="estilo.css?v=20261102b">
+<link rel="stylesheet" href="estilo.css?v=20261210b">
 </head>
 <body>
 <header class="barra">
@@ -17,12 +17,18 @@
     <p id="sub" class="tenue">Cargando…</p>
   </div>
   <div class="acciones-barra">
+    <button id="btn-buscar" class="chico icono" title="Buscar (/)" aria-label="Buscar un papel o una sección"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
     <button id="btn-avisos" class="chico icono" title="Avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="avisos-n" class="globo" style="display:none"></span></button>
     <button id="btn-analizar" class="chico" title="Correr una ronda ahora">Analizar</button>
     <button id="btn-ajustes" class="chico icono" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
   </div>
 </header>
 <div id="aviso-global" style="display:none"></div>
+<div id="buscar-fondo" class="buscar-fondo" style="display:none"><div class="buscar card" role="dialog" aria-label="Buscar">
+  <input id="buscar-txt" placeholder="Ticker o sección (YPFD, cobros…)" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <div id="buscar-res"></div>
+  <p class="tenue" style="margin:8px 0 0;font-size:12px">Un ticker abre todo lo que la mesa sabe de ese papel. Enter elige el primero.</p>
+</div></div>
 <div id="decidir-fondo" class="decidir-fondo" style="display:none"><div id="decidir" class="decidir card" role="dialog" aria-label="Decidir"></div></div>
 <div id="panel-avisos" class="panel-avisos" style="display:none" role="dialog" aria-label="Avisos">
   <div class="fila"><b>🔔 Avisos</b><button id="cerrar-avisos" class="chico">Cerrar</button></div>
@@ -48,6 +54,7 @@
   <!-- HOY: lo que hay que mirar y decidir -->
   <section id="v-propuestas" class="vista activa">
     <div id="resumen-hoy"></div>
+    <div id="revision-manana"></div>
     <div id="informe-semana"></div>
     <div id="cartera-hoy"></div>
     <div id="comite"></div>
@@ -73,6 +80,7 @@
 
   <!-- MERCADO: cómo está el mercado y qué dice cada analista -->
   <section id="v-mercado" class="vista">
+    <button type="button" id="ir-oficina" class="of-entrada"></button>
     <div id="hora-mercado" class="hora-datos"></div>
     <div id="clima" class="tiras"></div>
     <div class="tiras" id="m-grupos"><button class="chico prim" data-gm="todo">Todo</button><button class="chico" data-gm="ar">🇦🇷 Argentina</button><button class="chico" data-gm="ws">🇺🇸 Wall Street</button><button class="chico" data-gm="mundo">🌍 Noticias</button><button class="chico" data-gm="cripto">₿ Cripto</button></div>
@@ -201,6 +209,9 @@
     <h2 id="titulo-pronosticos">📋 ¿Se dan los pronósticos?</h2>
     <p class="tenue">Todo lo que la mesa anticipa queda anotado con el precio de ese momento y se controla solo en cada ronda. Tocá ☆ en cualquier papel para seguirlo en favoritos.</p>
     <div id="pronosticos"></div>
+    <h2 id="titulo-compras-grandes">🔍 Compras grandes</h2>
+    <p class="tenue">Cada vez que alguien compra fuerte una acción argentina, la mesa la revisa y dice entrar o no entrar. Después la sigue sola un mes, sin comprar nada, desde el precio al que la hubieras comprado: así se ve si acertó y aprenden todos los analistas.</p>
+    <div id="compras-grandes"></div>
     <h2>Simulación: ¿qué hubiera pasado?</h2>
     <p class="tenue">Cada propuesta y oportunidad confirmada se "compra" en papel (1.000 nominales) y se sigue hasta el objetivo, el stop o el plazo, con comisiones.</p>
     <div id="simulacion"></div>
@@ -218,6 +229,11 @@
     <div id="aprendizajes"></div>
     <h2>Capacitación pendiente</h2>
     <div id="capacitacion"></div>
+  </section>
+
+  <!-- OFICINA (edificio de arriba): cada analista en su puesto, trabajando o callado -->
+  <section id="v-oficina" class="vista">
+    <div id="oficina"></div>
   </section>
 
   <!-- AJUSTES (engranaje de arriba) -->
@@ -256,6 +272,6 @@
 </nav>
 
 <div id="toast" role="status"></div>
-<script src="app.js?v=20261120c"></script>
+<script src="app.js?v=20261210b"></script>
 </body>
 </html>

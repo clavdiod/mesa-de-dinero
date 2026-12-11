@@ -55,10 +55,9 @@ def _flujos_yaml() -> dict[str, dict]:
 
 
 def _habil(d: date) -> date:
-    """Si el pago cae fin de semana, se cobra el lunes (los feriados se ignoran: aproximado)."""
-    while d.weekday() >= 5:
-        d += timedelta(days=1)
-    return d
+    """Si cae fin de semana o día sin rueda (04/12: los de config, ej. 7 y 8/12), pasa al próximo hábil."""
+    from ..nucleo.reloj import siguiente_habil
+    return siguiente_habil(d)
 
 
 def cobros(desde: date, dias: int, ons_usuario: dict, interes: set[str] | None = None) -> list[dict]:

@@ -1,0 +1,41 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 07/12 (pedido de Clau). El método de análisis de acciones de Morningstar: cinco reglas y cómo leer un balance.
+titulo: Las 5 reglas para invertir con éxito (The Five Rules for Successful Stock Investing)
+autor: 'Pat Dorsey (2004), entonces director de análisis de acciones de Morningstar'
+en_una_frase: 'Hacé los deberes, comprá empresas con foso, exigí margen de seguridad, quedátelas mucho tiempo y sabé de antemano por qué venderías.'
+ideas:
+  - clave: hacer_los_deberes
+    idea: 'Antes de comprar, leé cómo gana plata la empresa: de dónde vienen las ventas, si genera caja, cuánto debe y cuánto rinde el capital. Comprar por un dato suelto o por una recomendación es apostar.'
+    en_criollo: 'No compres nada que no hayas mirado por dentro, aunque te lo recomiende alguien que sabe.'
+    en_la_mesa: 'Toda compra pasa por la ficha en frío, el analista de balances y el debate alcista/bajista de la mañana.'
+    situaciones: [compra, especulacion, perseguir]
+  - clave: fuentes_del_foso
+    idea: 'Dorsey ordena de dónde sale el foso: activos que no se copian (marcas, patentes, licencias), clientes a los que les cuesta cambiarse, efecto red (el producto vale más cuanta más gente lo usa) y costos más bajos que la competencia. Un producto bueno o un gerente brillante no son foso por sí solos.'
+    en_criollo: 'Preguntá qué impide que otro haga lo mismo más barato mañana. Si la respuesta es "nada", no hay foso.'
+    en_la_mesa: 'El analista 🎩 Buffett mide el foso con 8 señales del balance (márgenes altos y parejos, poca deuda, ganancia que crece). Probado el 02/12: 6 o más señales le ganaron al S&P +5,2% a un año.'
+    medible: foso_buffett
+    situaciones: [elegir_acciones, compra, valuacion]
+  - clave: margen_de_seguridad_dorsey
+    idea: 'Hasta la mejor empresa es mala compra si se paga de más. Estimá lo que vale con la caja que va a generar y comprá con descuento: más descuento cuanto menos foso o más incierto sea el negocio.'
+    en_criollo: 'Para una empresa con foso fuerte, pedí un descuento; para una sin foso, pedí uno mucho mayor.'
+    en_la_mesa: 'El valor estimado del analista 🎩 Buffett (descontado al 10%) dice si hay margen; con foso pero cara, la prueba del 02/12 dio -2,0% contra el S&P.'
+    medible: valor_buffett
+    situaciones: [valuacion, compra]
+  - clave: mantener_mucho_tiempo
+    idea: 'Comprar y vender seguido suma comisiones e impuestos y corta el interés compuesto. Una empresa con foso, bien comprada, puede tenerse años.'
+    en_criollo: 'Cada vez que vendés y recomprás, pagás. Dejá trabajar a las buenas empresas.'
+    en_la_mesa: 'Coincide con tu criterio para posiciones a meses: mantener mientras el análisis diario y las noticias no digan lo contrario.'
+    situaciones: [largo_plazo, cartera]
+  - clave: saber_cuando_vender
+    idea: 'Se vende por pocas razones y conviene escribirlas al comprar: te equivocaste en el análisis, el negocio empeoró (se achica el foso), la acción quedó muy por encima de lo que vale, aparece algo claramente mejor o necesitás la plata. Que haya bajado o subido no es razón por sí solo.'
+    en_criollo: 'Antes de comprar, anotá qué tendría que pasar para que vendas. Si no pasa, no vendas por nervios.'
+    en_la_mesa: 'Ninguna alarma dice salir sola: la salida sale del juicio diario de cada papel, con las noticias, y lo decide el supervisor.'
+    situaciones: [cartera, caida_fuerte, euforia]
+  - clave: errores_comunes
+    idea: 'Los errores que más cuestan: creer que una acción ya bajó tanto que no puede bajar más, enamorarse de un producto sin mirar el negocio, querer recuperar una pérdida con la misma acción y tratar de adivinar el mercado.'
+    en_criollo: 'Que algo haya bajado mucho no lo hace barato. Y para recuperar una pérdida no hace falta que sea con la misma acción.'
+    en_la_mesa: 'Es la lección del caso BBAR (comprada por "rebote"): la caída previa no es tesis; hoy la línea de posiciones mira riesgo país, balance y ficha en frío.'
+    situaciones: [recuperar_perdida, caida_fuerte, perseguir]
+fuentes_resumen:
+  - https://www.morningstar.com/
+  - https://www.investopedia.com/terms/e/economicmoat.asp

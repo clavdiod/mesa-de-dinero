@@ -252,7 +252,7 @@ async function api(req, env, url) {
     }
     const clave = decodeURIComponent(p.slice("/api/kv/".length));
     if (req.method === "GET") {
-      const v = await env.MESA.get(clave);
+      const v = await env.MESA.get(clave, clave === "push/acuse" ? { cacheTtl: 30 } : undefined);  // el acuse se lee varias veces seguidas
       return v === null ? nope("no existe", 404) : new Response(v, { headers: JSON_H });
     }
     if (req.method === "PUT") {
@@ -274,16 +274,45 @@ async function api(req, env, url) {
   }
   if (!(await esUsuario(req, env))) return nope("sin acceso", 403);
   if (p.startsWith("/api/passkey/")) return passkeyApi(req, env, url, p);
-  if (p === "/api/aviso") return json(await textoAviso(env));
+  // 30/11: el celular pide el texto apenas le llega el push: eso es el acuse de que llegó. Si la ronda no lo ve en
+  // ~2 minutos, manda el aviso por ntfy (respaldo). Así llega una sola notificación y no dos.
+  if (p === "/api/aviso") {
+    await guardar(env, "push/acuse", { t: Date.now() });
+    if (await env.MESA.get("push/pendiente")) await env.MESA.delete("push/pendiente");  // llegó tarde, pero llegó: no va por ntfy
+    return json(await textoAviso(env));
+  }
+  // 01/12: la suscripción de avisos se renueva sin desbloquear la app (con la sesión alcanza): así el service worker la
+  // puede reparar solo, en segundo plano, cuando Google la da de baja (pasó el 01/12 a las 13:32: 410 y sin avisos de la app).
+  if (p === "/api/push/clave") return json({ clave: env.VAPID_PUBLICA || null });
+  if (p === "/api/push/suscribir" && req.method === "POST") {
+    const sub = await req.json();
+    if (!sub?.endpoint?.startsWith("https://")) return nope("suscripción inválida", 400);
+    const subs = await leer(env, "push/suscripciones", []);
+    // 19/11: nunca se vuelve a guardar una suscripción que Google ya dio por vencida (410): la app tiene que pedir una nueva
+    const venc = await leer(env, "push/vencidas", []);
+    if (venc.some((v) => v.endpoint === sub.endpoint)) return json({ ok: false, vencida: true });
+    if (!subs.some((s) => s.endpoint === sub.endpoint)) subs.push({ endpoint: sub.endpoint, alta: hoyBA() });
+    await guardar(env, "push/suscripciones", subs.slice(-10));
+    const corte = await leer(env, "push/corte", {});
+    if (corte && corte.desde) await guardar(env, "push/corte", {});
+    return json({ ok: true });
+  }
+  // 19/11: ¿la suscripción de este celular sigue viva en el servidor? (la app lo revisa cada vez que se abre)
+  if (p === "/api/push/estado" && req.method === "POST") {
+    const { endpoint } = await req.json();
+    const [subs, venc, corte] = await Promise.all([leer(env, "push/suscripciones", []), leer(env, "push/vencidas", []), leer(env, "push/corte", {})]);
+    return json({ registrada: subs.some((s) => s.endpoint === endpoint), vencida: venc.some((v) => v.endpoint === endpoint), corte: corte?.desde || null });
+  }
   if (!(await desbloqueado(req, env))) return nope("bloqueada", 423);
 
   if (p === "/api/estado") {
     const renovar = await cookieSesionNueva(req, env);
-    const [estado, cierre, alertas, consumo, informe] = await Promise.all([
+    const [estado, cierre, alertas, consumo, informe, manana] = await Promise.all([
       leer(env, "ui/estado", {}), leer(env, "ui/cierre", {}), leer(env, "ui/alertas", []),
       leer(env, `consumo/${hoyBA().slice(0, 7)}`, { total: 0 }), leer(env, "informe/semanal", null),
+      leer(env, "cartera/revision_manana", null),  // 01/12: revisión de la mañana con debate alcista/bajista y balances
     ]);
-    const r = json({ estado, cierre, alertas, consumo, informe, tope: Number(env.TOPE_IOL || 25000) });
+    const r = json({ estado, cierre, alertas, consumo, informe, manana, tope: Number(env.TOPE_IOL || 25000) });
     if (renovar) r.headers.append("set-cookie", renovar);
     if ((await leer(env, "auth/passkeys", [])).length) r.headers.append("set-cookie", await cookieDesbloqueo(env));  // mientras la app está abierta no se bloquea
     return r;
@@ -292,12 +321,18 @@ async function api(req, env, url) {
   if (p === "/api/doc") return docA3(url);
   if (p === "/api/propuestas") {
     const [props, dec] = await Promise.all([leer(env, "registro/propuestas", []), leer(env, "usuario/decisiones", {})]);
-    for (const x of props) if (dec[x.id]) x.decision = dec[x.id].decision;
+    const hoy = hoyBA();
+    for (const x of props) {
+      if (dec[x.id]) x.decision = dec[x.id].decision;
+      else if (x.decision === "pendiente" && (x.fecha || "") < hoy) x.decision = "vencida";  // 30/11: no se decidió en su día
+    }
     return json(props.slice(0, 200));
   }
   if (p === "/api/decision" && req.method === "POST") {
     const { id, decision } = await req.json();
     if (!id || !["aprobada", "rechazada"].includes(decision)) return nope("datos inválidos", 400);
+    const prop = (await leer(env, "registro/propuestas", [])).find((x) => x.id === id);
+    if (prop && (prop.fecha || "") < hoyBA()) return nope("esa propuesta ya venció (era de otro día)", 409);
     const dec = await leer(env, "usuario/decisiones", {});
     dec[id] = { decision, hora: `${hoyBA()} ${horaBA()}` };
     await guardar(env, "usuario/decisiones", dec);
@@ -389,26 +424,6 @@ async function api(req, env, url) {
     const r = await asistente(req, env);
     return json(r.cuerpo, r.status);
   }
-  if (p === "/api/push/clave") return json({ clave: env.VAPID_PUBLICA || null });
-  if (p === "/api/push/suscribir" && req.method === "POST") {
-    const sub = await req.json();
-    if (!sub?.endpoint?.startsWith("https://")) return nope("suscripción inválida", 400);
-    const subs = await leer(env, "push/suscripciones", []);
-    // 19/11: nunca se vuelve a guardar una suscripción que Google ya dio por vencida (410): la app tiene que pedir una nueva
-    const venc = await leer(env, "push/vencidas", []);
-    if (venc.some((v) => v.endpoint === sub.endpoint)) return json({ ok: false, vencida: true });
-    if (!subs.some((s) => s.endpoint === sub.endpoint)) subs.push({ endpoint: sub.endpoint, alta: hoyBA() });
-    await guardar(env, "push/suscripciones", subs.slice(-10));
-    const corte = await leer(env, "push/corte", {});
-    if (corte && corte.desde) await guardar(env, "push/corte", {});
-    return json({ ok: true });
-  }
-  // 19/11: ¿la suscripción de este celular sigue viva en el servidor? (la app lo revisa cada vez que se abre)
-  if (p === "/api/push/estado" && req.method === "POST") {
-    const { endpoint } = await req.json();
-    const [subs, venc, corte] = await Promise.all([leer(env, "push/suscripciones", []), leer(env, "push/vencidas", []), leer(env, "push/corte", {})]);
-    return json({ registrada: subs.some((s) => s.endpoint === endpoint), vencida: venc.some((v) => v.endpoint === endpoint), corte: corte?.desde || null });
-  }
   return nope("no encontrado", 404);
 }
 
@@ -450,11 +465,31 @@ async function ultimoHabilSemana(env, dt) {
   return true;
 }
 
+// 30/11: si el celular no acusó recibo del push de la ronda, el aviso queda en push/pendiente. A los 6 minutos sin acuse
+// se manda por ntfy (respaldo); antes de eso se espera, porque el celular en reposo puede tardar unos minutos.
+async function respaldoPendiente(env, ahora) {
+  const pd = await leer(env, "push/pendiente", null);
+  if (!pd || !pd.t) return;
+  const ac = await leer(env, "push/acuse", {});
+  if ((ac.t || 0) >= pd.t - 5000) return void (await env.MESA.delete("push/pendiente"));
+  const edad = ahora - pd.t;
+  if (edad < 6 * 60e3) return;
+  if (edad < 60 * 60e3 && pd.tema) {  // si quedó de hace más de una hora ya no sirve: se descarta
+    try {
+      await fetch("https://ntfy.sh", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: pd.tema, title: pd.titulo, message: pd.texto, priority: pd.prioridad || 4, tags: ["chart_with_upwards_trend"], ...(pd.click ? { click: pd.click } : {}) }) });
+    } catch (_) { /* si ntfy no anda no hay más respaldo */ }
+  }
+  await env.MESA.delete("push/pendiente");
+}
+
 async function reloj(evento, env) {
   const d = new Date(evento.scheduledTime);
+  await respaldoPendiente(env, Date.now());
   const hm = d.getUTCHours() * 60 + d.getUTCMinutes(), dia = d.getUTCDay();
   if (dia >= 1 && dia <= 5 && await habil(env, d)) {
     if (hm >= 13 * 60 + 30 && hm <= 20 * 60) await disparar(env, "ronda.yml", { forzar: "false" }); // 10:30-17:00 ART
+    if (hm === 11 * 60 + 15) await disparar(env, "tareas.yml", { tarea: "manana" });                    // 8:15 ART (09/12)
     if (hm === 13 * 60) await disparar(env, "tareas.yml", { tarea: "calificadoras" });                  // 10:00 ART
     if (hm === 20 * 60 + 10) await disparar(env, "tareas.yml", { tarea: "diario" });                    // 17:10 ART
     if (hm === 20 * 60 + 30 && await ultimoHabilSemana(env, d)) await disparar(env, "tareas.yml", { tarea: "semanal" });  // 17:30

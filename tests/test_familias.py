@@ -154,7 +154,7 @@ def test_adr_en_vivo_tras_feriado_usa_base_local():
 
 def test_alarma_de_mi_lista_opina_al_sonar(almacen):
     """24/11 (NVDA): la alarma de Mi lista no trae un "no es momento" escrito de antemano; la mesa mira al sonar.
-    Las de tu cartera (alarma de venta) siguen con su nota."""
+    Las de tu cartera (alarma de venta): desde el 03/12 pasan por el análisis de los agentes y el supervisor."""
     from mesa.ronda import _alertas_niveles
     from tests.conftest import serie
     vs = serie(300)
@@ -170,7 +170,7 @@ def test_alarma_de_mi_lista_opina_al_sonar(almacen):
     out = _alertas_niveles(ctx, lista + cart, almacen, False, de_lista={id(lista[0])})
     t = {o["ticker"]: o["texto"] for o in out}
     assert "no es momento" not in t["NVDA"] and "La mesa lo mira ahora" in t["NVDA"]
-    assert "Alarma de venta" in t["GGAL"] and "La mesa" not in t["GGAL"]
+    assert "Supervisor" in t["GGAL"] and "La mesa lo mira ahora" not in t["GGAL"]
 
 
 def test_posicion_respeta_la_alarma_del_plan():
@@ -239,3 +239,79 @@ def test_parte_aviso_del_vigia_no_es_lo_tuyo():
     al = [{"tipo": "agente_mudo", "ticker": "⚠️ Noche de Nueva York", "texto": "lleva 6 rondas sin decir nada"}]
     p = _parte_ronda(ctx, date(2026, 11, 27), [], [], al, [], [], [], 0, [{"ticker": "PAMP"}])
     assert p["titulo"] == "🔧 Ronda 12:20: aviso de la mesa"
+
+
+def test_vigia_no_olvida_el_silencio_largo_de_acciones():
+    """01/12: Acciones calla medio día cuando no hay volumen. Con ~30 rondas mudo se borraba de la cuenta y al volver
+    olvidaba ese silencio normal: al día siguiente a las 12:20 avisaba "6 rondas sin decir nada" de nuevo."""
+    est, ags = None, {"acciones", "historiador"}
+    for d in ("2026-11-24", "2026-11-25", "2026-11-26"):
+        for i in range(30):
+            est, _ = vigia.actualizar(est, ags, d, f"14:{i:02d}")
+    for i in range(40):  # una tarde y una mañana enteras sin volumen
+        est, _ = vigia.actualizar(est, {"historiador"}, "2026-11-27", f"12:{i:02d}")
+    assert "acciones" in est["agentes"] and est["agentes"]["acciones"]["sin"] == 40
+    est, _ = vigia.actualizar(est, ags, "2026-11-27", "15:00")
+    assert est["agentes"]["acciones"]["max_sin"] == 40
+    for i in range(10):
+        est, _ = vigia.actualizar(est, ags, "2026-11-30", f"14:{i:02d}")
+    avisos = []
+    for i in range(6):  # 11:30 a 12:20 del día siguiente sin volumen: es lo normal para Acciones
+        est, av = vigia.actualizar(est, {"historiador"}, "2026-12-01", f"11:{30 + i:02d}")
+        avisos += av
+    assert not avisos and est["mudos"] == []
+
+
+def test_vigia_borra_al_agente_dado_de_baja():
+    est = None
+    for i in range(20):
+        est, _ = vigia.actualizar(est, {"viejo", "historiador"}, "2026-11-10", f"14:{i:02d}")
+    est, _ = vigia.actualizar(est, {"historiador"}, "2026-11-25", "14:00")
+    assert "viejo" not in est["agentes"]
+
+
+def test_vigia_oportunidades_corto_calla_un_dia_sin_avisar():
+    """02/12: Oportunidades (corto) habla solo cuando hay un setup; un día entero callado (28 rondas a las 16:10) es normal."""
+    est, ags = None, {"oportunidades_corto", "historiador"}
+    for d in ("2026-11-27", "2026-11-30", "2026-12-01"):
+        for i in range(30):
+            est, _ = vigia.actualizar(est, ags, d, f"14:{i:02d}")
+    avisos = []
+    for i in range(30):
+        est, av = vigia.actualizar(est, {"historiador"}, "2026-12-02", f"15:{i:02d}")
+        avisos += av
+    assert not avisos and est["mudos"] == []
+
+
+def test_vigia_soberanos_habla_solo_algunos_dias_sin_avisar():
+    """03/12: Soberanos habla solo los días en que sube el riesgo país. Habló todo el 01/12 y calló el 02 y el 03: no está caído."""
+    est = None
+    for i in range(30):
+        est, _ = vigia.actualizar(est, {"soberanos", "historiador"}, "2026-12-01", f"14:{i:02d}")
+    avisos = []
+    for d in ("2026-12-02", "2026-12-03"):
+        for i in range(38):
+            est, av = vigia.actualizar(est, {"historiador"}, d, f"15:{i:02d}")
+            avisos += av
+    assert not avisos and est["mudos"] == []
+
+
+def test_vigia_avisa_si_el_que_habla_todos_los_dias_se_cae():
+    """El que habló todos los días anteriores y hoy calla desde temprano sí avisa (una fuente caída de verdad)."""
+    est = None
+    for d in ("2026-11-26", "2026-11-27", "2026-11-30"):
+        for i in range(30):
+            est, _ = vigia.actualizar(est, {"macro_dolar", "historiador"}, d, f"14:{i:02d}")
+    avisos = []
+    for i in range(10):
+        est, av = vigia.actualizar(est, {"historiador"}, "2026-12-01", f"15:{i:02d}")
+        avisos += av
+    assert [a["agente"] for a in avisos] == ["macro_dolar"] and est["mudos"] == ["macro_dolar"]
+
+
+def test_vigia_estado_viejo_sin_dias_hablo_no_avisa_de_entrada():
+    """El estado guardado antes del 03/12 no tiene la cuenta de días con voz: se vuelve a contar y no avisa de entrada."""
+    viejo = {"agentes": {"soberanos": {"tasa": 0.2, "rondas": 200, "sin": 38, "tasa_antes": 1.0, "dias": 5, "dia": "2026-12-03",
+                                       "ultima": "2026-12-01 16:55", "avisado": "2026-12-03"}}}
+    est, av = vigia.actualizar(viejo, {"historiador"}, "2026-12-04", "11:00")
+    assert not av and est["mudos"] == []

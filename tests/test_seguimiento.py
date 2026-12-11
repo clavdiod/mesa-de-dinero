@@ -33,3 +33,23 @@ def test_avisa_antes_del_balance():
 
 def test_cancela_orden_pendiente_si_la_mesa_ya_no_la_ve():
     assert seguimiento.consejo(_p("pendiente"), _ctx(720), [], -0.4)["accion"] == "cancelar"
+
+
+def _pos():
+    return {"ticker": "TXAR", "decision": "aprobada", "linea": "posicion", "tipo_posicion": "panico",
+            "plan": {"entrada": 700.0, "stop": 525.0, "objetivo": 840.0},
+            "seguimiento": {"estado": "abierta", "precio_entrada": 700.0}}
+
+
+def test_posicion_de_panico_no_sale_por_estar_entre_las_mas_debiles():
+    # 02/12 NBIS: compra de pánico de Kostolany; la caída previa (fuerza relativa en contra) es la tesis
+    contra = [Senal("fuerza_relativa", "TXAR", -1, 0.9, "-38.1% en 20 ruedas: de los más débiles"),
+              Senal("wallstreet", "TXAR", -1, 0.5, "cuchillo que cae")]
+    c = seguimiento.consejo(_pos(), _ctx(690), contra, -0.9)
+    assert c["accion"] == "mantener"
+
+
+def test_posicion_sale_con_hecho_relevante():
+    veto = [Senal("hechos", "TXAR", -1, 0.9, "Concurso preventivo", veto=True)]
+    c = seguimiento.consejo(_pos(), _ctx(690), veto, -0.9)
+    assert c["accion"] == "salir" and "Concurso" in c["texto"]

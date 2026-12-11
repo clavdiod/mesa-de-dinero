@@ -17,6 +17,7 @@ Cada propuesta dice de dónde puede salir la plata (lo que vence pronto en la ca
 from __future__ import annotations
 
 import bisect
+import re
 from datetime import date, timedelta
 
 CLAVE_CAND = "posiciones/candidatas"
@@ -51,6 +52,38 @@ def rebotes(ctx, velas_de, ccl: dict, precio_de) -> list[dict]:
         if dd <= -0.30 and r20 <= -0.15:
             mn = min(x["minimo"] for x in v[-250:] if x.get("minimo"))
             out.append({"ticker": tk, "tipo": "rebote", "dd": round(dd * 100, 1), "r20": round(r20 * 100, 1), "min_1a": mn})
+    return out
+
+
+# 03/12 (BBAR -15% en 4 ruedas, comprada el 27/11 por un "rebote en dólares"): la línea de posiciones se salteaba
+# controles que la mesa ya tenía. Tres frenos, solo para las acciones argentinas que se compran después de una caída:
+# 1) Riesgo país arriba del tope: no bancos ni soberanos (la misma regla que el Comité; BBAR entró con 1.067).
+# 2) La caída viene de un balance malo (titulares de resultados con márgenes o ganancias en baja): no es un rebote de
+#    miedo, es el mercado poniéndole precio a menos ganancia. BBAR cayó 10% por el balance del 25/11 (ROE 4,9%).
+# 3) La ficha en frío del propio papel dice que en momentos parecidos tocó el stop más que el objetivo Y el caso típico
+#    terminó en baja (BBAR: 17 casos, -14,2% típico, stop 24% contra objetivo 12%). Se ignora la alerta de "objetivo fuera
+#    del rango de un mes", que en una posición de 3 meses sale siempre.
+_BALANCE = re.compile(r"\b(resultados?|balance|earnings|ganancias?|utilidad|trimestre|3T|Q[1-4])\b", re.I)
+_BALANCE_MALO = re.compile(r"(ca[ií]das? de (sus )?m[aá]rgen|m[aá]rgen(es)? (se )?(achic|reduc|cae|ca[ií]|estrech|narrow)|decepcion|"
+                           r"por debajo de lo esperado|\bmiss\b|earnings miss|ca[eí]da? (de )?(la |su )?(ganancia|utilidad)|"
+                           r"(ganancia|utilidad) (cae|cay[oó]|se desplom|baj[aó])|p[eé]rdida (neta|trimestral)|recorte de (ganancia|dividendo))", re.I)
+_TIPOS_CAIDA = ("rebote", "panico")
+
+
+def frenos_caida(tipo: str, sec: str | None, grupo: str | None, rp: float | None, tope_rp: float | None,
+                 ficha: dict | None, noticias_txt: str = "") -> list[str]:
+    """Motivos para NO proponer una compra después de una caída (acción argentina). Vacío: se puede proponer."""
+    if tipo not in _TIPOS_CAIDA or grupo != "acciones":
+        return []
+    out = []
+    if rp and tope_rp and rp > tope_rp and sec in ("bancos", "soberanos"):
+        out.append(f"riesgo país {rp:.0f} arriba de {tope_rp:.0f}: no se compran {sec}")
+    if noticias_txt and _BALANCE.search(noticias_txt) and _BALANCE_MALO.search(noticias_txt):
+        out.append("la caída viene de un balance malo (no es miedo): esperar el próximo balance o que el precio se acomode")
+    h = (ficha or {}).get("historia") or {}
+    if h.get("casos", 0) >= 10 and (h.get("mediana_pct") or 0) < 0 and (h.get("toca_stop") or 0) > (h.get("llega_obj") or 0):
+        out.append(f"en {h['casos']} momentos parecidos de este papel el caso típico terminó en {h['mediana_pct']:+.1f}% "
+                   f"y tocó el stop ({h['toca_stop']}%) más que el objetivo ({h['llega_obj']}%)")
     return out
 
 
@@ -315,6 +348,16 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             ficha_txt = ("Mirada de semanas (dato: no frena una posición de meses). " + ficha_frio.texto(ficha)) if ficha else ""
         except Exception as ex_f:
             print(f"[posiciones] ficha {tk}: {ex_f}")
+        try:
+            from ..nucleo.config import config as _cfg
+            tope_rp = (_cfg().get("riesgo") or {}).get("riesgo_pais_tope_bancos")
+        except Exception:
+            tope_rp = None
+        frenos = frenos_caida(c["tipo"], sector(tk), t.get("grupo"), (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), tope_rp,
+                              ficha, " ".join(n.get("texto") or "" for n in nots))
+        if frenos:
+            print(f"[posiciones] {tk}: no se propone: {'; '.join(frenos)}")
+            continue
         try:
             from .biblioteca import revision_libros
             libros = revision_libros(almacen, tk, t.get("grupo"))

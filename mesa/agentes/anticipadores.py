@@ -75,7 +75,20 @@ def merval_dolares(merval: dict, ccl: dict) -> dict:
     return {f: v / ccl[fs[bisect.bisect_right(fs, f) - 1]] for f, v in merval.items() if fs and f >= fs[0]}
 
 
-def datos_arg(tickers: list[str], anios: int = 10) -> tuple[dict, dict, dict, dict]:
+def merval_pesos(rango: str = "6mo", almacen=None) -> dict:
+    """09/12: Yahoo (^MERV) dejó de dar el Merval el 16/10 (devuelve un solo punto): el Anticipador ARG lo veía quieto.
+    Se usa la serie de BYMA Educa (bymaeduca/merval, en pesos, desde nov-2023) y Yahoo solo para lo anterior."""
+    from ..datos import gratis
+    yh = {f: c for f, c in gratis.yahoo("^MERV", rango)}
+    bm = (almacen.get("bymaeduca/merval") if almacen is not None else None) or {}
+    by = {str(f): float(v) for f, v in zip(bm.get("f") or [], bm.get("ars") or []) if f and v}
+    if len(by) < 20:
+        return yh
+    desde = min(by)
+    return {**{f: c for f, c in yh.items() if f < desde}, **by}
+
+
+def datos_arg(tickers: list[str], anios: int = 10, almacen=None) -> tuple[dict, dict, dict, dict]:
     """5-10 años gratis de Yahoo (.BA), Merval, riesgo país y CCL. Devuelve (acciones en USD, merval USD, riesgo país, ccl)."""
     from concurrent.futures import ThreadPoolExecutor
     from ..datos import gratis
@@ -83,7 +96,7 @@ def datos_arg(tickers: list[str], anios: int = 10) -> tuple[dict, dict, dict, di
         ser = {tk: f for tk, f in zip(tickers, ex.map(lambda t: gratis.yahoo_ohlcv(t + ".BA", f"{anios}y"), tickers)) if len(f) > 300}
     macro = gratis.series_macro(anios)
     rp, ccl = macro.get("riesgo_pais") or {}, macro.get("ccl") or {}
-    merval = {f: c for f, c in gratis.yahoo("^MERV", f"{anios}y")}
+    merval = merval_pesos(f"{anios}y", almacen)
     return {k: v for k, v in a_dolares(ser, ccl).items() if len(v) > 300}, merval_dolares(merval, ccl), rp, ccl
 
 

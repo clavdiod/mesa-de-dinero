@@ -1,10 +1,11 @@
 name: tareas
-# Cierre diario 17:10, calificadoras 10:00, ranking los viernes 17:30, capacitación el día 1-3 de cada mes.
+# Revisión de la mañana 8:15 (desde 09/12 la dispara el reloj de Cloudflare; GitHub queda de respaldo), cierre diario 17:10, calificadoras 10:00, ranking los viernes 17:30, capacitación el día 1-3 de cada mes.
 # La dispara el reloj de Cloudflare (17:10 cierre, 10:00 calificadoras, viernes 17:30 semanal, días 1-3 mensual).
 # Sin schedule propio de GitHub: llegaba tarde y duplicaba tareas (y escrituras de Cloudflare KV).
 on:
   # respaldo por si falla el reloj de Cloudflare: si la tarea ya se hizo hoy, se va sin hacer nada
   schedule:
+    - cron: "15 11 * * 1-5"
     - cron: "25 13 * * 1-5"
     - cron: "40 20 * * 1-5"
     - cron: "5 21 * * 5"
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       tarea:
-        description: "diario | calificadoras | semanal | mensual | entrenar | informe"
+        description: "diario | calificadoras | semanal | mensual | entrenar | informe | manana"
         default: "diario"
 
 concurrency:
@@ -34,6 +35,7 @@ jobs:
         id: t
         run: |
           case "${{ github.event.schedule }}" in
+            "15 11 * * 1-5") echo "tarea=manana" >> $GITHUB_OUTPUT ;;
             "25 13 * * 1-5") echo "tarea=calificadoras" >> $GITHUB_OUTPUT ;;
             "40 20 * * 1-5") echo "tarea=diario" >> $GITHUB_OUTPUT ;;
             "5 21 * * 5")    echo "tarea=semanal" >> $GITHUB_OUTPUT ;;

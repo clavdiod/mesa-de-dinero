@@ -1,8 +1,13 @@
 # Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
-titulo: Un paso adelante de Wall Street (One Up on Wall Street)
+titulo: Un paso adelante de Wall Street / Un paso por delante de Wall Street (One Up on Wall Street)
 autor: 'Peter Lynch (1989), con John Rothchild — el libro anterior a "Batiendo a Wall Street"'
 en_una_frase: 'El inversor común puede ganarle a los profesionales si invierte en negocios que entiende, los clasifica bien y tiene paciencia para que una buena empresa se multiplique.'
 ideas:
+  - clave: ventaja_del_particular
+    idea: 'La idea central del libro: el inversor común tiene ventaja sobre los profesionales cuando invierte en lo que conoce de verdad, por su trabajo, su consumo o su ciudad. Ve antes que los analistas que un producto se vende, que un local se llena o que un servicio empeora. Conocer el producto es el punto de partida: después hay que mirar los números.'
+    en_criollo: 'Lo que ves todos los días (en tu trabajo, en el súper, en lo que usás) es información que Wall Street tarda en ver. Usala, pero revisá el balance antes de comprar.'
+    en_la_mesa: 'Las noticias de la empresa son siempre importantes para vos y entran en el análisis diario; lo que conocés de primera mano (un servicio que anda mejor o peor) sirve para proponer un papel a Mi lista, y la mesa lo pasa por la ficha en frío y los números de Lynch antes de entrar.'
+    situaciones: [elegir_acciones, compra, noticias]
   - clave: multiplicadoras
     idea: 'Las grandes ganancias vienen de pocas acciones que se multiplican muchas veces (las que Lynch llama "de diez veces"); para eso hay que dejarlas crecer años, no venderlas al primer 20%.'
     en_criollo: 'Si encontrás una gran empresa, no la vendas apurado: lo grande viene con los años.'

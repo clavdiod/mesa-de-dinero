@@ -561,6 +561,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         iol = IOL(consumo, almacen=almacen)
     cache = CacheHistorico(almacen, iol)
     reg = Registro(almacen)
+    reg.vencer_pendientes(hoy)  # lo de días anteriores que no decidiste ya no pide decisión
     estado_ui = almacen.get("ui/estado") or {}
     from .nucleo.almacen import AlmacenDelDia
     dia = dict(estado_ui.get("dia") or {}) if (estado_ui.get("dia") or {}).get("fecha") == hoy.isoformat() else {"fecha": hoy.isoformat()}
@@ -1152,6 +1153,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         print(f"[proyeccion] {ex}")
 
     seg_cartera, avisos_cartera = {}, []
+    from .agentes import seguimiento_compras as _sc
+    try:  # 03/12: compras grandes que la mesa sigue sola (sección de Resultados)
+        seg_compras = _sc.cargar(almacen) if not simular else []
+    except Exception as ex:
+        print(f"[compras grandes] {ex}")
+        seg_compras = []
     try:  # seguimiento diario de cada cosa que tenés: plazo, qué cambió hoy y opciones (la decisión es tuya)
         from .agentes import seguimiento_cartera as segc, salida as _salida
         foto = {} if simular else (almacen.get("cartera/foto") or {})
@@ -1198,6 +1205,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                     compras_rev.append(_rc.revisar(ctx, almacen, cg_, noticias_de=lambda tks: _noticias_papeles(ctx, almacen, hoy, tks, simular)))
                 except Exception as ex_rc:
                     print(f"[revision compra] {ex_rc}")
+            # 03/12 (Clau, CADO): cada compra grande revisada se sigue sola un mes para aprender si la mesa acertó;
+            # el aviso dice cómo le fue antes a la mesa con el mismo veredicto
+            for r_ in compras_rev:
+                r_["texto"] = (r_.get("texto") or "") + _sc.frase_aviso(seg_compras, bool(r_.get("entrar")))
+            if not simular and (_sc.anotar(seg_compras, compras_rev, hoy, ctx.hora) or almacen.get("papel/compras_grandes") is None):
+                almacen.put("papel/compras_grandes", seg_compras)
         except Exception as ex_v:
             print(f"[volumen cartera] {ex_v}")
         fb_ = [] if simular else (almacen.get("usuario/feedback_avisos") or [])
@@ -1235,6 +1248,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "oportunidades": {k: [o for o in v if o["mesa"]["aprobada"]] for k, v in ops.items()},
         "oportunidades_observadas": sum(1 for v in ops.values() for o in v if not o["mesa"]["aprobada"]),
         "aprendizajes": _aprendizajes(),
+        "compras_grandes": _compras_grandes(ctx, seg_compras),
         "opinion_cartera": opinion_cartera,
         "economista": ctx.extra.get("regimen"),
         "wallstreet": ctx.extra.get("wallstreet"),
@@ -1284,11 +1298,32 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     previas = almacen.get("ui/alertas") or []
     ya_avisadas = {(a["fecha"], a["ticker"]) for a in previas}
     try:
-        alertas_niv = _alertas_niveles(ctx, lista + [c for c in cartera if c.get("alertas")], almacen, simular,
-                                       de_lista={id(x) for x in lista if isinstance(x, dict)} - {id(c) for c in cartera})
+        # 03/12: si suena una alarma de venta de tu cartera, todos los agentes analizan el papel y el supervisor da o no el ok
+        from .agentes import veredicto_alarma as _va
+        est_va = {"senales": [s_.dict() for s_ in senales], "seguimiento_cartera": seg_cartera, "opinion_cartera": opinion_cartera,
+                  "proyeccion_cartera": proy_cartera, "reglas_historia": almacen.get("historia/reglas_salida"),
+                  "juicios_eval": almacen.get("historia/juicios_eval"), "precios": {tk_: {"ultimo": t_.get("ultimo"), "grupo": t_.get("grupo")}
+                                                                   for c_ in cartera if (t_ := ctx.titulo(str(c_.get("ticker", "")).upper()))
+                                                                   for tk_ in [str(c_.get("ticker", "")).upper()]}}
+
+        def _analisis(it_, p_, nivel_):
+            tk_ = str(it_.get("ticker", "")).upper()
+            ex_ = {} if simular else _va.extras_de(almacen, tk_, hoy)
+            deb_ = _va.armar_debate(tk_, it_, est_va, ex_, None if simular else ia)
+            return _va.analizar(tk_, it_, p_, nivel_, est_va, ex_, deb_)
+        # 03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias"):
+        # las alarmas de tu cartera ya no mandan avisos. Solo avisan las de Mi lista (para entrar).
+        alertas_niv = _alertas_niveles(ctx, lista, almacen, simular,
+                                       de_lista={id(x) for x in lista if isinstance(x, dict)} - {id(c) for c in cartera},
+                                       analisis=_analisis)
     except Exception as ex:
         print(f"[alertas de nivel] {ex}")
         alertas_niv = []
+    try:
+        avisos_cartera, avisos_ver = _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est_va, ia, simular)
+        alertas_niv += avisos_ver
+    except Exception as ex:
+        print(f"[veredicto del día] {ex}")
     # 02/11: a vos solo te llega lo que es tuyo (cartera y Mi lista), tus cobros y las compras que aprueba el Comité.
     # El radar del resto del mercado lo usan los agentes por dentro y se ve en Hoy › Más del mercado, sin aviso.
     tuyos_ = {str(c.get("ticker", "")).upper() for c in cartera} | {str((x.get("ticker") if isinstance(x, dict) else x) or "").upper() for x in lista or []}
@@ -1413,6 +1448,20 @@ def _ws_vivo(ctx, almacen, cartera, ya, hoy, simular) -> dict | None:
     except Exception as ex:
         print(f"[ws vivo] {ex}")
         return None
+
+
+def _compras_grandes(ctx, lista: list) -> list[dict]:
+    """03/12: sección "Compras grandes" de Resultados: cada caso seguido, con su precio de referencia y cómo va."""
+    out = []
+    for x in sorted(lista or [], key=lambda y: y.get("fecha", ""), reverse=True)[:40]:
+        t = ctx.titulo(x.get("ticker")) or {}
+        ahora = t.get("ultimo") or (list((x.get("cierres") or {}).values()) or [None])[-1]
+        ref = x.get("precio_ref")
+        out.append({"ticker": x.get("ticker"), "fecha": x.get("fecha"), "hora": x.get("hora"), "entrar": x.get("entrar"),
+                    "motivos": x.get("motivos") or [], "precio_ref": ref, "ahora": ahora,
+                    "dif_pct": round((ahora / ref - 1) * 100, 2) if ahora and ref else None,
+                    "ruedas": len(x.get("cierres") or {}), "resultados": x.get("resultados") or {}})
+    return out
 
 
 def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos, elegidos, cupo, cartera) -> dict:
@@ -1630,7 +1679,8 @@ def _lectura_alarma(ctx: Contexto, tk: str) -> str:
         return "La mesa no pudo revisarlo ahora: miralo antes de decidir."
 
 
-def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, de_lista: set[int] | None = None) -> list[dict]:
+def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, de_lista: set[int] | None = None,
+                     analisis=None) -> list[dict]:
     """Alertas de nivel que cargás en la app para cada favorito: "avisame si baja de X / sube de Y",
     en pesos (precio de BYMA) o en dólares (precio de la acción en EE.UU., para CEDEARs). Cada una avisa una vez.
     24/11: las de Mi lista (papeles que no tenés) no traen un veredicto escrito de antemano: al sonar, la mesa corre
@@ -1640,14 +1690,18 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
         return []
     disparadas = almacen.get("alertas/disparadas") or {}
     usd_tks = {it["ticker"][:-1] if it["ticker"][-1:] in ("D", "C") and ctx.titulo(it["ticker"][:-1]) else it["ticker"]
-               for it, al in items if al.get("moneda") == "USD" and al["id"] not in disparadas}
+               for it, al in items if al.get("moneda") == "USD" and (al["id"] not in disparadas or _segunda_pendiente(disparadas.get(al["id"])))}
     vivo = {} if simular or not usd_tks else gratis.yahoo_varios(list(usd_tks), prepost=False)
     out, cambio = [], False
     for it, al in items:
-        if al["id"] in disparadas:
-            continue
         tk = it["ticker"]
         nivel = float(al["nivel"])
+        previa = disparadas.get(al["id"])
+        if previa:
+            # 03/12: si el supervisor no dio el ok, la mesa vuelve a analizar (una vez) si baja hasta la segunda línea
+            if not _segunda_pendiente(previa):
+                continue
+            nivel = float(previa["segunda"])
         if al.get("moneda") != "USD" and (ctx.hora or "11:00") < "11:00":
             continue  # 25/11: antes de las 11 el precio de BYMA es el de ayer ("bajó de $7.000 (ahora $7.000)" a las 10:45)
         if al.get("moneda") == "USD":
@@ -1666,10 +1720,41 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
             continue
         toca = lo <= nivel if al.get("tipo") == "baja" else hi >= nivel
         if toca:
-            disparadas[al["id"]] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
+            if previa:
+                previa["segunda_avisada"] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
+            else:
+                disparadas[al["id"]] = {"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "precio": round(p, 4)}
             cambio = True
+            plan_al = _alarma_del_plan(it, almacen) if al.get("tipo") == "baja" and alarma_subida(al) else None
             if de_lista and id(it) in de_lista:
                 extra = " " + (_lectura_alarma(ctx, tk) if not simular else "")
+            elif plan_al and p > plan_al:
+                # 02/12 (METR "Stop (lo subiste el 30/11): salir" con la alarma del plan en 1.252,5): la alarma subida a mano
+                # para asegurar ganancia no es la del plan. Avisa, pero para revisar, no para salir.
+                cuando = str(al.get("creada") or "")[8:10] + "/" + str(al.get("creada") or "")[5:7] if al.get("creada") else ""
+                extra = (f" Es la alarma que subiste{' el ' + cuando if cuando else ''}; la del plan es {mon}{_ar(plan_al)}."
+                         " Revisá si querés asegurar la ganancia o seguir con el plan.")
+            elif al.get("tipo") == "baja":
+                # 03/12 (DGCU2 "Stop (lo subiste el 03/12): salir."; Clau: "antes de salir merece un análisis detallado de
+                # todos los agentes y ok del supervisor, y aviso con o sin ok, pero no salir y listo"): ninguna alarma de venta
+                # de tu cartera dice "salir" sola. La mesa analiza el papel con todos los agentes y el supervisor da o no el ok.
+                from .agentes import veredicto_alarma as _va
+                try:
+                    v = analisis(it, p, nivel) if analisis else _va.analizar(tk, it, p, nivel)
+                except Exception as ex_v:
+                    print(f"[veredicto alarma] {tk}: {ex_v}")
+                    v = None
+                if v:
+                    plan_txt = (" Es la segunda línea (3% debajo de la alarma de " + mon + _ar(float(al["nivel"])) + "), ya sin otra revisión: decidís vos."
+                                if previa else " Es la alarma de tu plan para dejar correr." if al.get("dejar_correr") else
+                                " Es la alarma de venta de tu plan.")
+                    if previa and v.get("segunda"):
+                        v["texto"] = v["texto"].replace(f" Si baja a {_va._p(v['segunda'])}, la mesa vuelve a analizar y te avisa.", "")
+                    extra = f" {v['corto']}.{plan_txt} {v['texto']}"
+                    if v.get("segunda") and not previa:
+                        disparadas[al["id"]]["segunda"] = v["segunda"]
+                else:
+                    extra = " La mesa no pudo analizarlo ahora: revisalo antes de vender (la alarma sola no alcanza)."
             else:
                 extra = f" {al['nota']}" if al.get("nota") else ""
             out.append({"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "ticker": tk, "id": al["id"],
@@ -1678,6 +1763,216 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
     if cambio and not simular:
         almacen.put("alertas/disparadas", disparadas)
     return out
+
+
+CAIDA_FUERTE = -8.0  # % en el día: dispara el análisis en el momento (no vende solo)
+
+
+def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est, ia, simular):
+    """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias
+    que pueden influir"). Para cada acción o CEDEAR que tenés:
+    - todas las rondas: "Decidir" ya no sugiere subir alarmas, y no pide vender si el análisis (analistas + noticias, con
+      el supervisor) no da el ok para salir;
+    - una vez por día, desde las 13:00 (con precios reales): veredicto del día de cada papel, con debate (IA si hay),
+      balance y Buffett. Avisa con el resumen;
+    - en cualquier ronda desde las 11: un hecho grave de la empresa o una caída de más de 8% en el día dispara el
+      análisis de ese papel en el momento (una vez por día).
+    Devuelve (avisos_cartera filtrados, avisos nuevos)."""
+    from .agentes import veredicto_alarma as va
+    hora = ctx.hora or ""
+    tks = {}
+    for c in cartera or []:
+        tk = str(c.get("ticker", "")).upper()
+        t = ctx.titulo(tk) or {}
+        if t.get("ultimo") and (t.get("grupo") in ("acciones", "cedears") or tk in (seg_cartera or {})):
+            tks[tk] = (c, t)
+    # 1) la sugerencia de cada ronda: sin alarmas y sin vender sin el ok del supervisor
+    rapido = {tk: va.diario(tk, c, float(t["ultimo"]), est) for tk, (c, t) in tks.items()}
+    vender_ok = set()
+    for tk, g in (seg_cartera or {}).items():
+        v = rapido.get(tk)
+        if not v:
+            continue
+        if g.get("sugerida") == "subir_stop" or (g.get("sugerida") in ("vender_mitad", "vender_todo") and v["veredicto"] != "salir"):
+            antes = g.get("sugerida")
+            g["sugerida"] = "mantener"
+            g["por_que"] = v["texto"] + (" (las reglas pedían vender, pero los analistas y las noticias no lo confirman)"
+                                         if antes != "subir_stop" else "")
+            for o in g.get("opciones") or []:
+                o["sugerida"] = o.get("accion") == "mantener"
+            g["titular"] = "MANTENER · " + v["linea"].split(". ", 1)[1].rstrip(".")
+            g["color"] = "verde"
+        elif g.get("sugerida") in ("vender_mitad", "vender_todo"):
+            vender_ok.add(tk)
+            g["por_que"] = (g.get("por_que") or "") + " " + v["texto"]
+    base = lambda a: str(a.get("ticker", "")).split(" ")[0].upper()
+    avisos_cartera = [a for a in avisos_cartera or [] if not ("(" in str(a.get("ticker", "")) and base(a) in rapido and base(a) not in vender_ok)]
+    if simular or hora < "11:00":
+        return avisos_cartera, []
+    dia = almacen.get("cartera/veredicto_dia") or {}
+    if dia.get("fecha") != hoy.isoformat():
+        dia = {"fecha": hoy.isoformat(), "hecho": False, "disparos": {}, "ver": {}}
+    dia.setdefault("disparos", {}), dia.setdefault("ver", {})
+    out = []
+
+    def completo(tk, motivo=""):
+        c, t = tks[tk]
+        ex = va.extras_de(almacen, tk, hoy)
+        deb = va.armar_debate(tk, c, est, ex, ia)
+        return va.diario(tk, c, float(t["ultimo"]), est, ex, deb, motivo)
+    # 2) en CADA ronda (03/12, Clau: "si a las 13:15 sale una noticia y me la avisan a las 15, ahí perdí"): cualquier
+    #    noticia nueva de la empresa (a favor o en contra), una caída fuerte, o que el análisis pase a SALIR, se analiza
+    #    completo y se avisa en el momento. Cada noticia una sola vez; cada cambio de veredicto una vez por día.
+    recuperadas = []
+    for tk, (c, t) in tks.items():
+        # 03/12 (Clau, BBAR: "la mantengo hasta recuperar, pero si el análisis de ese día es bueno para tenerla seguimos
+        # como con el resto"): el día que recupera la compra, análisis completo y aviso; desde ahí sigue como las demás.
+        rec = va.precio_recupero(c)
+        if rec and float(t["ultimo"]) >= rec:
+            c_ = {k: v for k, v in c.items() if k != "hasta_recuperar"}
+            tks[tk] = (c_, t)
+            v = completo(tk, f"🎯 Recuperó tu compra ({va._p(rec)}). Como decidiste, desde hoy sigue como el resto de la cartera."
+                             " La mesa la analizó ahora:")
+            dia["ver"][tk] = v["veredicto"]
+            out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": f"{tk} (recuperó)", "tipo": "veredicto",
+                        "texto": ("🚨 " if v["veredicto"] == "salir" else "🎯 ") + v["texto"]})
+            recuperadas.append(tk)
+            continue
+        motivos = []
+        if t.get("variacion") is not None and float(t["variacion"]) <= CAIDA_FUERTE and "caida" not in dia["disparos"].get(tk, ""):
+            motivos.append(("caida", f"Cae {va._m(float(t['variacion']), 1)}% en el día."))
+        for s_ in est.get("senales") or []:
+            if (s_.get("ticker") in (tk, va._base(tk)) and s_.get("agente") in ("hechos_emisor", "noticias", "calificadoras")
+                    and abs(s_.get("direccion") or 0) and (s_.get("fuerza") or 0) >= 0.4):
+                k = "n:" + str(s_.get("texto") or "")[:50]
+                if k not in dia["disparos"].get(tk, ""):
+                    motivos.append((k, ("🔴 " if (s_.get("direccion") or 0) < 0 else "🟢 ") + "Noticia nueva: " + str(s_.get("texto") or "")[:160]))
+        if rapido.get(tk, {}).get("veredicto") == "salir" and "salir" not in dia["disparos"].get(tk, "") and dia["ver"].get(tk) != "salir":
+            motivos.append(("salir", "Los analistas pasaron a ver motivos para salir."))
+        if not motivos:
+            continue
+        v = completo(tk, " ".join(m for _, m in motivos) + " La mesa lo analizó ahora:")
+        dia["disparos"][tk] = dia["disparos"].get(tk, "") + "|" + "|".join(k for k, _ in motivos) + ("|salir" if v["veredicto"] == "salir" else "")
+        dia["ver"][tk] = v["veredicto"]
+        out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": f"{tk} (análisis)", "tipo": "veredicto",
+                    "texto": ("🚨 " if v["veredicto"] == "salir" else "🧑‍⚖️ ") + v["texto"]})
+    # 3) veredicto del día, una vez, desde las 13:00
+    if hora >= "13:00" and not dia.get("hecho") and tks:
+        vs = sorted((completo(tk) for tk in tks), key=lambda v: {"salir": 0, "atento": 1, "mantener": 2}[v["veredicto"]])
+        dia["hecho"], dia["ver"] = True, {v["ticker"]: v["veredicto"] for v in vs}
+        salir = [v["ticker"] for v in vs if v["veredicto"] == "salir"]
+        cab = (f"🚨 Salir: {', '.join(salir)}." if salir else "Todo para mantener.")
+        out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🧑‍⚖️ Veredicto del día", "tipo": "veredicto",
+                    "texto": (cab + " " + " ".join(("🚨 " if v["veredicto"] == "salir" else "👀 " if v["veredicto"] == "atento" else "• ")
+                                                    + (v["texto"] if v["veredicto"] != "mantener" else v["linea"]) for v in vs))[:6000]})
+    # 4) 05/12 (Clau: "un día antes con el cierre me gustaría saber si tengo que salir de algún activo, y si al día
+    #    siguiente cambió algo con la apertura me frenás y me decís no vendas, o si no vendé hoy a tanto"):
+    #    al cierre, aviso de salida para mañana; a la apertura siguiente, confirmación con precio o freno.
+    try:
+        out += _salida_anticipada(almacen, tks, rapido, completo, dia, hoy, hora)
+    except Exception as ex:
+        print(f"[salida anticipada] {ex}")
+    if recuperadas:  # se saca la marca de la cartera guardada: desde ahora la decide el análisis de cada día
+        try:
+            cart = almacen.get("usuario/cartera") or []
+            for x in cart:
+                if str(x.get("ticker", "")).upper() in recuperadas and x.get("hasta_recuperar"):
+                    x.pop("hasta_recuperar", None)
+                    x["recuperada"] = hoy.isoformat()
+            almacen.put("usuario/cartera", cart)
+        except Exception as ex:
+            print(f"[recuperó] {ex}")
+    if out or dia.get("cierre_hecho"):
+        almacen.put("cartera/veredicto_dia", dia)
+    return avisos_cartera, out
+
+
+HORA_PREAVISO = "16:40"     # última hora de rueda: con el precio casi de cierre
+HORA_CONFIRMA = "11:05"     # el mercado abre a las 11: primera ronda con precios de hoy
+CLAVE_SALIDA_MANANA = "cartera/salida_manana"
+
+
+def _quiere_salir(v: dict) -> bool:
+    """Salir solo con el ok del supervisor, o porque vence el plazo y nadie le ve más recorrido (el plan era salir ahí)."""
+    return v.get("veredicto") == "salir" or ((v.get("juicio") or {}).get("juicio") == "salir_al_vencer" and not v.get("motivos_seguir"))
+
+
+def _salida_anticipada(almacen, tks: dict, rapido: dict, completo, dia: dict, hoy, hora: str) -> list[dict]:
+    """Pre-aviso al cierre y confirmación a la apertura del día siguiente. Nunca vende: avisa."""
+    from .agentes import veredicto_alarma as va
+    out = []
+    sm = almacen.get(CLAVE_SALIDA_MANANA) or {}
+    # a) a la apertura: ¿sigue en pie lo que se avisó ayer al cierre?
+    if (hora >= HORA_CONFIRMA and sm.get("papeles") and sm.get("fecha", "") < hoy.isoformat() and not sm.get("confirmado")
+            and sm.get("fecha", "") >= (hoy - timedelta(days=5)).isoformat()):
+        lineas = []
+        for tk, ayer in sm["papeles"].items():
+            if tk not in tks:
+                lineas.append(f"• {tk}: ya no está en tu cartera.")
+                continue
+            c, t = tks[tk]
+            v = completo(tk)
+            pr = float(t.get("compra") or 0) or float(t["ultimo"])
+            cambio = (pr / float(ayer["precio"]) - 1) * 100 if ayer.get("precio") else None
+            ab = f" (abrió {'+' if cambio >= 0 else ''}{va._m(cambio, 1)}% contra el cierre de ayer)" if cambio is not None else ""
+            if _quiere_salir(v):
+                lineas.append(f"✅ {tk}: VENDÉ HOY a ${va._p(pr)} o más (orden límite en la punta compradora de ahora){ab}. "
+                              f"Se confirma lo de ayer: {v['linea'].split('. ', 1)[1] if '. ' in v['linea'] else v['linea']}")
+            else:
+                lineas.append(f"✋ {tk}: NO VENDAS. Cambió con la apertura{ab}: {v['linea'].split('. ', 1)[1] if '. ' in v['linea'] else v['linea']}"
+                              + (f" Para seguir: {', '.join(v['motivos_seguir'])}." if v.get("motivos_seguir") else ""))
+        sm["confirmado"] = hoy.isoformat()
+        almacen.put(CLAVE_SALIDA_MANANA, sm)
+        vender = [l.split(":")[0][2:] for l in lineas if l.startswith("✅")]
+        cab = f"🔔 Apertura: vendé hoy {', '.join(vender)}." if vender else "🔔 Apertura: no vendas, cambió lo de ayer."
+        out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🔔 Confirmación de salida", "tipo": "veredicto",
+                    "texto": (cab + " " + " ".join(lineas))[:6000]})
+    # b) al cierre: ¿de qué conviene salir mañana?
+    if hora >= HORA_PREAVISO and not dia.get("cierre_hecho") and tks:
+        dia["cierre_hecho"] = True
+        cand = [tk for tk, v in rapido.items() if tk in tks and (v.get("veredicto") in ("salir", "atento")
+                or (v.get("juicio") or {}).get("juicio") in ("salir", "salir_al_vencer"))]
+        papeles, lineas = {}, []
+        for tk in cand:
+            v = completo(tk)
+            if not _quiere_salir(v):
+                continue
+            papeles[tk] = {"precio": float(tks[tk][1]["ultimo"]), "juicio": (v.get("juicio") or {}).get("juicio"), "veredicto": v["veredicto"]}
+            lineas.append(f"🚨 {tk}: " + v["texto"])
+        almacen.put(CLAVE_SALIDA_MANANA, {"fecha": hoy.isoformat(), "hora": hora, "papeles": papeles})
+        if papeles:
+            out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🌇 Salida para mañana", "tipo": "veredicto",
+                        "texto": (f"🌇 Con el cierre, conviene salir mañana de: {', '.join(papeles)}. Mañana a la apertura te confirmo: "
+                                  "vendé hoy a cuánto, o no vendas si algo cambió. " + " ".join(lineas))[:6000]})
+    return out
+
+
+def _segunda_pendiente(previa) -> bool:
+    return bool(isinstance(previa, dict) and previa.get("segunda") and not previa.get("segunda_avisada"))
+
+
+def alarma_subida(a: dict) -> bool:
+    """Alarma de venta subida desde "Decidir" para asegurar ganancia (no la del plan). Las que se suben al llegar al
+    objetivo para dejar correr (dejar_correr) son parte del plan: esas sí dicen salir."""
+    return "lo subiste" in str(a.get("nota") or "") and not a.get("dejar_correr")
+
+
+def _alarma_del_plan(it: dict, almacen) -> float | None:
+    """La alarma de venta del plan de una posición: la de baja que no se subió a mano desde "Decidir", o el stop de la
+    propuesta con la que se compró. None si no hay ninguna."""
+    otras = [float(a["nivel"]) for a in it.get("alertas") or []
+             if a.get("tipo") == "baja" and a.get("nivel") and not alarma_subida(a)]
+    if otras:
+        return max(otras)
+    pid = it.get("propuesta_id")
+    if not pid:
+        return None
+    try:
+        p = next((x for x in almacen.get("registro/propuestas") or [] if x.get("id") == pid), None)
+        st = ((p or {}).get("plan") or {}).get("stop")
+        return float(st) if st else None
+    except Exception:
+        return None
 
 
 def _alertas_lista(ctx: Contexto, lista: list[dict]) -> list[dict]:

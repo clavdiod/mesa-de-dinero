@@ -4,6 +4,7 @@ python -m mesa.cierre diario         17:10 — velas del día (gratis con el pan
 python -m mesa.cierre calificadoras  10:00 — Calificadoras (1 vez por día)
 python -m mesa.cierre semanal        viernes — ranking e incentivos
 python -m mesa.cierre mensual        1er día hábil — capacitación (queda pendiente de tu aprobación)
+python -m mesa.cierre manana         8:15 días hábiles — revisión de tu cartera antes de la apertura (un aviso)
 """
 from __future__ import annotations
 
@@ -21,6 +22,39 @@ from .nucleo.ia import IA
 from .nucleo.registro import Registro
 from .nucleo.reloj import ahora, es_dia_habil
 from .ronda import cargar_paneles
+
+
+def anticipo_arg(a, cache, hoy) -> int:
+    """Arma la lista del Anticipador ARG (09/12: separada para poder rehacerla, p. ej. tras el cierre de las 2 AM)."""
+    try:
+        from .agentes import anticipadores as _A
+        ma = a.get("anticipo_arg/modelo") or {}
+        if ma.get("w"):
+            pan = (a.get("ui/panel") or {}).get("titulos") or {}
+            acc = {}
+            for tk in cache.indice:
+                if (pan.get(tk) or [None] * 5)[4] == "acciones":
+                    vs = cache.velas(tk)
+                    if len(vs) > 120:
+                        acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
+                                    "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
+            mv = _A.merval_pesos("6mo", a)
+            mac = (a.get("macro/series") or {}).get("series") or {}
+            ccl_m = mac.get("ccl") or {}
+            if str(ma.get("version", "")).startswith("usd"):  # el modelo aprendió en dólares CCL: la lista también
+                acc, mv = _A.a_dolares(acc, ccl_m), _A.merval_dolares(mv, ccl_m)
+            from .agentes import volatil as _V
+            mv_u = mv if str(ma.get("version", "")).startswith("usd") else _A.merval_dolares(mv, ccl_m)
+            vh, vpor = _V.hoy_volatil("arg", mv_u, mac.get("riesgo_pais") or {}, (ma.get("volatil") or {}).get("umbral_vol"))
+            ma_d = _V.modelo_del_dia(ma, vh)
+            la = _A.lista_arg(ma_d, acc, mv, mac.get("riesgo_pais") or {}, ccl_m, hoy.isoformat())
+            a.put("anticipo_arg/lista", {"fecha": hoy.isoformat(), "activo": ma.get("activo"), "umbral": ma_d.get("umbral"),
+                                         "horizonte": ma.get("horizonte") or 5, "meta": ma.get("meta") or 5.0,
+                                         "prueba": ma.get("prueba"), "volatil": _V.estado_lista(ma, vh, vpor),
+                                         "lista": [x for x in la if x["prob"] >= (ma_d.get("umbral") or 1)][:10]})
+    except Exception as ex:
+        print(f"[cierre] anticipador arg: {ex}")
+    return len(((a.get("anticipo_arg/lista") or {}).get("lista")) or [])
 
 
 def diario(simular: bool = False) -> dict:
@@ -228,35 +262,7 @@ def diario(simular: bool = False) -> dict:
 
     # Anticipador ARG: acciones argentinas con el contexto de acá (Merval, riesgo país, CCL)
     if not simular:
-        try:
-            from .agentes import anticipadores as _A
-            ma = a.get("anticipo_arg/modelo") or {}
-            if ma.get("w"):
-                from .datos import gratis as _g3
-                pan = (a.get("ui/panel") or {}).get("titulos") or {}
-                acc = {}
-                for tk in cache.indice:
-                    if (pan.get(tk) or [None] * 5)[4] == "acciones":
-                        vs = cache.velas(tk)
-                        if len(vs) > 120:
-                            acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
-                                        "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
-                mv = {f: c for f, c in _g3.yahoo("^MERV", "6mo")}
-                mac = (a.get("macro/series") or {}).get("series") or {}
-                ccl_m = mac.get("ccl") or {}
-                if str(ma.get("version", "")).startswith("usd"):  # el modelo aprendió en dólares CCL: la lista también
-                    acc, mv = _A.a_dolares(acc, ccl_m), _A.merval_dolares(mv, ccl_m)
-                from .agentes import volatil as _V
-                mv_u = mv if str(ma.get("version", "")).startswith("usd") else _A.merval_dolares(mv, ccl_m)
-                vh, vpor = _V.hoy_volatil("arg", mv_u, mac.get("riesgo_pais") or {}, (ma.get("volatil") or {}).get("umbral_vol"))
-                ma_d = _V.modelo_del_dia(ma, vh)
-                la = _A.lista_arg(ma_d, acc, mv, mac.get("riesgo_pais") or {}, ccl_m, hoy.isoformat())
-                a.put("anticipo_arg/lista", {"fecha": hoy.isoformat(), "activo": ma.get("activo"), "umbral": ma_d.get("umbral"),
-                                             "horizonte": ma.get("horizonte") or 5, "meta": ma.get("meta") or 5.0,
-                                             "prueba": ma.get("prueba"), "volatil": _V.estado_lista(ma, vh, vpor),
-                                             "lista": [x for x in la if x["prob"] >= (ma_d.get("umbral") or 1)][:10]})
-        except Exception as ex:
-            print(f"[cierre] anticipador arg: {ex}")
+        anticipo_arg(a, cache, hoy)
 
     # 16/11: cronogramas oficiales de bonos y ONs y dividendos, de BYMA Educa (una vez por día)
     if not simular:
@@ -416,9 +422,18 @@ def diario(simular: bool = False) -> dict:
     consumo.guardar()
     a.put("ui/cierre", {"fecha": hoy.isoformat(), "velas_agregadas": agregadas, "cambios": len(cambios),
                         "esperanza": reg.esperanza_mesa(), "consumo_iol": consumo.resumen()})
+    nov_cg = []
+    if not simular:
+        try:  # 03/12 (Clau, CADO): las compras grandes revisadas se siguen solas; a la semana y al mes se dice si la mesa acertó
+            from .agentes import seguimiento_compras as _sc
+            lista_cg = _sc.cargar(a)
+            nov_cg = _sc.actualizar(lista_cg, precios, hoy)
+            a.put("papel/compras_grandes", lista_cg)
+        except Exception as ex:
+            print(f"[cierre] compras grandes: {ex}")
     try:  # 16/11: revisión diaria: avisa SOLO si pasó algo que valga la pena (si no, no escribe)
         from .agentes import revision_diaria as _rd
-        _pts = _rd.armar(a, hoy, (a.get("ui/panel") or {}).get("titulos") or {})
+        _pts = _rd.armar(a, hoy, (a.get("ui/panel") or {}).get("titulos") or {}) + nov_cg
         print(f"[cierre] revisión del día: {len(_pts)} puntos" + (": " + " | ".join(_pts) if _pts else " (sin novedades, no se avisa)"))
         _rd.avisar(a, hoy, _pts)
     except Exception as ex:
@@ -573,7 +588,7 @@ def entrenar() -> dict:
         import re as _re
         _v = _re.search(r"usd_(\d+)a", str((a.get("anticipo_arg/modelo") or {}).get("version", "")))
         anios_arg = int(_v.group(1)) if _v else 10
-        acc_u, mv_u, rp10, ccl10 = _A.datos_arg([tk for tk, g in grupos.items() if g == "acciones"], anios_arg)
+        acc_u, mv_u, rp10, ccl10 = _A.datos_arg([tk for tk, g in grupos.items() if g == "acciones"], anios_arg, a)
         ant_arg = a.get("anticipo_arg/modelo") or {}
         hm_arg = {"horizonte": ant_arg.get("horizonte") or 5, "meta": ant_arg.get("meta") or 5.0}
         m_arg = _A.entrenar_arg(acc_u, mv_u, rp10, ccl10, **hm_arg)
@@ -586,6 +601,18 @@ def entrenar() -> dict:
         if m_arg.get("w"):
             a.put("anticipo_arg/modelo", m_arg)
         ced_e = {tk: f for tk, f in ohlcv.items() if grupos.get(tk) != "acciones"}
+        try:  # 05/12: prueba histórica de las reglas de salida, cada viernes con los datos que ya bajó la capacitación
+            from .agentes import reglas_historia as _RH
+            _prev = a.get(_RH.CLAVE) or {}
+            # 05/12 (Clau: la salida es tan clave como la entrada): todos los viernes, no una vez por mes
+            if str(_prev.get("fecha") or "") <= (ahora().date() - timedelta(days=6)).isoformat():
+                from .nucleo.config import config as _cfg_rh
+                _rh = _RH.armar(acc_u, ced_e, ahora().date(), float(_cfg_rh()["capital"]["comision_ida_vuelta_pct"]))
+                _rh["fuente"] = f"acciones argentinas {anios_arg} años (en dólares CCL), CEDEARs 5 años"
+                a.put(_RH.CLAVE, _rh)
+                print(f"[entrenar] reglas de salida: {len(_rh['conclusiones'])} conclusiones")
+        except Exception as ex:
+            print(f"[entrenar] reglas de salida: {ex}")
         g5 = {k: {f: c for f, c in gratis.yahoo(sym, "5y")} for k, sym in _A.GLOBALES.items()}
         e5 = {e: {f: c for f, c in gratis.yahoo(e, "5y")} for e in _pro3.NOMBRE_SECTOR}
         sect_e = {k: v for k, v in (a.get("profesionales/sectores") or {}).items() if v}
@@ -662,6 +689,11 @@ def informe_semana(a=None, cache=None, macro=None) -> dict:
     hoy = ahora().date()
     panel = (a.get("ui/panel") or {}).get("titulos") or {}
     aps = _y.safe_load((_R / "config" / "aprendizajes.yaml").read_text(encoding="utf-8")) or []
+    try:  # 05/12: ¿acertaron los juicios de salida de cada día? (a 5 ruedas)
+        from .agentes import reglas_historia as _rh
+        a.put(_rh.CLAVE_EVAL, {"fecha": hoy.isoformat(), **_rh.evaluar(a.get(_rh.CLAVE_JUICIOS) or [], cache.velas)})
+    except Exception as ex:
+        print(f"[informe] juicios de salida: {ex}")
     inf = _inf.armar(a, hoy, panel, cache.velas, _sector, flujos_bonos(a), macro, aps)
     a.put("informe/semanal", inf)
     al = a.get("ui/alertas") or []
@@ -686,10 +718,102 @@ def mensual() -> dict:
     return {"series": len(series), "propuestas_de_cambio": len(pendientes)}
 
 
+def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
+    """01/12 (pedido de Clau): analista de balances (último informe de resultados) y debate alcista/bajista de cada
+    acción y CEDEAR que tenés o seguís; 02/12: lo que diría Buffett (solo CEDEARs: los datos salen de la SEC).
+    Si algo falla, la revisión sale igual, sin esto."""
+    from .agentes import balances, debate_cartera, fundamentos
+    from .nucleo.ia import IA
+    precios, seg = estado.get("precios") or {}, estado.get("seguimiento_cartera") or {}
+    tk_ = lambda x: str((x.get("ticker") if isinstance(x, dict) else x) or "").upper()
+    papeles = [(tk_(c), c) for c in cartera if tk_(c) and ((precios.get(tk_(c)) or {}).get("grupo") in ("acciones", "cedears") or tk_(c) in seg)]
+    papeles += [(tk_(x), None) for x in lista if tk_(x)]
+    if not papeles:
+        return {}
+    try:
+        bal = balances.actualizar(a, [t for t, _ in papeles], hoy)
+    except Exception as ex:
+        print(f"[mañana] balances: {ex}")
+        bal = {}
+    # 02/12 (Clau: libros de Buffett): ventaja duradera, rendimiento para el dueño y valor de cada CEDEAR (SEC, semanal)
+    buf = {}
+    try:
+        from .agentes import biblioteca
+        ced = [t for t, _ in papeles if (precios.get(t) or {}).get("grupo") == "cedears"]
+        bases = list(dict.fromkeys(t[:-1] if t[-1:] in ("D", "C") and len(t) > 3 else t for t in ced))
+        if bases:
+            biblioteca.actualizar(a, bases, hoy, maximo=12, solo=True)
+        buf = {t: q for t in ced if (q := biblioteca.buffett_de(a, t))}
+    except Exception as ex:
+        print(f"[mañana] buffett: {ex}")
+    fund = {}
+    for t, _ in papeles:
+        try:
+            fund[t] = fundamentos.frase(fundamentos.de(a, t))
+        except Exception:
+            pass
+        if buf.get(t):
+            fund[t] = (fund.get(t, "") + " " + biblioteca.frase_buffett(buf[t])).strip()
+    try:
+        deb = debate_cartera.armar(papeles, estado, bal, fund, IA())
+    except Exception as ex:
+        print(f"[mañana] debate: {ex}")
+        deb = {}
+    print(f"[mañana] balances {len(bal)}, debates {len(deb)} ({sum(1 for d in deb.values() if d.get('fuente') == 'ia')} con IA), buffett {len(buf)}")
+    return {t: {"debate": deb.get(t), "balance": bal.get(t), "buffett": buf.get(t)} for t, _ in papeles}
+
+
+def manana(simular: bool = False) -> dict:
+    """01/12 (pedido de Clau): antes de que abra el mercado, qué conviene con cada papel que tenés. Un solo aviso por
+    la app de la mesa. Devuelve solo cantidades (el log de GitHub es público: no se imprime la cartera)."""
+    from .agentes import revision_manana
+    from .datos.bymaeduca import flujos_guardados
+    from .nucleo import push
+    a = almacen_por_defecto()
+    t = ahora()
+    hoy = t.date()
+    if not simular and not es_dia_habil(hoy, a):
+        return {"corrio": False, "motivo": "día no hábil"}
+    cartera, estado, lista = a.get("usuario/cartera") or [], a.get("ui/estado") or {}, a.get("usuario/lista") or []
+    estado = {**estado, "reglas_historia": a.get("historia/reglas_salida"),  # 05/12: prueba histórica de las reglas
+              "juicios_eval": a.get("historia/juicios_eval")}
+    extras = _extras_manana(a, cartera, estado, lista, hoy)
+    inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras, a.get("renta_fija/propuestas"))
+    if not inf:
+        return {"corrio": True, "papeles": 0}
+    inf["hora"] = t.strftime("%H:%M")
+    if simular:
+        return inf
+    a.put("cartera/revision_manana", inf)
+    try:  # 05/12: el juicio de salida de cada papel queda anotado para medir los viernes si acertó
+        from .agentes import reglas_historia as _rh
+        if inf.get("juicios"):
+            a.put(_rh.CLAVE_JUICIOS, _rh.anotar(a.get(_rh.CLAVE_JUICIOS), inf["fecha"], inf["juicios"]))
+    except Exception as ex:
+        print(f"[mañana] juicios de salida: {ex}")
+    al = [x for x in (a.get("ui/alertas") or []) if not (x.get("tipo") == "informe" and x.get("ticker") == inf["ticker"] and x.get("fecha") == inf["fecha"])]
+    a.put("ui/alertas", ([{k: inf[k] for k in ("fecha", "hora", "ticker", "tipo", "texto", "lineas")}] + al)[:60])
+    r = push.avisar(a, inf["ticker"], inf["corto"], importante=inf["urgente"])
+    return {"corrio": True, "papeles": len(a.get("usuario/cartera") or []), "para_mirar": inf["atencion"], "enviadas": r.get("enviadas", 0)}
+
+
+# 09/12: franja (hora ART, desde-hasta en minutos) en la que todavía sirve un respaldo de GitHub de cada tarea
+FRANJA_RESPALDO = {"manana": (7 * 60, 10 * 60 + 45), "calificadoras": (9 * 60 + 30, 17 * 60),
+                   "diario": (17 * 60, 23 * 60 + 59), "semanal": (17 * 60, 23 * 60 + 59), "entrenar": (17 * 60, 23 * 60 + 59)}
+
+
+def respaldo_en_hora(tarea: str, dt) -> bool:
+    fr = FRANJA_RESPALDO.get(tarea)
+    if not fr:
+        return True
+    m = dt.hour * 60 + dt.minute
+    return fr[0] <= m <= fr[1]
+
+
 if __name__ == "__main__":
     tarea = sys.argv[1] if len(sys.argv) > 1 else "diario"
     fn = {"diario": diario, "calificadoras": calificadoras, "semanal": semanal, "mensual": mensual, "entrenar": entrenar,
-          "informe": informe_semana}[tarea]
+          "informe": informe_semana, "manana": manana}[tarea]
     import os
     import traceback
     _a = almacen_por_defecto()
@@ -701,6 +825,11 @@ if __name__ == "__main__":
         sys.exit(0)
     if os.environ.get("RESPALDO") and tarea in ("semanal", "entrenar") and (_hechas.get(tarea) or "") >= (ahora().date() - timedelta(days=ahora().date().weekday())).isoformat():
         print(f"::notice::{tarea}: ya se hizo esta semana")
+        sys.exit(0)
+    # 09/12: el schedule de GitHub llega con horas de atraso (la de la mañana llegó 19:26; un cierre corrió a las 2 AM).
+    # Un respaldo fuera de su franja ya no sirve: no corre.
+    if os.environ.get("RESPALDO") and not respaldo_en_hora(tarea, ahora()):
+        print(f"::notice::{tarea}: el respaldo llegó fuera de hora ({ahora():%H:%M}), no se hace nada")
         sys.exit(0)
     if os.environ.get("RESPALDO") and _hechas.get(tarea) == _hoy:
         print(f"::notice::{tarea}: ya se hizo hoy (respaldo sin trabajo)")

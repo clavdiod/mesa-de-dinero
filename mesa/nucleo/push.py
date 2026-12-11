@@ -76,13 +76,27 @@ def enviar(suscripciones: list[dict]) -> dict:
 #    sabe que tiene que pedir una suscripción NUEVA (no reusar la vieja) y la reemplaza sola;
 # 2) si el aviso importante no llegó a ningún celular, va por el canal de respaldo (ntfy, gratis), si está configurado;
 # 3) apenas se detecta el corte, también se avisa por el respaldo que hay que abrir la app.
+def _tema(almacen):
+    return env("NTFY_TEMA") or ((almacen.get("usuario/ntfy") or {}).get("tema") if almacen is not None else None)
+
+
+def _url_app():
+    """01/12: al tocar un aviso de ntfy se abre la app de la mesa; al abrirse, la app renueva sola la suscripción de avisos."""
+    u = (env("MESA_WORKER_URL") or "").strip().rstrip("/")
+    if u and not u.startswith(("http://", "https://")):
+        u = "https://" + u
+    return u or None
+
+
 def _respaldo(almacen, titulo: str, texto: str, prioridad: int = 4) -> bool:
-    tema = env("NTFY_TEMA") or ((almacen.get("usuario/ntfy") or {}).get("tema") if almacen is not None else None)
+    tema = _tema(almacen)
     if not tema:
         return False
+    cuerpo = {"topic": tema, "title": titulo[:120], "message": texto[:900], "priority": prioridad, "tags": ["chart_with_upwards_trend"]}
+    if _url_app():
+        cuerpo["click"] = _url_app()
     try:
-        r = requests.post("https://ntfy.sh", timeout=15, json={"topic": tema, "title": titulo[:120], "message": texto[:900],
-                                                              "priority": prioridad, "tags": ["chart_with_upwards_trend"]})
+        r = requests.post("https://ntfy.sh", timeout=15, json=cuerpo)
         print(f"[push] respaldo ntfy: {r.status_code}")
         return r.ok
     except Exception as ex:
@@ -90,18 +104,51 @@ def _respaldo(almacen, titulo: str, texto: str, prioridad: int = 4) -> bool:
         return False
 
 
+# 30/11: Clau recibía cada aviso dos veces (app de la mesa + ntfy). Ahora llega UNO: va por la app de la mesa y ntfy
+# queda de respaldo. Que Google acepte el push (201) no prueba que llegó, así que el Worker anota un acuse
+# (push/acuse) cuando el celular pide el texto del aviso (/api/aviso, lo hace el service worker al recibirlo).
+# Si el push no salió (suscripción vencida, error) o no hay acuse en ~2 minutos, se manda por ntfy.
+# 30/11 15:50: el celular (en reposo) tardó ~3 minutos en recibir el push y llegó también el de ntfy. Ahora la ronda espera
+# 90 s; si no hay acuse, deja el aviso en push/pendiente y el reloj del Worker (cada 5 min) lo manda por ntfy solo si a
+# los 6 minutos el celular sigue sin acusar recibo (si el acuse llega antes, el Worker borra el pendiente).
+ESPERA_ACUSE = 90    # segundos (la lectura de Cloudflare KV puede tardar hasta ~60 s en ver el acuse)
+PASO_ACUSE = 10
+
+
+def _leer_fresco(almacen, clave):
+    cache = getattr(almacen, "_cache", None)
+    if isinstance(cache, dict):
+        cache.pop(clave, None)
+    return almacen.get(clave)
+
+
+def _esperar_acuse(almacen, desde_ms: int) -> bool:
+    fin = time.time() + ESPERA_ACUSE
+    while True:
+        try:
+            ac = _leer_fresco(almacen, "push/acuse") or {}
+            if (ac.get("t") or 0) >= desde_ms - 5000:
+                return True
+        except Exception as ex:
+            print(f"[push] no se pudo leer el acuse: {ex}")
+        if time.time() >= fin:
+            return False
+        time.sleep(PASO_ACUSE)
+
+
 def avisar(almacen, titulo: str | None = None, texto: str | None = None, importante: bool = False) -> dict:
-    """Manda el push a todos los celulares; maneja las vencidas y usa el respaldo si un aviso importante no llegó."""
+    """Manda UN aviso: por la app de la mesa y, solo si no llega, por ntfy (o al revés con canal "ntfy")."""
     from ..nucleo.reloj import ahora
-    # 27/11: Clau usa ntfy. usuario/avisos.canal (por defecto "ambos", elegido por Clau): "app" (solo la app de la mesa; ntfy de respaldo), "ntfy" (todo por ntfy;
-    # la app de la mesa solo si ntfy falla) o "ambos". Lo sin novedad va a ntfy con prioridad baja (no suena).
-    canal = ((almacen.get("usuario/avisos") or {}).get("canal") or "ambos") if almacen is not None else "app"
-    por_ntfy = False
-    if canal in ("ntfy", "ambos") and titulo:
-        por_ntfy = _respaldo(almacen, titulo, texto or "Entrá a la mesa para ver el detalle.", 4 if importante else 2)
-        if canal == "ntfy" and por_ntfy:
-            return {"enviadas": 0, "vencidas": [], "ntfy": True}
+    # usuario/avisos.canal: "app" (por defecto: app de la mesa, ntfy de respaldo) o "ntfy" (todo por ntfy; la app solo si
+    # ntfy falla). "ambos" (27/11) se dejó de usar el 30/11 porque llegaban dos notificaciones iguales: se trata como "app".
+    canal = ((almacen.get("usuario/avisos") or {}).get("canal") or "app") if almacen is not None else "app"
+    cuerpo = texto or "Entrá a la mesa para ver el detalle."
+    prio = 4 if importante else 2  # lo sin novedad va a ntfy con prioridad baja (no suena)
+    if canal == "ntfy" and titulo and _respaldo(almacen, titulo, cuerpo, prio):
+        return {"enviadas": 0, "vencidas": [], "ntfy": True}
+    por_ntfy = canal == "ntfy"  # si ntfy ya falló, no se reintenta
     subs = almacen.get("push/suscripciones") or []
+    desde_ms = int(time.time() * 1000)
     res = enviar(subs)
     print(f"[push] {len(subs)} suscripciones, enviadas {res['enviadas']}: {res.get('codigos')}")
     t = ahora()
@@ -116,12 +163,26 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
             corte = {"desde": f"{t.date().isoformat()} {t.strftime('%H:%M')}", "avisado": False}
         if not corte.get("avisado") and not por_ntfy:
             av = _respaldo(almacen, "🔕 Se cortaron los avisos de la mesa",
-                           "El celular dejó de recibir las notificaciones. Abrí la app de la mesa para reactivarlas (es automático).", 5)
+                           "Google dio de baja los avisos de la app de la mesa. Tocá este aviso: se abre la app y se reactivan solos.", 5)
             if av or nuevo:
                 corte["avisado"] = av
                 almacen.put("push/corte", corte)
-        if importante and titulo and not por_ntfy:
-            res["respaldo"] = _respaldo(almacen, titulo, texto or "Entrá a la mesa para ver el detalle.")
-    elif (almacen.get("push/corte") or {}).get("desde"):
+        if titulo and not por_ntfy:
+            # 01/12: mientras la app no recibe avisos, cada aviso de ntfy recuerda que tocarlo los reactiva
+            res["respaldo"] = _respaldo(almacen, titulo, f"{cuerpo}\n🔕 Los avisos de la app están cortados: tocá acá y se reactivan solos.", prio)
+        return res
+    if (almacen.get("push/corte") or {}).get("desde"):
         almacen.put("push/corte", {})  # volvió a andar
+    if titulo and not por_ntfy:
+        res["acuse"] = _esperar_acuse(almacen, desde_ms)
+        tema = None if res["acuse"] else _tema(almacen)
+        print(f"[push] acuse del celular: {'sí' if res['acuse'] else ('todavía no: queda pendiente' if tema else 'no')}")
+        if tema:
+            # si el de la ronda anterior también sigue sin acuse, ese ya no espera más: va por ntfy ahora
+            vieja = _leer_fresco(almacen, "push/pendiente") or {}
+            if vieja.get("t") and ((_leer_fresco(almacen, "push/acuse") or {}).get("t") or 0) < vieja["t"] - 5000:
+                _respaldo(almacen, vieja.get("titulo") or titulo, vieja.get("texto") or cuerpo, vieja.get("prioridad") or prio)
+            almacen.put("push/pendiente", {"t": desde_ms, "titulo": titulo[:120], "texto": cuerpo[:900], "prioridad": prio, "tema": tema,
+                                            **({"click": _url_app()} if _url_app() else {})})
+            res["pendiente"] = True
     return res

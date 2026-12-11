@@ -57,9 +57,11 @@ def asegurar_flujos(almacen, tickers: list[str], hoy: date, maximo: int = 10, ya
             continue
         b = by.get(tk)
         if b and b.get("flujos"):
-            if (guardado.get(tk) or {}).get("fuente") != "BYMA" or guardado[tk].get("bajado") != hoy.isoformat():
+            if ((guardado.get(tk) or {}).get("fuente") != "BYMA" or guardado[tk].get("bajado") != hoy.isoformat()
+                    or guardado[tk].get("flujos") != b["flujos"]):
                 guardado[tk] = {"especie": tk, "moneda": b.get("moneda"), "descripcion": f"{b.get('emisor') or ''} {b.get('descripcion') or ''}".strip(),
-                                "fuente": "BYMA", "flujos": b["flujos"], "bajado": hoy.isoformat()}
+                                "fuente": "BYMA", "flujos": b["flujos"], "bajado": hoy.isoformat(),
+                                **{k: b[k] for k in ("estructura", "indice", "cronograma_corregido") if b.get(k)}}
                 cambio = True
             continue
         g = guardado.get(tk)
@@ -75,9 +77,9 @@ def asegurar_flujos(almacen, tickers: list[str], hoy: date, maximo: int = 10, ya
 
 
 def _habil(d: date) -> date:
-    while d.weekday() >= 5:
-        d += timedelta(days=1)
-    return d
+    """Si cae fin de semana o día sin rueda (04/12: los de config, ej. 7 y 8/12), pasa al próximo hábil."""
+    from ..nucleo.reloj import siguiente_habil
+    return siguiente_habil(d)
 
 
 def moneda(f: dict, tk: str) -> str:

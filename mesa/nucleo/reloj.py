@@ -1,7 +1,7 @@
 """Horario de mercado, feriados y frecuencia adaptativa."""
 from __future__ import annotations
 
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 import requests
@@ -20,13 +20,39 @@ def _hhmm(s: str) -> time:
     return time(int(h), int(m))
 
 
+def dias_sin_mercado_fijos(anio: int | None = None) -> set[str]:
+    """04/12: días sin rueda cargados en config (mercado.dias_sin_mercado), por ejemplo los que avisa Clau."""
+    try:
+        fijos = {str(x) for x in (config().get("mercado", {}).get("dias_sin_mercado") or [])}
+    except Exception:
+        return set()
+    return {d for d in fijos if anio is None or d.startswith(f"{anio}-")}
+
+
+def siguiente_habil(d: date) -> date:
+    """El mismo día si hay rueda; si no, el próximo. Sin red: fines de semana y los días fijos de config."""
+    fijos = dias_sin_mercado_fijos()
+    while d.weekday() >= 5 or d.isoformat() in fijos:
+        d += timedelta(days=1)
+    return d
+
+
 def feriados(anio: int, almacen=None) -> set[str]:
-    """Feriados nacionales. Se guardan en el almacén para no consultarlos de nuevo en el año."""
+    """Feriados nacionales. Se guardan en el almacén para no consultarlos de nuevo en el año.
+
+    04/12: siempre suman los días fijos de config; si al almacén le faltan, se agregan (el reloj del Worker lee de ahí)."""
     clave = f"ref/feriados_{anio}"
+    fijos = dias_sin_mercado_fijos(anio)
     if almacen is not None:
         guardado = almacen.get(clave)
         if guardado is not None:
-            return set(guardado)
+            todos = set(guardado) | fijos
+            if fijos - set(guardado):
+                try:
+                    almacen.put(clave, sorted(todos))
+                except Exception:
+                    pass
+            return todos
     fechas: set[str] = set()
     try:
         url = config()["fuentes"]["feriados"].format(anio=anio)
@@ -34,10 +60,10 @@ def feriados(anio: int, almacen=None) -> set[str]:
         r.raise_for_status()
         fechas = {f["fecha"] for f in r.json() if "fecha" in f}
         if almacen is not None and fechas:
-            almacen.put(clave, sorted(fechas))
+            almacen.put(clave, sorted(fechas | fijos))
     except Exception:
         pass  # si falla, la ronda igual detecta mercado cerrado porque no hay operaciones
-    return fechas
+    return fechas | fijos
 
 
 def es_dia_habil(d: date, almacen=None) -> bool:
