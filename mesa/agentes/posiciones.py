@@ -103,6 +103,46 @@ def frenos_mesa(ficha: dict | None, debate: dict | None, hoy_s: str) -> list[str
     return out
 
 
+# 11/12/2026 (Clau: "qué pasó con estas pérdidas"): entre el 30/11 y el 04/12 la línea de posiciones propuso 6 pánicos de
+# Kostolany en CEDEARs y 4 eran la misma apuesta (NVDA, TSM, NBIS, MRVL: chips/IA) más bitcoin (IBIT). El +6,8% típico de la
+# historia es por papel suelto; cinco papeles que se mueven juntos son UNA apuesta: cuando el tema siguió cayendo, cayeron
+# todos. Además los CEDEARs caían en sector "otros", así que el tope de 2 por sector del Comité no los veía.
+TEMAS = {
+    "chips_ia": {"NVDA", "TSM", "MRVL", "NBIS", "AMD", "AVGO", "MU", "ASML", "INTC", "QCOM", "ARM", "SMCI", "CRWV", "LRCX",
+                 "AMAT", "KLAC", "IREN", "TXN", "ADI", "ON", "MCHP", "SNPS", "CDNS", "PLTR", "ORCL", "ANET", "VRT", "DELL"},
+    "cripto": {"IBIT", "ETHA", "FBTC", "GBTC", "BITO", "MSTR", "COIN", "RIOT", "MARA", "HUT", "BITF", "CLSK", "HOOD"},
+    "energia": {"VIST", "YPF", "YPFD", "PAMP", "TGSU2", "TGS", "PBR", "XOM", "CVX", "OXY", "SLB", "BP", "SHEL"},
+    "metales": {"SLV", "GLD", "GDX", "NEM", "GOLD", "HL", "PAAS", "AG", "COPX", "FCX", "SCCO", "VALE", "RIO"},
+}
+MAX_POR_TEMA = 2
+
+
+def tema(tk: str) -> str | None:
+    """Grupo de papeles que se mueven juntos. None si no se sabe (no frena)."""
+    t = (tk or "").upper()
+    for nombre, tks in TEMAS.items():
+        if t in tks or (t.endswith(("D", "C")) and t[:-1] in tks):
+            return nombre
+    try:
+        from ..nucleo.config import sector
+        s = sector(t)
+    except Exception:
+        return None
+    return None if s in (None, "otros") else s
+
+
+def frenos_concentracion(tk: str, tickers_tomados: list[str], max_n: int = MAX_POR_TEMA) -> list[str]:
+    """Motivo para NO proponer si ya hay max_n papeles del mismo tema entre la cartera y las posiciones de estos días."""
+    tm = tema(tk)
+    if not tm:
+        return []
+    mismos = sorted({x.upper() for x in tickers_tomados if x and x.upper() != tk.upper() and tema(x) == tm})
+    if len(mismos) >= max_n:
+        return [f"ya hay {len(mismos)} papeles del mismo tema ({tm.replace('_', '/')}: {', '.join(mismos[:5])}): "
+                "se mueven juntos, otro más es la misma apuesta"]
+    return []
+
+
 CLAVE_KOST = "posiciones/kostolany"
 # ETFs apalancados: pierden valor solos con la volatilidad; no son para posiciones de meses (20/11)
 APALANCADOS = {"TQQQ", "SQQQ", "SPXL", "SPXU", "UPRO", "SOXL", "SOXS", "TNA", "TZA", "LABU", "FAS", "TECL", "NUGT", "UVXY", "SDS", "SSO", "QLD"}
@@ -376,6 +416,9 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
         frenos = frenos_caida(c["tipo"], sector(tk), t.get("grupo"), (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), tope_rp,
                               ficha, " ".join(n.get("texto") or "" for n in nots))
         frenos += frenos_mesa(ficha, debates.get(tk), hoy_s)
+        frenos += frenos_concentracion(tk, list(mias) + [p["ticker"] for p in previas if p.get("linea") == "posicion"
+                                                         and p.get("fecha", "") >= (hoy - timedelta(days=20)).isoformat()
+                                                         and p.get("decision") in ("aprobada", "pendiente")] + [o["ticker"] for o in out])
         if frenos:
             print(f"[posiciones] {tk}: no se propone: {'; '.join(frenos)}")
             continue
