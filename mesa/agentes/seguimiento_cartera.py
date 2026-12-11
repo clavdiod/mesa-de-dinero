@@ -45,6 +45,13 @@ def _vence(pos: dict, tk: str, propuestas: list[dict], libreta: list[dict], comp
     """Hasta cuándo tenerla: lo que diga la posición, el plan del Jefe o la idea que la marcó; si no, 20 ruedas."""
     if pos.get("vence"):
         return pos["vence"], pos.get("plazo_motivo") or "plazo que cargaste"
+    # 11/12 (revisión de la cartera): la compra cargada con su propuesta usa el plan de esa propuesta, sea cual sea su
+    # estado o su decisión. Antes SNDK, EDN, BYMA, TGSU2 (y COME/METR al llegar al objetivo) caían en "20 ruedas" y
+    # vencían en diciembre aunque el plan era de 3 meses (febrero).
+    pid = pos.get("propuesta_id")
+    p = next((x for x in reversed(propuestas) if pid and x.get("id") == pid and (x.get("plan") or {}).get("vence")), None)
+    if p:
+        return p["plan"]["vence"], "plazo del plan de la mesa"
     p = next((x for x in reversed(propuestas) if x["ticker"] == tk and x.get("decision") == "aprobada"
               and (x.get("seguimiento") or {}).get("estado") in ("abierta", "pendiente")), None)
     if p and (p.get("plan") or {}).get("vence"):
