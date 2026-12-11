@@ -291,3 +291,14 @@ def test_revision_cartera_1112_sndk_y_dgcu2_tienen_tema():
     from mesa.agentes.posiciones import frenos_concentracion, tema
     assert tema("SNDK") == "chips_ia" and frenos_concentracion("SNDK", ["NVDA", "TSM"])
     assert tema("DGCU2") == "utilities" and frenos_concentracion("DGCU2", ["METR", "TRAN"])
+
+
+def test_revision_cartera_1112_plazo_sale_de_la_propuesta_cargada():
+    """11/12: EDN/BYMA/TGSU2/SNDK (y COME/METR en "objetivo") vencían a las 20 ruedas aunque su plan era de 3 meses."""
+    from datetime import date
+    from mesa.agentes.seguimiento_cartera import _vence
+    props = [{"id": "ee05", "ticker": "EDN", "decision": "posicion", "plan": {"vence": "2027-02-24"}, "seguimiento": {"estado": "objetivo"}}]
+    v, motivo = _vence({"ticker": "EDN", "propuesta_id": "ee05"}, "EDN", props, [], date(2026, 11, 26))
+    assert v == "2027-02-24" and "plan" in motivo
+    v, motivo = _vence({"ticker": "EDN"}, "EDN", props, [], date(2026, 11, 26))
+    assert "20 ruedas" in motivo  # sin propuesta_id, como antes
