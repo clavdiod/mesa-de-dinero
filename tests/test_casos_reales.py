@@ -283,3 +283,11 @@ def test_perdidas_1112_no_mas_de_dos_del_mismo_tema():
     assert frenos_concentracion("VIST", ["YPFD", "PAMP"])                # energía ya tenía 2
     assert frenos_concentracion("NVDA", ["NVDA", "TSM"]) == []          # el mismo papel no cuenta contra sí
     assert frenos_concentracion("XYZQ", ["ABCD", "EFGH"]) == []         # tema desconocido: no frena
+
+
+def test_revision_cartera_1112_sndk_y_dgcu2_tienen_tema():
+    """11/12 (revisión completa de la cartera): SNDK (memorias para centros de datos) quedaba sin tema y el tope de 2
+    no la contaba junto a NVDA/TSM/IREN; DGCU2 no estaba en emisores y no sumaba a las utilities locales."""
+    from mesa.agentes.posiciones import frenos_concentracion, tema
+    assert tema("SNDK") == "chips_ia" and frenos_concentracion("SNDK", ["NVDA", "TSM"])
+    assert tema("DGCU2") == "utilities" and frenos_concentracion("DGCU2", ["METR", "TRAN"])

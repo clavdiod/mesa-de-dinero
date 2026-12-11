@@ -22,6 +22,7 @@ LOMA: {nombre: "Loma Negra", clave: "Loma Negra", sector: materiales}
 TECO2: {nombre: "Telecom Argentina", clave: "Telecom", sector: telecom}
 COME: {nombre: "Sociedad Comercial del Plata", clave: "Comercial del Plata", sector: holding}
 METR: {nombre: "Metrogas", clave: "Metrogas", sector: utilities}
+DGCU2: {nombre: "Distribuidora de Gas Cuyana", clave: "Gas Cuyana", sector: utilities}
 AL30: {nombre: "Bonar 2030", clave: "AL30", sector: soberanos}
 GD30: {nombre: "Global 2030", clave: "GD30", sector: soberanos}
 AL35: {nombre: "Bonar 2035", clave: "AL35", sector: soberanos}

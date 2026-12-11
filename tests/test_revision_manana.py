@@ -115,3 +115,26 @@ def test_dgcu2_alarma_tocada_con_analistas_a_favor_mantener():
     assert nivel == 0 and "MANTENER" in linea and "VENDER" not in linea
     linea, nivel, _ = rm._accion(c, {"precios": est["precios"]}, date(2026, 12, 4), {})
     assert nivel == 0 and "VENDER" not in linea  # sin nadie en contra, tampoco
+
+
+def test_sacudon_del_pais_no_es_noticia_de_la_empresa():
+    """11/12: YPFD y GGAL decían "REVISAR: noticia de la empresa en contra" por el sacudón de EE.UU. del Corresponsal."""
+    est = _estado(GGAL=4887.5)
+    est["senales"] = [{"agente": "mundo", "ticker": "GGAL", "direccion": -1, "fuerza": 0.5,
+                       "texto": "EE.UU.: sacudón (38 titulares)", "datos": {"tema": "pais_us_neg"}}]
+    l = rm.armar([_pos("GGAL", 4460)], est, HOY)["lineas"][0]
+    assert "noticia de la empresa" not in l and "MANTENER" in l and "🌎 Contexto" in l and "sacudón" in l
+
+
+def test_noticia_de_la_empresa_del_corresponsal_sigue_contando():
+    est = _estado(NVDA=9210)
+    est["senales"] = [{"agente": "mundo", "ticker": "NVDA", "direccion": -1, "fuerza": 0.5,
+                       "texto": "Noticia de la empresa: «Nvidia sinks 5%»", "datos": {"tema": "empresa_hecho"}}]
+    l = rm.armar([_pos("NVDA", 10780)], est, HOY)["lineas"][0]
+    assert "REVISAR: noticia de la empresa en contra" in l
+
+
+def test_lo_que_ya_tenes_no_sigue_en_la_lista():
+    inf = rm.armar([_pos("VIST", 30380)], _estado(VIST=29640, IRSA=2015), HOY, lista=[{"ticker": "VIST"}, {"ticker": "IRSA"}])
+    assert not any(l.startswith("🔭 VIST") for l in inf["lineas"]) and any(l.startswith("🔭 IRSA") for l in inf["lineas"])
+    assert [p["ticker"] for p in inf["papeles"] if p["de"] == "lista"] == ["IRSA"]

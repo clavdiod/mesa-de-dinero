@@ -30,11 +30,32 @@ def _f(iso: str, hoy: date) -> str:
     return f"{iso[8:10]}/{iso[5:7]}" + (f"/{iso[2:4]}" if iso[:4] != str(hoy.year) else "")
 
 
+def de_la_empresa(s: dict) -> bool:
+    """11/12 (YPFD y GGAL "noticia de la empresa en contra" por el sacudón de EE.UU.): el Corresponsal (agente "mundo")
+    también firma temas del país o del mundo sobre cada papel ligado. Eso es contexto, no una noticia de la empresa:
+    cuenta solo si su tema es de la empresa (empresa_hecho, empresa_rumor) o la búsqueda de noticias del papel."""
+    if s.get("agente") != "mundo":
+        return True
+    d = s.get("datos") or {}
+    temas = [t for t in (d.get("temas") or [d.get("tema")]) if t]
+    if not temas:
+        return True  # señal vieja sin tema: como antes
+    return any(str(t).startswith("empresa") or t == "papel" for t in temas)
+
+
+def _contexto(estado: dict, tk: str) -> list[dict]:
+    """Temas del país o del mundo que el Corresponsal liga al papel (no votan como noticia de la empresa)."""
+    base = tk[:-1] if tk[-1:] in ("D", "C") else tk
+    return [s for s in estado.get("senales") or [] if s.get("ticker") in (tk, base) and s.get("agente") == "mundo"
+            and abs(s.get("direccion") or 0) and (s.get("fuerza") or 0) >= 0.3 and not de_la_empresa(s)][:1]
+
+
 def _noticias(estado: dict, tk: str) -> list[dict]:
     base = tk[:-1] if tk[-1:] in ("D", "C") else tk
     out = []
     for s in estado.get("senales") or []:
-        if s.get("ticker") in (tk, base) and s.get("agente") in AGENTES_NOTICIAS and abs(s.get("direccion") or 0) and (s.get("fuerza") or 0) >= 0.3:
+        if s.get("ticker") in (tk, base) and s.get("agente") in AGENTES_NOTICIAS and abs(s.get("direccion") or 0) and (s.get("fuerza") or 0) >= 0.3 \
+                and de_la_empresa(s):
             out.append(s)
     for x in ((estado.get("seguimiento_cartera") or {}).get(tk) or {}).get("revision") or []:
         if isinstance(x, str) and x.startswith(("Noticias de", "Hecho relevante", "Hechos del emisor")):
@@ -130,6 +151,8 @@ def _accion(c: dict, estado: dict, hoy: date, info: dict | None = None) -> tuple
         extra.append(f"rango a un mes {_p(proy['rango_1m'][0])}-{_p(proy['rango_1m'][1])}")
     for s in news:
         extra.append(("🔴 " if (s.get("direccion") or 0) < 0 else "🟢 ") + str(s.get("texto") or "")[:140])
+    for s in _contexto(estado, tk):
+        extra.append("🌎 Contexto (no es de la empresa): " + str(s.get("texto") or "")[:120])
     if bal.get("veredicto") in ("bueno", "malo", "mixto"):
         f = bal.get("fecha")
         extra.append("📊 balance " + {"bueno": "bueno", "malo": "flojo", "mixto": "mixto"}[bal["veredicto"]]
@@ -245,7 +268,10 @@ def armar(cartera: list[dict], estado: dict, hoy: date, flujos: dict | None = No
     tks = lambda ls: ", ".join(l.split(" ", 2)[1].rstrip(":") for l in ls)
     corto = (f"Para mirar: {tks(mirar)}. El resto, mantener." if mirar else
              f"Nada que hacer: tus {len(filas)} papeles siguen con su plan.")
-    vigilar = _lista(lista or [], estado, hoy, extras)
+    # 11/12: lo que ya compraste no sigue en "Tu lista para entrar" (VIST aparecía dos veces)
+    _tengo = {str(c.get("ticker") or "").upper() for c in cartera}
+    lista = [x for x in lista or [] if str((x.get("ticker") if isinstance(x, dict) else x) or "").upper() not in _tengo]
+    vigilar = _lista(lista, estado, hoy, extras)
     for x, l in zip([x for x in lista or [] if str((x.get("ticker") if isinstance(x, dict) else x) or "")], vigilar):
         tk = str(x.get("ticker") if isinstance(x, dict) else x).upper()
         papeles.append(_papel(tk, l, 0, (extras or {}).get(tk) or {}, "lista"))
