@@ -17,7 +17,7 @@ SPLITS_COMUNES = [2, 3, 4, 5, 10, 20, 25, 50, 100]
 
 def ajustar_splits(velas: list[dict]) -> list[str]:
     """Desdoblamientos (y agrupamientos): si entre dos ruedas seguidas el precio salta 3 veces o más y el salto
-    coincide con un split común (±8%), los precios anteriores se ajustan para que la serie sea comparable.
+    coincide con un split común (±12%), los precios anteriores se ajustan para que la serie sea comparable.
     Devuelve qué ajustó. Sin esto, máximos, soportes, RSI y la ficha en frío dan cualquier cosa."""
     hechos = []
     for i in range(len(velas) - 1, 0, -1):
@@ -30,7 +30,9 @@ def ajustar_splits(velas: list[dict]) -> list[str]:
         if x < 3:
             continue
         r = min(SPLITS_COMUNES, key=lambda c: abs(c / x - 1))
-        if abs(r / x - 1) > 0.08:
+        # 11/12 (SNDK): el cambio de ratio 10:1 del CEDEAR del 20/11 vino con una rueda de -8% y daba 9,2 veces: con
+        # ±8% no se ajustaba y la fuerza relativa la daba "-89% en 20 ruedas". Saltar 3 veces en un día no pasa sin split.
+        if abs(r / x - 1) > 0.12:
             continue
         f = 1 / r if inv else r
         for v in velas[:i]:

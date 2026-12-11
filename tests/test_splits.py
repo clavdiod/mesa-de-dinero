@@ -12,3 +12,10 @@ def test_split_10_a_1():
 def test_caida_fuerte_no_es_split():
     v = [{"fecha": "a", "cierre": 100.0}, {"fecha": "b", "cierre": 60.0}]
     assert ajustar_splits(v) == [] and v[0]["cierre"] == 100.0
+
+
+def test_split_con_rueda_mala_el_mismo_dia():
+    """11/12 (SNDK): cambio de ratio 10:1 del 20/11 con una rueda de -8%: 7.800 → 847 (9,2 veces)."""
+    v = [{"fecha": "11-18", "cierre": 7835.0}, {"fecha": "11-19", "cierre": 7800.0}, {"fecha": "11-20", "cierre": 847.0},
+         {"fecha": "11-24", "cierre": 800.0}]
+    assert ajustar_splits(v) == ["11-20 10:1"] and v[1]["cierre"] == 780.0

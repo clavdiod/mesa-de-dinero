@@ -109,7 +109,9 @@ def frenos_mesa(ficha: dict | None, debate: dict | None, hoy_s: str) -> list[str
 # todos. Además los CEDEARs caían en sector "otros", así que el tope de 2 por sector del Comité no los veía.
 TEMAS = {
     "chips_ia": {"NVDA", "TSM", "MRVL", "NBIS", "AMD", "AVGO", "MU", "ASML", "INTC", "QCOM", "ARM", "SMCI", "CRWV", "LRCX",
-                 "AMAT", "KLAC", "IREN", "TXN", "ADI", "ON", "MCHP", "SNPS", "CDNS", "PLTR", "ORCL", "ANET", "VRT", "DELL"},
+                 "AMAT", "KLAC", "IREN", "TXN", "ADI", "ON", "MCHP", "SNPS", "CDNS", "PLTR", "ORCL", "ANET", "VRT", "DELL",
+                 # 11/12: memorias y almacenamiento para centros de datos (SNDK caía en "sin tema" y el tope no la veía)
+                 "SNDK", "WDC", "STX", "SMH", "SOXX", "CRDO", "ALAB", "COHR"},
     "cripto": {"IBIT", "ETHA", "FBTC", "GBTC", "BITO", "MSTR", "COIN", "RIOT", "MARA", "HUT", "BITF", "CLSK", "HOOD"},
     "energia": {"VIST", "YPF", "YPFD", "PAMP", "TGSU2", "TGS", "PBR", "XOM", "CVX", "OXY", "SLB", "BP", "SHEL"},
     "metales": {"SLV", "GLD", "GDX", "NEM", "GOLD", "HL", "PAAS", "AG", "COPX", "FCX", "SCCO", "VALE", "RIO"},
