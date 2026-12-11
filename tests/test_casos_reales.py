@@ -268,3 +268,18 @@ def test_ypfd_slv_1112_no_se_proponen_si_la_mesa_dice_que_no():
     # debate de otro día no cuenta; ficha que acompaña y debate neutral no frenan
     assert frenos_mesa({"veredicto": "acompañan"}, {**deb, "fecha": "2026-12-10"}, hoy) == []
     assert frenos_mesa({"veredicto": "dudosos"}, {"fecha": hoy, "supervisor": {"veredicto": "neutral"}}, hoy) == []
+
+
+def test_perdidas_1112_no_mas_de_dos_del_mismo_tema():
+    """11/12: entre el 30/11 y el 04/12 se propusieron NVDA, TSM, NBIS y MRVL (chips/IA) como pánicos sueltos: eran una sola
+    apuesta y cayeron juntas. Con dos papeles del mismo tema en cartera o propuestos, no se propone un tercero."""
+    from mesa.agentes.posiciones import frenos_concentracion, tema
+    assert tema("NVDA") == tema("MRVL") == "chips_ia" and tema("IBIT") == "cripto" and tema("YPFD") == tema("VIST") == "energia"
+    assert frenos_concentracion("TSM", ["NVDA"]) == []           # 30/11: la segunda todavía entra
+    m = frenos_concentracion("NBIS", ["NVDA", "TSM", "GGAL"])    # 02/12: la tercera no
+    assert m and "chips/ia" in m[0] and "NVDA" in m[0] and "TSM" in m[0]
+    assert frenos_concentracion("MRVL", ["NVDA", "TSM", "NBIS"])
+    assert frenos_concentracion("IBIT", ["NVDA", "TSM", "NBIS"]) == []  # otro tema: no frena
+    assert frenos_concentracion("VIST", ["YPFD", "PAMP"])                # energía ya tenía 2
+    assert frenos_concentracion("NVDA", ["NVDA", "TSM"]) == []          # el mismo papel no cuenta contra sí
+    assert frenos_concentracion("XYZQ", ["ABCD", "EFGH"]) == []         # tema desconocido: no frena

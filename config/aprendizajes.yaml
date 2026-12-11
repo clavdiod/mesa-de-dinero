@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-11'
+  caso: 'Las pérdidas de la cartera: siete compras de la línea de posiciones en una semana'
+  que_paso: 'Clau mandó su cartera con 9 papeles en rojo y preguntó qué pasó. Siete los propuso la línea de posiciones a las 11:20, por fuera del Comité, entre el 27/11 y el 04/12: BBAR (rebote) y seis pánicos de Kostolany en CEDEARs (NVDA y TSM el 30/11, NBIS el 02/12, MRVL y VIST el 03/12, IBIT el 04/12). Cuatro de esos seis eran chips/IA: una sola apuesta repartida en cuatro papeles, que cayeron juntos cuando el tema siguió bajando. Además la ficha en frío decía entrada cara en TSM, VIST, IBIT y BBAR, pero en esa línea era solo un dato. Hoy van de -5% a -15%, ninguna tocó su alarma de -25% y el plan es a 3 meses. YPFD (-31%) es otra historia: la compra del 29/10 tocó el stop el 02/11 y se dejó como largo plazo. BAF27 no fue una propuesta de la mesa.'
+  leccion: 'La estadística de un pánico (+6,8% típico a 3 meses, suben 64 de cada 100) vale para papeles sueltos. Cinco papeles que se mueven juntos no son cinco tiradas de la moneda: son una sola. Y un control que solo se muestra no controla.'
+  cambio: 'La línea de posiciones no propone un tercer papel del mismo tema (chips/IA, cripto, energía, metales, o el sector de las acciones locales) si ya hay dos entre la cartera y las posiciones aprobadas o pendientes de los últimos 20 días. Desde hoy (PR #66) tampoco propone si la ficha dice entrada cara o el debate del día dice evitar: con esas dos reglas, de las siete compras solo habría salido NVDA (NBIS y MRVL frenadas porque ya estaban NVDA e IREN; TSM, VIST, IBIT y BBAR por entrada cara).'
 - fecha: '2026-12-05'
   caso: 'La salida, tan clave como la entrada: juicio diario y control semanal'
   que_paso: 'Clau: "si salgo antes no maximizo la ganancia y si salgo tarde puedo perder"; quiere la salida en el aprendizaje semanal y seguida a diario en cada papel de la cartera.'
