@@ -783,8 +783,15 @@ def manana(simular: bool = False) -> dict:
         return {"corrio": True, "papeles": 0}
     inf["hora"] = t.strftime("%H:%M")
     if simular:
+        from .agentes import auditor as _aud
+        _aud._PENDIENTES.clear()
         return inf
     a.put("cartera/revision_manana", inf)
+    try:  # 11/12: lo que frenó o marcó el auditor en la revisión de la mañana queda anotado
+        from .agentes import auditor as _aud
+        _aud.volcar(a, inf["hora"])
+    except Exception as ex:
+        print(f"[mañana] auditor: {ex}")
     try:  # 05/12: el juicio de salida de cada papel queda anotado para medir los viernes si acertó
         from .agentes import reglas_historia as _rh
         if inf.get("juicios"):

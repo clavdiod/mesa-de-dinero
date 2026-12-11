@@ -188,8 +188,18 @@ def analizar(tk: str, c: dict, precio: float, nivel: float, estado: dict | None 
                    + " Para seguir: " + (", ".join(seguir) if seguir else "nada fuerte") + ".")
     texto = cab + va + motivos + (" Lo que miró la mesa: " + " · ".join(x.rstrip(".") for x in detalle) + "." if detalle else
                                   " La mesa no tiene opiniones de los agentes sobre este papel en esta ronda.")
-    return {"ok": sup["ok"], "veredicto": sup["veredicto"], "corto": corto, "texto": texto, "segunda": segunda,
-            "motivos_salir": salir, "motivos_seguir": seguir}
+    out = {"ok": sup["ok"], "veredicto": sup["veredicto"], "corto": corto, "texto": texto, "segunda": segunda,
+           "motivos_salir": salir, "motivos_seguir": seguir}
+    try:  # 11/12: el auditor también revisa el ok del supervisor cuando suena una alarma
+        from . import auditor
+        v_ = auditor.auditar_salida(tk, c, precio, {**out, "_alarma": True, "_noticias": [d for d in detalle if "Empresa:" in d]})
+        if (v_.get("auditor") or {}).get("frena"):
+            v_["veredicto"], v_["ok"], v_["corto"] = "no_salir", False, "✋ Supervisor: sin ok del auditor, no salir todavía"
+        v_.pop("_noticias", None), v_.pop("_alarma", None)
+        out = v_
+    except Exception as ex:
+        print(f"[auditor] alarma {tk}: {ex}")
+    return out
 
 
 def armar_debate(tk: str, c: dict, estado: dict, extras: dict | None, ia=None) -> dict | None:
@@ -291,5 +301,19 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
             print(f"[veredicto] juicio de salida {tk}: {ex}")
     texto = (motivo + " " if motivo else "") + linea + motivos + (" " + jz["frase"] if jz else "") + (
         " Lo que miró la mesa: " + " · ".join(x.rstrip(".") for x in detalle) + "." if detalle else "")
-    return {"ticker": tk, "veredicto": sup["veredicto"], "ok": sup["ok"], "linea": linea, "texto": texto.strip(),
-            "motivos_salir": salir, "motivos_seguir": seguir, "juicio": jz}
+    out = {"ticker": tk, "veredicto": sup["veredicto"], "ok": sup["ok"], "linea": linea, "texto": texto.strip(),
+           "motivos_salir": salir, "motivos_seguir": seguir, "juicio": jz}
+    # 11/12 (Clau: "un auditor que esté controlando al supervisor por alguna regla que se le pase"): todo salir pasa por
+    # el auditor antes de llegarte, venga de la ronda, de la revisión de la mañana o del aviso de cierre.
+    try:
+        from . import auditor
+        st_ = estado or {}
+        proy_ = (st_.get("proyeccion_cartera") or {}).get(tk) or {}
+        out = auditor.auditar_salida(tk, c, precio, {**out, "_noticias": [d for d in detalle if "Empresa:" in d],
+                                                     "_potencial": proy_.get("potencial_pct"),
+                                                     "_vence": ((st_.get("seguimiento_cartera") or {}).get(tk) or {}).get("vence")})
+        for k_ in ("_noticias", "_potencial", "_vence"):
+            out.pop(k_, None)
+    except Exception as ex:
+        print(f"[auditor] salida {tk}: {ex}")
+    return out
