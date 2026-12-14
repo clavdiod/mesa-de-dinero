@@ -178,3 +178,34 @@ try:
     print(f"guardado {PH.CLAVE}: {len(casos)} casos")
 except Exception as e:
     print(f"no se pudo guardar: {e}")
+print("=== CEDEARs: todas las combinaciones de 2 rasgos (30+ casos), de mejor a peor ===")
+cm = [x for x in casos if x["mercado"] == "cedears"]
+filas = []
+for k1, k2 in combinations(PH.CLAVES[2:], 2):
+    for v1, v2 in {(x.get(k1), x.get(k2)) for x in cm if x.get(k1) is not None and x.get(k2) is not None}:
+        sub = [x for x in cm if x.get(k1) == v1 and x.get(k2) == v2]
+        if len(sub) >= 30:
+            s = PH.resumir(sub)
+            filas.append((s["mediana"], ("✅ " if PH.ventaja(s, base["cedears"])[0] else "❌ ") + lin(f"{k1}={v1} {k2}={v2}", s)))
+for _, l in sorted(filas, reverse=True)[:45]:
+    print(l)
+print("...")
+for _, l in sorted(filas)[:15]:
+    print(l)
+print("=== CEDEARs cuando cae todo el mercado: por rasgo ===")
+cmm = [x for x in cm if x.get("contexto") == "cae_mercado"]
+for k in ("gana", "tendencia", "caida", "valuacion", "volatil", "motivo"):
+    for val in sorted({str(x.get(k)) for x in cmm if x.get(k) is not None}):
+        sub = [x for x in cmm if str(x.get(k)) == val]
+        if len(sub) >= 20:
+            s = PH.resumir(sub); print(("✅ " if PH.ventaja(s, base["cedears"])[0] else "❌ ") + lin(f"cae_mercado {k}={val}", s))
+print("=== S&P (SPY) cuando cae 5%+ en el mes, a 3 meses ===")
+c_, fe_ = [spy[f] for f in fs_spy], fs_spy
+sp_c = []
+ult = -99
+for i in range(20, len(c_) - 60):
+    if c_[i] / c_[i - 20] - 1 <= -0.05 and i - ult >= 20:
+        ult = i
+        sp_c.append({"fecha": fe_[i], "tk": "SPY", "ret": (c_[i + 60] / c_[i] - 1) * 100 - PH.COM,
+                     "stop": min(c_[i + 1:i + 61]) <= c_[i] * 0.75, "vs": 0})
+print(lin("SPY cae 5%+", PH.resumir(sp_c)) if sp_c else "sin casos")

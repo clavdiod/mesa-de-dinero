@@ -31,6 +31,7 @@ STOP, OBJ = 0.75, 1.20
 MIN_CASOS, MIN_PAPELES = 30, 10
 VENTAJA_PP = 2.0    # puntos por encima de "cualquier momento" en la mediana
 TOPE_PE = 40
+MAX_STOP = 20      # de cada 100 casos, como mucho 20 tocaron la alarma de -25%
 
 
 def _prom(xs) -> float:
@@ -201,18 +202,20 @@ def resumir(casos: list[dict], corte: str = "2021-06-01") -> dict:
 
 
 def ventaja(seg: dict, base: dict) -> tuple[bool, str]:
-    """¿La combinación le gana a comprar en cualquier momento, sin tocar más la alarma y en las dos mitades?"""
+    """¿La combinación le gana a comprar en cualquier momento, sube en lo típico, no toca seguido la alarma de -25% y
+    funcionó en las dos mitades de la historia?"""
     if seg.get("casos", 0) < MIN_CASOS or seg.get("papeles", 0) < MIN_PAPELES:
         return False, f"pocos casos ({seg.get('casos', 0)})"
-    if seg["mediana"] < base["mediana"] + VENTAJA_PP:
-        return False, f"típico {seg['mediana']:+.1f}% contra {base['mediana']:+.1f}% de cualquier momento"
+    if seg["mediana"] <= 0 or seg["mediana"] < base["mediana"] + VENTAJA_PP:
+        return False, f"lo típico fue {seg['mediana']:+.1f}% a 3 meses, contra {base['mediana']:+.1f}% de comprar en cualquier momento"
     if seg["promedio"] < base["promedio"]:
-        return False, f"promedio {seg['promedio']:+.1f}% contra {base['promedio']:+.1f}% de cualquier momento"
-    if seg["stop"] > base["stop"] + 3:
-        return False, f"tocó la alarma de -25% {seg['stop']} de cada 100 veces (cualquier momento: {base['stop']})"
+        return False, f"en promedio {seg['promedio']:+.1f}%, contra {base['promedio']:+.1f}% de comprar en cualquier momento"
+    if seg["stop"] > MAX_STOP:
+        return False, f"tocó la alarma de -25% {seg['stop']} de cada 100 veces (el tope es {MAX_STOP})"
     for k in ("mitad1", "mitad2"):
-        if seg.get(k) is None or seg[k] < base.get(k, base["mediana"]):
-            return False, "solo funcionó en una parte de la historia (no se sostiene en las dos mitades)"
+        b = base.get(k)
+        if seg.get(k) is None or seg[k] <= 0 or (b is not None and seg[k] < b):
+            return False, "funcionó solo en una parte de la historia (no se sostiene en las dos mitades)"
     return True, f"típico {seg['mediana']:+.1f}% contra {base['mediana']:+.1f}%, alarma {seg['stop']} de cada 100"
 
 
@@ -303,3 +306,71 @@ def edad_ok(guardado: dict | None, hoy: date, dias: int = 45) -> bool:
         return bool(guardado) and (hoy - date.fromisoformat(guardado["fecha"])) <= timedelta(days=dias)
     except Exception:
         return False
+
+
+# ---------- el caso de hoy (lo usa la línea de posiciones) ----------
+def _sec_hoy(tk: str) -> dict | None:
+    try:
+        from .fundamentos import _ciks, H
+        from ..datos.gratis import _S
+        cik = _ciks().get(tk.upper())
+        if not cik:
+            return None
+        return hechos_sec(_S.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", headers=H, timeout=40).json())
+    except Exception as ex:
+        print(f"[panico_historia] SEC {tk}: {ex}")
+        return None
+
+
+def rasgos_hoy(tk: str, tipo: str, mercado: str, hoy: date, almacen=None, velas_arg=None, ccl: dict | None = None,
+               riesgo_pais: float | None = None, tope_rp: float | None = None) -> dict | None:
+    """Los mismos rasgos que en la historia, con los datos de hoy. CEDEAR: precio de EE.UU. (1 año), SEC y S&P.
+    Acción argentina: velas de la mesa en dólares CCL y Merval en dólares. None si faltan datos."""
+    from ..datos import gratis
+    fe_h = hoy.isoformat()
+    try:
+        if mercado == "cedears":
+            f = gratis.yahoo_ohlcv(tk.replace(".", "-"), "1y")
+            ind = {x["fecha"]: x["c"] for x in gratis.yahoo_ohlcv("SPY", "6mo")}
+            emp = estado_empresa(_sec_hoy(tk), fe_h)
+            from .posiciones import tema as _tema
+            tm = _tema(tk)
+            rpa = None
+        else:
+            import bisect
+            from . import anticipadores as A
+            fs = sorted(ccl or {})
+            f = []
+            for x in (velas_arg or [])[-300:]:
+                j = bisect.bisect_right(fs, x["fecha"]) - 1
+                if j >= 0 and x.get("cierre") and ccl[fs[j]]:
+                    f.append({"fecha": x["fecha"], "c": x["cierre"] / ccl[fs[j]], "v": x.get("volumen") or 0})
+            ind = A.merval_dolares(A.merval_pesos("6mo", almacen), ccl or {})
+            emp = None
+            from ..nucleo.config import sector
+            tm = sector(tk) or "otros"
+            rpa = (riesgo_pais > tope_rp) if (riesgo_pais and tope_rp and tm in ("bancos", "soberanos")) else None
+        if len(f) < 80:
+            return None
+        c, v = [x["c"] for x in f], [x.get("v") or 0 for x in f]
+        i = len(c) - 1
+        r20 = c[i] / c[i - 20] - 1
+        vb = _prom(v[i - 60:i - 20])
+        vr = (_prom(v[i - 19:i + 1]) / vb) if vb > 0 else 1.5
+        return rasgos(c, v, i, fe_h, r20, vr, mercado, tipo, emp, _r(ind, sorted(ind), fe_h, 20) if ind else None, tm, rpa)
+    except Exception as ex:
+        print(f"[panico_historia] rasgos {tk}: {ex}")
+        return None
+
+
+def juzgar(tk: str, tipo: str, mercado: str, hoy: date, almacen, **kw) -> dict:
+    """¿El caso de hoy se parece a los que en la historia subieron? {ok, motivo, frase, grupo, rasgos}."""
+    g = almacen.get(CLAVE) if almacen is not None else None
+    r = rasgos_hoy(tk, tipo, mercado, hoy, almacen, **kw)
+    if r is None:
+        return {"ok": False, "motivo": "no se pudieron leer los datos para compararlo con la historia", "frase": "", "grupo": "", "rasgos": None}
+    if g and not edad_ok(g, hoy):
+        g = None
+    ev = evaluar(r, g)
+    return {"ok": ev["ok"], "motivo": ev["motivo"].replace(".", ","), "frase": frase(ev), "grupo": describir(r, ev["rasgos_usados"]),
+            "rasgos": r, "seg": ev["seg"]}

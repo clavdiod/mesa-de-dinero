@@ -448,6 +448,26 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
         frenos += frenos_concentracion(tk, list(mias) + [p["ticker"] for p in previas if p.get("linea") == "posicion"
                                                          and p.get("fecha", "") >= (hoy - timedelta(days=20)).isoformat()
                                                          and p.get("decision") in ("aprobada", "pendiente")] + [o["ticker"] for o in out])
+        hist_ = None
+        if not frenos and c["tipo"] in ("panico", "rebote"):
+            # 14/12 (Clau: "en qué casos ante pánico subió"): solo se propone si los casos de la historia que se parecen
+            # al de hoy (gana o pierde plata, motivo de la caída, mercado, tendencia, tamaño, valuación) tuvieron ventaja.
+            try:
+                from . import panico_historia as _PH
+                kw_ = {}
+                if t.get("grupo") == "acciones":
+                    from ..datos import gratis as _g
+                    kw_ = {"velas_arg": ctx.cache.velas(tk), "ccl": _g.ccl_historico(),
+                           "riesgo_pais": (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), "tope_rp": tope_rp}
+                hist_ = _PH.juzgar(tk, c["tipo"], "acciones" if t.get("grupo") == "acciones" else "cedears", hoy, almacen, **kw_)
+            except Exception as ex_h:
+                hist_ = {"ok": False, "motivo": f"no se pudo comparar con la historia ({ex_h})", "frase": "", "grupo": ""}
+            if not hist_["ok"]:
+                frenos.append("en la historia, los casos parecidos" + (f" ({hist_['grupo']})" if hist_.get("grupo") else "")
+                              + f" no tuvieron ventaja: {hist_['motivo']}")
+            else:
+                por_que += (f" 📜 Casos parecidos al de hoy ({hist_['grupo']}): {hist_['frase']}. Es de los pocos grupos de pánico"
+                            " que en 10 años le ganaron a comprar en cualquier momento.")
         if frenos:
             print(f"[posiciones] {tk}: no se propone: {'; '.join(frenos)}")
             continue
@@ -468,5 +488,6 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
                     "riesgo": {"ok": True, "tamano_r": 1.0, "motivos": [], "avisos": [f"Diferencia entre puntas {sp:.1f}%." if sp else ""]},
                     "seguimiento": {"estado": "pendiente"}, "ficha_frio": ficha, "ficha_txt": ficha_txt, "libros": libros,
                     "noticias": nots,
-                    "fundamentos": {"eps_12m": (fund_ or {}).get("eps_12m")} if fund_ else None})
+                    "fundamentos": {"eps_12m": (fund_ or {}).get("eps_12m")} if fund_ else None,
+                    "historia_panico": {k: hist_.get(k) for k in ("ok", "frase", "grupo")} if hist_ else None})
     return out
