@@ -613,7 +613,17 @@ def entrenar() -> dict:
                 print(f"[entrenar] reglas de salida: {len(_rh['conclusiones'])} conclusiones")
         except Exception as ex:
             print(f"[entrenar] reglas de salida: {ex}")
-        g5 = {k: {f: c for f, c in gratis.yahoo(sym, "5y")} for k, sym in _A.GLOBALES.items()}
+        try:  # 14/12: historia de pánicos y rebotes por rasgos (la línea de posiciones solo propone los grupos con ventaja)
+            from .agentes import panico_historia as _PHi
+            _prev_p = a.get(_PHi.CLAVE) or {}
+            if str(_prev_p.get("fecha") or "") <= (ahora().date() - timedelta(days=27)).isoformat():
+                _gp, _ = _PHi.armar(a, ahora().date())
+                if len(_gp.get("casos") or []) > 500:
+                    a.put(_PHi.CLAVE, _gp)
+                print(f"[entrenar] historia de pánicos: {len(_gp.get('casos') or [])} casos")
+        except Exception as ex:
+            print(f"[entrenar] historia de pánicos: {ex}")
+        g5 ={k: {f: c for f, c in gratis.yahoo(sym, "5y")} for k, sym in _A.GLOBALES.items()}
         e5 = {e: {f: c for f, c in gratis.yahoo(e, "5y")} for e in _pro3.NOMBRE_SECTOR}
         sect_e = {k: v for k, v in (a.get("profesionales/sectores") or {}).items() if v}
         m_mun = _A.entrenar_mundo(ced_e, sp, vx, bt, g5, sect_e, e5)

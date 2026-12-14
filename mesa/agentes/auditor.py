@@ -147,6 +147,9 @@ def revisar_propuesta(p: dict, hoy: date, debates: dict | None = None, tomados: 
     fu = p.get("fundamentos") or {}
     if p.get("tipo_posicion") == "panico" and fu.get("eps_12m") is not None and fu["eps_12m"] < 0:
         h("panico_perdida", "Pánico en una empresa que da pérdida: en 10 años no tuvo ventaja (+1,5% típico, tocó la alarma 27 de cada 100)")
+    # 10) pánico o rebote sin prueba de que los casos parecidos subieron (14/12: Clau, "en qué casos ante pánico subió")
+    if p.get("linea") == "posicion" and p.get("tipo_posicion") in ("panico", "rebote") and not (p.get("historia_panico") or {}).get("ok"):
+        h("panico_sin_ventaja", "Compra por pánico o rebote sin prueba de que en la historia los casos parecidos le ganaron a comprar en cualquier momento")
     # 8) ya la tenés: se avisa (no frena: puede ser sumar)
     mias = {_base(c.get("ticker")) for c in cartera or []}
     if _base(tk) in mias:
