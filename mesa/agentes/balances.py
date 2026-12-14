@@ -250,6 +250,11 @@ def analizar(d: dict | None, hoy: date) -> dict | None:
                 partes.append(f"margen operativo {_ar(mo, 0)}%")
     out["puntos"] = pts
     out["veredicto"] = "bueno" if pts >= 2 else "malo" if pts <= -2 else "mixto"
+    # 14/12/2026 (SPCE): "balance bueno" para una empresa que vendió US$0,4 millones y perdió 137 veces eso. Perder menos de
+    # lo esperado o vender +219% sobre casi nada no hace bueno un balance que sigue en pérdida: como mucho, mixto.
+    if out["veredicto"] == "bueno" and len(trim) >= 2 and (trim[-1].get("neta") or 0) < 0:
+        out["veredicto"] = "mixto"
+        partes.append("sigue perdiendo plata")
     f = out.get("fecha") or out.get("fin_trimestre")
     out["nuevo"] = bool(out.get("fecha") and (hoy - date.fromisoformat(out["fecha"])).days <= 4)
     cuando = f"presentado el {f[8:10]}/{f[5:7]}/{f[2:4]}" if out.get("fecha") else (f"trimestre al {f[8:10]}/{f[5:7]}/{f[2:4]}" if f else "")
