@@ -219,8 +219,12 @@ def ventaja(seg: dict, base: dict) -> tuple[bool, str]:
     return True, f"típico {seg['mediana']:+.1f}% contra {base['mediana']:+.1f}%, alarma {seg['stop']} de cada 100"
 
 
-# Orden en que se afina la búsqueda: primero lo que más separó los casos en la historia (ver el PR del 14/12).
-ORDEN = ("mercado", "tipo", "gana", "motivo", "contexto", "tendencia", "caida", "valuacion", "volatil", "tema", "rp_alto")
+# Rasgos con los que se agrupa el caso de hoy: los dos que de verdad separaron los casos en 10 años (14/12/2026).
+# - Si cae todo el mercado o solo el papel: CEDEARs con el S&P -5% en el mes, +9,5% típico a 3 meses (suben 72 de 100);
+#   cuando cae solo el papel, +0,8% (igual que cualquier momento, +1,2%) y toca la alarma el doble.
+# - Si la empresa gana plata: gana +5,2%, pierde +2,2%, pierde y emite acciones -5,4%.
+# Con más rasgos los grupos se achican y lo que sale es casualidad (se probaron todos: ver el PR).
+ORDEN = ("mercado", "tipo", "gana", "contexto")
 
 
 def _coincide(x: dict, r: dict, ks) -> bool:
@@ -228,8 +232,8 @@ def _coincide(x: dict, r: dict, ks) -> bool:
 
 
 def evaluar(r: dict, guardado: dict | None) -> dict:
-    """Busca en la historia los casos que coinciden con el de hoy, agregando rasgos en ORDEN mientras queden suficientes
-    (un rasgo que deja muy pocos casos se saltea). Se juzga el grupo más parecido al de hoy. Devuelve {ok, motivo, seg, rasgos_usados}. Sin historia guardada: no propone (ok False)."""
+    """Junta los casos de la historia que coinciden con el de hoy en los rasgos de ORDEN y mira si ese grupo tuvo ventaja
+    (con pocos casos, no hay prueba: no se propone). Devuelve {ok, motivo, seg, rasgos_usados}. Sin historia guardada: no propone (ok False)."""
     if not guardado or not guardado.get("casos"):
         return {"ok": False, "motivo": "todavía no hay prueba histórica guardada de pánicos: no se propone sin prueba", "seg": None, "rasgos_usados": []}
     casos = guardado["casos"]
@@ -240,15 +244,10 @@ def evaluar(r: dict, guardado: dict | None) -> dict:
     elegido = None
     for k in ORDEN:
         if r.get(k) is None:
-            continue
-        sub = [x for x in casos if _coincide(x, r, usados + [k])]
-        s = resumir(sub)
-        if s["casos"] < MIN_CASOS or s.get("papeles", 0) < MIN_PAPELES:
-            continue  # ese rasgo deja muy pocos casos: se saltea y se prueba el siguiente
+            return {"ok": False, "motivo": f"falta un dato clave para compararlo con la historia ({k})", "seg": elegido,
+                    "rasgos_usados": list(usados)}
         usados.append(k)
-        elegido = s
-    if elegido is None:
-        return {"ok": False, "motivo": "no hay casos parecidos suficientes en la historia", "seg": None, "rasgos_usados": []}
+        elegido = resumir([x for x in casos if _coincide(x, r, usados)])
     ok, mot = ventaja(elegido, base)
     return {"ok": ok, "motivo": mot, "seg": elegido, "rasgos_usados": usados}
 
@@ -374,3 +373,108 @@ def juzgar(tk: str, tipo: str, mercado: str, hoy: date, almacen, **kw) -> dict:
     ev = evaluar(r, g)
     return {"ok": ev["ok"], "motivo": ev["motivo"].replace(".", ","), "frase": frase(ev), "grupo": describir(r, ev["rasgos_usados"]),
             "rasgos": r, "seg": ev["seg"]}
+
+
+# ---------- armar la historia (script y capacitación de los viernes) ----------
+def armar(almacen, hoy: date, reales: list[tuple] | None = None) -> tuple[dict, dict]:
+    """Baja 10 años (CEDEARs: Yahoo + SEC; acciones: velas .BA en dólares CCL), arma todos los casos de pánico y rebote
+    con sus rasgos y su resultado, y la comparación contra cualquier momento. Devuelve (guardado, rasgos de `reales`).
+    reales: [(ticker, fecha, mercado, tipo)] para ver qué habría dicho la regla esos días."""
+    import bisect
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from ..datos import gratis
+    from ..datos.gratis import _S
+    from . import anticipadores as A
+    from .fundamentos import _ciks, H
+    from .posiciones import tema, APALANCADOS
+    from .ficha_frio import COBERTURAS
+    from ..nucleo.config import sector, config
+    reales = reales or []
+    pan = (almacen.get("ui/panel") or {}).get("titulos") or {}
+    tope_rp = (config().get("riesgo") or {}).get("riesgo_pais_tope_bancos") or 670
+    ced = sorted({t for t, x in pan.items() if x and len(x) > 4 and x[4] == "cedears" and t.isalpha() and not t.endswith(("D", "C"))
+                  and t not in COBERTURAS | APALANCADOS} | {r[0] for r in reales if r[2] == "cedears"})
+    acc_tk = sorted({t for t, x in pan.items() if x and len(x) > 4 and x[4] == "acciones"} | {r[0] for r in reales if r[2] == "acciones"})
+    cik = _ciks()
+
+    def sec(t):
+        if t not in cik:
+            return t, None
+        try:
+            time.sleep(0.25)
+            return t, hechos_sec(_S.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]}.json", headers=H, timeout=40).json())
+        except Exception:
+            return t, None
+
+    with ThreadPoolExecutor(4) as ex:
+        S = {t: s for t, s in ex.map(sec, ced) if s}
+    with ThreadPoolExecutor(8) as ex:
+        P = {t: v for t, v in zip(ced, ex.map(lambda t: gratis.yahoo_ohlcv(t.replace(".", "-"), "10y"), ced)) if len(v) > 300}
+    spy = {x["fecha"]: x["c"] for x in gratis.yahoo_ohlcv("SPY", "10y")}
+    acc, merv, rp, _ = A.datos_arg(acc_tk, 10, almacen)
+    fs_rp = sorted(rp)
+    print(f"[panico_historia] CEDEARs {len(P)} (con SEC {len(S)}), acciones {len(acc)}, S&P {len(spy)}, Merval USD {len(merv)}")
+
+    def rp_alto(tk, fe):
+        if sector(tk) not in ("bancos", "soberanos") or not fs_rp:
+            return None
+        j = bisect.bisect_right(fs_rp, fe) - 1
+        return rp[fs_rp[j]] > tope_rp if j >= 0 else None
+
+    casos, base_c, out_reales = [], {"cedears": [], "acciones": []}, {}
+
+    def correr(mercado, series, ind):
+        fs_ind = sorted(ind)
+        for t, f in series.items():
+            try:
+                c = [x["c"] for x in f]
+                h = [x.get("h") or x["c"] for x in f]
+                lo = [x.get("l") or x["c"] for x in f]
+                v = [x.get("v") or 0 for x in f]
+                fe = [x["fecha"] for x in f]
+                if sum(v) == 0:
+                    continue
+                tm = tema(t) if mercado == "cedears" else (sector(t) or "otros")
+                ult = {"panico": -999, "rebote": -999}
+                for i in range(60, len(c) - PLAZO):
+                    if i % 5 == 0:
+                        rs = resultado(c, h, lo, i, ind, fs_ind, fe)
+                        if rs:
+                            base_c[mercado].append({"fecha": fe[i], "tk": t, **rs})
+                    for tipo in (("panico", "rebote") if mercado == "acciones" else ("panico",)):
+                        if i - ult[tipo] < 20:
+                            continue  # un caso por caída, no uno por día
+                        sig = es_panico(c, v, i) if tipo == "panico" else es_rebote(c, i)
+                        if not sig:
+                            continue
+                        ult[tipo] = i
+                        r20, vr = (sig[0], sig[1]) if tipo == "panico" else (sig[1], 1.5)
+                        emp = estado_empresa(S.get(t), fe[i]) if mercado == "cedears" else None
+                        rg = rasgos(c, v, i, fe[i], r20, vr, mercado, tipo, emp, _r(ind, fs_ind, fe[i], 20), tm,
+                                    rp_alto(t, fe[i]) if mercado == "acciones" else None)
+                        rs = resultado(c, h, lo, i, ind, fs_ind, fe)
+                        if rs:
+                            casos.append({"tk": t, **{k: x for k, x in rg.items() if x is not None}, **rs})
+                for (rt, rf, rm, rtipo) in reales:
+                    if rt != t or rm != mercado:
+                        continue
+                    i = bisect.bisect_right(fe, rf) - 1
+                    if i < 60:
+                        continue
+                    r20 = c[i] / c[i - 20] - 1
+                    vb = _prom(v[i - 60:i - 20])
+                    vr = (_prom(v[i - 19:i + 1]) / vb) if vb > 0 else 0.0
+                    emp = estado_empresa(S.get(t), fe[i]) if mercado == "cedears" else None
+                    rg = rasgos(c, v, i, fe[i], r20, vr, mercado, rtipo, emp, _r(ind, fs_ind, fe[i], 20), tm,
+                                rp_alto(t, fe[i]) if mercado == "acciones" else None)
+                    out_reales[rt] = {"rasgos": rg, "desde": round((c[-1] / c[i] - 1) * 100, 1), "eps": (emp or {}).get("eps_12m"),
+                                      "r20": round(r20 * 100), "vol": round(vr, 1)}
+            except Exception as ex_:
+                print(f"[panico_historia] {t}: {ex_}")
+
+    correr("cedears", P, spy)
+    correr("acciones", acc, merv)
+    guardado = {"fecha": hoy.isoformat(), "base": {m: resumir(l) for m, l in base_c.items()}, "casos": casos,
+                "fuente": f"{len(P)} CEDEARs (precio de EE.UU. y balances de la SEC) y {len(acc)} acciones argentinas en dólares, 10 años"}
+    return guardado, out_reales
