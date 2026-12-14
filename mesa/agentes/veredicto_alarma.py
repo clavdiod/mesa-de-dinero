@@ -55,6 +55,21 @@ def precio_recupero(c: dict) -> float | None:
     return round(compra + (float(c.get("gastos_compra") or 0) / cant if cant else 0), 2)
 
 
+def vender_en(c: dict, precio: float | None) -> str | None:
+    """14/12 (Clau, SPCE: "avisame, decime VENDER"): Clau ya decidió salir y espera un rebote. La marca `vender_en`
+    ({"sube": nivel, "baja": piso}) pide un VENDER directo, sin pasar por el supervisor, cuando el precio llega al rebote
+    o cae al piso. Devuelve "sube", "baja" o None."""
+    m = c.get("vender_en") or {}
+    if not (m and precio):
+        return None
+    p = float(precio)
+    if m.get("sube") and p >= float(m["sube"]):
+        return "sube"
+    if m.get("baja") and p <= float(m["baja"]):
+        return "baja"
+    return None
+
+
 def esperando(c: dict, precio: float | None) -> bool:
     """La posición se mantiene sin pedir salir hasta recuperar la compra."""
     r = precio_recupero(c)
@@ -273,6 +288,10 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
     salir, seguir, detalle, grave = _motivos(tk, c, precio, estado or {}, extras or {}, debate)
     sup = supervisor_diario(salir, seguir, bool(c.get("largo_plazo")), grave,
                             precio_recupero(c) if esperando(c, precio) else None, c.get("mantener_decidido"))
+    ve_ = c.get("vender_en") or {}
+    if ve_.get("sube"):  # 14/12 (SPCE): decidiste salir en un rebote; mientras tanto el análisis sigue, sin contradecirte
+        sup = {**sup, "frase": f"Decidiste venderla en un rebote: te aviso VENDER si llega a {_p(ve_['sube'])}"
+               + (f" o si cae a {_p(ve_['baja'])}" if ve_.get("baja") else "") + ". " + sup["frase"]}
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
     va = f" ({'+' if res >= 0 else ''}{_m(res, 1)}%)" if res is not None else ""

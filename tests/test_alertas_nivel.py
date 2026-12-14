@@ -282,3 +282,29 @@ def test_largo_plazo_nunca_recibe_aviso_de_salida():
     cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158, "largo_plazo": True}]
     _, n = ronda._veredictos_cartera(_CtxV("16:45", var=-2), A(), cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
     assert _salida(n) == []
+
+
+def test_vender_en_rebote_avisa_vender_una_vez():
+    """14/12 (Clau, SPCE: "avisame, decime VENDER"): decidió salir en un rebote. Al llegar al nivel, VENDER directo
+    (sin supervisor), una sola vez; la marca pasa a vender_avisado. Abajo del rebote no dice nada; en el piso, VENDER."""
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158, "vender_en": {"sube": 1300, "baja": 1100, "motivo": "Decidiste salir."}}]
+    al = A()
+    al.put("usuario/cartera", [dict(cart[0])])
+    _, n0 = ronda._veredictos_cartera(_CtxV("12:15", var=1, ultimo=1250), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert n0 == []
+    _, n1 = ronda._veredictos_cartera(_CtxV("12:25", var=4, ultimo=1310), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert len(n1) == 1 and n1[0]["ticker"] == "DGCU2 (VENDER)" and "🚨 VENDER DGCU2" in n1[0]["texto"] and "rebote" in n1[0]["texto"]
+    guardada = al.get("usuario/cartera")[0]
+    assert "vender_en" not in guardada and guardada["vender_avisado"]["sube"] == 1300
+    _, n2 = ronda._veredictos_cartera(_CtxV("12:35", var=4, ultimo=1310), al, al.get("usuario/cartera"), date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert not any("VENDER" in x["ticker"] for x in n2)
+    from mesa.agentes import veredicto_alarma as va
+    assert va.vender_en({"vender_en": {"sube": 1300, "baja": 1100}}, 1090) == "baja"
+    assert va.vender_en({"vender_en": {"sube": 1300, "baja": 1100}}, 1200) is None
+    assert va.vender_en({}, 5000) is None
+
+
+def test_vender_en_se_menciona_en_el_veredicto_diario():
+    from mesa.agentes import veredicto_alarma as va
+    v = va.diario("SPCE", {"ticker": "SPCE", "precio": 4192.5, "vender_en": {"sube": 4100, "baja": 3163.12}}, 3780, {})
+    assert "te aviso VENDER si llega a 4.100" in v["linea"] and "3.163,12" in v["linea"]
