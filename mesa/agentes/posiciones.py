@@ -353,12 +353,10 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
         elif c["tipo"] == "panico":
             stop = round(entrada * 0.75, 2)
             meses, objetivo = 3, round(entrada * 1.20, 2)
-            ev_ = ("en CEDEARs, a 3 meses +6,8% típico y subieron 64 de cada 100 veces, contra +1,2% de cualquier momento"
-                   if c.get("mercado") == "cedears" else
-                   "en acciones argentinas (en dólares), a 3 meses +3,9% típico y subieron 55 de cada 100, contra -4,2% de cualquier momento")
+            # 14/12: ya no se cita el promedio de todos los pánicos (+6,8%): mezclaba casos muy distintos. Lo que dice la
+            # historia de los casos PARECIDOS a este se agrega abajo (panico_historia), y sin esa prueba no se propone.
             por_que = (f"📅 Posición de 3 meses (pánico de Kostolany): cayó {abs(c['r20']):.0f}% en un mes con {str(c['vol']).replace('.', ',')} veces "
-                       f"su volumen normal: los que tiemblan están vendiendo. En 10 años, después de un pánico así, {ev_}. "
-                       "Puede seguir cayendo antes de rebotar: alarma lejos y monto chico.")
+                       "su volumen normal: los que tiemblan están vendiendo. Puede seguir cayendo antes de rebotar: alarma lejos y monto chico.")
         elif c["tipo"] == "greenblatt":
             stop = round(entrada * 0.75, 2)
             meses, objetivo = 12, round(entrada * 1.30, 2)

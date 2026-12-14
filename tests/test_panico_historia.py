@@ -78,3 +78,38 @@ def test_auditor_frena_panico_sin_prueba_historica():
     assert any(x["regla"] == "panico_sin_ventaja" and x["grave"] for x in hs)
     p["historia_panico"] = {"ok": True}
     assert not any(x["regla"] == "panico_sin_ventaja" for x in revisar_propuesta(p, date(2026, 12, 14)))
+
+
+class _Cache:
+    def velas(self, tk):
+        return []
+
+
+class _Ctx:
+    def __init__(self, hoy):
+        self.fecha, self.hora, self.por_simbolo, self.riesgo_pais, self.cache = hoy, "11:30", {}, None, _Cache()
+
+    def titulo(self, tk):
+        return {"ultimo": 100.0, "grupo": "cedears", "monto": 50_000_000}
+
+
+def _proponer(tmp_path, monkeypatch, juicio):
+    from mesa.agentes import posiciones as P
+    from mesa.nucleo.almacen import AlmacenLocal
+    hoy = date(2026, 12, 14)
+    a = AlmacenLocal(tmp_path)
+    a.put(P.CLAVE_CAND, {"fecha": hoy.isoformat(), "lista": [{"ticker": "NVDA", "tipo": "panico", "mercado": "cedears", "r20": -25.0, "vol": 3.5}]})
+    monkeypatch.setattr(PH, "juzgar", lambda *x, **k: juicio)
+    return P.proponer(_Ctx(hoy), a, hoy, [], [], 10_000, "11:30")
+
+
+def test_linea_de_posiciones_no_propone_panico_sin_ventaja(tmp_path, monkeypatch):
+    """NVDA 30/11: cayó 25% sola (el S&P no caía). En la historia, ese grupo dio +2,2% típico (cualquier momento +1,2%)."""
+    out = _proponer(tmp_path, monkeypatch, {"ok": False, "motivo": "lo típico fue +2,2%", "frase": "", "grupo": "la empresa gana plata, el mercado no cae"})
+    assert out == []
+
+
+def test_linea_de_posiciones_propone_panico_con_ventaja_y_lo_explica(tmp_path, monkeypatch):
+    out = _proponer(tmp_path, monkeypatch, {"ok": True, "motivo": "", "frase": "332 casos parecidos en 10 años", "grupo": "la empresa gana plata, el mercado también cae"})
+    assert len(out) == 1 and out[0]["historia_panico"]["ok"] and "332 casos parecidos" in out[0]["resumen_jefe"]
+    assert "+6,8%" not in out[0]["resumen_jefe"]
