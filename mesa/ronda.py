@@ -1848,10 +1848,23 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
     # 2) en CADA ronda (03/12, Clau: "si a las 13:15 sale una noticia y me la avisan a las 15, ahí perdí"): cualquier
     #    noticia nueva de la empresa (a favor o en contra), una caída fuerte, o que el análisis pase a SALIR, se analiza
     #    completo y se avisa en el momento. Cada noticia una sola vez; cada cambio de veredicto una vez por día.
-    recuperadas = []
+    recuperadas, vendidas = [], []
     for tk, (c, t) in tks.items():
         # 03/12 (Clau, BBAR: "la mantengo hasta recuperar, pero si el análisis de ese día es bueno para tenerla seguimos
         # como con el resto"): el día que recupera la compra, análisis completo y aviso; desde ahí sigue como las demás.
+        lado = va.vender_en(c, float(t["ultimo"]))
+        if lado:
+            m_ = c.get("vender_en") or {}
+            v = completo(tk, "")
+            cuanto = va._p(float(t["ultimo"]))
+            txt = (f"🚨 VENDER {tk}: está en {cuanto}. " +
+                   (f"Llegó al rebote que esperabas ({va._p(m_['sube'])}) para salir, como decidiste." if lado == "sube" else
+                    f"Cayó al piso de {va._p(m_['baja'])}: decidiste salir, no esperes más el rebote.") +
+                   (f" {m_['motivo']}" if m_.get("motivo") else "") + " Para que tengas el dato, lo que ve la mesa hoy: " + v["texto"])
+            out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": f"{tk} (VENDER)", "tipo": "veredicto", "texto": txt})
+            dia["ver"][tk] = "salir"
+            vendidas.append(tk)
+            continue
         rec = va.precio_recupero(c)
         if rec and float(t["ultimo"]) >= rec:
             c_ = {k: v for k, v in c.items() if k != "hasta_recuperar"}
@@ -1907,6 +1920,15 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
             almacen.put("usuario/cartera", cart)
         except Exception as ex:
             print(f"[recuperó] {ex}")
+    if vendidas:  # el VENDER se avisa una vez: la marca pasa a `vender_avisado` (la posición queda hasta que la cargues vendida)
+        try:
+            cart = almacen.get("usuario/cartera") or []
+            for x in cart:
+                if str(x.get("ticker", "")).upper() in vendidas and x.get("vender_en"):
+                    x["vender_avisado"] = {**x.pop("vender_en"), "fecha": hoy.isoformat(), "hora": hora}
+            almacen.put("usuario/cartera", cart)
+        except Exception as ex:
+            print(f"[vender en] {ex}")
     if out or dia.get("cierre_hecho"):
         almacen.put("cartera/veredicto_dia", dia)
     return avisos_cartera, out

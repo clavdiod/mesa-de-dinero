@@ -143,6 +143,10 @@ def revisar_propuesta(p: dict, hoy: date, debates: dict | None = None, tomados: 
             pass
     if p.get("cantidad_sugerida") is not None and (p.get("cantidad_sugerida") or 0) <= 0:
         h("plan", "La cantidad sugerida es cero", grave=False)
+    # 9) pánico de CEDEAR en una empresa que da pérdida (SPCE 14/12: sin ventaja en 10 años de historia)
+    fu = p.get("fundamentos") or {}
+    if p.get("tipo_posicion") == "panico" and fu.get("eps_12m") is not None and fu["eps_12m"] < 0:
+        h("panico_perdida", "Pánico en una empresa que da pérdida: en 10 años no tuvo ventaja (+1,5% típico, tocó la alarma 27 de cada 100)")
     # 8) ya la tenés: se avisa (no frena: puede ser sumar)
     mias = {_base(c.get("ticker")) for c in cartera or []}
     if _base(tk) in mias:

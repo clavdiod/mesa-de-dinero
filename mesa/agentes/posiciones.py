@@ -87,6 +87,25 @@ def frenos_caida(tipo: str, sec: str | None, grupo: str | None, rp: float | None
     return out
 
 
+# 14/12/2026 (SPCE, Virgin Galactic): se propuso como pánico de Kostolany ("cayó 57% en un mes") y Clau compró 20 a
+# $4.192,50; a las 3 horas iba -10%. No era miedo: el 12/11 la empresa atrasó por tercera vez sus vuelos (a 2027), quema
+# ~US$90 millones por trimestre y abrió un programa para vender acciones por US$250 millones (más acciones = cada una vale
+# menos). Prueba histórica (scripts/probar_panico_perdida.py, 289 CEDEARs, 10 años, lo publicado en la SEC hasta ese día):
+#   gana plata:        882 casos · 3 meses +5,2% típico · suben 62 de 100 · tocó -25% antes que +20%: 16%
+#   pierde plata:      291 casos · +1,5% (igual que cualquier momento, +1,2%) · suben 53 · tocó -25%: 27%
+#   pierde y emite:     49 casos · -5,4% · suben 47 · peor 10% -48% · tocó -25%: 29%
+# La ventaja del pánico es de empresas que ganan plata: en las que pierden, la caída suele ser el precio de lo que viene.
+def frenos_perdida(tipo: str, grupo: str | None, fund: dict | None) -> list[str]:
+    """Motivo para NO proponer un pánico de CEDEAR en una empresa que da pérdida. Sin fundamentos no frena."""
+    if tipo != "panico" or grupo != "cedears" or not fund or fund.get("eps_12m") is None:
+        return []
+    if fund["eps_12m"] < 0:
+        return [f"la empresa da pérdida (ganancia por acción de 12 meses {str(round(fund['eps_12m'], 2)).replace('.', ',')} dólares): "
+                "en 10 años, el pánico en empresas que pierden plata no tuvo ventaja (+1,5% típico a 3 meses, tocó la alarma "
+                "27 de cada 100 veces contra 16 en las que ganan)"]
+    return []
+
+
 # 11/12/2026 (YPFD y SLV): la línea de posiciones proponía compras que la propia mesa rechazaba el mismo día. YPFD salió
 # a las 11:20 con su ficha diciendo "❌ Entrada cara: no paga el riesgo" y el debate de las 11:00 en "Evitar: 0 a favor,
 # 3 en contra". La ficha se mostraba como "mirada de semanas, no frena" y el debate no se consultaba. Clau decide con el
@@ -417,6 +436,14 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             tope_rp = None
         frenos = frenos_caida(c["tipo"], sector(tk), t.get("grupo"), (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), tope_rp,
                               ficha, " ".join(n.get("texto") or "" for n in nots))
+        fund_ = None
+        if t.get("grupo") == "cedears":
+            try:
+                from .fundamentos import de as _fde2
+                fund_ = _fde2(almacen, tk)
+            except Exception:
+                fund_ = None
+        frenos += frenos_perdida(c["tipo"], t.get("grupo"), fund_)
         frenos += frenos_mesa(ficha, debates.get(tk), hoy_s)
         frenos += frenos_concentracion(tk, list(mias) + [p["ticker"] for p in previas if p.get("linea") == "posicion"
                                                          and p.get("fecha", "") >= (hoy - timedelta(days=20)).isoformat()
@@ -440,5 +467,6 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
                     "senales": [{"agente": "posiciones", "direccion": 1, "fuerza": 0.6, "texto": por_que}],
                     "riesgo": {"ok": True, "tamano_r": 1.0, "motivos": [], "avisos": [f"Diferencia entre puntas {sp:.1f}%." if sp else ""]},
                     "seguimiento": {"estado": "pendiente"}, "ficha_frio": ficha, "ficha_txt": ficha_txt, "libros": libros,
-                    "noticias": nots})
+                    "noticias": nots,
+                    "fundamentos": {"eps_12m": (fund_ or {}).get("eps_12m")} if fund_ else None})
     return out

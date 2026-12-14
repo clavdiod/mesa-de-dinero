@@ -302,3 +302,41 @@ def test_revision_cartera_1112_plazo_sale_de_la_propuesta_cargada():
     assert v == "2027-02-24" and "plan" in motivo
     v, motivo = _vence({"ticker": "EDN"}, "EDN", props, [], date(2026, 11, 26))
     assert "20 ruedas" in motivo  # sin propuesta_id, como antes
+
+
+def test_spce_1412_panico_en_empresa_que_pierde_no_se_propone():
+    """14/12: SPCE (Virgin Galactic) se propuso como pánico de Kostolany; la caída venía de su tercer atraso, quema de caja
+    y venta de acciones nuevas. En 10 años, el pánico en empresas que dan pérdida no tuvo ventaja."""
+    from mesa.agentes.posiciones import frenos_perdida
+    m = frenos_perdida("panico", "cedears", {"eps_12m": -1.72})
+    assert m and "pérdida" in m[0] and "-1,72" in m[0]
+    assert frenos_perdida("panico", "cedears", {"eps_12m": 4.1}) == []   # gana plata: el pánico sigue valiendo
+    assert frenos_perdida("panico", "cedears", None) == []                # sin datos no frena
+    assert frenos_perdida("graham", "cedears", {"eps_12m": -1}) == []
+    assert frenos_perdida("panico", "acciones", {"eps_12m": -1}) == []
+
+
+def test_spce_1412_auditor_frena_panico_con_perdida():
+    from datetime import date
+    from mesa.agentes.auditor import revisar_propuesta
+    p = {"ticker": "SPCE", "linea": "posicion", "tipo_posicion": "panico", "meses": 3, "hora": "11:30",
+         "plan": {"entrada": 4217.5, "stop": 3163.12, "objetivo": 5061, "vence": "2027-03-14"}, "precio_al_proponer": 4217.5,
+         "cantidad_sugerida": 7, "fundamentos": {"eps_12m": -1.72}}
+    hs = revisar_propuesta(p, date(2026, 12, 14))
+    assert any(x["regla"] == "panico_perdida" and x["grave"] for x in hs)
+    p["fundamentos"] = {"eps_12m": 2.0}
+    assert not any(x["regla"] == "panico_perdida" for x in revisar_propuesta(p, date(2026, 12, 14)))
+
+
+def test_spce_1412_balance_con_perdida_no_es_bueno():
+    """14/12: el analista de balances leyó 'balance bueno' a SPCE (perdió menos de lo esperado y ventas +219% sobre casi
+    nada) y el MANTENER de las 14:50 decía 'Para seguir: balance bueno'. Un balance que sigue en pérdida es, como mucho, mixto."""
+    from datetime import date
+    from mesa.agentes import balances as bl
+    d = {"sorpresas": [{"trimestre": "Sep 2026", "fecha": "2026-11-12", "eps": -0.39, "esperado": -0.44, "sorpresa_pct": 11.4}],
+         "trimestres": [{"fin": "2026-06-30", "ventas": 0.135, "neta": -56.3}, {"fin": "2026-09-30", "ventas": 0.43, "neta": -59.2}]}
+    r = bl.analizar(d, date(2026, 12, 14))
+    assert r["veredicto"] == "mixto" and "sigue perdiendo plata" in r["frase"] and "balance mixto" in r["frase"]
+    # una empresa que gana y mejora sigue siendo "bueno"
+    d["trimestres"] = [{"fin": "2026-06-30", "ventas": 100.0, "neta": 10.0}, {"fin": "2026-09-30", "ventas": 130.0, "neta": 15.0}]
+    assert bl.analizar(d, date(2026, 12, 14))["veredicto"] == "bueno"
