@@ -206,6 +206,11 @@ def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None,
     if len(contra) >= 2:
         malas.append(f"{len(contra)} analistas en contra")
     out["alertas"] = malas
+    try:  # 15/12 (pedido de Clau): el Analista de Colas en cada evaluación. Solo informa, no cambia el veredicto.
+        from . import colas as _colas
+        out["colas"] = _colas.para_ficha(c, float(precio), stop, obj)
+    except Exception as ex_:
+        print(f"[colas] {ex_}")
     out["veredicto"] = "cara" if caro else "acompañan" if not malas else "dudosos" if len(malas) == 1 else "en contra"
     return out
 
@@ -249,6 +254,9 @@ def texto(f: dict | None) -> str:
         u = f["subida"]
         p.append(f"Cuánto puede subir según la historia: lo típico {str(u['tipica_pct']).replace('.', ',')}% en un mes, y 1 de cada 4 veces {str(u['buena_pct']).replace('.', ',')}%; "
                  f"arriesgás {str(u['riesgo_pct']).replace('.', ',')}% hasta el stop.")
+    if f.get("colas"):
+        from .colas import texto_ficha
+        p.append(texto_ficha(f["colas"]))
     if f.get("contexto"):
         p.append(f"Mercado: {f['contexto']}.")
     if f.get("noticias"):

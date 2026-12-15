@@ -43,3 +43,32 @@ def test_historia_calibrada_con_datos_conocidos():
     res = colas.resumen_historia(colas.probar_historia(_precios(r), paso=10, caminos=1500))
     assert res["casos"] > 50
     assert res["dias_peores_que_var99_evt"] < 4  # ideal 1%
+
+
+def test_ficha_en_frio_trae_colas_y_no_cambia_veredicto():
+    from mesa.agentes import ficha_frio
+    rng = np.random.default_rng(6)
+    p = _precios(rng.standard_t(4, 300) * 0.025 / np.sqrt(2))
+    velas = [{"cierre": x} for x in p[:-1]]
+    pr = p[-1]
+    plan = {"entrada": pr, "stop": pr * 0.95, "objetivo": pr * 1.12}
+    f = ficha_frio.ficha(velas, pr, plan, {}, [], "acciones")
+    c = f["colas"]
+    assert c and c["baja_pct"] == 5.0 and c["suba_pct"] == 12.0 and c["stop_en_ruido"]
+    assert "📉 Colas" in ficha_frio.texto(f) and "DENTRO del ruido" in ficha_frio.texto(f)
+    sin = dict(f); sin.pop("colas")
+    assert f["veredicto"] in ("cara", "acompañan", "dudosos", "en contra")
+
+
+def test_ficha_con_poca_historia_sigue_igual():
+    from mesa.agentes import ficha_frio
+    p = _precios(np.random.default_rng(7).normal(0, 0.02, 100))
+    f = ficha_frio.ficha([{"cierre": x} for x in p[:-1]], p[-1], {"stop": p[-1] * 0.9, "objetivo": p[-1] * 1.2}, {}, [], "acciones")
+    assert f["colas"] is None and "Colas" not in ficha_frio.texto(f)
+
+
+def test_se_puede_guardar_en_json():
+    import json
+    p = _precios(np.random.default_rng(8).normal(0, 0.02, 300))
+    json.dumps(colas.para_ficha(p, np.float64(p[-1]), np.float64(p[-1] * 0.95), np.float64(p[-1] * 1.1)))
+    json.dumps(colas.analizar("X", p, 2000))

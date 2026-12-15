@@ -126,7 +126,9 @@ def _tipo_cola(xi: float) -> str:
     return "pesada" if xi > 0.2 else ("normal" if xi > 0.05 else "liviana")
 
 
-def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: float = R_CAPITAL) -> dict | None:
+def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: float = R_CAPITAL,
+             baja: float = PERDIDA_TOPE, suba: float = SUBA_OBJETIVO) -> dict | None:
+    """baja/suba: distancias (fracción) a tocar en 20 ruedas. Por defecto tu tope -8% y +15%; en la ficha, el stop y el objetivo del plan."""
     r = retornos(cierres)
     if len(r) < MIN_RETORNOS:
         return None
@@ -134,8 +136,8 @@ def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: flo
     acum = m.simular(HORIZONTE, caminos)
     minimo = np.minimum.accumulate(acum, axis=1)
     maximo = np.maximum.accumulate(acum, axis=1)
-    p_baja = float(np.mean(minimo[:, -1] <= np.log(1 - PERDIDA_TOPE)))
-    p_suba = float(np.mean(maximo[:, -1] >= np.log(1 + SUBA_OBJETIVO)))
+    p_baja = float(np.mean(minimo[:, -1] <= np.log(1 - min(max(baja, 0.001), 0.95))))
+    p_suba = float(np.mean(maximo[:, -1] >= np.log(1 + max(suba, 0.001))))
     # ruido normal en 10 ruedas: la caída máxima que se ve 4 de cada 5 veces
     caida10 = 1 - np.exp(minimo[:, RUEDAS_SALIDA - 1])
     ruido = float(np.quantile(caida10, 0.80))
@@ -162,6 +164,40 @@ def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: flo
         "tamano_max_pct_capital": round(tam * 100, 1),
         "color": color, "lectura": lectura,
     }
+
+
+def para_ficha(cierres: list[float], precio: float, stop: float | None, objetivo: float | None) -> dict | None:
+    """Lo que suma el Analista de Colas a la ficha en frío de cualquier papel, con el stop y el objetivo de SU plan.
+    Solo informa: no cambia el veredicto de la ficha."""
+    if not precio or len(cierres) < MIN_RETORNOS + 1:
+        return None
+    baja = 1 - stop / precio if stop and 0 < stop < precio else PERDIDA_TOPE
+    suba = objetivo / precio - 1 if objetivo and objetivo > precio else SUBA_OBJETIVO
+    f = analizar("", cierres, caminos=4000, baja=baja, suba=suba)
+    if not f:
+        return None
+    baja, suba = float(baja), float(suba)
+    return {"baja_pct": round(baja * 100, 1), "suba_pct": round(suba * 100, 1),
+            "p_toca_stop": f["p_toca_menos8_20r"], "p_llega_obj": f["p_toca_mas15_20r"],
+            "ruido_10r": f["ruido_10r"], "stop_en_ruido": bool(baja * 100 < f["ruido_10r"]),
+            "peor_dia": f["peor_dia_1_en_100"], "peor_dia_normal": f["peor_dia_segun_normal"],
+            "cola": f["cola_bajas"], "tamano_max_pct": f["tamano_max_pct_capital"]}
+
+
+def texto_ficha(c: dict | None) -> str:
+    if not c:
+        return ""
+    k = lambda x: f"{x:g}".replace(".", ",")
+    t = (f"📉 Colas (valores extremos, probado con 12.697 casos): en un mes, chance de tocar el stop (-{k(c['baja_pct'])}%) "
+         f"{k(round(c['p_toca_stop']))}% y de llegar al objetivo (+{k(c['suba_pct'])}%) {k(round(c['p_llega_obj']))}%. "
+         f"Ruido normal en 10 ruedas: -{k(c['ruido_10r'])}%")
+    t += (" → el stop está DENTRO del ruido: puede saltar sin que la idea falle (stop más abajo y menos cantidad)." if c["stop_en_ruido"]
+          else " → el stop queda fuera del ruido.")
+    t += f" Peor día 1 de cada 100: -{k(c['peor_dia'])}%"
+    if c["peor_dia"] > c["peor_dia_normal"] * 1.1:
+        t += f" (la normal diría -{k(c['peor_dia_normal'])}%)"
+    t += f". Tamaño máximo para que un escenario muy malo cueste 1R: {k(c['tamano_max_pct'])}% del capital."
+    return t
 
 
 def tabla(series: dict[str, list[float]], tengo: set[str] | None = None, caminos: int = 20000) -> dict:
