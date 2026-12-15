@@ -111,3 +111,16 @@ def test_auditor_venta_dentro_del_ruido():
         assert not any(h["regla"] == "colas_venta_ruido" for h in hs2)
     finally:
         auditor.FUENTE_VELAS = None
+
+
+def test_para_oficina_cartera_primero():
+    import json
+    from datetime import date
+    from types import SimpleNamespace
+    p = _precios(np.random.default_rng(10).normal(0, 0.02, 300))
+    velas = [{"cierre": x} for x in p]
+    ctx = SimpleNamespace(cache=SimpleNamespace(velas=lambda tk: velas if tk != "NADA" else []),
+                          titulo=lambda tk: {"ultimo": p[-1]}, fecha=date(2026, 12, 15), hora="11:30")
+    o = colas.para_oficina(ctx, [{"ticker": "ggal"}], [{"ticker": "YPFD"}, {"ticker": "GGAL"}, {"ticker": "NADA"}], 1000)
+    assert [f["ticker"] for f in o["filas"]] == ["GGAL", "YPFD"] and o["filas"][0]["de"] == "cartera"
+    json.dumps(o)

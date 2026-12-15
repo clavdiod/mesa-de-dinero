@@ -1411,8 +1411,14 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
             auditor_estado = _aud.resumen_ui(almacen, hoy)
     except Exception as ex:
         print(f"[auditor] {ex}")
+    colas_estado = None
+    try:  # 15/12 (Clau: "agregalo en la oficina"): el Analista de Colas mira tu cartera y Mi lista en cada ronda
+        from .agentes import colas as _colas
+        colas_estado = _colas.para_oficina(ctx, cartera or [], lista or [])
+    except Exception as ex:
+        print(f"[colas] oficina: {ex}")
     almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,
-                              "auditor": auditor_estado})
+                              "auditor": auditor_estado, "colas": colas_estado})
     if alertas_lista:
         almacen.put("ui/alertas", (alertas_lista + previas)[:60])
     consumo.guardar()

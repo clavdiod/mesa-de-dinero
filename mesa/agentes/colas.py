@@ -249,3 +249,24 @@ def resumen_historia(casos: list[tuple]) -> dict:
             "dias_peores_que_var99_evt": round(float(np.mean(caida > c[:, 4])) * 100, 2),
             "dias_peores_que_var99_normal": round(float(np.mean(caida > c[:, 5])) * 100, 2),
             "ideal": 1.0}
+
+
+def para_oficina(ctx, cartera: list[dict], lista: list[dict], caminos: int = 4000) -> dict:
+    """Puesto del Analista de Colas en La oficina: tu cartera primero, después Mi lista. Con el precio de la ronda."""
+    filas, vistos = [], set()
+    for de, xs in (("cartera", cartera), ("lista", lista)):
+        for x in xs or []:
+            tk = str(x.get("ticker") or "").upper()
+            if not tk or tk in vistos or not ctx.cache:
+                continue
+            vistos.add(tk)
+            t = ctx.titulo(tk) or {}
+            c = [v["cierre"] for v in ctx.cache.velas(tk) or [] if v.get("cierre")]
+            if t.get("ultimo"):
+                c.append(float(t["ultimo"]))
+            f = analizar(tk, c, caminos)
+            if f:
+                filas.append({k: f[k] for k in ("ticker", "color", "p_toca_menos8_20r", "p_toca_mas15_20r", "ruido_10r",
+                                                "peor_dia_1_en_100", "peor_dia_segun_normal", "tamano_max_pct_capital", "lectura")}
+                             | {"de": de})
+    return {"fecha": ctx.fecha.isoformat(), "hora": getattr(ctx, "hora", None), "filas": filas}

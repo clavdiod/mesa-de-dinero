@@ -2040,7 +2040,7 @@ const OF_CARA = { acciones: "🧑‍💼", soberanos: "🏛️", ons: "🏢", pe
   calificadoras: "🏅", hechos_emisor: "📑", anticipador_arg: "🔭", cedears: "🌎", wallstreet: "🗽", adr: "🌙", profesionales: "🧮",
   ganadores: "🏹", anticipo: "⏩", anticipador: "🔮", anticipador_mundo: "🛰️", cripto: "🪙", tecnico: "📐", fuerza_relativa: "🏋️",
   volumen_flujo: "🌊", panico: "😱", historiador: "📜", oportunidades_corto: "⚡", oportunidades_mediano: "🌱", noticias: "📰", mundo: "🗞️",
-  comite: "🗳️", riesgo: "🛡️", vigia: "👀", bibliotecario: "📚", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩", auditor: "🕵️" };
+  comite: "🗳️", riesgo: "🛡️", vigia: "👀", bibliotecario: "📚", colas: "📉", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩", auditor: "🕵️" };
 // 10/12 (Clau: "¿por qué tan callado?"): los que hablan solo cuando pasa algo dicen cuándo, así el silencio no parece una falla
 const OF_CUANDO = {
   noticias: "Está al tanto de todo y todos le consultan: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes le piden las noticias del papel. Vota solo cuando un titular nombra a una empresa argentina con algo claro (dividendo, RIGI, inversión, default, renuncia…).",
@@ -2126,6 +2126,7 @@ function ofReunion() {
       txt: vistos ? `Mira a ${vistos} analistas${mudos.length ? ` · ${mudos.length} callado${mudos.length > 1 ? "s" : ""} de más` : " · todos en orden"}` : "Arranca a contar con el mercado abierto",
       frase: mudos.length ? `Ojo con ${mudos.map(nombreAg).join(", ")}` : "", lineas: mudos.map((a) => ({ texto: `${nombreAg(a)}: ${(vg.agentes[a] || {}).sin} rondas sin hablar` })), voto: "" },
     ofAuditor(),
+    ofColas(),
     ofBibliotecario(),
   ] };
 }
@@ -2143,6 +2144,28 @@ function ofAuditor() {
     lineas: hs.map((h) => ({ ticker: h.ticker, dir: h.grave ? -1 : 0, texto: `${h.grave ? "⛔ Frenó" : "⚠️ Marcó"} (${h.tipo === "salida" ? "salir" : "compra"} del ${QUIEN[h.de] || h.de}${h.hora ? ", " + h.hora : ""}): ${h.texto}` })),
     voto: "",
     cuando: "No opina del mercado: controla al supervisor, al Comité y a la línea de posiciones. Antes de que te llegue una compra o un salir vuelve a pasar todas las reglas (ficha en frío, debate del día, tope por tema, riesgo país, noticias de la empresa, datos de la cartera, largo plazo y hasta recuperar, plazos). Si algo no cumple, lo frena o lo marca, y lo lleva a la reunión de aprendizaje de los viernes." };
+}
+
+// 15/12 (Clau: "agregalo en la oficina"): el Analista de Colas (valores extremos). Mira tu cartera y Mi lista en cada
+// ronda, va en la ficha en frío de cada papel y el Auditor lo usa. Solo informa: no vota ni frena.
+function ofColas() {
+  const co = (ESTADO.estado || {}).colas || {}, fs = co.filas || [], hoy = HOY();
+  const pc = (x) => `${num(x, 0)}%`, pp = (x) => `${num(x, 1)}%`;
+  const col = { rojo: -1, amar: 0, verde: 1 };
+  const lineas = fs.map((f) => ({ ticker: f.ticker, dir: col[f.color] ?? 0,
+    texto: `${f.de === "cartera" ? "Tu cartera" : "Mi lista"} · en 4 semanas toca -8% ${pc(f.p_toca_menos8_20r)} / +15% ${pc(f.p_toca_mas15_20r)} · ruido 10 ruedas -${pp(f.ruido_10r)} · peor día 1 en 100 -${pp(f.peor_dia_1_en_100)} (normal -${pp(f.peor_dia_segun_normal)}) · tamaño máx ${pp(f.tamano_max_pct_capital)} del capital` }));
+  (PROPS || []).filter((p) => p.fecha === hoy && p.ficha_frio?.colas).forEach((p) => {
+    const c = p.ficha_frio.colas;
+    lineas.push({ ticker: p.ticker, texto: `Le consultó el Comité: stop -${pp(c.baja_pct)} ${pc(c.p_toca_stop)} vs objetivo +${pp(c.suba_pct)} ${pc(c.p_llega_obj)}${c.stop_en_ruido ? " · stop DENTRO del ruido" : ""}` });
+  });
+  ((ESTADO.estado || {}).auditor?.hoy || []).filter((h) => String(h.regla || "").startsWith("colas")).forEach((h) =>
+    lineas.push({ ticker: h.ticker, texto: `Le consultó el Auditor: ${h.texto}` }));
+  const rojos = fs.filter((f) => f.color === "rojo").length;
+  const mas = fs.slice().sort((a, b) => b.p_toca_menos8_20r - a.p_toca_menos8_20r)[0];
+  return { ag: "colas", nombre: "Colas", cara: OF_CARA.colas, est: fs.length && co.fecha === hoy ? "trabaja" : "consulta",
+    txt: fs.length ? `Midió ${fs.length} papel${fs.length > 1 ? "es" : ""}${co.hora ? " a las " + co.hora : ""} · ${rojos} con riesgo alto` : "Disponible: va en la ficha en frío de cada papel y el Auditor lo consulta",
+    frase: mas ? `${mas.ticker}: ${mas.lectura}` : "", lineas, voto: "",
+    cuando: "Mide las caídas y subas extremas con valores extremos (Pareto generalizada sobre la volatilidad del momento, McNeil y Frey). Probado con 12.697 pronósticos en 438 papeles: cuando dice 27%, pasó 26%. No vota ni frena: informa en la ficha en frío de cada papel, el Auditor lo usa para marcar stops dentro del ruido o cantidades que la cola no aguanta, y acá muestra tu cartera y Mi lista en cada ronda." };
 }
 
 // 10/12 (Clau: "no veo al bibliotecario dando soporte ante las dudas, es el teórico que todos pueden consultar"):
@@ -2169,7 +2192,7 @@ function pintarOficina() {
   const est = ESTADO.estado || {};
   const abierto = mercadoAbierto() && est.fecha === HOY();
   const salas = [ofReunion(), ...ofPuestos(), ofManana()].filter(Boolean);
-  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia", "bibliotecario", "auditor"].includes(p.ag)));
+  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia", "bibliotecario", "auditor", "colas"].includes(p.ag)));
   const n = (e) => todos.filter((p) => p.est === e).length;
   const ESTxt = { trabaja: "trabajando", calla: "callado", mudo: "callado de más", consulta: "atiende consultas" };
   const escritorio = (p, sala) => `<button type="button" class="of-puesto of-${p.est}${OF_SEL === sala + "/" + p.ag ? " sel" : ""}${abierto ? "" : " noche"}" data-of="${esc(sala + "/" + p.ag)}">
@@ -2193,7 +2216,7 @@ function pintarOficina() {
       <p class="tenue">${est.fecha ? `${abierto ? "Última ronda" : "Así quedó en la ronda"} de las <b>${esc(est.hora)}</b>${est.fecha === HOY() ? "" : ` del ${esc(fecha(est.fecha))}`}` : "Todavía no corrió ninguna ronda"}
         · <b style="color:var(--verde)">${n("trabaja")}</b> trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</p>
       ${est.parte?.texto ? `<p style="margin:6px 0 0">📣 ${esc(est.parte.texto)}</p>` : ""}
-      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · 🔵 atiende consultas de todos (Redacción y Bibliotecario) o controla sin hallazgos (Auditor) · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
+      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · 🔵 atiende consultas de todos (Redacción, Bibliotecario y Colas) o controla sin hallazgos (Auditor) · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
     ${salas.map((s) => {
       const sel = s.puestos.find((p) => OF_SEL === s.id + "/" + p.ag);
       const activos = s.puestos.filter((p) => p.est === "trabaja").length;
