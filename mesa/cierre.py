@@ -69,6 +69,7 @@ def diario(simular: bool = False) -> dict:
         iol = IOL(consumo, almacen=a)
     paneles = cargar_paneles(iol, consumo, a, simular)
     cache = CacheHistorico(a, iol)
+    from .agentes import auditor as _aud_c; _aud_c.FUENTE_VELAS = cache.velas  # 15/12: colas en el auditor
     agregadas = 0
     precios = {}
     for grupo_p, titulos in paneles.items():
@@ -485,6 +486,7 @@ def entrenar() -> dict:
     from .nucleo import calibracion
     a = almacen_por_defecto()
     cache = CacheHistorico(a)
+    from .agentes import auditor as _aud_c; _aud_c.FUENTE_VELAS = cache.velas  # 15/12: colas en el auditor
     panel = (a.get("ui/panel") or {}).get("titulos") or {}
     grupos = {tk: x[4] for tk, x in panel.items()}
     series = {tk: cache.velas(tk) for tk in cache.indice}
@@ -717,6 +719,7 @@ def informe_semana(a=None, cache=None, macro=None) -> dict:
 def mensual() -> dict:
     a = almacen_por_defecto()
     cache = CacheHistorico(a)
+    from .agentes import auditor as _aud_c; _aud_c.FUENTE_VELAS = cache.velas  # 15/12: colas en el auditor
     series = [cache.velas(tk) for tk in cache.indice if len(cache.velas(tk)) >= 200]
     params = a.get("params/agentes") or {}
     pendientes = []
@@ -788,6 +791,11 @@ def manana(simular: bool = False) -> dict:
     estado = {**estado, "reglas_historia": a.get("historia/reglas_salida"),  # 05/12: prueba histórica de las reglas
               "juicios_eval": a.get("historia/juicios_eval")}
     extras = _extras_manana(a, cartera, estado, lista, hoy)
+    try:  # 15/12: el auditor usa las colas (valores extremos) también en la revisión de la mañana
+        from .agentes import auditor as _aud_c
+        _aud_c.FUENTE_VELAS = CacheHistorico(a).velas
+    except Exception:
+        pass
     inf = revision_manana.armar(cartera, estado, hoy, flujos_guardados(a), lista, extras, a.get("renta_fija/propuestas"))
     if not inf:
         return {"corrio": True, "papeles": 0}

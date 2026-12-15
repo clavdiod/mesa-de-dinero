@@ -42,7 +42,28 @@ NOMBRE_REGLA = {
     "plazo": "Salir por plazo que todavía no vence",
     "suba": "Salir al vencer con proyección de suba",
     "sin_motivos": "Salir sin motivos de los analistas",
+    "colas_ruido": "Colas: stop dentro del ruido normal",
+    "colas_stop": "Colas: el stop es mucho más probable que el objetivo",
+    "colas_tamano": "Colas: cantidad más grande de lo que aguanta la cola",
+    "colas_venta_ruido": "Colas: la caída está dentro del ruido normal",
 }
+
+# 15/12 (Clau: "que el auditor use también estos análisis"): el Analista de Colas (valores extremos) en el auditor.
+# Por ahora sus reglas MARCAN (no frenan): quedan anotadas en auditor/hallazgos y el informe de los viernes mide si
+# los marcados salieron peor. Si lo confirma, se pasan a graves. La ronda y el cierre cargan de dónde sacar las velas.
+FUENTE_VELAS = None  # función ticker -> velas (CacheHistorico.velas)
+
+
+def _colas_papel(tk: str, precio: float | None) -> dict | None:
+    if not FUENTE_VELAS or not precio:
+        return None
+    try:
+        from .colas import analizar
+        c = [v["cierre"] for v in FUENTE_VELAS(tk) or [] if v.get("cierre")] + [float(precio)]
+        return analizar(tk, c, caminos=4000)
+    except Exception as ex:
+        print(f"[auditor] colas {tk}: {ex}")
+        return None
 
 # titulares de país o del mundo: si el único motivo para salir es "noticia de la empresa" y suena a esto, no es de la empresa
 _PAIS = re.compile(r"(riesgo pa[ií]s|\bfed\b|reserva federal|tasas? (de )?(ee\.? ?uu|estados unidos)|aranceles?|elecciones|"
@@ -64,7 +85,8 @@ def _hallazgo(tipo: str, tk: str, regla: str, texto: str, grave: bool, quien: st
 # ------------------------------------------------------------------------------------------------ propuestas de compra
 def revisar_propuesta(p: dict, hoy: date, debates: dict | None = None, tomados: list[str] | None = None,
                       riesgo_pais: float | None = None, tope_rp: float | None = None,
-                      senales: list[dict] | None = None, cartera: list[dict] | None = None) -> list[dict]:
+                      senales: list[dict] | None = None, cartera: list[dict] | None = None,
+                      capital_ars: float | None = None) -> list[dict]:
     """Hallazgos de una propuesta de compra (Comité o línea de posiciones). `tomados` = tickers de la cartera y de las
     propuestas abiertas de estos días (sin la propia). `senales` = señales de la ronda como dicts."""
     hoy_s = hoy.isoformat()
@@ -150,6 +172,24 @@ def revisar_propuesta(p: dict, hoy: date, debates: dict | None = None, tomados: 
     # 10) pánico o rebote sin prueba de que los casos parecidos subieron (14/12: Clau, "en qué casos ante pánico subió")
     if p.get("linea") == "posicion" and p.get("tipo_posicion") in ("panico", "rebote") and not (p.get("historia_panico") or {}).get("ok"):
         h("panico_sin_ventaja", "Compra por pánico o rebote sin prueba de que en la historia los casos parecidos le ganaron a comprar en cualquier momento")
+    # 11) colas (valores extremos, 15/12): marcan, no frenan
+    co = (ficha or {}).get("colas") or {}
+    if co:
+        if co.get("stop_en_ruido"):
+            h("colas_ruido", f"El stop (-{co['baja_pct']:g}%) está dentro del ruido normal de 10 ruedas (-{co['ruido_10r']:g}%): "
+                             "puede saltar sin que la idea falle".replace(".", ","), grave=False)
+        if p.get("linea") != "posicion" and co.get("p_toca_stop", 0) >= 2 * max(co.get("p_llega_obj", 0), 1) and co.get("p_toca_stop", 0) >= 20:
+            h("colas_stop", f"En un mes, tocar el stop ({co['p_toca_stop']:.0f}%) es más del doble de probable que llegar al objetivo "
+                            f"({co['p_llega_obj']:.0f}%)", grave=False)
+        try:
+            cant, ent = p.get("cantidad_sugerida"), (p.get("plan") or {}).get("entrada")
+            if capital_ars and cant and ent and co.get("tamano_max_pct"):
+                pct = float(cant) * float(ent) / float(capital_ars) * 100
+                if pct > co["tamano_max_pct"] * 1.1:
+                    h("colas_tamano", f"La cantidad sugerida es {pct:.0f}% del capital y la cola aguanta {co['tamano_max_pct']:g}% "
+                                      "(un escenario muy malo costaría más de 1R)".replace(".", ","), grave=False)
+        except (TypeError, ValueError, ZeroDivisionError):
+            pass
     # 8) ya la tenés: se avisa (no frena: puede ser sumar)
     mias = {_base(c.get("ticker")) for c in cartera or []}
     if _base(tk) in mias:
@@ -160,7 +200,7 @@ def revisar_propuesta(p: dict, hoy: date, debates: dict | None = None, tomados: 
 
 def auditar_propuestas(nuevas: list[dict], hoy: date, previas: list[dict] | None = None, cartera: list[dict] | None = None,
                        debates: dict | None = None, riesgo_pais: float | None = None, tope_rp: float | None = None,
-                       senales: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
+                       senales: list[dict] | None = None, capital_ars: float | None = None) -> tuple[list[dict], list[dict]]:
     """(propuestas que pasan, hallazgos). Las que tienen un hallazgo grave no salen; las marcadas salen con la nota."""
     desde = (hoy - timedelta(days=20)).isoformat()
     tomados = [str(c.get("ticker") or "") for c in cartera or []]
@@ -168,7 +208,7 @@ def auditar_propuestas(nuevas: list[dict], hoy: date, previas: list[dict] | None
                 and x.get("decision") in ("aprobada", "pendiente")]
     pasan, hall = [], []
     for p in nuevas or []:
-        hs = revisar_propuesta(p, hoy, debates, tomados + [x["ticker"] for x in pasan], riesgo_pais, tope_rp, senales, cartera)
+        hs = revisar_propuesta(p, hoy, debates, tomados + [x["ticker"] for x in pasan], riesgo_pais, tope_rp, senales, cartera, capital_ars)
         hall += hs
         if any(x["grave"] for x in hs):
             print(f"[auditor] frenó {p.get('ticker')}: " + "; ".join(x["texto"] for x in hs if x["grave"]))
@@ -226,6 +266,13 @@ def revisar_salida(tk: str, c: dict, precio: float | None, v: dict, hoy: date | 
     # 5) salir sin motivos: el supervisor tiene que tener al menos un motivo de los analistas
     if v.get("veredicto") == "salir" and not sal and not v.get("_alarma"):  # al sonar una alarma del plan, la alarma es el motivo
         h("sin_motivos", "El supervisor pide salir sin ningún motivo de los analistas")
+    # 7) colas (15/12): si el motivo es que bajó, ¿la caída es más grande que el ruido normal del papel? Marca, no frena.
+    if compra and precio and float(precio) < compra and not grave_emp:
+        co = _colas_papel(tk, precio)
+        caida = (1 - float(precio) / compra) * 100
+        if co and caida < co["ruido_10r"]:
+            h("colas_venta_ruido", f"Va -{caida:.1f}% y el ruido normal de este papel en 10 ruedas es -{co['ruido_10r']:g}%: "
+                                   "la caída todavía puede ser solo ruido".replace(".", ","), grave=False)
     # 6) salir por plazo: que haya vencido de verdad y sin proyección de suba (PAMP 01/12; PR #69)
     if jz == "salir_al_vencer" and v.get("veredicto") != "salir":
         vence = str(c.get("vence") or v.get("_vence") or "")[:10]

@@ -560,6 +560,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         from .datos.iol import IOL
         iol = IOL(consumo, almacen=almacen)
     cache = CacheHistorico(almacen, iol)
+    try:  # 15/12: el auditor usa las colas (valores extremos) con estas velas
+        from .agentes import auditor as _aud0
+        _aud0.FUENTE_VELAS = cache.velas
+    except Exception:
+        pass
     reg = Registro(almacen)
     reg.vencer_pendientes(hoy)  # lo de días anteriores que no decidiste ya no pide decisión
     estado_ui = almacen.get("ui/estado") or {}
@@ -1028,7 +1033,8 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         nuevas, _ = _aud.auditar_propuestas(nuevas, hoy, reg.propuestas, cartera or [], deb_aud,
                                             (getattr(ctx, "riesgo_pais", None) or {}).get("valor"),
                                             (config().get("riesgo") or {}).get("riesgo_pais_tope_bancos"),
-                                            [s_.dict() for s_ in senales])
+                                            [s_.dict() for s_ in senales],
+                                            float(cap.get("monto_ars") or 0) or None)
     except Exception as ex:  # el auditor nunca frena la ronda
         print(f"[auditor] propuestas: {ex}")
     reg.nuevas(nuevas)

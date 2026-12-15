@@ -72,3 +72,42 @@ def test_se_puede_guardar_en_json():
     p = _precios(np.random.default_rng(8).normal(0, 0.02, 300))
     json.dumps(colas.para_ficha(p, np.float64(p[-1]), np.float64(p[-1] * 0.95), np.float64(p[-1] * 1.1)))
     json.dumps(colas.analizar("X", p, 2000))
+
+
+def _prop(colas_, cant=None, linea=None):
+    return {"ticker": "GGAL", "plan": {"entrada": 100, "stop": 95, "objetivo": 115, "vence": "2099-01-01"},
+            "ficha_frio": {"veredicto": "acompañan", "colas": colas_}, "cantidad_sugerida": cant, "linea": linea}
+
+
+def test_auditor_marca_stop_en_ruido_sin_frenar():
+    from datetime import date
+    from mesa.agentes import auditor
+    co = {"baja_pct": 5.0, "suba_pct": 15.0, "p_toca_stop": 45.0, "p_llega_obj": 10.0, "ruido_10r": 7.2,
+          "stop_en_ruido": True, "tamano_max_pct": 5.0}
+    pasan, hall = auditor.auditar_propuestas([_prop(co, cant=100)], date(2026, 12, 15), capital_ars=100000)
+    reglas = {h["regla"] for h in hall}
+    assert {"colas_ruido", "colas_stop", "colas_tamano"} <= reglas
+    assert len(pasan) == 1 and not any(h["grave"] for h in hall if h["regla"].startswith("colas"))
+    assert "7,2%" in " ".join(pasan[0]["auditor"])
+
+
+def test_auditor_sin_colas_igual_que_antes():
+    from datetime import date
+    from mesa.agentes import auditor
+    pasan, hall = auditor.auditar_propuestas([_prop(None)], date(2026, 12, 15))
+    assert len(pasan) == 1 and not any(h["regla"].startswith("colas") for h in hall)
+
+
+def test_auditor_venta_dentro_del_ruido():
+    from datetime import date
+    from mesa.agentes import auditor
+    p = _precios(np.random.default_rng(9).normal(0, 0.03, 300))
+    auditor.FUENTE_VELAS = lambda tk: [{"cierre": x} for x in p]
+    try:
+        v = {"veredicto": "salir", "motivos_salir": ["tocó la alarma"], "motivos_seguir": []}
+        hs = auditor.revisar_salida("GGAL", {"precio": p[-1] / 0.97}, p[-1], v, date(2026, 12, 15))
+        assert any(h["regla"] == "colas_venta_ruido" and not h["grave"] for h in hs)
+        hs2 = auditor.revisar_salida("GGAL", {"precio": p[-1] / 0.6}, p[-1], v, date(2026, 12, 15))
+        assert not any(h["regla"] == "colas_venta_ruido" for h in hs2)
+    finally:
+        auditor.FUENTE_VELAS = None
