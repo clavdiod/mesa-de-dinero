@@ -1,0 +1,215 @@
+"""Analista de Colas (15/12, MODO SOMBRA). Pedido de Clau a partir de un posteo de un bot de Polymarket con
+"teoría de valores extremos": de todo eso, lo que la historia respalda es usarla para MEDIR RIESGO, no para apostar.
+
+Qué hace, por papel, con tu horizonte de 2-4 semanas:
+- Mira solo los días extremos (el 10% peor y el 10% mejor) y les ajusta una Pareto generalizada (GPD):
+  la normal subestima las caídas fuertes del mercado argentino; la GPD las modela aparte.
+- Método de McNeil y Frey (2000), el más probado: primero se saca la volatilidad del momento (EWMA, lambda 0,94),
+  después se modelan las colas de lo que queda. Así un papel nervioso hoy pesa más que uno calmo.
+- Simula miles de caminos de 20 ruedas SIN tendencia (en frío: no supone que el papel sube) y cuenta:
+  * probabilidad de tocar -8% (tu tope de pérdida) y de tocar +15% (el "cuánto puede subir");
+  * el ruido normal en 10 ruedas (la salida por tiempo de la mesa): un stop más cerca que eso te saca por nada;
+  * el tamaño máximo para que un escenario muy malo (1 de cada 100) cueste 1R.
+
+MODO SOMBRA: no vota, no veta, no escribe nada en la mesa. Solo informa, para comparar unas semanas antes de integrarlo.
+Todo con numpy (sin scipy) y con el histórico que ya está en el caché: cero consultas a IOL, cero tokens.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+LAMBDA = 0.94          # EWMA de RiskMetrics
+UMBRAL = 0.90          # la cola empieza en el 10% más extremo
+MIN_RETORNOS = 150     # menos que esto no alcanza para estimar colas
+HORIZONTE = 20         # ruedas (unas 4 semanas)
+RUEDAS_SALIDA = 10     # salida por tiempo de la mesa
+PERDIDA_TOPE = 0.08    # -8%: tu tope de pérdida
+SUBA_OBJETIVO = 0.15   # +15%
+R_CAPITAL = 0.01       # 1R = 1% del capital (config/mesa.yaml)
+
+
+# ---------- piezas ----------
+
+def retornos(cierres: list[float]) -> np.ndarray:
+    c = np.asarray([x for x in cierres if x and x > 0], dtype=float)
+    if len(c) < 2:
+        return np.array([])
+    r = np.diff(np.log(c))
+    return r[np.isfinite(r)]
+
+
+def ewma_sigmas(r: np.ndarray, lam: float = LAMBDA) -> tuple[np.ndarray, float]:
+    """Volatilidad pronosticada para cada día con lo que se sabía el día anterior, y la de mañana."""
+    var = float(np.var(r[:20])) if len(r) >= 20 else float(np.var(r))
+    var = max(var, 1e-8)
+    sig = np.empty(len(r))
+    for i, x in enumerate(r):
+        sig[i] = np.sqrt(var)
+        var = lam * var + (1 - lam) * x * x
+    return sig, float(np.sqrt(var))
+
+
+def ajustar_gpd(excesos: np.ndarray) -> tuple[float, float]:
+    """Pareto generalizada por momentos ponderados (Hosking y Wallis, 1987). Devuelve (xi, beta).
+    xi > 0: cola pesada (los extremos son más grandes de lo que diría una normal)."""
+    x = np.sort(np.asarray(excesos, dtype=float))
+    n = len(x)
+    if n < 5:
+        return 0.0, float(np.mean(x)) if n else 1e-4
+    a0 = x.mean()
+    a1 = np.mean((n - np.arange(1, n + 1)) / (n - 1) * x)
+    den = a0 - 2 * a1
+    if den <= 0:
+        return 0.0, float(a0)
+    k = a0 / den - 2
+    xi = float(np.clip(-k, -0.3, 0.6))
+    beta = float(max(2 * a0 * a1 / den, 1e-6))
+    return xi, beta
+
+
+def gpd_cuantil(p: np.ndarray | float, xi: float, beta: float):
+    p = np.asarray(p, dtype=float)
+    if abs(xi) < 1e-6:
+        return -beta * np.log1p(-p)
+    return beta / xi * ((1 - p) ** (-xi) - 1)
+
+
+class Modelo:
+    """Retornos estandarizados por la volatilidad del momento, con colas GPD a los dos lados."""
+
+    def __init__(self, r: np.ndarray):
+        sig, self.sigma_hoy = ewma_sigmas(r)
+        z = r / sig
+        self.z = z - z.mean()  # sin tendencia: en frío
+        perd, gan = -self.z, self.z
+        self.u_p = float(np.quantile(perd, UMBRAL))
+        self.u_g = float(np.quantile(gan, UMBRAL))
+        self.xi_p, self.beta_p = ajustar_gpd(perd[perd > self.u_p] - self.u_p)
+        self.xi_g, self.beta_g = ajustar_gpd(gan[gan > self.u_g] - self.u_g)
+        self.cuerpo = self.z[(perd <= self.u_p) & (gan <= self.u_g)]
+
+    def var_1d(self, q: float = 0.99) -> float:
+        """Pérdida de un día que solo se supera 1 de cada 100 días (en fracción, positiva)."""
+        pc = (q - UMBRAL) / (1 - UMBRAL)
+        zq = self.u_p + float(gpd_cuantil(pc, self.xi_p, self.beta_p)) if q > UMBRAL else float(np.quantile(-self.z, q))
+        return float(1 - np.exp(-zq * self.sigma_hoy))
+
+    def sortear(self, rng: np.random.Generator, forma: tuple[int, ...]) -> np.ndarray:
+        u = rng.random(forma)
+        z = rng.choice(self.cuerpo, size=forma)
+        ab = u < (1 - UMBRAL)  # 10% de las veces: un día de la cola de pérdidas
+        ar = u > UMBRAL        # 10%: un día de la cola de ganancias
+        if ab.any():
+            z[ab] = -(self.u_p + gpd_cuantil(rng.random(ab.sum()), self.xi_p, self.beta_p))
+        if ar.any():
+            z[ar] = self.u_g + gpd_cuantil(rng.random(ar.sum()), self.xi_g, self.beta_g)
+        return z
+
+    def simular(self, ruedas: int = HORIZONTE, caminos: int = 20000, semilla: int = 7) -> np.ndarray:
+        """Caminos de retorno acumulado (log), con la volatilidad que se recalcula día a día (clustering)."""
+        rng = np.random.default_rng(semilla)
+        z = self.sortear(rng, (caminos, ruedas))
+        var = np.full(caminos, self.sigma_hoy ** 2)
+        acum = np.zeros((caminos, ruedas))
+        tot = np.zeros(caminos)
+        for t in range(ruedas):
+            r = np.clip(z[:, t] * np.sqrt(var), -0.5, 0.5)
+            tot = tot + r
+            acum[:, t] = tot
+            var = LAMBDA * var + (1 - LAMBDA) * r * r
+        return acum
+
+
+# ---------- análisis de un papel ----------
+
+def _tipo_cola(xi: float) -> str:
+    return "pesada" if xi > 0.2 else ("normal" if xi > 0.05 else "liviana")
+
+
+def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: float = R_CAPITAL) -> dict | None:
+    r = retornos(cierres)
+    if len(r) < MIN_RETORNOS:
+        return None
+    m = Modelo(r)
+    acum = m.simular(HORIZONTE, caminos)
+    minimo = np.minimum.accumulate(acum, axis=1)
+    maximo = np.maximum.accumulate(acum, axis=1)
+    p_baja = float(np.mean(minimo[:, -1] <= np.log(1 - PERDIDA_TOPE)))
+    p_suba = float(np.mean(maximo[:, -1] >= np.log(1 + SUBA_OBJETIVO)))
+    # ruido normal en 10 ruedas: la caída máxima que se ve 4 de cada 5 veces
+    caida10 = 1 - np.exp(minimo[:, RUEDAS_SALIDA - 1])
+    ruido = float(np.quantile(caida10, 0.80))
+    # escenario muy malo a 10 ruedas (1 de cada 100) -> tamaño para que cueste 1R
+    final10 = 1 - np.exp(acum[:, RUEDAS_SALIDA - 1])
+    malo = float(np.quantile(final10, 0.99))
+    tam = min(r_capital / malo, 1.0) if malo > 0 else 1.0
+    var_evt = m.var_1d(0.99)
+    var_normal = float(1 - np.exp(-2.326 * m.sigma_hoy))
+    if p_baja >= 0.35:
+        color, lectura = "rojo", f"Riesgo alto: {p_baja:.0%} de chances de tocar -8% en 4 semanas aunque el papel no tenga tendencia."
+    elif p_baja >= 0.20:
+        color, lectura = "amar", f"Riesgo medio: {p_baja:.0%} de chances de tocar -8% en 4 semanas. Mejor medio tamaño."
+    else:
+        color, lectura = "verde", f"Riesgo acotado: {p_baja:.0%} de chances de tocar -8% en 4 semanas."
+    lectura += f" Stop: más abajo de -{ruido * 100:.1f}%".replace(".", ",") + " para que no te saque el ruido normal."
+    return {
+        "ticker": tk.upper(), "ruedas": int(len(r)),
+        "vol_diaria_hoy": round(m.sigma_hoy * 100, 2),
+        "cola_bajas": _tipo_cola(m.xi_p), "xi_bajas": round(m.xi_p, 2), "xi_subas": round(m.xi_g, 2),
+        "peor_dia_1_en_100": round(var_evt * 100, 1), "peor_dia_segun_normal": round(var_normal * 100, 1),
+        "p_toca_menos8_20r": round(p_baja * 100, 1), "p_toca_mas15_20r": round(p_suba * 100, 1),
+        "ruido_10r": round(ruido * 100, 1), "escenario_muy_malo_10r": round(malo * 100, 1),
+        "tamano_max_pct_capital": round(tam * 100, 1),
+        "color": color, "lectura": lectura,
+    }
+
+
+def tabla(series: dict[str, list[float]], tengo: set[str] | None = None, caminos: int = 20000) -> dict:
+    filas = []
+    for tk, cierres in series.items():
+        f = analizar(tk, cierres, caminos)
+        if f:
+            f["lo_tenes"] = bool(tengo and tk.upper() in tengo)
+            filas.append(f)
+    filas.sort(key=lambda f: (not f["lo_tenes"], -f["p_toca_menos8_20r"]))
+    return {"filas": filas, "modo": "sombra"}
+
+
+# ---------- ¿funciona con la historia? ----------
+
+def probar_historia(cierres: list[float], paso: int = 5, caminos: int = 3000, inicio: int = MIN_RETORNOS) -> list[tuple]:
+    """Fuera de muestra: en cada fecha usa solo lo anterior, pronostica y después mira qué pasó.
+    Devuelve tuplas (p_toca_-8%_20r, tocó?, p_toca_+15%_20r, tocó?, var99_evt, var99_normal, retorno_día_siguiente)."""
+    r = retornos(cierres)
+    out = []
+    for t in range(inicio, len(r) - HORIZONTE, paso):
+        m = Modelo(r[:t])
+        acum = m.simular(HORIZONTE, caminos, semilla=t)
+        p_b = float(np.mean(acum.min(axis=1) <= np.log(1 - PERDIDA_TOPE)))
+        p_s = float(np.mean(acum.max(axis=1) >= np.log(1 + SUBA_OBJETIVO)))
+        fut = np.cumsum(r[t:t + HORIZONTE])
+        out.append((p_b, bool(fut.min() <= np.log(1 - PERDIDA_TOPE)), p_s, bool(fut.max() >= np.log(1 + SUBA_OBJETIVO)),
+                    m.var_1d(0.99), float(1 - np.exp(-2.326 * m.sigma_hoy)), float(1 - np.exp(r[t]))))
+    return out
+
+
+def resumen_historia(casos: list[tuple]) -> dict:
+    """Calibración: si el modelo dice 30%, ¿pasó más o menos 30 de cada 100 veces?"""
+    if not casos:
+        return {}
+    c = np.array(casos, dtype=float)
+    tramos = [(0, .10), (.10, .20), (.20, .35), (.35, 1.01)]
+    def calib(ip, io):
+        out = []
+        for a, b in tramos:
+            s = (c[:, ip] >= a) & (c[:, ip] < b)
+            if s.sum():
+                out.append({"dice": f"{a:.0%}-{min(b, 1):.0%}", "casos": int(s.sum()),
+                            "promedio_dicho": round(float(c[s, ip].mean()) * 100, 1), "paso_real": round(float(c[s, io].mean()) * 100, 1)})
+        return out
+    caida = c[:, 6]
+    return {"casos": int(len(c)),
+            "calibracion_menos8": calib(0, 1), "calibracion_mas15": calib(2, 3),
+            "dias_peores_que_var99_evt": round(float(np.mean(caida > c[:, 4])) * 100, 2),
+            "dias_peores_que_var99_normal": round(float(np.mean(caida > c[:, 5])) * 100, 2),
+            "ideal": 1.0}
