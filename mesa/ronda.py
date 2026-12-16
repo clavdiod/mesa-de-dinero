@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import hashlib
 import json
 from datetime import date, timedelta
@@ -1425,23 +1426,10 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
 
     if (nuevas or alertas_lista or (parte or {}).get("push")) and not simular:
         # 19/11: push.avisar maneja las suscripciones vencidas y, si un aviso importante no llega, usa el respaldo
-        if nuevas:
-            n0 = nuevas[0]; pl = n0.get("plan") or {}
-            f_ = lambda x: f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if isinstance(x, (int, float)) else str(x)
-            px = n0.get("precio_al_proponer")
-            if n0.get("linea") == "posicion":
-                tit = f"📅 Posición de {n0.get('meses')} meses: comprar {n0['ticker']} a {f_(pl.get('entrada'))}"
-            elif px and pl.get("entrada") and px > pl["entrada"] * 1.005:
-                tit = f"🗳️ Comité: comprar {n0['ticker']} solo si baja a {f_(pl.get('entrada'))} (hoy {f_(px)})"
-            else:
-                tit = f"🗳️ Comité: comprar {n0['ticker']} con límite {f_(pl.get('entrada'))}"
-            tit, txt, imp = (tit, f"Objetivo {f_(pl.get('objetivo'))} · stop {f_(pl.get('stop'))}. Entrá a la mesa para ver los votos y decidir.", True)
-        elif parte:
-            tit, txt, imp = parte.get("titulo"), parte.get("texto"), parte.get("importante", parte.get("nivel") != "sin_cambios")
-        else:
-            a0 = alertas_lista[0] if alertas_lista else {}
-            tit, txt, imp = a0.get("ticker"), a0.get("texto"), a0.get("tipo") != "buen_dia"
-        push.avisar(almacen, tit, txt, imp)
+        # 16/12: el texto va dentro del push y se arma igual que en el Worker (textoAviso): antes el celular lo pedía
+        # al Worker y KV podía devolver la ronda anterior (CLS 15:50 se mostró como "sin cambios", sin sonar).
+        av = contenido_aviso(nuevas, parte, alertas_lista + previas, hoy.isoformat(), ctx.hora or "")
+        push.avisar(almacen, av["titulo"], av["cuerpo"], av["importante"], av.get("silencioso", False), av.get("tag"))
     return {"corrio": True, "nuevas": len(nuevas), "senales": len(senales), "consumo": consumo.resumen(),
             "diagnostico": {"anticipo": ctx.extra.get("anticipo_diag"), "kv_escrituras": getattr(almacen, "escrituras", None), "kv_omitidas": getattr(almacen, "omitidas", None),
                             "kv_claves": [k.split("/")[0] + "/" + k.split("/")[1][:12] for k in getattr(almacen, "escritas", [])],
@@ -1452,6 +1440,49 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                             "ia": ia.disponible, "agentes": sorted({s.agente for s in senales}),
                             "ejemplo_soberanos": [t["simbolo"] for t in paneles.get("soberanos", [])[:8]],
                             "ejemplo_cedears": [t["simbolo"] for t in paneles.get("cedears", [])[:8]]}}
+
+
+_IMP = re.compile(r"salir|stop|balance|cancel|vend|🚨", re.I)
+
+
+def contenido_aviso(nuevas: list, parte: dict | None, alertas: list, fecha: str, hora: str) -> dict:
+    """Texto de la notificación de esta ronda. Mismo orden y textos que textoAviso del Worker (worker/src/index.js)."""
+    def n(x):  # como toLocaleString("es-AR", {maximumFractionDigits: 2})
+        if not isinstance(x, (int, float)):
+            return str(x)
+        t = f"{x:,.2f}".rstrip("0").rstrip(".")
+        return t.replace(",", "X").replace(".", ",").replace("X", ".")
+    ult = alertas[0] if alertas else None
+    if ult and ult.get("tipo") in ("informe", "revision") and ult.get("fecha") == fecha:
+        return {"importante": False, "titulo": ult.get("ticker"), "cuerpo": ult.get("texto")}
+    a = next((x for x in alertas if x.get("fecha") == fecha and x.get("hora") == hora), None)
+    if nuevas:
+        p = nuevas[0]; pl = p.get("plan") or {}
+        if p.get("linea") == "posicion":
+            cant = f"{p['cantidad_sugerida']} unidades (~${n(p.get('monto_sugerido'))}) · " if p.get("cantidad_sugerida") else ""
+            return {"importante": True, "titulo": f"📅 Posición de {p.get('meses')} meses: comprar {p['ticker']} a {n(pl.get('entrada'))}",
+                    "cuerpo": f"{cant}alarma {n(pl.get('stop'))}. Entrá para ver por qué y decidir."}
+        px = p.get("precio_al_proponer")
+        if px and pl.get("entrada") and px > pl["entrada"] * 1.005:
+            tit = f"🗳️ Comité: comprar {p['ticker']} solo si baja a {n(pl['entrada'])} (hoy {n(px)})"
+        else:
+            tit = f"🗳️ Comité: comprar {p['ticker']} con límite {n(pl.get('entrada'))}"
+        mas = f"(+{len(nuevas) - 1} más) " if len(nuevas) > 1 else ""
+        plazo = f" · plazo {p['ruedas']} ruedas" if p.get("ruedas") else ""
+        return {"importante": True, "titulo": tit,
+                "cuerpo": f"Objetivo {n(pl.get('objetivo'))} · stop {n(pl.get('stop'))}{plazo}. {mas}Entrá para ver los votos y decidir."}
+    if a and a.get("tipo") == "cartera_hoy":
+        at = a.get("atencion") or 0
+        return {"importante": at > 0, "titulo": f"📋 Tu cartera hoy{f': {at} para mirar' if at else ': nada urgente'}", "cuerpo": a.get("texto")}
+    if parte and parte.get("push") and not (a and a.get("tipo") == "buen_dia"):
+        sin = parte.get("nivel") == "sin_cambios"
+        imp = not sin and bool(re.search(r"salir|stop|balance|cancel|vend|🚨|compra", f"{parte.get('texto')}{parte.get('titulo')}", re.I))
+        return {"importante": imp, "titulo": parte.get("titulo"), "cuerpo": parte.get("texto"), "silencioso": sin,
+                "tag": "mesa-ronda" if sin else "mesa"}
+    if a:
+        imp = a.get("tipo") != "buen_dia" and bool(_IMP.search(a.get("texto") or ""))
+        return {"importante": imp, "titulo": f"{'⚠️ ' if imp else ''}{a.get('ticker')}", "cuerpo": a.get("texto")}
+    return {"importante": False, "titulo": "Mesa de dinero", "cuerpo": "Hay novedades en la mesa."}
 
 
 def _ar(x: float) -> str:

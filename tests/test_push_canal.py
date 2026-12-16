@@ -13,7 +13,7 @@ class Alm(dict):
 def _espiar(monkeypatch, ok=True):
     enviados, web = [], []
     monkeypatch.setattr(push, "_respaldo", lambda a, t, x, p=4: enviados.append((t, p)) or ok)
-    monkeypatch.setattr(push, "enviar", lambda subs: web.append(len(subs)) or {"enviadas": len(subs), "vencidas": []})
+    monkeypatch.setattr(push, "enviar", lambda subs, datos=None: web.append(len(subs)) or {"enviadas": len(subs), "vencidas": []})
     return enviados, web
 
 
@@ -80,7 +80,7 @@ def test_pendiente_anterior_sin_acuse_sale_por_ntfy(monkeypatch):
 def test_push_vencido_va_por_ntfy_aunque_no_sea_importante(monkeypatch):
     enviados = []
     monkeypatch.setattr(push, "_respaldo", lambda a, t, x, p=4: enviados.append((t, p)) or True)
-    monkeypatch.setattr(push, "enviar", lambda subs: {"enviadas": 0, "vencidas": ["https://x"]})
+    monkeypatch.setattr(push, "enviar", lambda subs, datos=None: {"enviadas": 0, "vencidas": ["https://x"]})
     a = Alm({"push/suscripciones": [{"endpoint": "https://x"}]})
     push.avisar(a, "Ronda", "sin cambios", False)
     assert ("Ronda", 2) in enviados and a["push/suscripciones"] == []
@@ -117,7 +117,7 @@ def test_ntfy_abre_la_app_al_tocarlo(monkeypatch):
 def test_con_avisos_cortados_el_ntfy_dice_como_reactivarlos(monkeypatch):
     enviados = []
     monkeypatch.setattr(push, "_respaldo", lambda a, t, x, p=4: enviados.append((t, x)) or True)
-    monkeypatch.setattr(push, "enviar", lambda subs: {"enviadas": 0, "vencidas": []})
+    monkeypatch.setattr(push, "enviar", lambda subs, datos=None: {"enviadas": 0, "vencidas": []})
     a = Alm({"push/suscripciones": [], "push/corte": {"desde": "2026-12-01 13:32", "avisado": True}})
     push.avisar(a, "Ronda 14:00", "sin cambios", False)
     assert enviados[-1][0] == "Ronda 14:00" and "tocá acá" in enviados[-1][1]
