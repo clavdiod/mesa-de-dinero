@@ -6,14 +6,19 @@ self.addEventListener("push", (event) => {
   event.waitUntil((async () => {
     let titulo = "Mesa de dinero", cuerpo = "Hay novedades en la mesa.";
     let importante = false, tag = "mesa", silencioso = false, abrir = "";
-    try {
-      const a = await (await fetch("/api/aviso", { credentials: "include" })).json();
-      if (a.titulo) { titulo = a.titulo; cuerpo = a.cuerpo; importante = !!a.importante; tag = a.tag || "mesa"; silencioso = !!a.silencioso; }
-      if (/Revisión de la mañana/.test(titulo)) abrir = "revision";
-    } catch (_) { /* sin sesión: aviso genérico */ }
+    // 16/12: el push trae el texto de la ronda (cifrado). Antes se pedía al Worker y Cloudflare KV podía devolver la ronda
+    // anterior: la compra de CLS de las 15:50 se mostró como "sin cambios", sin sonar. El pedido a /api/aviso sigue
+    // igual porque es el acuse de recibo (si no llega, la mesa manda el aviso por ntfy).
+    let enPush = null;
+    try { enPush = event.data ? event.data.json() : null; } catch (_) { enPush = null; }
+    const acuse = fetch("/api/aviso", { credentials: "include" }).then((r) => r.json()).catch(() => null);
+    const a = (enPush && enPush.titulo) ? enPush : await acuse;
+    if (a && a.titulo) { titulo = a.titulo; cuerpo = a.cuerpo; importante = !!a.importante; tag = a.tag || "mesa"; silencioso = !!a.silencioso; }
+    if (/Revisión de la mañana/.test(titulo)) abrir = "revision";
     // 17/11: el parte "sin cambios" de cada ronda no suena ni vibra y reemplaza al anterior (no se apilan)
     await self.registration.showNotification(titulo, { body: cuerpo, icon: "icono-192.png", badge: "icono-192.png", tag,
       renotify: !silencioso, silent: silencioso, data: { abrir }, requireInteraction: importante, ...(silencioso ? {} : { vibrate: [200, 100, 200] }) });
+    await acuse;  // que el acuse termine antes de que el navegador duerma al service worker
   })());
 });
 

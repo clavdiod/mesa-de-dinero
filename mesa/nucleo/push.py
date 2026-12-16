@@ -3,11 +3,19 @@
 Se usa Web Push "sin contenido": la notificación solo despierta a la web instalada, que pide las
 propuestas nuevas al Worker y las muestra. Así no hace falta cifrar el mensaje; alcanza con firmar
 un token VAPID (ES256) con la clave privada guardada en los secretos (VAPID_PRIVADA, en base64url).
+
+16/12: el aviso ahora lleva el texto adentro (cifrado, RFC 8291). La compra de CLS de las 15:50 llegó al celular, pero
+el celular le pide el texto al Worker y Cloudflare KV puede mostrar la ronda anterior hasta ~60 s (tarda en copiarse
+entre ciudades): así se puede mostrar el "sin cambios" anterior, sin sonar, y la compra queda solo en la app.
+Con el texto dentro del push se muestra exactamente lo que mandó la ronda. Sin claves (suscripción vieja) sigue
+el modo "sin contenido".
 """
 from __future__ import annotations
 
 import base64
 import json
+import os
+import struct
 import time
 from urllib.parse import urlparse
 
@@ -15,6 +23,8 @@ import requests
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from .config import env
 
@@ -43,7 +53,29 @@ def _jwt(aud: str, privada_b64u: str, sub: str) -> str:
     return f"{head}.{body}.{_b64u(r.to_bytes(32, 'big') + s.to_bytes(32, 'big'))}"
 
 
-def enviar(suscripciones: list[dict]) -> dict:
+def _hkdf(sal: bytes, ikm: bytes, info: bytes, largo: int) -> bytes:
+    return HKDF(algorithm=hashes.SHA256(), length=largo, salt=sal, info=info).derive(ikm)
+
+
+def cifrar(sub: dict, datos: bytes) -> bytes | None:
+    """Cuerpo cifrado aes128gcm (RFC 8291/8188) para una suscripción con claves p256dh y auth; None si no las tiene."""
+    keys = sub.get("keys") or {}
+    if not (keys.get("p256dh") and keys.get("auth")):
+        return None
+    ua_pub = _b64u_dec(keys["p256dh"])
+    auth = _b64u_dec(keys["auth"])
+    as_k = ec.generate_private_key(ec.SECP256R1())
+    as_pub = as_k.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    secreto = as_k.exchange(ec.ECDH(), ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), ua_pub))
+    ikm = _hkdf(auth, secreto, b"WebPush: info\x00" + ua_pub + as_pub, 32)
+    sal = os.urandom(16)
+    cek = _hkdf(sal, ikm, b"Content-Encoding: aes128gcm\x00", 16)
+    nonce = _hkdf(sal, ikm, b"Content-Encoding: nonce\x00", 12)
+    cifrado = AESGCM(cek).encrypt(nonce, datos + b"\x02", None)
+    return sal + struct.pack("!IB", 4096, len(as_pub)) + as_pub + cifrado
+
+
+def enviar(suscripciones: list[dict], datos: dict | None = None) -> dict:
     priv, pub = env("VAPID_PRIVADA"), env("VAPID_PUBLICA")
     if not (priv and pub) or not suscripciones:
         return {"enviadas": 0, "vencidas": []}
@@ -55,9 +87,19 @@ def enviar(suscripciones: list[dict]) -> dict:
             continue
         u = urlparse(ep)
         try:
-            r = requests.post(ep, timeout=15, headers={
-                "TTL": "3600", "Urgency": "high", "Content-Length": "0",
-                "Authorization": f"vapid t={_jwt(f'{u.scheme}://{u.netloc}', priv, sub)}, k={pub}"})
+            cuerpo = None
+            if datos:
+                try:
+                    cuerpo = cifrar(s, json.dumps(datos, ensure_ascii=False).encode())
+                except Exception as ex:
+                    print(f"[push] no se pudo cifrar el texto (va sin contenido): {ex}")
+            h = {"TTL": "3600", "Urgency": "high",
+                 "Authorization": f"vapid t={_jwt(f'{u.scheme}://{u.netloc}', priv, sub)}, k={pub}"}
+            if cuerpo:
+                h.update({"Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream"})
+            else:
+                h["Content-Length"] = "0"
+            r = requests.post(ep, timeout=15, headers=h, data=cuerpo)
             codigos.append(f"{u.netloc}:{r.status_code}")
             if r.status_code in (404, 410):
                 vencidas.append(ep)
@@ -136,7 +178,8 @@ def _esperar_acuse(almacen, desde_ms: int) -> bool:
         time.sleep(PASO_ACUSE)
 
 
-def avisar(almacen, titulo: str | None = None, texto: str | None = None, importante: bool = False) -> dict:
+def avisar(almacen, titulo: str | None = None, texto: str | None = None, importante: bool = False,
+           silencioso: bool = False, tag: str | None = None) -> dict:
     """Manda UN aviso: por la app de la mesa y, solo si no llega, por ntfy (o al revés con canal "ntfy")."""
     from ..nucleo.reloj import ahora
     # usuario/avisos.canal: "app" (por defecto: app de la mesa, ntfy de respaldo) o "ntfy" (todo por ntfy; la app solo si
@@ -149,7 +192,10 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
     por_ntfy = canal == "ntfy"  # si ntfy ya falló, no se reintenta
     subs = almacen.get("push/suscripciones") or []
     desde_ms = int(time.time() * 1000)
-    res = enviar(subs)
+    # 16/12: el texto viaja dentro del push (lo que se muestra es lo de ESTA ronda, no lo que KV tenga a mano)
+    datos = ({"titulo": titulo[:200], "cuerpo": cuerpo[:1500], "importante": bool(importante), "silencioso": bool(silencioso),
+              "tag": tag or ("mesa-ronda" if silencioso else "mesa")} if titulo else None)
+    res = enviar(subs, datos)
     print(f"[push] {len(subs)} suscripciones, enviadas {res['enviadas']}: {res.get('codigos')}")
     t = ahora()
     if res["vencidas"]:
