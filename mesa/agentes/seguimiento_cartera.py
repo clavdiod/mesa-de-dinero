@@ -267,6 +267,25 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
             # el objetivo del plan; si los agentes ven motivos fuertes para que baje, lo dice la alarma de venta.
             sug, por_que = "mantener", (f"La mesa hoy está en contra, pero es una posición a meses y vas {_m(res or 0, 1)}% arriba: "
                                         "se mantiene; mandan la alarma de venta y el objetivo del plan.")
+        elif cons.startswith("Tomar") and plan_largo and (res or 0) >= 1.5 and (dias or 0) >= 1:
+            # 17/12 (Clau: "eso de que la venta sale sola cuando llegue ahí, no: analizar si conviene mantener o no"): en una
+            # posición a meses, llegar (o estar cerca) del objetivo no vende la mitad por regla. Analizan los agentes (MACD,
+            # gráfico, volumen, la mesa, el recorrido): solo si ven más motivos para que baje se sugiere vender; si no, se mantiene.
+            an = None
+            if analizar_salida:
+                try:
+                    an = analizar_salida(tk, precio, compra_p, precio, opinion.get(tk) or {})
+                except Exception as ex_s:
+                    print(f"[salida] {tk}: {ex_s}")
+            fav_, con_ = (an or {}).get("a_favor") or [], (an or {}).get("en_contra") or []
+            det_ = (" A favor de seguir: " + "; ".join(fav_) + "." if fav_ else "") + (" En contra: " + "; ".join(con_) + "." if con_ else "")
+            if an and (an.get("puntaje") or 0) <= -1:
+                sug, por_que = "vender_todo", (f"Llegó al objetivo (vas {_m(res or 0, 1)}% arriba) y los agentes ven más motivos para que baje "
+                                               "que para que siga: vendé." + det_)
+            else:
+                sug, por_que = "mantener", (f"Llegó al objetivo (vas {_m(res or 0, 1)}% arriba), pero " +
+                                            ("los agentes no ven motivos para salir: se mantiene; lo decide el análisis de cada día." if an else
+                                             "sin el análisis de los agentes no se vende por regla: se mantiene y se revisa en la próxima ronda.") + det_)
         elif cons.startswith("Tomar") and (res or 0) >= 1.5 and (dias or 0) >= 1:
             # 13/11: "tomar ganancia" solo si HAY ganancia (más que las comisiones) y no el mismo día de la compra
             # (COST: a los 12 minutos de comprarla, en -0,3%, decía "vendé la mitad: la mayor parte de la suba ya se dio")

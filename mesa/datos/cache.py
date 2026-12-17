@@ -21,20 +21,31 @@ def ajustar_splits(velas: list[dict]) -> list[str]:
     Devuelve qué ajustó. Sin esto, máximos, soportes, RSI y la ficha en frío dan cualquier cosa."""
     hechos = []
     for i in range(len(velas) - 1, 0, -1):
-        a, b = velas[i - 1].get("cierre"), velas[i].get("apertura") or velas[i].get("cierre")
-        if not a or not b:
+        a = velas[i - 1].get("cierre")
+        # 17/12 (SNDK seguía "-88,5% en 20 ruedas"): la vela del 20/11 tenía la apertura vieja (de antes del cambio de ratio)
+        # y el cierre nuevo; mirando solo la apertura no se veía el salto. Se prueba con la apertura y con el cierre.
+        cands = [b for b in (velas[i].get("apertura"), velas[i].get("cierre")) if b]
+        hallado = None
+        for b in cands if a else []:
+            bruto = a / b
+            inv = bruto < 1
+            x = 1 / bruto if inv else bruto
+            if x < 3:
+                continue
+            r = min(SPLITS_COMUNES, key=lambda c: abs(c / x - 1))
+            # 11/12 (SNDK): el cambio de ratio 10:1 del CEDEAR del 20/11 vino con una rueda de -8% y daba 9,2 veces: con
+            # ±8% no se ajustaba y la fuerza relativa la daba "-89% en 20 ruedas". Saltar 3 veces en un día no pasa sin split.
+            if abs(r / x - 1) <= 0.12:
+                hallado = (r, inv)
+                break
+        if not hallado:
             continue
-        bruto = a / b
-        inv = bruto < 1
-        x = 1 / bruto if inv else bruto
-        if x < 3:
-            continue
-        r = min(SPLITS_COMUNES, key=lambda c: abs(c / x - 1))
-        # 11/12 (SNDK): el cambio de ratio 10:1 del CEDEAR del 20/11 vino con una rueda de -8% y daba 9,2 veces: con
-        # ±8% no se ajustaba y la fuerza relativa la daba "-89% en 20 ruedas". Saltar 3 veces en un día no pasa sin split.
-        if abs(r / x - 1) > 0.12:
-            continue
+        r, inv = hallado
         f = 1 / r if inv else r
+        ci = velas[i].get("cierre")
+        for k in ("apertura", "maximo", "minimo"):  # la misma vela con datos de antes del cambio (apertura vieja)
+            if ci and velas[i].get(k) and max(velas[i][k] / ci, ci / velas[i][k]) >= 3:
+                velas[i][k] = round(velas[i][k] / f, 4)
         for v in velas[:i]:
             for k in ("maximo", "cierre", "apertura", "minimo"):
                 if v.get(k):

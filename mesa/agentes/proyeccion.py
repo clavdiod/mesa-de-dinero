@@ -200,7 +200,7 @@ def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuesta
         elif corre:
             consejo, motivo = "Tomar parte", "Llegó al objetivo de la idea y la mesa hoy está en contra: asegurar una parte."
         elif idea and objetivo and (precio >= objetivo or (idea.get("estado") == "se_dio" and pot is not None and pot <= 6)):
-            consejo, motivo = "Tomar ganancia", "Llegó (o está llegando) al objetivo de la idea que te hizo comprar: vendé al menos la mitad. Si esperás más, lo podés devolver."
+            consejo, motivo = "Tomar ganancia", ("Llegó (o está llegando) al objetivo del plan: los agentes analizan si conviene seguir o salir." if p else "Llegó (o está llegando) al objetivo de la idea que te hizo comprar: vendé al menos la mitad. Si esperás más, lo podés devolver.")
         elif pot is not None and pot <= 3:
             consejo, motivo = "Tomar ganancia", "Está a menos de 3% del objetivo: la mayor parte de la suba ya se dio."
         elif mesa == "en contra" and (res or 0) > 0:
