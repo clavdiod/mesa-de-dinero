@@ -127,8 +127,11 @@ def _tipo_cola(xi: float) -> str:
 
 
 def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: float = R_CAPITAL,
-             baja: float = PERDIDA_TOPE, suba: float = SUBA_OBJETIVO) -> dict | None:
-    """baja/suba: distancias (fracción) a tocar en 20 ruedas. Por defecto tu tope -8% y +15%; en la ficha, el stop y el objetivo del plan."""
+             baja: float = PERDIDA_TOPE, suba: float = SUBA_OBJETIVO, iv: float | None = None) -> dict | None:
+    """baja/suba: distancias (fracción) a tocar en 20 ruedas. Por defecto tu tope -8% y +15%; en la ficha, el stop y el objetivo del plan.
+    iv (17/12, sombra): volatilidad implícita anual de las opciones del papel (Termómetro de Opciones). Si viene, se suma
+    "con_iv": la misma simulación con la volatilidad mayor entre la del histórico y la que espera el mercado.
+    Sin iv, el resultado es exactamente el de siempre."""
     r = retornos(cierres)
     if len(r) < MIN_RETORNOS:
         return None
@@ -154,7 +157,7 @@ def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: flo
     else:
         color, lectura = "verde", f"Riesgo acotado: {p_baja:.0%} de chances de tocar -8% en 4 semanas."
     lectura += f" Stop: más abajo de -{ruido * 100:.1f}%".replace(".", ",") + " para que no te saque el ruido normal."
-    return {
+    out = {
         "ticker": tk.upper(), "ruedas": int(len(r)),
         "vol_diaria_hoy": round(m.sigma_hoy * 100, 2),
         "cola_bajas": _tipo_cola(m.xi_p), "xi_bajas": round(m.xi_p, 2), "xi_subas": round(m.xi_g, 2),
@@ -164,6 +167,23 @@ def analizar(tk: str, cierres: list[float], caminos: int = 20000, r_capital: flo
         "tamano_max_pct_capital": round(tam * 100, 1),
         "color": color, "lectura": lectura,
     }
+    if iv and iv > 0:
+        out["con_iv"] = _con_iv(m, iv, caminos, baja, suba)
+    return out
+
+
+def _con_iv(m: Modelo, iv: float, caminos: int, baja: float, suba: float) -> dict:
+    """La misma simulación, arrancando con la volatilidad mayor entre la del histórico (EWMA) y la implícita."""
+    import copy
+    sig_iv = iv / np.sqrt(252)
+    m2 = copy.copy(m)
+    m2.sigma_hoy = max(m.sigma_hoy, sig_iv)
+    acum = m2.simular(HORIZONTE, caminos)
+    p_baja = float(np.mean(acum.min(axis=1) <= np.log(1 - min(max(baja, 0.001), 0.95))))
+    p_suba = float(np.mean(acum.max(axis=1) >= np.log(1 + max(suba, 0.001))))
+    return {"iv_anual": round(iv * 100, 1), "vol_diaria_iv": round(sig_iv * 100, 2),
+            "usa": "iv" if sig_iv > m.sigma_hoy else "historico",
+            "p_toca_menos8_20r": round(p_baja * 100, 1), "p_toca_mas15_20r": round(p_suba * 100, 1)}
 
 
 def para_ficha(cierres: list[float], precio: float, stop: float | None, objetivo: float | None) -> dict | None:
@@ -251,8 +271,9 @@ def resumen_historia(casos: list[tuple]) -> dict:
             "ideal": 1.0}
 
 
-def para_oficina(ctx, cartera: list[dict], lista: list[dict], caminos: int = 4000) -> dict:
-    """Puesto del Analista de Colas en La oficina: tu cartera primero, después Mi lista. Con el precio de la ronda."""
+def para_oficina(ctx, cartera: list[dict], lista: list[dict], caminos: int = 4000, ivs: dict | None = None) -> dict:
+    """Puesto del Analista de Colas en La oficina: tu cartera primero, después Mi lista. Con el precio de la ronda.
+    ivs (17/12, sombra): ticker -> IV del Termómetro de Opciones; esos papeles muestran también la lectura con IV."""
     filas, vistos = [], set()
     for de, xs in (("cartera", cartera), ("lista", lista)):
         for x in xs or []:
@@ -264,9 +285,9 @@ def para_oficina(ctx, cartera: list[dict], lista: list[dict], caminos: int = 400
             c = [v["cierre"] for v in ctx.cache.velas(tk) or [] if v.get("cierre")]
             if t.get("ultimo"):
                 c.append(float(t["ultimo"]))
-            f = analizar(tk, c, caminos)
+            f = analizar(tk, c, caminos, iv=(ivs or {}).get(tk))
             if f:
                 filas.append({k: f[k] for k in ("ticker", "color", "p_toca_menos8_20r", "p_toca_mas15_20r", "ruido_10r",
                                                 "peor_dia_1_en_100", "peor_dia_segun_normal", "tamano_max_pct_capital", "lectura")}
-                             | {"de": de})
+                             | {"de": de} | ({"con_iv": f["con_iv"]} if f.get("con_iv") else {}))
     return {"fecha": ctx.fecha.isoformat(), "hora": getattr(ctx, "hora", None), "filas": filas}
