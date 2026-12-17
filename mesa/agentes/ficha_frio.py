@@ -208,7 +208,8 @@ def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None,
     out["alertas"] = malas
     try:  # 15/12 (pedido de Clau): el Analista de Colas en cada evaluación. Solo informa, no cambia el veredicto.
         from . import colas as _colas
-        out["colas"] = _colas.para_ficha(c, float(precio), stop, obj)
+        from . import termometro_opciones as _to  # 17/12: con la IV de las opciones del papel, si las hay
+        out["colas"] = _colas.para_ficha(c, float(precio), stop, obj, iv=_to.iv_de((plan or {}).get("ticker")))
     except Exception as ex_:
         print(f"[colas] {ex_}")
     out["veredicto"] = "cara" if caro else "acompañan" if not malas else "dudosos" if len(malas) == 1 else "en contra"

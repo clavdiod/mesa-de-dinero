@@ -10,7 +10,11 @@ ve el mercado de opciones volvía al resto de la mesa. Esto lo devuelve, con tre
 - IV para el Analista de Colas: se le pasa la IV del día para que simule también con la volatilidad que espera
   el mercado, no solo con la del pasado (ver colas.analizar(iv=...)).
 
-MODO SOMBRA: no vota, no veta, no cambia tamaños. Solo informa.
+17/12 (Clau: "que los analistas usen todos estos análisis"): deja de ser sombra.
+- Colas usa la IV en cada ficha en frío: la chance de tocar el stop es la mayor entre histórico e IV.
+- Riesgo: Termómetro ALTO en GGAL (el mercado) o en el papel → medio tamaño, como con clima malo.
+  Miedo en opciones → aviso (no frena: la mesa decide en frío, no por pánico).
+- El Jefe recibe la lectura del termómetro en su contexto.
 Cero consultas nuevas a IOL: usa la cadena y el panel que _mesa_opciones() ya bajó. Cero tokens.
 """
 from __future__ import annotations
@@ -25,6 +29,53 @@ HIST_MIN = 20                 # ruedas guardadas para empezar a hablar de alto/b
 HIST_UTIL = 60                # ruedas para que el percentil sea confiable (~3 meses)
 HIST_MAX = 260                # ~1 año por papel
 ALTO, BAJO = 80, 20           # percentiles
+MERCADO = "GGAL"              # el papel con opciones líquidas: termómetro del mercado local
+
+HOY: dict = {}                # termómetro vigente en la ronda (lo carga ronda.py); vacío = sin datos
+
+
+def cargar(term: dict | None, hoy: date) -> None:
+    """Deja disponible el termómetro del día para Riesgo, Colas y el Jefe. Uno de otro día no cuenta."""
+    HOY.clear()
+    if term and term.get("fecha") == hoy.isoformat():
+        HOY.update(term)
+
+
+def de(tk: str | None) -> dict | None:
+    tk = str(tk or "").upper()
+    for p in HOY.get("papeles") or []:
+        if p.get("ticker") == tk or (tk[:-1] == p.get("ticker") and tk.endswith(("D", "C"))):
+            return p
+    return None
+
+
+def iv_de(tk: str | None) -> float | None:
+    return (de(tk) or {}).get("iv")
+
+
+def para_riesgo(tk: str | None) -> dict:
+    """Lo que Riesgo usa: medio tamaño si el mercado o el papel están con IV ALTA; aviso si hay miedo."""
+    out = {"reducir": False, "avisos": []}
+    m, p = de(MERCADO), de(tk)
+    for x, quien in ((m, "el mercado (opciones de GGAL)"), (p if p is not m else None, "este papel")):
+        if x and x.get("nivel") == "alto":
+            out["reducir"] = True
+            out["avisos"].append(f"Opciones: {quien} con volatilidad implícita ALTA (percentil {x['percentil_iv']}): se esperan movimientos grandes")
+    if m and m.get("miedo"):
+        out["avisos"].append("Opciones: miedo en GGAL (muchos más puts que lo normal y más caros). Solo aviso: no frena")
+    return out
+
+
+def texto_corto() -> str:
+    """Una línea para el contexto del Jefe."""
+    m = de(MERCADO)
+    if not m or not m.get("iv"):
+        return ""
+    t = f"Opciones GGAL: IV {m['iv'] * 100:.0f}%"
+    t += f" ({m['nivel']}, percentil {m['percentil_iv']})" if m.get("nivel") else " (sin historia suficiente)"
+    if m.get("miedo"):
+        t += ", MIEDO (puts muy pedidos y caros)"
+    return t
 
 
 def _mediana(xs: list[float]) -> float | None:

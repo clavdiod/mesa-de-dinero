@@ -130,3 +130,26 @@ def test_normalizacion_iol():
     t2 = normalizar_titulo({"simbolo": "X", "ultimoPrecio": "1.829,50", "cierreAnterior": 1860,
                             "puntas": [{"precioCompra": 1829, "cantidadCompra": 38, "precioVenta": 1835, "cantidadVenta": 2579}]})
     assert t2["ultimo"] == 1829.5 and round(t2["variacion"], 2) == -1.64
+
+
+def test_riesgo_medio_tamano_con_opciones_en_alto(almacen):
+    """17/12: Termómetro de Opciones ALTO en GGAL → medio tamaño, como con clima malo."""
+    from mesa.agentes import riesgo, termometro_opciones as TO
+    from mesa.datos.cache import CacheHistorico
+    from mesa.nucleo.contexto import Contexto
+    from mesa.nucleo.modelos import Plan
+    cache = CacheHistorico(almacen)
+    cache.agregar("PAMP", serie(120, 5000))
+    ctx = Contexto(date(2026, 10, 19), "14:46", {"acciones": [{"simbolo": "PAMP", "ultimo": 5005, "compra": 5000,
+                                                               "venta": 5005, "monto": 9e9}]},
+                   riesgo_pais={"valor": 500}, cache=cache)
+    plan = Plan("PAMP", "compra", 5000, 4850, 5400)
+    antes = riesgo.evaluar(ctx, plan, {"abiertas": [], "propuestas_hoy": []}, set())
+    TO.cargar({"fecha": "2026-10-19", "papeles": [{"ticker": "GGAL", "iv": 0.7, "nivel": "alto", "percentil_iv": 92, "miedo": False}]},
+              date(2026, 10, 19))
+    try:
+        r = riesgo.evaluar(ctx, plan, {"abiertas": [], "propuestas_hoy": []}, set())
+    finally:
+        TO.cargar(None, date(2026, 10, 19))
+    assert antes["tamano_r"] > 0.5 and r["tamano_r"] == 0.5
+    assert any("volatilidad implícita ALTA" in a for a in r["avisos"])
