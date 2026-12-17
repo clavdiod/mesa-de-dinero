@@ -1415,7 +1415,8 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     colas_estado = None
     try:  # 15/12 (Clau: "agregalo en la oficina"): el Analista de Colas mira tu cartera y Mi lista en cada ronda
         from .agentes import colas as _colas
-        colas_estado = _colas.para_oficina(ctx, cartera or [], lista or [])
+        termo_ = (mesa_opciones or {}).get("termometro") or {}
+        colas_estado = _colas.para_oficina(ctx, cartera or [], lista or [], ivs=termo_.get("ivs") if termo_.get("fecha") == hoy.isoformat() else None)
     except Exception as ex:
         print(f"[colas] oficina: {ex}")
     almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,
@@ -1669,7 +1670,7 @@ def _mesa_opciones(ctx, almacen, iol, hoy, cartera, opinion, por_ticker, reg, ca
         panel = d.get("titulos", d) if isinstance(d, dict) else d
         meta_ = {k: v for k, v in meta.items() if k != "_hechos"}
         r = 0.20
-        papeles = []
+        papeles, cads = [], {}
         for t in subs:
             ti = ctx.titulo(t) or {}
             spot = ti.get("ultimo")
@@ -1678,6 +1679,7 @@ def _mesa_opciones(ctx, almacen, iol, hoy, cartera, opinion, por_ticker, reg, ca
             cad = OP.cadena(meta_, panel, t, float(spot), hoy, r)
             if not cad:
                 continue
+            cads[t] = (float(spot), cad)
             cierres = [v["cierre"] for v in (ctx.cache.velas(t) if ctx.cache else []) if v.get("cierre")]
             op_ = (opinion or {}).get(t)
             if not op_:
@@ -1696,8 +1698,16 @@ def _mesa_opciones(ctx, almacen, iol, hoy, cartera, opinion, por_ticker, reg, ca
             return ((pu.get("precioCompra") or 0) + (pu.get("precioVenta") or 0)) / 2 if pu.get("precioCompra") and pu.get("precioVenta") else x.get("ultimoPrecio")
         papel = OP.valuar_papel(papel, _precio, lambda tk: (ctx.titulo(tk) or {}).get("ultimo"), hoy)
         almacen.put("opciones/papel", papel)
+        termo = None
+        try:  # 17/12: Termómetro de Opciones (sombra): IV, miedo y la IV para Colas, sin consultas nuevas
+            from .agentes import termometro_opciones as TO
+            hist_t = almacen.get("opciones/termometro_hist") or []
+            termo = TO.termometro(cads, hist_t, hoy)
+            almacen.put("opciones/termometro_hist", TO.registrar(hist_t, termo))
+        except Exception as ex:
+            print(f"[termometro] {ex}")
         guard = {"fecha": hoy.isoformat(), "hora": ctx.hora, "papeles": papeles, "papel": papel[-30:],
-                 "resultado_papel": round(sum(p.get("resultado") or 0 for p in papel), 2)}
+                 "resultado_papel": round(sum(p.get("resultado") or 0 for p in papel), 2), "termometro": termo}
         almacen.put("opciones/estado", guard)
         return guard
     except Exception as ex:
