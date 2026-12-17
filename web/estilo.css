@@ -278,3 +278,9 @@ details.reglas li { margin: 6px 0; }
 .of-entrada { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 4px; padding: 10px 14px; text-align: left; }
 .of-entrada-ic { font-size: 28px; line-height: 1; }
 .of-entrada-ir { margin-left: auto; color: var(--azul); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+/* 17/12 cuadro "Para vender" */
+.pv-fila { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; align-items: start; border-top: 1px solid var(--borde); padding: 8px 0; font-size: 14px; }
+.pv-fila:first-of-type { border-top: 0; }
+.pv-fila .tk { font-weight: 700; }
+.card.pv-alerta { border: 1px solid var(--rojo); }

@@ -1913,19 +1913,32 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
     # 2) en CADA ronda (03/12, Clau: "si a las 13:15 sale una noticia y me la avisan a las 15, ahí perdí"): cualquier
     #    noticia nueva de la empresa (a favor o en contra), una caída fuerte, o que el análisis pase a SALIR, se analiza
     #    completo y se avisa en el momento. Cada noticia una sola vez; cada cambio de veredicto una vez por día.
-    recuperadas, vendidas = [], []
+    recuperadas, vendidas, analisis_ve = [], [], {}
     for tk, (c, t) in tks.items():
         # 03/12 (Clau, BBAR: "la mantengo hasta recuperar, pero si el análisis de ese día es bueno para tenerla seguimos
         # como con el resto"): el día que recupera la compra, análisis completo y aviso; desde ahí sigue como las demás.
         lado = va.vender_en(c, float(t["ultimo"]))
+        if lado and "ve_mantener" in dia["disparos"].get(tk, ""):
+            continue  # hoy ya llegó al precio y la mesa dijo mantener: se vuelve a analizar mañana (o en el veredicto del día)
         if lado:
+            # 17/12 (Clau: "las que sean para vender aparezcan, siempre y cuando analices previamente si las condiciones del
+            # mercado lo consideran; en caso de mantener no hace nada"): llegar al precio no alcanza. Analiza la mesa entera
+            # (sin la decisión vieja de mantener ni la espera de recuperar, que esta marca reemplaza): solo si NO dice
+            # mantener sale el VENDER y el papel pasa al cuadro "Para vender" de la app.
             m_ = c.get("vender_en") or {}
-            v = completo(tk, "")
+            c_an = {k: v_ for k, v_ in c.items() if k not in ("vender_en", "mantener_decidido", "hasta_recuperar")}
+            ex_ = va.extras_de(almacen, tk, hoy)
+            v = va.diario(tk, c_an, float(t["ultimo"]), est, ex_, va.armar_debate(tk, c_an, est, ex_, ia), "")
             cuanto = va._p(float(t["ultimo"]))
-            txt = (f"🚨 VENDER {tk}: está en {cuanto}. " +
-                   (f"Llegó al rebote que esperabas ({va._p(m_['sube'])}) para salir, como decidiste." if lado == "sube" else
-                    f"Cayó al piso de {va._p(m_['baja'])}: decidiste salir, no esperes más el rebote.") +
-                   (f" {m_['motivo']}" if m_.get("motivo") else "") + " Para que tengas el dato, lo que ve la mesa hoy: " + v["texto"])
+            llego = (f"llegó al rebote que esperabas ({va._p(m_['sube'])})" if lado == "sube" else f"cayó al piso de {va._p(m_['baja'])}")
+            analisis_ve[tk] = {"fecha": hoy.isoformat(), "hora": hora, "precio": float(t["ultimo"]), "lado": lado,
+                               "veredicto": v["veredicto"], "linea": v["linea"]}
+            if v["veredicto"] == "mantener":
+                dia["disparos"][tk] = dia["disparos"].get(tk, "") + "|ve_mantener"
+                continue
+            txt = (f"🚨 VENDER {tk}: está en {cuanto}, {llego}, y la mesa lo confirma "
+                   f"({'ve motivos para salir' if v['veredicto'] == 'salir' else 've más en contra que a favor'})."
+                   + (f" {m_['motivo']}" if m_.get("motivo") else "") + " Lo que ve la mesa hoy: " + v["texto"])
             out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": f"{tk} (VENDER)", "tipo": "veredicto", "texto": txt})
             dia["ver"][tk] = "salir"
             vendidas.append(tk)
@@ -1985,16 +1998,20 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
             almacen.put("usuario/cartera", cart)
         except Exception as ex:
             print(f"[recuperó] {ex}")
-    if vendidas:  # el VENDER se avisa una vez: la marca pasa a `vender_avisado` (la posición queda hasta que la cargues vendida)
-        try:
+    if vendidas or analisis_ve:  # el VENDER se avisa una vez: la marca pasa a `vender_avisado` (la posición queda hasta que la
+        try:                     # cargues vendida y se ve en el cuadro "Para vender"); si la mesa dijo mantener, queda anotado
             cart = almacen.get("usuario/cartera") or []
             for x in cart:
-                if str(x.get("ticker", "")).upper() in vendidas and x.get("vender_en"):
-                    x["vender_avisado"] = {**x.pop("vender_en"), "fecha": hoy.isoformat(), "hora": hora}
+                tk_ = str(x.get("ticker", "")).upper()
+                if tk_ in vendidas and x.get("vender_en"):
+                    x["vender_avisado"] = {**x.pop("vender_en"), "fecha": hoy.isoformat(), "hora": hora,
+                                           "analisis": analisis_ve.get(tk_)}
+                elif tk_ in analisis_ve and x.get("vender_en"):
+                    x["vender_en"]["analisis"] = analisis_ve[tk_]
             almacen.put("usuario/cartera", cart)
         except Exception as ex:
             print(f"[vender en] {ex}")
-    if out or dia.get("cierre_hecho"):
+    if out or analisis_ve or dia.get("cierre_hecho"):
         almacen.put("cartera/veredicto_dia", dia)
     return avisos_cartera, out
 

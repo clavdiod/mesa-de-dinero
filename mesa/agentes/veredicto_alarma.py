@@ -57,8 +57,8 @@ def precio_recupero(c: dict) -> float | None:
 
 def vender_en(c: dict, precio: float | None) -> str | None:
     """14/12 (Clau, SPCE: "avisame, decime VENDER"): Clau ya decidió salir y espera un rebote. La marca `vender_en`
-    ({"sube": nivel, "baja": piso}) pide un VENDER directo, sin pasar por el supervisor, cuando el precio llega al rebote
-    o cae al piso. Devuelve "sube", "baja" o None."""
+    ({"sube": nivel, "baja": piso}) se mira cuando el precio llega al rebote o cae al piso. 17/12 (Clau): ahí analiza la
+    mesa y el VENDER sale solo si no dice mantener (ronda._veredictos_cartera). Devuelve "sube", "baja" o None."""
     m = c.get("vender_en") or {}
     if not (m and precio):
         return None
@@ -295,7 +295,7 @@ def diario(tk: str, c: dict, precio: float, estado: dict | None = None, extras: 
     ve_ = c.get("vender_en") or {}
     if ve_.get("sube"):  # 14/12 (SPCE): decidiste salir en un rebote; mientras tanto el análisis sigue, sin contradecirte
         sup = {**sup, "frase": f"Decidiste venderla en un rebote: te aviso VENDER si llega a {_p(ve_['sube'])}"
-               + (f" o si cae a {_p(ve_['baja'])}" if ve_.get("baja") else "") + ". " + sup["frase"]}
+               + (f" o si cae a {_p(ve_['baja'])}" if ve_.get("baja") else "") + ", si la mesa lo confirma. " + sup["frase"]}
     compra = float(c.get("precio") or 0)
     res = (precio / compra - 1) * 100 if compra and 0.2 < precio / compra < 5 else None
     va = f" ({'+' if res >= 0 else ''}{_m(res, 1)}%)" if res is not None else ""

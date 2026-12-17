@@ -284,24 +284,41 @@ def test_largo_plazo_nunca_recibe_aviso_de_salida():
     assert _salida(n) == []
 
 
-def test_vender_en_rebote_avisa_vender_una_vez():
-    """14/12 (Clau, SPCE: "avisame, decime VENDER"): decidió salir en un rebote. Al llegar al nivel, VENDER directo
-    (sin supervisor), una sola vez; la marca pasa a vender_avisado. Abajo del rebote no dice nada; en el piso, VENDER."""
+def test_vender_en_rebote_avisa_vender_una_vez_si_la_mesa_lo_confirma():
+    """14/12 (Clau, SPCE: "avisame, decime VENDER"): decidió salir en un rebote. 17/12 (Clau: "siempre y cuando analices
+    previamente si las condiciones del mercado lo consideran; en caso de mantener no hace nada"): al llegar al nivel analiza
+    la mesa; solo si no dice mantener sale VENDER, una sola vez, y la marca pasa a vender_avisado."""
     cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158, "vender_en": {"sube": 1300, "baja": 1100, "motivo": "Decidiste salir."}}]
     al = A()
     al.put("usuario/cartera", [dict(cart[0])])
-    _, n0 = ronda._veredictos_cartera(_CtxV("12:15", var=1, ultimo=1250), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
-    assert n0 == []
-    _, n1 = ronda._veredictos_cartera(_CtxV("12:25", var=4, ultimo=1310), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
-    assert len(n1) == 1 and n1[0]["ticker"] == "DGCU2 (VENDER)" and "🚨 VENDER DGCU2" in n1[0]["texto"] and "rebote" in n1[0]["texto"]
+    _, n0 = ronda._veredictos_cartera(_CtxV("12:15", var=1, ultimo=1250), al, cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    assert not any("VENDER" in x["ticker"] for x in n0)
+    _, n1 = ronda._veredictos_cartera(_CtxV("12:25", var=4, ultimo=1310), al, cart, date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
+    ve = [x for x in n1 if x["ticker"] == "DGCU2 (VENDER)"]
+    assert len(ve) == 1 and "🚨 VENDER DGCU2" in ve[0]["texto"] and "rebote" in ve[0]["texto"] and "la mesa lo confirma" in ve[0]["texto"]
     guardada = al.get("usuario/cartera")[0]
     assert "vender_en" not in guardada and guardada["vender_avisado"]["sube"] == 1300
-    _, n2 = ronda._veredictos_cartera(_CtxV("12:35", var=4, ultimo=1310), al, al.get("usuario/cartera"), date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert guardada["vender_avisado"]["analisis"]["veredicto"] in ("salir", "atento")
+    _, n2 = ronda._veredictos_cartera(_CtxV("12:35", var=4, ultimo=1310), al, al.get("usuario/cartera"), date(2026, 12, 3), {}, [], _est_bbar_salir(), None, False)
     assert not any("VENDER" in x["ticker"] for x in n2)
     from mesa.agentes import veredicto_alarma as va
     assert va.vender_en({"vender_en": {"sube": 1300, "baja": 1100}}, 1090) == "baja"
     assert va.vender_en({"vender_en": {"sube": 1300, "baja": 1100}}, 1200) is None
     assert va.vender_en({}, 5000) is None
+
+
+def test_vender_en_con_la_mesa_en_mantener_no_avisa():
+    """17/12: llegó al precio pero la mesa dice mantener: no hay VENDER, la marca sigue y queda anotado el análisis.
+    Ese día no se vuelve a analizar en cada ronda."""
+    cart = [{"ticker": "DGCU2", "precio": 1205, "cantidad": 158, "mantener_decidido": "2026-12-01",
+             "vender_en": {"sube": 1300, "baja": 1100, "motivo": "Decidiste salir."}}]
+    al = A()
+    al.put("usuario/cartera", [dict(cart[0])])
+    _, n1 = ronda._veredictos_cartera(_CtxV("12:25", var=4, ultimo=1310), al, cart, date(2026, 12, 3), {}, [], _est_dgcu2(), None, False)
+    assert not any("VENDER" in x["ticker"] for x in n1)
+    guardada = al.get("usuario/cartera")[0]
+    assert "vender_avisado" not in guardada and guardada["vender_en"]["analisis"]["veredicto"] == "mantener"
+    assert "ve_mantener" in al.get("cartera/veredicto_dia")["disparos"]["DGCU2"]
 
 
 def test_vender_en_se_menciona_en_el_veredicto_diario():

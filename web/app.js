@@ -285,6 +285,7 @@ function pintarEstado() {
   pintarResumenHoy();
   pintarRadarGanadores();
   pintarCarteraHoy();
+  try { pintarParaVender(); } catch (_) {}
   pintarComite();
   try { pintarOficina(); } catch (_) {}
   $("#evaluados").innerHTML = (est.evaluados || []).map((e) => `<div class="card"><div class="fila"><b>${esc(e.ticker)}</b>
@@ -543,6 +544,32 @@ function pintarCarteraHoy() {
   box.innerHTML = `<div class="card"><b>📌 Tu cartera hoy</b>${xs.map((g) => `<button class="cartel-fila ir" data-ir="lista|#cartera">
       <span class="tk">${esc(g.ticker)}</span><span class="cartel-dec mini ${g.color}">${esc(g.titular)}</span>
       <span class="tenue">${g.resultado_pct != null ? pct(g.resultado_pct, 1) : ""}</span></button>`).join("")}</div>`;
+}
+
+// ---------- 🚨 para vender (17/12, Clau): solo aparecen las que llegaron a su precio de salida Y la mesa lo confirmó
+// (si al llegar la mesa dijo mantener, ahí no aparece). Las que esperan su precio van plegadas abajo.
+function pintarParaVender() {
+  const box = $("#para-vender"); if (!box) return;
+  const sc = ESTADO.estado?.seguimiento_cartera || {};
+  const hoyDe = (tk) => sc[tk]?.precio;
+  const xs = USUARIO.cartera.map((c) => ({ ...c, tk: String(c.ticker).toUpperCase() }));
+  const listas = xs.filter((c) => c.vender_avisado), espera = xs.filter((c) => c.vender_en && !c.vender_avisado);
+  if (!listas.length && !espera.length) { box.innerHTML = ""; return; }
+  const veN = { salir: "la mesa ve motivos para salir", atento: "la mesa ve más en contra que a favor" };
+  const fila = (c) => { const m = c.vender_avisado, a = m.analisis || {};
+    return `<div class="pv-fila"><span class="tk">${esc(c.tk)}</span>
+      <span><b>VENDER</b> · ${m.precio || a.precio ? `llegó a $${num(a.precio || m.precio)}` : ""} ${esc(fecha(m.fecha))} ${esc(m.hora || "")}<br>
+      <span class="tenue">${a.lado === "baja" ? `cayó al piso ($${num(m.baja)})` : `recuperó tu precio ($${num(m.sube)})`}${a.veredicto ? " · " + esc(veN[a.veredicto] || a.veredicto) : ""}</span></span>
+      <span class="tenue">hoy $${num(hoyDe(c.tk))}</span></div>`; };
+  const filaE = (c) => { const m = c.vender_en, a = m.analisis;
+    return `<div class="pv-fila"><span class="tk">${esc(c.tk)}</span>
+      <span>${m.sube ? `sube a $${num(m.sube)}` : ""}${m.sube && m.baja ? " · " : ""}${m.baja ? `baja a $${num(m.baja)}` : ""}
+      ${a && a.veredicto === "mantener" ? `<br><span class="tenue">llegó el ${esc(fecha(a.fecha))} y la mesa dijo mantener</span>` : ""}</span>
+      <span class="tenue">hoy $${num(hoyDe(c.tk))}</span></div>`; };
+  box.innerHTML = `<div class="card${listas.length ? " pv-alerta" : ""}"><b>🚨 Para vender</b>
+    ${listas.length ? listas.map(fila).join("") : '<p class="tenue" style="margin:6px 0">Ninguna por ahora: la mesa no confirmó ninguna venta.</p>'}
+    ${listas.length ? '<p class="tenue" style="font-size:12px;margin:6px 0 0">Cuando la vendas, cargá la venta y sale de acá.</p>' : ""}
+    ${espera.length ? `<details style="margin-top:6px"><summary class="tenue">Esperando su precio (${espera.length}): al llegar, analiza la mesa</summary>${espera.map(filaE).join("")}</details>` : ""}</div>`;
 }
 
 // ---------- seguimiento diario de lo que tenés: plazo, qué cambió hoy y decidir (la decisión es tuya) ----------
