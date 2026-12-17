@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-17'
+  caso: 'Las opciones informan a toda la mesa (Termómetro de Opciones)'
+  que_paso: 'A partir de un manual de opciones, Clau pidió que lo que muestra el mercado de opciones llegue al resto de la mesa y que los analistas usen esos análisis para decidir. Hasta hoy la Mesa de Opciones le preguntaba a la mesa la dirección del papel, pero nada volvía.'
+  leccion: 'La volatilidad que cobran las opciones es lo que el mercado espera para adelante; la del histórico es lo que ya pasó. Para medir riesgo conviene la más prudente de las dos; para decidir comprar, la historia sigue mandando (en frío, no por pánico).'
+  cambio: 'Termómetro de Opciones (mesa/agentes/termometro_opciones.py), sin consultas nuevas a IOL. Riesgo: si la IV de GGAL (el mercado) o del papel está ALTA contra su propia historia (percentil 80 o más, con 20+ ruedas guardadas), medio tamaño como con clima malo; miedo en opciones (puts muy pedidos y caros) es solo aviso. Colas: en cada ficha en frío, la chance de tocar el stop y el tamaño máximo toman lo más prudente entre histórico e IV, así el Auditor marca con ese número. El Jefe recibe la lectura en su contexto. Usa el termómetro de la última ronda del día: en la primera ronda no hay.'
 - fecha: '2026-12-11'
   caso: Reglas que se le pasaban al supervisor, al Comité y a la línea de posiciones
   que_paso: En dos semanas llegaron propuestas que la ficha o el debate rechazaban (YPFD, SLV), cuatro papeles de chips como si fueran apuestas distintas, BBAR con riesgo país arriba del tope, VENDER falsos (PAMP, EDN, IREN, NBIS, DGCU2, METR, NVDA) y datos en otra escala (SNDK, TTD26). Cada regla existía, pero en un solo camino.

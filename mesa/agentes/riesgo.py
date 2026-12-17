@@ -115,5 +115,14 @@ def evaluar(ctx: Contexto, plan: Plan, estado: dict, vetos: set[str]) -> dict:
     if ctx.clima <= -0.3:
         tam = c["clima_malo_tamano_r"]
         avisos.append(f"Clima de mercado malo: tamaño reducido a {tam}R.")
+    try:  # 17/12: Termómetro de Opciones. IV ALTA (mercado o papel) → medio tamaño; miedo → solo aviso
+        from . import termometro_opciones as _to
+        op_ = _to.para_riesgo(plan.ticker)
+        avisos.extend(a + "." for a in op_["avisos"])
+        if op_["reducir"] and tam > c["clima_malo_tamano_r"]:
+            tam = c["clima_malo_tamano_r"]
+            avisos.append(f"Por la volatilidad que esperan las opciones: tamaño reducido a {tam}R.")
+    except Exception as ex_:
+        print(f"[riesgo] opciones: {ex_}")
     return {"ok": not motivos, "tamano_r": tam, "r_neto": round(rn, 2), "motivos": motivos, "avisos": avisos,
             "costo_pct": round(costo, 2), "spread_pct": spread}

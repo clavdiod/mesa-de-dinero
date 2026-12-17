@@ -1934,7 +1934,7 @@ function pintarOpciones() {
       <td class="n" style="color:var(--${(x.resultado || 0) >= 0 ? "verde" : "rojo"})">${x.resultado != null ? "$ " + n(x.resultado) : "—"}${x.estado === "vencida" ? "<br><span class='tenue'>vencida</span>" : ""}</td></tr>`).join("")}</table></div>
     <p class="tenue">Resultado total en papel: <b>$ ${n(o.resultado_papel)}</b> (con comisión estimada de 1%).</p>` : '<p class="tenue">Todavía no hay posiciones en papel: la mesa de opciones abre una cuando un experto propone y el comité la aprueba.</p>';
   const t = o.termometro && o.termometro.fecha === o.fecha ? o.termometro : null;
-  const termo = t && (t.papeles || []).length ? `<h3>🌡️ Termómetro de opciones <span class="tenue">· sombra: informa, no vota</span></h3>
+  const termo = t && (t.papeles || []).length ? `<h3>🌡️ Termómetro de opciones <span class="tenue">· lo usan Riesgo (medio tamaño si está ALTO), Colas y el Jefe</span></h3>
     ${t.papeles.map((p) => `<div class="agente"><b>${esc(p.ticker)}${p.nivel === "alto" ? " · ALTO" : p.nivel === "bajo" ? " · bajo" : ""}${p.miedo ? " · MIEDO" : ""}</b><span>${esc(p.termometro)}.<br>
       <span class="tenue">Puts/calls hoy: ${p.put_call != null ? n(p.put_call, 2) : "—"}${p.put_call_normal ? ` (normal ${n(p.put_call_normal, 2)})` : ""} · puts más caros que calls: ${p.sesgo != null ? n(p.sesgo, 1) + " puntos" : "—"}${p.sesgo_normal != null ? ` (normal ${n(p.sesgo_normal, 1)})` : ""} · ${esc(p.lectura_miedo)}.</span></span></div>`).join("")}` : "";
   caja.innerHTML = `<h2>🎯 Mesa de Opciones <span class="hora">· en papel · ${esc(o.hora || "")}</span></h2><div class="card eco">
@@ -2157,7 +2157,7 @@ function ofColas() {
   const pc = (x) => `${num(x, 0)}%`, pp = (x) => `${num(x, 1)}%`;
   const col = { rojo: -1, amar: 0, verde: 1 };
   const lineas = fs.map((f) => ({ ticker: f.ticker, dir: col[f.color] ?? 0,
-    texto: `${f.de === "cartera" ? "Tu cartera" : "Mi lista"} · en 4 semanas toca -8% ${pc(f.p_toca_menos8_20r)} / +15% ${pc(f.p_toca_mas15_20r)} · ruido 10 ruedas -${pp(f.ruido_10r)} · peor día 1 en 100 -${pp(f.peor_dia_1_en_100)} (normal -${pp(f.peor_dia_segun_normal)}) · tamaño máx ${pp(f.tamano_max_pct_capital)} del capital${f.con_iv ? ` · con la IV de opciones (${pc(f.con_iv.iv_anual)} anual, sombra): toca -8% ${pc(f.con_iv.p_toca_menos8_20r)} / +15% ${pc(f.con_iv.p_toca_mas15_20r)}` : ""}` }));
+    texto: `${f.de === "cartera" ? "Tu cartera" : "Mi lista"} · en 4 semanas toca -8% ${pc(f.p_toca_menos8_20r)} / +15% ${pc(f.p_toca_mas15_20r)} · ruido 10 ruedas -${pp(f.ruido_10r)} · peor día 1 en 100 -${pp(f.peor_dia_1_en_100)} (normal -${pp(f.peor_dia_segun_normal)}) · tamaño máx ${pp(f.tamano_max_pct_capital)} del capital${f.con_iv ? ` · con la IV de opciones (${pc(f.con_iv.iv_anual)} anual): toca -8% ${pc(f.con_iv.p_toca_menos8_20r)} / +15% ${pc(f.con_iv.p_toca_mas15_20r)}` : ""}` }));
   (PROPS || []).filter((p) => p.fecha === hoy && p.ficha_frio?.colas).forEach((p) => {
     const c = p.ficha_frio.colas;
     lineas.push({ ticker: p.ticker, texto: `Le consultó el Comité: stop -${pp(c.baja_pct)} ${pc(c.p_toca_stop)} vs objetivo +${pp(c.suba_pct)} ${pc(c.p_llega_obj)}${c.stop_en_ruido ? " · stop DENTRO del ruido" : ""}` });

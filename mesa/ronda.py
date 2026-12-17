@@ -566,6 +566,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         _aud0.FUENTE_VELAS = cache.velas
     except Exception:
         pass
+    try:  # 17/12: el termómetro de opciones de la última ronda de hoy lo usan Riesgo, Colas y el Jefe
+        from .agentes import termometro_opciones as _to0
+        _to0.cargar((almacen.get("opciones/estado") or {}).get("termometro"), hoy)
+    except Exception as ex:
+        print(f"[termometro] {ex}")
     reg = Registro(almacen)
     reg.vencer_pendientes(hoy)  # lo de días anteriores que no decidiste ya no pide decisión
     estado_ui = almacen.get("ui/estado") or {}
@@ -858,6 +863,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                          "hechos": ctx.hechos.get(e["ticker"]), "clima": ctx.extra.get("clima_estado")})
     contexto_txt = (f"Clima {ctx.extra.get('clima_estado')}, riesgo país {ctx.riesgo_pais.get('valor')} "
                     f"(ayer {ctx.riesgo_pais_ayer}), MEP {ctx.extra.get('mep_al30')}, CCL {ctx.extra.get('ccl_al30')}")
+    try:  # 17/12: el Jefe también ve el termómetro de opciones
+        from .agentes import termometro_opciones as _to1
+        if _to1.texto_corto():
+            contexto_txt += ". " + _to1.texto_corto()
+    except Exception:
+        pass
     debatidos = [e for e in aprobados if "debate" in e]
     # Jefe que aprendió combinaciones: probabilidad de ganar más que la comisión a 20 ruedas
     modelo = almacen.get("jefe/modelo") or {}
@@ -1704,6 +1715,7 @@ def _mesa_opciones(ctx, almacen, iol, hoy, cartera, opinion, por_ticker, reg, ca
             hist_t = almacen.get("opciones/termometro_hist") or []
             termo = TO.termometro(cads, hist_t, hoy)
             almacen.put("opciones/termometro_hist", TO.registrar(hist_t, termo))
+            TO.cargar(termo, hoy)
         except Exception as ex:
             print(f"[termometro] {ex}")
         guard = {"fecha": hoy.isoformat(), "hora": ctx.hora, "papeles": papeles, "papel": papel[-30:],

@@ -181,27 +181,39 @@ def _con_iv(m: Modelo, iv: float, caminos: int, baja: float, suba: float) -> dic
     acum = m2.simular(HORIZONTE, caminos)
     p_baja = float(np.mean(acum.min(axis=1) <= np.log(1 - min(max(baja, 0.001), 0.95))))
     p_suba = float(np.mean(acum.max(axis=1) >= np.log(1 + max(suba, 0.001))))
+    malo = float(np.quantile(1 - np.exp(acum[:, RUEDAS_SALIDA - 1]), 0.99))
+    tam = min(R_CAPITAL / malo, 1.0) if malo > 0 else 1.0
     return {"iv_anual": round(iv * 100, 1), "vol_diaria_iv": round(sig_iv * 100, 2),
             "usa": "iv" if sig_iv > m.sigma_hoy else "historico",
-            "p_toca_menos8_20r": round(p_baja * 100, 1), "p_toca_mas15_20r": round(p_suba * 100, 1)}
+            "p_toca_menos8_20r": round(p_baja * 100, 1), "p_toca_mas15_20r": round(p_suba * 100, 1),
+            "tamano_max_pct_capital": round(tam * 100, 1)}
 
 
-def para_ficha(cierres: list[float], precio: float, stop: float | None, objetivo: float | None) -> dict | None:
+def para_ficha(cierres: list[float], precio: float, stop: float | None, objetivo: float | None, iv: float | None = None) -> dict | None:
     """Lo que suma el Analista de Colas a la ficha en frío de cualquier papel, con el stop y el objetivo de SU plan.
-    Solo informa: no cambia el veredicto de la ficha."""
+    Solo informa: no cambia el veredicto de la ficha.
+    17/12: con iv (opciones del papel), la chance de tocar el stop y el tamaño máximo toman lo más prudente entre
+    el histórico y lo que espera el mercado; la chance de llegar al objetivo queda la del histórico (en frío)."""
     if not precio or len(cierres) < MIN_RETORNOS + 1:
         return None
     baja = 1 - stop / precio if stop and 0 < stop < precio else PERDIDA_TOPE
     suba = objetivo / precio - 1 if objetivo and objetivo > precio else SUBA_OBJETIVO
-    f = analizar("", cierres, caminos=4000, baja=baja, suba=suba)
+    f = analizar("", cierres, caminos=4000, baja=baja, suba=suba, iv=iv)
     if not f:
         return None
     baja, suba = float(baja), float(suba)
-    return {"baja_pct": round(baja * 100, 1), "suba_pct": round(suba * 100, 1),
-            "p_toca_stop": f["p_toca_menos8_20r"], "p_llega_obj": f["p_toca_mas15_20r"],
-            "ruido_10r": f["ruido_10r"], "stop_en_ruido": bool(baja * 100 < f["ruido_10r"]),
-            "peor_dia": f["peor_dia_1_en_100"], "peor_dia_normal": f["peor_dia_segun_normal"],
-            "cola": f["cola_bajas"], "tamano_max_pct": f["tamano_max_pct_capital"]}
+    out = {"baja_pct": round(baja * 100, 1), "suba_pct": round(suba * 100, 1),
+           "p_toca_stop": f["p_toca_menos8_20r"], "p_llega_obj": f["p_toca_mas15_20r"],
+           "ruido_10r": f["ruido_10r"], "stop_en_ruido": bool(baja * 100 < f["ruido_10r"]),
+           "peor_dia": f["peor_dia_1_en_100"], "peor_dia_normal": f["peor_dia_segun_normal"],
+           "cola": f["cola_bajas"], "tamano_max_pct": f["tamano_max_pct_capital"]}
+    ci = f.get("con_iv")
+    if ci and ci["usa"] == "iv":
+        out["iv_anual"] = ci["iv_anual"]
+        out["p_toca_stop_historico"] = out["p_toca_stop"]
+        out["p_toca_stop"] = max(out["p_toca_stop"], ci["p_toca_menos8_20r"])
+        out["tamano_max_pct"] = min(out["tamano_max_pct"], ci["tamano_max_pct_capital"])
+    return out
 
 
 def texto_ficha(c: dict | None) -> str:
@@ -209,7 +221,10 @@ def texto_ficha(c: dict | None) -> str:
         return ""
     k = lambda x: f"{x:g}".replace(".", ",")
     t = (f"📉 Colas (valores extremos, probado con 12.697 casos): en un mes, chance de tocar el stop (-{k(c['baja_pct'])}%) "
-         f"{k(round(c['p_toca_stop']))}% y de llegar al objetivo (+{k(c['suba_pct'])}%) {k(round(c['p_llega_obj']))}%. "
+         f"{k(round(c['p_toca_stop']))}%"
+         + (f" (con la volatilidad que esperan las opciones, {k(c['iv_anual'])}% anual; con el histórico, {k(round(c['p_toca_stop_historico']))}%)"
+            if c.get("iv_anual") else "")
+         + f" y de llegar al objetivo (+{k(c['suba_pct'])}%) {k(round(c['p_llega_obj']))}%. "
          f"Ruido normal en 10 ruedas: -{k(c['ruido_10r'])}%")
     t += (" → el stop está DENTRO del ruido: puede saltar sin que la idea falle (stop más abajo y menos cantidad)." if c["stop_en_ruido"]
           else " → el stop queda fuera del ruido.")
