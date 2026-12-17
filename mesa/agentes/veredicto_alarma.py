@@ -154,7 +154,11 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
         if float(pot) >= 10:
             seguir.append(f"le ven +{_m(float(pot), 0)}% de recorrido")
         elif float(pot) <= 0:
-            salir.append("no le ven más recorrido")
+            # 17/12 (Clau: en el objetivo, analizar si conviene mantener): pasar el objetivo del plan no es por sí solo un
+            # motivo para salir; lo es si tampoco el rango normal a un mes le ve suba.
+            r1_ = proy.get("rango_1m")
+            if not (r1_ and len(r1_) == 2 and precio and float(r1_[1]) > precio * 1.03):
+                salir.append("no le ven más recorrido")
     r1 = proy.get("rango_1m")
     if r1 and len(r1) == 2 and precio:
         detalle.append(f"Rango normal a un mes: {_p(r1[0])} a {_p(r1[1])}")
