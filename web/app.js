@@ -2089,6 +2089,7 @@ const OF_CUANDO = {
   anticipador_mundo: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
   anticipador: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
   ganadores: "Habla cuando encuentra papeles que vienen ganando fuerte.",
+  profesionales: "Habla solo cuando directivos de una empresa compran acciones propias (la herramienta que pasó la prueba con historia).",
 };
 let OF_SEL = null;
 const ofHora = (u) => !u ? "" : u.slice(0, 10) === HOY() ? `hoy ${u.slice(11)}` : `el ${fecha(u.slice(0, 10))} ${u.slice(11)}`;
@@ -2103,7 +2104,9 @@ function ofPuestos() {
   const puesto = (ag) => {
     const ss = (por[ag] || []).slice().sort((a, b) => (b.fuerza || 0) - (a.fuerza || 0)), v = va[ag] || {};
     let est_, txt;
-    if (ss.length) { est_ = "trabaja"; txt = `Opinó de ${ss.length} papel${ss.length > 1 ? "es" : ""}`; }
+    // 18/12: "hablaron" trae cuántas opiniones dejó cada uno en la ronda (la lista de señales viaja recortada)
+    const nh = Math.max(ss.length, (est.hablaron || {})[ag] || 0);
+    if (nh) { est_ = "trabaja"; txt = `Opinó de ${nh} papel${nh > 1 ? "es" : ""}`; }
     else if (mudos.has(ag)) { est_ = "mudo"; txt = `Callado hace ${v.sin} rondas: puede haberse caído su fuente`; }
     else if (v.sin) { est_ = "calla"; txt = `En silencio hace ${v.sin} ronda${v.sin > 1 ? "s" : ""}${v.max_sin && v.sin <= v.max_sin ? " (normal en él)" : ""}`; }
     else { est_ = "calla"; txt = "Sin nada para decir en esta ronda"; }
