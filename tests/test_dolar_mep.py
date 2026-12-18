@@ -28,7 +28,8 @@ def test_ejemplo_bono_cada_100_nominales():
     bonos = [t("AL30", 85000, 84900, 85000), t("AL30D", 60, 60, 60.1)]
     f = dm.calcular([("bono", bonos)], cfg={**CFG, "comision_pct": 0.0})["filas"][0]
     e = f["ejemplo"]
-    assert e["nominales"] == 1176 and e["dolares"] == round(1176 * 0.60, 2)  # $1.000.000 / $850 por nominal
+    assert e["nominales"] == 1176 and e["dolares_enteros"] == round(1176 * 0.60, 2)  # $1.000.000 / $850 por nominal
+    assert e["dolares"] == round(1_000_000 / f["tc_neto"], 2)
     assert e["pesos"] <= 1_000_000
 
 
@@ -59,3 +60,12 @@ def test_top_8_y_texto():
 
 def test_vacio():
     assert dm.calcular([], cfg=CFG)["filas"] == []
+
+
+def test_dolares_siguen_el_orden_del_precio():
+    """18/12 (Clau): QQQ era el dólar más barato pero mostraba menos dólares (CEDEARs enteros de $57.000)."""
+    ced = [t("QQQ", 57000, 56900, 57000), t("QQQD", 34.1, 34.08, 34.2), t("KO", 20000, 19990, 20000), t("KOD", 11.9, 11.95, 12)]
+    f = dm.calcular([("cedear", ced)], cfg=CFG)["filas"]
+    assert [x["ejemplo"]["dolares"] for x in f] == sorted((x["ejemplo"]["dolares"] for x in f), reverse=True)
+    q = next(x for x in f if x["ticker"] == "QQQ")["ejemplo"]
+    assert q["sobra_ars"] > 10000 and q["dolares_enteros"] < q["dolares"]

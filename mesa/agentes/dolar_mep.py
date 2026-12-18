@@ -121,8 +121,10 @@ def ejemplo(f: dict, monto_ars: float, comision_pct: float) -> dict:
     nominales = int(monto_ars // (p_ars * (1 + c)))  # nominales enteros (lámina mínima 1)
     gasto = nominales * p_ars * (1 + c)
     usd = nominales * p_usd * (1 - c)
-    return {"nominales": nominales, "pesos": round(gasto, 2), "dolares": round(usd, 2),
-            "sobra_ars": round(monto_ars - gasto, 2)}
+    # "dolares" = lo que te deja el monto entero a ese dólar: así la columna sigue el mismo orden que el precio.
+    # Con nominales enteros sobra algo de plata (en CEDEARs caros, bastante): eso va en el paso a paso.
+    return {"dolares": round(monto_ars / f["tc_neto"], 2), "nominales": nominales, "pesos": round(gasto, 2),
+            "dolares_enteros": round(usd, 2), "sobra_ars": round(monto_ars - gasto, 2)}
 
 
 def _ar(x: float, d: int = 2) -> str:
