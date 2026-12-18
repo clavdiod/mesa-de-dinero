@@ -375,6 +375,21 @@ function pintarCobros() {
 }
 
 let PLAZO = "corto";
+// 18/12 (Clau: "dice oportunidad, pero no veo análisis de si está ok el precio o no vale la pena"):
+// la conclusión arriba, y el análisis completo (ficha en frío, libros y cómo le fue a este tipo de entrada) en "Ver más".
+function precioOp(o) {
+  const p = o.precio;
+  if (!p) return "";
+  const col = p.vale === true ? "verde" : p.vale === false ? "rojo" : "amar";
+  const s = SIM_RES?.por_setup?.[o.setup];
+  const hist = s && s.cerradas ? `En papel, las entradas "${esc(o.setup)}" cerraron ${s.cerradas} veces: ganaron ${num(s.ganadoras_pct, 0)} de cada 100, promedio ${pct(s.promedio_pct, 1)}.` : "";
+  return `<div class="vale-op" style="border-left:4px solid var(--${col});background:var(--${col}-bg);padding:8px 10px;border-radius:8px;margin:8px 0">
+    <b style="color:var(--${col})">${esc(p.titulo)}</b>
+    <details class="ver-mas"><summary class="link" style="font-size:14px;margin-top:4px">Ver análisis del precio</summary>
+      <p style="margin:6px 0">${esc(p.texto)}</p>${hist ? `<p class="tenue">${hist}</p>` : ""}
+      ${p.ficha ? `<p class="tenue">${esc(p.ficha)}</p>` : ""}
+      ${(p.libros || []).map((l) => `<p class="tenue">${esc(l)}</p>`).join("")}</details></div>`;
+}
 function pintarOportunidades() {
   const ops = (ESTADO.estado?.oportunidades || {})[PLAZO] || [];
   const col = { verde: "verde", amarillo: "amar", rojo: "rojo" };
@@ -383,6 +398,7 @@ function pintarOportunidades() {
     <span class="chip ${col[o.semaforo]}">${o.semaforo === "verde" ? "Pasa Riesgo" : o.semaforo === "amarillo" ? "Con cuidado" : "Riesgo la frena"}</span></div>
     <p style="margin:6px 0">${esc(o.motivo)}</p>
     ${o.mesa ? `<p class="tenue">✔ La confirman: ${esc(o.mesa.a_favor.map(nombreAg).join(", "))}</p>` : ""}
+    ${precioOp(o)}
     <div class="grilla"><div class="met"><span>Compra límite</span><b>${num(o.plan.entrada)}</b></div>
       <div class="met"><span>Objetivo</span><b style="color:var(--verde)">${num(o.plan.objetivo)} (${pct(o.plan.recompensa_pct, 1)})</b></div>
       <div class="met"><span>Stop</span><b style="color:var(--rojo)">${num(o.plan.stop)} (−${num(o.plan.riesgo_pct, 1)}%)</b></div>
@@ -1479,7 +1495,7 @@ async function pintarSimulacion() {
   const box = $("#simulacion");
   let d; try { d = await api("simulacion"); } catch (_) { box.innerHTML = '<p class="tenue">Sin datos de simulación.</p>'; return; }
   const r = d.resumen || {}, t = r.total || {};
-  SIM_RES = r; pintarResumenHoy();
+  SIM_RES = r; pintarResumenHoy(); pintarOportunidades();
   const col = (x) => `color:var(--${(x || 0) >= 0 ? "verde" : "rojo"})`;
   const activa = (p) => ["abierta", "pendiente"].includes(p.estado);
   const ok = (p) => p.aprobada || p.origen === "jefe";

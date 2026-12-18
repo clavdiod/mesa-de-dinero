@@ -814,6 +814,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     for s_ in sen_ops + sen_extra:
         por_ticker.setdefault(s_.ticker, []).append(s_)
     ops = oportunidades.filtrar_por_mesa(ops, por_ticker, vetos, reg.peso)
+    ops = oportunidades.revisar_precio(ctx, almacen, ops, por_ticker)  # 18/12: ¿precio razonable? ¿vale la pena?
     aprobadas_tk = {o["ticker"] for l in ops.values() for o in l if o["mesa"]["aprobada"]}
     for tk in {s_.ticker for s_ in sen_ops} & aprobadas_tk:  # solo las que el comité confirma llegan al Jefe
         if ctx.titulo(tk):
