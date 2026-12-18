@@ -7,3 +7,11 @@ print(f"::notice::estado fecha={e.get('fecha')} hora={e.get('hora')} senales={su
 print("::notice::hablaron " + " ".join(f"{k}={v}" for k, v in sorted(c.items())))
 va = (e.get("vigia") or {}).get("agentes") or {}
 print("::notice::vigia_no_cuenta " + " ".join(sorted(set(c) - set(va))))
+a = almacen_por_defecto()
+for clave, campo in (("ganadores/prueba", "estrategias"), ("profesionales/prueba", "herramientas")):
+    p = a.get(clave) or {}
+    print(f"::notice::{clave} fecha={p.get('fecha')} activas=" + ",".join(k for k, v in (p.get(campo) or {}).items() if v.get("activa")) + f" de {len(p.get(campo) or {})}")
+from mesa.agentes import anticipadores as _antic
+for ag, (clave, _n) in _antic.AGENTES.items():
+    l = a.get(clave) or {}
+    print(f"::notice::{ag} fecha={l.get('fecha')} activo={l.get('activo')} lista={len(l.get('lista') or [])} motivo={str(l.get('motivo') or '')[:160]}")
