@@ -2122,23 +2122,6 @@ def _alertas_lista(ctx: Contexto, lista: list[dict]) -> list[dict]:
                         "texto": f"{item['ticker']} tocó tu precio {_ar(p)} (último {_ar(t['ultimo'])})."})
     return out
 
-
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--forzar", action="store_true")
-    ap.add_argument("--simular", action="store_true")
-    a = ap.parse_args()
-    import traceback
-    try:
-        r = correr(a.forzar, a.simular)
-        print(json.dumps(r, ensure_ascii=False, indent=1, default=str))
-        if r.get("corrio"):
-            print(f"::notice::Ronda OK: {r['nuevas']} propuestas, {r['senales']} señales, IOL {r['consumo']['total']}/{r['consumo']['tope']} | {json.dumps(r['diagnostico'], ensure_ascii=False)}")
-    except Exception as e:
-        tb = traceback.extract_tb(e.__traceback__)[-1]
-        print(f"::error::{type(e).__name__}: {str(e)[:400]} (en {tb.filename.split('/')[-1]}:{tb.lineno})")
-        raise
-
 def _senales_ui(senales: list, tope: int = 300) -> list:
     """18/12 (Clau: "¿está ok que haya 16 callados?"): ui/estado guardaba las primeras 300 señales y Fuerza relativa,
     Historiador y Técnico llenaban el cupo (144 + 70 + 37 a las 11:30): Economista, Wall Street, Cripto, Pánico, Noche de
@@ -2160,3 +2143,20 @@ def _senales_ui(senales: list, tope: int = 300) -> list:
         elegidos.update(vuelta[: tope - len(elegidos)])
         k += 1
     return [senales[i] for i in sorted(elegidos)]
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--forzar", action="store_true")
+    ap.add_argument("--simular", action="store_true")
+    a = ap.parse_args()
+    import traceback
+    try:
+        r = correr(a.forzar, a.simular)
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=str))
+        if r.get("corrio"):
+            print(f"::notice::Ronda OK: {r['nuevas']} propuestas, {r['senales']} señales, IOL {r['consumo']['total']}/{r['consumo']['tope']} | {json.dumps(r['diagnostico'], ensure_ascii=False)}")
+    except Exception as e:
+        tb = traceback.extract_tb(e.__traceback__)[-1]
+        print(f"::error::{type(e).__name__}: {str(e)[:400]} (en {tb.filename.split('/')[-1]}:{tb.lineno})")
+        raise
