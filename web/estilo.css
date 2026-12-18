@@ -163,6 +163,8 @@ table.ficha td:first-child { white-space: nowrap; padding-right: 10px; }
 .av-item.nuevo { border-left: 3px solid var(--amar, #d4a017); padding-left: 8px; }
 .av-item summary { cursor: pointer; list-style: none; color: var(--txt); }
 .av-item summary::-webkit-details-marker { display: none; }
+.av-completo { white-space: pre-line; margin: 6px 0 0; }
+details.av-parte[open] .av-corto, details.partes-hoy.con-detalle[open] > summary .av-corto { display: none; }
 .av-hora { color: var(--tenue); font-variant-numeric: tabular-nums; margin-right: 6px; }
 
 details.plegable > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 0 6px; border-bottom: 1px solid var(--borde); }
