@@ -178,6 +178,42 @@ def _esperar_acuse(almacen, desde_ms: int) -> bool:
         time.sleep(PASO_ACUSE)
 
 
+# 18/12 (Clau, MOLI): el 16/12 a las 13:10 la mesa dijo ENTRAR en MOLI, pero Google había dado de baja la suscripción
+# (410 a las 13:01) y el aviso salió solo por ntfy. A las 13:32 la app volvía a recibir avisos y nadie lo repitió.
+# Ahora cada aviso importante que no llega a la app queda en push/perdidos y, apenas la app vuelve a recibir, se
+# manda UNO con todo lo que se perdió ese día (lo de días anteriores ya no sirve: los precios cambiaron).
+MAX_PERDIDOS = 6
+
+
+def _guardar_perdido(almacen, t, titulo: str, cuerpo: str):
+    hoy = t.date().isoformat()
+    lista = [x for x in (almacen.get("push/perdidos") or []) if x.get("fecha") == hoy]
+    lista.append({"fecha": hoy, "hora": t.strftime("%H:%M"), "titulo": titulo[:160], "texto": cuerpo[:600]})
+    almacen.put("push/perdidos", lista[-MAX_PERDIDOS:])
+
+
+def texto_perdidos(lista: list) -> tuple[str, str]:
+    n = len(lista)
+    titulo = f"📬 Te perdiste {n} aviso{'s' if n > 1 else ''} mientras los avisos estaban cortados"
+    cuerpo = "\n\n".join(f"{x.get('hora')} · {x.get('titulo')}\n{x.get('texto')}" for x in lista)
+    return titulo, cuerpo
+
+
+def _reenviar_perdidos(almacen, subs, t):
+    lista = almacen.get("push/perdidos") or []
+    if not lista:
+        return
+    almacen.put("push/perdidos", [])
+    lista = [x for x in lista if x.get("fecha") == t.date().isoformat()]
+    if not lista:
+        return
+    titulo, cuerpo = texto_perdidos(lista)
+    r = enviar(subs, {"titulo": titulo[:200], "cuerpo": cuerpo[:1500], "importante": True, "silencioso": False, "tag": "mesa-perdidos"})
+    print(f"[push] reenviados {len(lista)} avisos perdidos durante el corte: {r.get('codigos')}")
+    if not r.get("enviadas"):
+        almacen.put("push/perdidos", lista)
+
+
 def avisar(almacen, titulo: str | None = None, texto: str | None = None, importante: bool = False,
            silencioso: bool = False, tag: str | None = None) -> dict:
     """Manda UN aviso: por la app de la mesa y, solo si no llega, por ntfy (o al revés con canal "ntfy")."""
@@ -216,9 +252,13 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
         if titulo and not por_ntfy:
             # 01/12: mientras la app no recibe avisos, cada aviso de ntfy recuerda que tocarlo los reactiva
             res["respaldo"] = _respaldo(almacen, titulo, f"{cuerpo}\n🔕 Los avisos de la app están cortados: tocá acá y se reactivan solos.", prio)
+            if importante:
+                _guardar_perdido(almacen, t, titulo, cuerpo)
         return res
     if (almacen.get("push/corte") or {}).get("desde"):
         almacen.put("push/corte", {})  # volvió a andar
+    if not por_ntfy:
+        _reenviar_perdidos(almacen, subs, t)
     if titulo and not por_ntfy:
         res["acuse"] = _esperar_acuse(almacen, desde_ms)
         tema = None if res["acuse"] else _tema(almacen)
