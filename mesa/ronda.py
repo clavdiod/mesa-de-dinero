@@ -11,6 +11,7 @@ import os
 import re
 import hashlib
 import json
+from collections import Counter
 from datetime import date, timedelta
 
 import yaml
@@ -1266,7 +1267,8 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                                        "brecha_mep_pct", "caucion_tna", "ccl_cedears_mediana")},
         "riesgo_pais": ctx.riesgo_pais, "riesgo_pais_ayer": ctx.riesgo_pais_ayer, "dolares": ctx.dolares,
         "reservas": ctx.reservas,
-        "senales": [s.dict() for s in senales][:300],
+        "senales": [s.dict() for s in _senales_ui(senales)],
+        "hablaron": dict(Counter(s.agente for s in senales)),
         "evaluados": [{k: e[k] for k in ("ticker", "puntaje", "plan", "riesgo")} for e in evaluados],
         "nuevas": [n["id"] for n in nuevas],
         "lista": {tk: ctx.por_simbolo.get(tk) for tk in ctx.tickers_lista()},
@@ -2136,3 +2138,25 @@ if __name__ == "__main__":
         tb = traceback.extract_tb(e.__traceback__)[-1]
         print(f"::error::{type(e).__name__}: {str(e)[:400]} (en {tb.filename.split('/')[-1]}:{tb.lineno})")
         raise
+
+def _senales_ui(senales: list, tope: int = 300) -> list:
+    """18/12 (Clau: "¿está ok que haya 16 callados?"): ui/estado guardaba las primeras 300 señales y Fuerza relativa,
+    Historiador y Técnico llenaban el cupo (144 + 70 + 37 a las 11:30): Economista, Wall Street, Cripto, Pánico, Noche de
+    Nueva York y Anticipo habían hablado y La oficina los mostraba callados. Ahora el cupo se reparte por turnos entre
+    los agentes (la más fuerte de cada uno primero), así todos los que hablaron quedan a la vista; el orden se mantiene."""
+    if len(senales) <= tope:
+        return list(senales)
+    por: dict[str, list[int]] = {}
+    for i, s in enumerate(senales):
+        por.setdefault(s.agente, []).append(i)
+    for ag in por:
+        por[ag].sort(key=lambda i: -(senales[i].fuerza or 0))
+    elegidos: set[int] = set()
+    k = 0
+    while len(elegidos) < tope:
+        vuelta = [ids[k] for ids in por.values() if k < len(ids)]
+        if not vuelta:
+            break
+        elegidos.update(vuelta[: tope - len(elegidos)])
+        k += 1
+    return [senales[i] for i in sorted(elegidos)]
