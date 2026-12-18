@@ -28,3 +28,11 @@ def test_se_queda_con_las_mas_fuertes_de_cada_uno():
 def test_sin_recorte_si_entran():
     sen = [_s("a", i) for i in range(5)]
     assert _senales_ui(sen) == sen
+
+
+def test_definida_antes_del_main():
+    # 18/12 11:50: estaba debajo del `if __name__ == "__main__"` y la ronda (python -m mesa.ronda) cayó con NameError
+    import inspect
+    import mesa.ronda as r
+    src = inspect.getsource(r)
+    assert src.index("def _senales_ui(") < src.index('if __name__ == "__main__":')
