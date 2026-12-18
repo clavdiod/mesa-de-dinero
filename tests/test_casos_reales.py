@@ -340,3 +340,38 @@ def test_spce_1412_balance_con_perdida_no_es_bueno():
     # una empresa que gana y mejora sigue siendo "bueno"
     d["trimestres"] = [{"fin": "2026-06-30", "ventas": 100.0, "neta": 10.0}, {"fin": "2026-09-30", "ventas": 130.0, "neta": 15.0}]
     assert bl.analizar(d, date(2026, 12, 14))["veredicto"] == "bueno"
+
+
+def test_posiciones_1812_ficha_al_plazo_no_a_un_mes():
+    """18/12: la ficha medía las posiciones de meses (alarma -25%) a UN mes: pedía +37,5% de suba típica en un mes y +50%
+    hasta el máximo del año, y frenaba casi todo. Con plan de 63 ruedas se mide a 3 meses."""
+    import random
+    from mesa.agentes import ficha_frio as F
+    random.seed(3)
+    c, x = [], 100.0
+    for i in range(400):
+        x *= 1 + random.gauss(0.0012, 0.018)
+        c.append(x)
+    velas = [{"cierre": v} for v in c]
+    pr = c[-1]
+    plan = {"ticker": "XX", "entrada": pr, "stop": round(pr * 0.75, 2), "objetivo": round(pr * 1.2, 2)}
+    corto = F.ficha(velas[:-1], pr, plan, {}, [])
+    assert any("en un mes" in m and "25,0%" in m for m in corto["entrada_cara"])  # la vara de un mes frenaba
+    largo = F.ficha(velas[:-1], pr, {**plan, "ruedas": 63}, {}, [])
+    assert not any("en un mes" in m for m in largo["entrada_cara"])
+    assert largo["subida"]["plazo_ruedas"] == 63 and "caida_tipica_pct" in largo["subida"]
+
+
+def test_posiciones_1812_acciones_argentinas_siguen_con_la_vara_de_un_mes():
+    """En acciones argentinas la prueba de 10 años dio mejor la vara de un mes (+1,4% contra +0,5%): no cambia."""
+    import random
+    from mesa.agentes import ficha_frio as F
+    random.seed(3)
+    c, x = [], 100.0
+    for i in range(400):
+        x *= 1 + random.gauss(0.0012, 0.018)
+        c.append(x)
+    pr = c[-1]
+    plan = {"ticker": "XX", "entrada": pr, "stop": round(pr * 0.75, 2), "objetivo": round(pr * 1.2, 2), "ruedas": 63}
+    f = F.ficha([{"cierre": v} for v in c[:-1]], pr, plan, {}, [], "acciones")
+    assert any("en un mes" in m for m in f["entrada_cara"])
