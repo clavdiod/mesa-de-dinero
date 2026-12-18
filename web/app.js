@@ -377,6 +377,15 @@ function pintarCobros() {
 let PLAZO = "corto";
 // 18/12 (Clau: "dice oportunidad, pero no veo análisis de si está ok el precio o no vale la pena"):
 // la conclusión arriba, y el análisis completo (ficha en frío, libros y cómo le fue a este tipo de entrada) en "Ver más".
+// 18/12 (Clau, TECO2: "es poco claro, ¿se compra o no?"): arriba de todo, COMPRAR / ESPERAR / NO COMPRAR con el motivo.
+function decisionOp(o) {
+  const d = o.decision;
+  if (!d) return "";
+  const col = d.accion === "comprar" ? "verde" : d.accion === "no_comprar" ? "rojo" : "amar";
+  return `<div style="border:2px solid var(--${col});border-radius:10px;padding:8px 10px;margin:8px 0">
+    <b style="color:var(--${col});font-size:18px">${esc(d.titulo)}</b> <span>${esc(d.motivo)}</span>
+    ${d.cuando ? `<div style="margin-top:4px"><b>Cuándo sí:</b> ${esc(d.cuando)}.</div>` : ""}</div>`;
+}
 function precioOp(o) {
   const p = o.precio;
   if (!p) return "";
@@ -396,6 +405,7 @@ function pintarOportunidades() {
   $("#oportunidades").innerHTML = ops.length ? ops.map((o) => `<div class="card">
     <div class="fila"><div><b style="font-size:17px">${esc(o.ticker)}</b> <span class="tenue">${esc(o.setup)}</span></div>
     <span class="chip ${col[o.semaforo]}">${o.semaforo === "verde" ? "Pasa Riesgo" : o.semaforo === "amarillo" ? "Con cuidado" : "Riesgo la frena"}</span></div>
+    ${decisionOp(o)}
     <p style="margin:6px 0">${esc(o.motivo)}</p>
     ${o.mesa ? `<p class="tenue">✔ La confirman: ${esc(o.mesa.a_favor.map(nombreAg).join(", "))}</p>` : ""}
     ${precioOp(o)}

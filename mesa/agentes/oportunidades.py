@@ -63,6 +63,7 @@ def detectar(ctx: Contexto, estado: dict, vetos: set[str]) -> dict:
             obj = precio + 2.5 * (precio - stop)
             setups.append(("Quiebre con volumen", f"Supera el máximo de 20 ruedas ({max20:,.2f}) con volumen {vol_rel:.1f}x.", stop, obj))
         for nombre, motivo, stop, obj in setups:
+            nivel_q = round(max20, 2) if nombre == "Quiebre con volumen" else None
             if stop >= precio:
                 continue
             plan = _plan(ctx, tk, precio, stop, obj, 10)
@@ -70,7 +71,8 @@ def detectar(ctx: Contexto, estado: dict, vetos: set[str]) -> dict:
             prob = (h10["subas"] / casos) if h10 and casos >= 8 else 0.5
             corto.append({"ticker": tk, "sector": sector(tk), "plazo": "corto", "setup": nombre, "motivo": motivo,
                           "historia": hist_txt, "plan": plan.dict(), "r_neto": round(plan.r_neto(com), 2),
-                          "semaforo": _semaforo(ev), "riesgo": ev, "puntaje": round(plan.r_neto(com) * prob, 3)})
+                          "semaforo": _semaforo(ev), "riesgo": ev, "puntaje": round(plan.r_neto(com) * prob, 3),
+                          **({"nivel_quiebre": nivel_q} if nivel_q else {})})
 
         # ---------- MEDIANO (1-3 meses) ----------
         m50_antes = calc.sma(cierres[:-20], 50) if len(cierres) >= 70 else None
@@ -219,6 +221,55 @@ def conclusion(frio: dict | None, precio: float | None, costo_pct: float) -> dic
     return {"vale": True, "titulo": "✅ Precio razonable: los números acompañan", "texto": " ".join(p)}
 
 
+def decidir(o: dict, c: dict, precio: float | None, no_entrar: dict | None = None) -> dict:
+    """18/12 (Clau, TECO2: "es poco claro, ¿se compra o no?"): una sola respuesta arriba de la tarjeta, COMPRAR, ESPERAR o
+    NO COMPRAR, con el motivo en una línea y, si es esperar, qué tiene que pasar para comprar.
+    - no_entrar: la revisión de compras grandes de HOY dijo no entrar en este papel (dos partes de la mesa no pueden
+      decir cosas distintas sin que se vea)."""
+    pl = o.get("plan") or {}
+    ent = pl.get("entrada")
+    nq = o.get("nivel_quiebre")
+    v = c.get("vale")
+
+    def r(accion, motivo, cuando=None):
+        tit = {"comprar": "✅ COMPRAR", "esperar": "⏳ ESPERAR", "no_comprar": "❌ NO COMPRAR"}[accion]
+        return {"accion": accion, "titulo": tit, "motivo": motivo, **({"cuando": cuando} if cuando else {})}
+
+    if v is False:
+        mejor = c.get("mejor")
+        if mejor:
+            return r("esperar", "está cara a este precio.", f"comprá a {_n(mejor)} o menos")
+        return r("no_comprar", c.get("titulo", "").replace("❌ ", "").rstrip(".") + ".")
+    if nq and precio and precio < nq:
+        return r("esperar", f"rompió el máximo de {_n(nq)} pero volvió abajo ({_n(precio)}): la suba no está confirmada.",
+                 f"comprá si cierra arriba de {_n(nq)} con volumen")
+    if no_entrar:
+        mot = "; ".join((no_entrar.get("motivos") or [])[:1])
+        return r("esperar", f"la revisión de compras grandes de hoy ({no_entrar.get('hora') or ''}) dijo no entrar"
+                 + (f": {mot}" if mot else "") + ".", "que las dos revisiones coincidan")
+    if v is None:
+        mot = c.get("titulo", "").replace("⚠️ ", "")
+        txt = c.get("texto") or ""
+        if txt.startswith("Ojo: "):
+            mot = txt[5:].split(".")[0]
+        return r("esperar", mot.rstrip(".") + ".", f"que el precio confirme arriba de {_n(nq)}" if nq else None)
+    if ent and precio and precio > ent * 1.01:
+        return r("esperar", f"ya está {(precio / ent - 1) * 100:.1f}% arriba de la compra límite.".replace(".", ",", 1),
+                 f"comprá con límite {_n(ent)}")
+    return r("comprar", f"los números acompañan. Límite {_n(ent)}, stop {_n(pl.get('stop'))}, objetivo {_n(pl.get('objetivo'))}." if ent else
+             "los números acompañan.")
+
+
+def _no_entrar_hoy(almacen, hoy: str) -> dict[str, dict]:
+    if not almacen:
+        return {}
+    try:
+        from .seguimiento_compras import cargar
+        return {x["ticker"]: x for x in cargar(almacen) if x.get("fecha") == hoy and not x.get("entrar")}
+    except Exception:
+        return {}
+
+
 def revisar_precio(ctx: Contexto, almacen, ops: dict, por_ticker: dict) -> dict:
     """A cada oportunidad que la mesa confirma le suma la ficha en frío (¿precio razonable?, ¿paga el riesgo?, casos
     parecidos del mismo papel, máximo del año, fundamentos y libros). Antes las oportunidades se mostraban solo con el
@@ -226,6 +277,11 @@ def revisar_precio(ctx: Contexto, almacen, ops: dict, por_ticker: dict) -> dict:
     from . import ficha_frio, estructura
     from . import fundamentos as fu
     com = config()["capital"]["comision_ida_vuelta_pct"]
+    try:
+        from ..nucleo.reloj import ahora
+        no_entrar = _no_entrar_hoy(almacen, ahora().date().isoformat())
+    except Exception:
+        no_entrar = {}
     for lista in ops.values():
         for o in lista:
             if not (o.get("mesa") or {}).get("aprobada"):
@@ -256,9 +312,11 @@ def revisar_precio(ctx: Contexto, almacen, ops: dict, por_ticker: dict) -> dict:
                 o["precio"] = {**c, "veredicto": (f or {}).get("veredicto"), "ficha": ficha_frio.texto(f), "libros": libros,
                                "max_1a": (f or {}).get("max_1a"), "hasta_max_pct": (f or {}).get("hasta_max_pct"),
                                "rango_1m": (f or {}).get("rango_1m")}
+                o["decision"] = decidir(o, c, precio, no_entrar.get(tk))
             except Exception as ex:
                 print(f"[oportunidades] precio {tk}: {ex}")
     orden = {True: 0, None: 1, False: 2}
+    orden_d = {"comprar": 0, "esperar": 1, "no_comprar": 2}
     for lista in ops.values():
-        lista.sort(key=lambda o: orden[(o.get("precio") or {}).get("vale")])  # estable: dentro de cada grupo queda el orden de antes
+        lista.sort(key=lambda o: (orden_d.get((o.get("decision") or {}).get("accion"), 1), orden[(o.get("precio") or {}).get("vale")]))  # estable: dentro de cada grupo queda el orden de antes
     return ops
