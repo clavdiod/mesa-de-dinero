@@ -179,3 +179,86 @@ def filtrar_por_mesa(ops: dict, por_ticker: dict, vetos: set[str], peso) -> dict
             o["mesa"] = {"aprobada": not motivos, "a_favor": favor, "en_contra": contra,
                          "puntaje_otros": round(puntaje, 2), "motivo": "; ".join(motivos)}
     return ops
+
+
+NOTICIAS_EMPRESA = ("hechos_emisor", "calificadoras")
+
+
+def _n(x: float) -> str:
+    return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if x < 100 else f"{x:,.0f}".replace(",", ".")
+
+
+def conclusion(frio: dict | None, precio: float | None, costo_pct: float) -> dict:
+    """18/12 (Clau: "dice oportunidad, pero no veo análisis de si está ok el precio o no vale la pena"):
+    la respuesta en una línea, arriba de la tarjeta. Sale de la misma ficha en frío que filtra las propuestas del Jefe."""
+    if not frio:
+        return {"vale": None, "titulo": "Sin historia suficiente para revisar el precio",
+                "texto": "La mesa no tiene datos para decir si el precio está bien: revisalo antes de comprar."}
+    v, h, u = frio.get("veredicto"), frio.get("historia") or {}, frio.get("subida") or {}
+    p = []
+    if h:
+        p.append(f"En {h['casos']} momentos parecidos de este papel llegó al objetivo {h['llega_obj']}% de las veces y tocó el stop {h['toca_stop']}%; "
+                 f"el caso típico terminó {str(h['mediana_pct']).replace('.', ',')}% a un mes.")
+    if u:
+        p.append(f"Desde precios así suele subir {str(u['tipica_pct']).replace('.', ',')}% en un mes y arriesgás {str(u['riesgo_pct']).replace('.', ',')}% hasta el stop.")
+    p.append(f"Entrar y salir cuesta {str(round(costo_pct, 1)).replace('.', ',')}%: por debajo de eso no gana nada.")
+    if v == "cara":
+        mejor = frio.get("entrada_mejor")
+        titulo = "❌ Cara a este precio" + (f": conviene esperar {_n(mejor)} o menos"
+                                           + (f" ({(1 - mejor / precio) * 100:.1f}% más abajo)".replace(".", ",") if precio else "") if mejor else "")
+        p.insert(0, "Por qué: " + "; ".join(frio.get("entrada_cara") or []) + ".")
+        return {"vale": False, "titulo": titulo, "texto": " ".join(p), "mejor": mejor}
+    if v == "en contra":
+        p.insert(0, "Por qué: " + "; ".join(frio.get("alertas") or []) + ".")
+        return {"vale": False, "titulo": "❌ No vale la pena: los números no acompañan", "texto": " ".join(p)}
+    if v == "dudosos":
+        p.insert(0, "Ojo: " + "; ".join(frio.get("alertas") or []) + ".")
+        return {"vale": None, "titulo": "⚠️ Dudosa: un número en contra", "texto": " ".join(p)}
+    if h and h["mediana_pct"] < costo_pct:
+        return {"vale": None, "titulo": "⚠️ Precio razonable, pero el caso típico apenas paga la comisión", "texto": " ".join(p)}
+    return {"vale": True, "titulo": "✅ Precio razonable: los números acompañan", "texto": " ".join(p)}
+
+
+def revisar_precio(ctx: Contexto, almacen, ops: dict, por_ticker: dict) -> dict:
+    """A cada oportunidad que la mesa confirma le suma la ficha en frío (¿precio razonable?, ¿paga el riesgo?, casos
+    parecidos del mismo papel, máximo del año, fundamentos y libros). Antes las oportunidades se mostraban solo con el
+    gráfico; ahora llevan la misma revisión que una propuesta del Jefe. Las que no valen la pena bajan al final."""
+    from . import ficha_frio, estructura
+    from . import fundamentos as fu
+    com = config()["capital"]["comision_ida_vuelta_pct"]
+    for lista in ops.values():
+        for o in lista:
+            if not (o.get("mesa") or {}).get("aprobada"):
+                continue
+            tk, pl = o["ticker"], o["plan"]
+            try:
+                t = ctx.titulo(tk) or {}
+                velas = (ctx.cache.velas(tk) if ctx.cache else []) or []
+                precio = t.get("ultimo") or pl["entrada"]
+                est = estructura.leer(velas[-300:], precio, t.get("grupo")) or {}
+                sen = por_ticker.get(tk, [])
+                votos = [{"nombre": s.agente, "voto": s.direccion} for s in sen
+                         if s.direccion < 0 and s.fuerza >= 0.4 and not s.agente.startswith("oportunidades_")]
+                nots = [{"dir": s.direccion, "texto": s.texto, "agente": s.agente} for s in sen
+                        if s.agente in NOTICIAS_EMPRESA or (s.agente == "mundo" and str(s.texto).startswith("Noticias de"))]
+                f = ficha_frio.ficha(velas[-400:], precio, {**pl, "ticker": tk}, est, votos, t.get("grupo"),
+                                     f"clima {ctx.extra.get('clima_estado')}, riesgo país {ctx.riesgo_pais.get('valor')}",
+                                     nots, t.get("variacion"), fu.de(almacen, tk) if almacen else None)
+                libros = []
+                if almacen:
+                    try:
+                        from .biblioteca import revision_libros
+                        libros = revision_libros(almacen, tk, t.get("grupo"))
+                    except Exception:
+                        pass
+                from ..nucleo.calc import spread_pct
+                c = conclusion(f, precio, com + (spread_pct(t, getattr(ctx, "hora", None)) or 0))
+                o["precio"] = {**c, "veredicto": (f or {}).get("veredicto"), "ficha": ficha_frio.texto(f), "libros": libros,
+                               "max_1a": (f or {}).get("max_1a"), "hasta_max_pct": (f or {}).get("hasta_max_pct"),
+                               "rango_1m": (f or {}).get("rango_1m")}
+            except Exception as ex:
+                print(f"[oportunidades] precio {tk}: {ex}")
+    orden = {True: 0, None: 1, False: 2}
+    for lista in ops.values():
+        lista.sort(key=lambda o: orden[(o.get("precio") or {}).get("vale")])  # estable: dentro de cada grupo queda el orden de antes
+    return ops
