@@ -106,7 +106,16 @@ fuentes:
     ons: "https://data912.com/live/arg_corp"
     letras: "https://data912.com/live/arg_notes"
     bonos: "https://data912.com/live/arg_bonds"
+    cedears: "https://data912.com/live/arg_cedears"   # solo para el ranking del dólar MEP (líneas D)
   google_news: "https://news.google.com/rss/search?q={q}&hl=es-419&gl=AR&ceid=AR:es-419"
+
+# Dólar MEP más barato (18/12): comprar un bono, ON o CEDEAR en pesos y venderlo en dólares (línea D).
+dolar_mep:
+  comision_por_punta_pct: 0.6   # comisión + derechos de cada punta (la mitad de capital.comision_ida_vuelta_pct)
+  top: 8
+  ejemplo_ars: 1000000          # el ejemplo de cuántos dólares te quedan
+  desvio_max_pct: 6.0           # más lejos que esto de la mediana = precio viejo, no oportunidad
+  monto_min_usd: 5000           # la línea en dólares tiene que haber operado al menos esto hoy
 
 # Banda cambiaria (12/11): el techo se actualiza todos los días con la inflación de dos meses atrás.
 # Ancla: techo al 31/10/2026 = 1.989,12 (31/11 según iProfesional) / 1,0193 (IPC de septiembre). Revisar si cambia el esquema.

@@ -1303,6 +1303,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "proyeccion_cartera": proy_cartera,
         "opciones": mesa_opciones,
         "ws_vivo": _ws_vivo(ctx, almacen, cartera, ya, hoy, simular),
+        "dolar_mep": _dolar_mep(ctx, simular),
         "asimetria": _asimetria(ctx, cartera, hoy, None if simular else almacen),
         "curvas": None if simular else almacen.get("macro/curvas"),
         "graficos": _graficos(ctx, cartera, seg_cartera),
@@ -1505,6 +1506,18 @@ def _ar(x: float) -> str:
 
 
 # 03/11: los papeles con opciones habilitadas en Cocos (lo que se puede operar de verdad)
+def _dolar_mep(ctx, simular) -> dict | None:
+    """18/12: ranking del dólar MEP por papel (bono/ON/CEDEAR en pesos → misma línea en dólares), de más barato a más caro."""
+    try:
+        from .agentes import dolar_mep
+        ced912 = [] if simular else gratis.data912("cedears")  # las líneas D de CEDEARs que el panel de IOL no trae
+        return dolar_mep.calcular([("bono", ctx.grupo("soberanos")), ("bono", ctx.grupo("bonos")), ("on", ctx.grupo("ons")),
+                                   ("cedear", ctx.grupo("cedears")), ("cedear", ced912)], ctx.extra.get("mep_al30"))
+    except Exception as e:
+        print(f"[dolar_mep] {e}")
+        return None
+
+
 def _ws_vivo(ctx, almacen, cartera, ya, hoy, simular) -> dict | None:
     """05/11: lectura de la rueda de Nueva York mientras está abierta (Yahoo, gratis; no gasta cupo de IOL)."""
     if simular:
