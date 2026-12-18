@@ -1550,6 +1550,15 @@ def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos
     """17/11: una línea por ronda: qué se decidió (incluido "no invertir") y por qué, en criollo."""
     hora = ctx.hora or ""
     corto = lambda t, n=150: (t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…")
+    linea = lambda a: f"{a.get('ticker', '')}: {a.get('texto', '')}".strip(": ")
+
+    def completo(d: dict, todo: str) -> dict:
+        # 18/12 (Clau: "hay avisos como el de 12.20 que no veo completos"): el parte va corto (notificación),
+        # pero en Hoy se puede abrir el texto entero y todos los avisos de la ronda, no solo el primero
+        todo = (todo or "").strip()
+        if todo and todo != d.get("texto"):
+            d["detalle"] = todo[:4000]
+        return d
     n_mira = len(ctx.por_simbolo or {})
     if nuevas:
         tks = ", ".join(n["ticker"] for n in nuevas[:3])
@@ -1559,20 +1568,20 @@ def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos
     rev = [a for a in alertas if a.get("tipo") == "compra_grande_rev"]
     if any(a.get("entrar") for a in rev):
         a = next(a for a in rev if a.get("entrar"))
-        return {"fecha": hoy.isoformat(), "hora": hora, "nivel": "atencion",
+        return completo({"fecha": hoy.isoformat(), "hora": hora, "nivel": "atencion",
                 "titulo": f"⭐ Ronda {hora}: la mesa dice ENTRAR en {a['ticker'].split(':')[0].replace('⭐', '').strip()}",
-                "texto": corto(a.get("texto", ""), 300)}
+                "texto": corto(a.get("texto", ""), 300)}, a.get("texto", ""))
     if avisos_cartera:
         a = avisos_cartera[0]
-        return {"fecha": hoy.isoformat(), "hora": hora, "nivel": "atencion",
+        return completo({"fecha": hoy.isoformat(), "hora": hora, "nivel": "atencion",
                 "titulo": f"🟠 Ronda {hora}: atención con tu cartera",
-                "texto": corto(f"{a.get('ticker', '')}: {a.get('texto', '')}".strip(": "))
-                         + (f" (+{len(avisos_cartera) - 1} más)" if len(avisos_cartera) > 1 else "")}
+                "texto": corto(linea(a)) + (f" (+{len(avisos_cartera) - 1} más)" if len(avisos_cartera) > 1 else "")},
+                        "\n\n".join(linea(x) for x in avisos_cartera))
     if rev:
         a = rev[0]
-        return {"fecha": hoy.isoformat(), "hora": hora, "nivel": "novedad", "importante": False,
+        return completo({"fecha": hoy.isoformat(), "hora": hora, "nivel": "novedad", "importante": False,
                 "titulo": f"🔍 Ronda {hora}: {a['ticker']}",
-                "texto": corto(a.get("texto", ""), 260)}
+                "texto": corto(a.get("texto", ""), 260)}, a.get("texto", ""))
     otras = [a for a in alertas if a.get("tipo") != "buen_dia"]
     if otras:
         a = otras[0]
@@ -1582,10 +1591,10 @@ def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos
         donde = "tu cartera" if tk_a in en_cart or tk_a[:-1] in en_cart else "tu lista" if a.get("tipo") in ("radar", "anticipo", "lista") or "radar" in str(a.get("ticker", "")) else "lo tuyo"
         # 27/11: el Vigía habla de la mesa (un agente callado), no de tus papeles
         titulo = f"🔧 Ronda {hora}: aviso de la mesa" if a.get("tipo") == "agente_mudo" else f"🔔 Ronda {hora}: novedad en {donde}"
-        return {"fecha": hoy.isoformat(), "hora": hora, "nivel": "novedad",
+        return completo({"fecha": hoy.isoformat(), "hora": hora, "nivel": "novedad",
                 "titulo": titulo,
-                "texto": corto(f"{a.get('ticker', '')}: {a.get('texto', '')}".strip(": "))
-                         + (f" (+{len(otras) - 1} más)" if len(otras) > 1 else "")}
+                "texto": corto(linea(a)) + (f" (+{len(otras) - 1} más)" if len(otras) > 1 else "")},
+                        "\n\n".join(linea(x) for x in otras))
     # sin cambios: se decidió no invertir; el porqué en una línea
     if cupo <= 0:
         porque = "ya se usó el cupo de propuestas de hoy"
@@ -1607,7 +1616,8 @@ def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos
     marco = ", ".join(x for x in [f"clima {clima}" if clima else "", f"riesgo país {rp:,.0f}".replace(",", ".") if rp else ""] if x)
     texto = f"Se decidió no invertir: {porque}." + (" Lo tuyo, sin alarmas." if cartera else "") \
             + (f" Miró {n_mira} papeles" + (f"; {marco}." if marco else ".") if n_mira else "")
-    return {"fecha": hoy.isoformat(), "hora": hora, "nivel": "sin_cambios", "titulo": f"✅ Ronda {hora}: sin cambios", "texto": corto(texto, 700 if " · " in texto else 220)}
+    out = {"fecha": hoy.isoformat(), "hora": hora, "nivel": "sin_cambios", "titulo": f"✅ Ronda {hora}: sin cambios", "texto": corto(texto, 700 if " · " in texto else 220)}
+    return completo(out, texto)
 
 
 def _buen_dia(ctx, cartera, eventos, hoy) -> dict:

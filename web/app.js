@@ -323,9 +323,23 @@ function pintarResumenHoy() {
   // 17/11: el parte de cada ronda (lo más nuevo arriba): la mesa dice qué decidió, incluido "no invertir"
   const partes = (est.partes || []).filter((x) => x && x.fecha === est.fecha);
   const colP = (x) => x.nivel === "atencion" ? "var(--rojo)" : x.nivel === "novedad" ? "#d29922" : "var(--verde)";
-  const partesHtml = partes.length ? `<details class="card"><summary><b style="color:${colP(partes[0])}">${esc(partes[0].titulo)}</b>
-      <span class="tenue">· ${partes.length} ronda${partes.length > 1 ? "s" : ""} hoy</span><p style="margin:4px 0 0">${esc(partes[0].texto)}</p></summary>
-      ${partes.slice(1).map((x) => `<div class="av-item"><span class="av-hora">${esc(x.hora)}</span><b style="color:${colP(x)}">${esc(String(x.titulo).replace(/^\S+\s+Ronda\s+\S+\s*/, ""))}</b> ${esc(x.texto)}</div>`).join("")}</details>` : "";
+  // 18/12 (Clau: "hay avisos como el de 12.20 que no veo completos"): el parte viene corto; tocándolo se ve entero
+  // (texto completo y todos los avisos de esa ronda). Partes viejos sin "detalle": se arma con los avisos de esa hora.
+  const detalleP = (x) => {
+    if (x.detalle) return x.detalle;
+    const avs = (ESTADO.alertas || []).filter((a) => a.fecha === x.fecha && a.hora === x.hora && a.tipo !== "buen_dia" && a.texto);
+    const t = avs.map((a) => `${a.ticker ? a.ticker + ": " : ""}${a.texto}`).join("\n\n");
+    return t && (t.length > String(x.texto || "").replace(/….*$/, "").length + 5 || avs.length > 1) ? t : "";
+  };
+  const tituloP = (x) => String(x.titulo).replace(/^\S+\s+Ronda\s+\S+\s*/, "");
+  const itemP = (x) => { const d = detalleP(x), cab = `<span class="av-hora">${esc(x.hora)}</span><b style="color:${colP(x)}">${esc(tituloP(x))}</b> `;
+    return d ? `<details class="av-item av-parte"><summary>${cab}<span class="av-corto">${esc(x.texto)} <span class="link">Ver completo</span></span></summary><p class="av-completo">${esc(d)}</p></details>`
+      : `<div class="av-item">${cab}${esc(x.texto)}</div>`; };
+  const det0 = partes.length ? detalleP(partes[0]) : "";
+  const partesHtml = partes.length ? `<details class="card partes-hoy${det0 ? " con-detalle" : ""}"><summary><b style="color:${colP(partes[0])}">${esc(partes[0].titulo)}</b>
+      <span class="tenue">· ${partes.length} ronda${partes.length > 1 ? "s" : ""} hoy</span><p class="av-corto" style="margin:4px 0 0">${esc(partes[0].texto)}${det0 ? ` <span class="link">Ver completo</span>` : ""}</p></summary>
+      ${det0 ? `<p class="av-completo" style="margin:4px 0 8px">${esc(det0)}</p>` : ""}
+      ${partes.slice(1).map(itemP).join("")}</details>` : "";
   $("#resumen-hoy").innerHTML = freno + partesHtml + `<div class="card resumen">
     <div class="tiras" style="margin-top:0"><button class="chip ir ${clima === "malo" ? "rojo" : clima === "bueno" ? "verde" : "amar"}" data-ir="mercado|#economista">Clima ${esc(clima)} ›</button>
       <button class="chip ir" data-ir="mercado|#indicadores">Riesgo país ${num(rp.valor, 0)} ›</button><button class="chip ir" data-ir="mercado|#indicadores">MEP ${num(ind.mep_al30, 0)} ›</button>${licChip()}${cobChip()}</div>
