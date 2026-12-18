@@ -73,6 +73,37 @@ def lecturas(c: list[float], grupo: str | None) -> dict:
     return out
 
 
+PLAZO_LARGO = 63  # ruedas (3 meses) para medir las posiciones largas
+
+
+def _caro_plazo(c: list[float], d_hoy: float, r_hoy: float, entrada: float, stop: float, obj: float | None, out: dict) -> str | None:
+    """Posiciones de meses: ¿paga el riesgo medido a su plazo? Devuelve el motivo si no paga (None si paga)."""
+    h = PLAZO_LARGO
+    sube, baja = [], []
+    for i in range(40, len(c) - h - 1):
+        mm = st.mean(c[i - 19:i + 1])
+        if abs(c[i] / mm - 1 - d_hoy) <= 0.03 and abs(c[i] / c[i - 20] - 1 - r_hoy) <= 0.06:
+            fut = c[i + 1:i + h + 1]
+            sube.append(max(fut) / c[i] - 1); baja.append(1 - min(fut) / c[i])
+    riesgo = 1 - stop / entrada
+    if len(sube) >= 8:
+        tip, caida = st.median(sube), st.median(baja)
+        en_juego = min(riesgo, caida)
+        out["subida"] = {"tipica_pct": round(tip * 100, 1), "buena_pct": round(sorted(sube)[int(len(sube) * 0.75)] * 100, 1),
+                         "riesgo_pct": round(riesgo * 100, 1), "caida_tipica_pct": round(caida * 100, 1), "plazo_ruedas": h}
+        if tip < UMBRAL_PLAZO * en_juego:
+            return (f"desde precios así suele subir {tip * 100:.1f}% en 3 meses y en el camino suele bajar {caida * 100:.1f}% "
+                    f"(la alarma está a {riesgo * 100:.1f}%): no paga el riesgo").replace(".", ",")
+    mx1 = max(c[-250:])
+    if obj and mx1 / entrada - 1 < obj / entrada - 1:
+        return (f"hasta su máximo del último año ({mx1:,.0f}) hay solo {(mx1 / entrada - 1) * 100:.1f}% y el objetivo pide "
+                f"{(obj / entrada - 1) * 100:.1f}%: no hay lugar").replace(",", "X").replace(".", ",").replace("X", ".")
+    return None
+
+
+UMBRAL_PLAZO = 1.5
+
+
 def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None, votos: list[dict], grupo: str | None = None,
           contexto: str | None = None, noticias: list[dict] | None = None, variacion: float | None = None,
           fundamentos: dict | None = None) -> dict | None:
@@ -111,7 +142,22 @@ def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None,
             caro.append(f"la entrada está {estirado * 100:.0f}% arriba de su promedio de 20 ruedas (estirada)".replace(".", ","))
     if pos60 >= 0.85:
         caro.append(f"la entrada está en el {pos60 * 100:.0f}% más alto de su rango de 3 meses")
-    if len(subidas) >= 8 and stop:
+    largo = int(plan.get("ruedas") or 0) >= 40 and grupo != "acciones"
+    if largo and stop:
+        # 18/12/2026 (Clau: "desde el 14-12 no hay propuestas de compra"): las posiciones de 3 a 12 meses llevan la alarma
+        # a -25% a propósito (lejos del ruido). Medirlas a UN mes pedía +37,5% de suba típica en un mes y +50% hasta el
+        # máximo del año: frenaba casi todo (21 de 25 papeles del 15 al 18/12). En CEDEARs se miden a su plazo (63 ruedas):
+        # la suba típica de los casos parecidos contra la caída típica en el camino (o la alarma, si está más cerca), y el
+        # lugar hasta el máximo del año contra el objetivo. Prueba con 10 años (scripts/probar_frio_posiciones.py, posición
+        # de 3 meses con alarma -25% y objetivo +20%, 1,2% de comisiones):
+        #   CEDEARs (59.072 casos, cualquier momento +1,18%): a un mes pasaban 1.705 (+5,2%); al plazo pasan 9.722 (+2,8%)
+        #   y lo que frena rinde +0,86%. Lo que antes se frenaba y ahora pasa: 8.017 casos, +2,3% (más que cualquier momento).
+        #   Acciones argentinas en dólares (39.647, cualquier momento -1,95%): a un mes pasan 3.383 (+1,4%); al plazo
+        #   11.522 (+0,5%) y lo agregado solo +0,2%. Ahí la vara de un mes elige mejor: se queda como estaba.
+        caro_largo = _caro_plazo(c, d_hoy, r_hoy, entrada, stop, plan.get("objetivo"), out)
+        if caro_largo:
+            caro.append(caro_largo)
+    if len(subidas) >= 8 and stop and not largo:
         sub = sorted(subidas)
         tip, buena = sub[len(sub) // 2], sub[int(len(sub) * 0.75)]
         riesgo = 1 - stop / entrada
@@ -125,7 +171,7 @@ def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None,
     out["max_1a"] = round(mx1, 2); out["hasta_max_pct"] = round(hasta_max * 100, 1)
     pct1 = sum(1 for x in c[-250:] if x < entrada) / len(c[-250:]) * 100
     out["percentil_1a"] = round(pct1)
-    if stop and hasta_max < 2 * (1 - stop / entrada):
+    if stop and not largo and hasta_max < 2 * (1 - stop / entrada):
         caro.append(f"hasta su máximo del último año ({mx1:,.0f}) hay solo {hasta_max * 100:.1f}% y arriesgás {(1 - stop / entrada) * 100:.1f}%: no paga".replace(",", "X").replace(".", ",").replace("X", "."))
     # probado el 02/11 (10 años): en CEDEARs, cerca del máximo del año rinde menos (+0,9% contra +1,6% a 20 ruedas);
     # en acciones argentinas NO (+1,6% contra +1,2%: ahí el que sube sigue subiendo). La regla vale solo para CEDEARs.

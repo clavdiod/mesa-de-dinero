@@ -283,13 +283,18 @@ def fondeo(almacen, cartera: list[dict], hoy: date) -> str:
         return ""
 
 
+INICIO, FIN = "11:10", "16:55"
+
+
 def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], un_r: float, hora: str, max_monto: float | None = None,
              noticias_de=None, vetos: set | None = None) -> list[dict]:
-    """Hasta 2 por día, una sola vez por día (después de las 11:20, con precios ya asentados)."""
+    """Hasta 2 por día, en cualquier momento de la rueda (lista de candidatas rearmada cada hora)."""
     import hashlib
     from ..nucleo.calc import spread_pct
     from ..nucleo.config import sector
-    if not ("11:20" <= (hora or "") < "16:30") or not un_r:
+    # 18/12 (Clau: "no importa en qué horario, si hay algo atractivo mandalo a la hora que sea"): toda la rueda (antes 11:20
+    # a 16:30). Los primeros minutos los cubre el control de diferencia entre puntas (SPREAD_MAX).
+    if not (INICIO <= (hora or "") < FIN) or not un_r:
         return []
     hoy_s = hoy.isoformat()
     ya = {p["ticker"] for p in previas if p.get("linea") == "posicion" and p.get("fecha", "") >= (hoy - timedelta(days=20)).isoformat()}
@@ -301,7 +306,8 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
     if sum(1 for p in previas if p.get("linea") == "posicion" and p.get("fecha") == hoy_s) >= max_dia:
         return []
     cand = almacen.get(CLAVE_CAND) or {}
-    if cand.get("fecha") != hoy_s:
+    # 18/12: la lista se rearma cada hora (antes una vez al día): un pánico o un rebote de la tarde también entra
+    if cand.get("fecha") != hoy_s or str(cand.get("hora") or "")[:2] != (hora or "")[:2]:
         from ..datos import gratis
         ccl = gratis.ccl_historico()
         precio_de = lambda tk: ((ctx.titulo(tk) or {}).get("ultimo"))
@@ -421,7 +427,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             from . import ficha_frio, estructura
             from .fundamentos import de as _fde
             vel_ = ctx.cache.velas(tk)
-            pl_ = {"ticker": tk, "entrada": entrada, "stop": stop, "objetivo": objetivo}
+            pl_ = {"ticker": tk, "entrada": entrada, "stop": stop, "objetivo": objetivo, "ruedas": meses * 21}
             ficha = ficha_frio.ficha(vel_[-400:], entrada, pl_, estructura.leer(vel_[-300:], entrada, t.get("grupo")) or {}, [],
                                      t.get("grupo"), None, nots, t.get("variacion"), _fde(almacen, tk) if t.get("grupo") == "cedears" else None)
             ficha_txt = ficha_frio.texto(ficha) if ficha else ""

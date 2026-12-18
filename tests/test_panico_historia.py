@@ -98,7 +98,7 @@ def _proponer(tmp_path, monkeypatch, juicio):
     from mesa.nucleo.almacen import AlmacenLocal
     hoy = date(2026, 12, 14)
     a = AlmacenLocal(tmp_path)
-    a.put(P.CLAVE_CAND, {"fecha": hoy.isoformat(), "lista": [{"ticker": "NVDA", "tipo": "panico", "mercado": "cedears", "r20": -25.0, "vol": 3.5}]})
+    a.put(P.CLAVE_CAND, {"fecha": hoy.isoformat(), "hora": "11:20", "lista": [{"ticker": "NVDA", "tipo": "panico", "mercado": "cedears", "r20": -25.0, "vol": 3.5}]})
     monkeypatch.setattr(PH, "juzgar", lambda *x, **k: juicio)
     return P.proponer(_Ctx(hoy), a, hoy, [], [], 10_000, "11:30")
 
