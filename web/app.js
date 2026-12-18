@@ -264,6 +264,7 @@ function pintarEstado() {
     document.querySelectorAll("[data-hora]").forEach((x) => (x.textContent = `· ${est.hora}`));
   }
   pintarEconomista();
+  try { pintarDolarMep(); } catch (_) {}
   pintarWallStreet();
   pintarWsVivo();
   pintarAsimetria();
@@ -342,7 +343,7 @@ function pintarResumenHoy() {
       ${partes.slice(1).map(itemP).join("")}</details>` : "";
   $("#resumen-hoy").innerHTML = freno + partesHtml + `<div class="card resumen">
     <div class="tiras" style="margin-top:0"><button class="chip ir ${clima === "malo" ? "rojo" : clima === "bueno" ? "verde" : "amar"}" data-ir="mercado|#economista">Clima ${esc(clima)} ›</button>
-      <button class="chip ir" data-ir="mercado|#indicadores">Riesgo país ${num(rp.valor, 0)} ›</button><button class="chip ir" data-ir="mercado|#indicadores">MEP ${num(ind.mep_al30, 0)} ›</button>${licChip()}${cobChip()}</div>
+      <button class="chip ir" data-ir="mercado|#indicadores">Riesgo país ${num(rp.valor, 0)} ›</button><button class="chip ir" data-ir="mercado|#dolar-mep">MEP ${num(ind.mep_al30, 0)} ›</button>${licChip()}${cobChip()}</div>
     <div class="grilla" style="margin-top:10px">
       <button class="met ir" data-ir="propuestas|#titulo-decidir"><span>Para decidir ›</span><b>${pend}</b></button>
       <button class="met ir" data-ir="propuestas|#titulo-ops|ops"><span>Oportunidades ›</span><b>${ops}</b></button>
@@ -1279,6 +1280,30 @@ function verGrupoMercado(g) {
 document.querySelectorAll("#m-grupos [data-gm]").forEach((b) => b.addEventListener("click", () => verGrupoMercado(b.dataset.gm)));
 verGrupoMercado(GRUPO_M);
 
+// ---------- dólar MEP más barato (18/12): comprar un papel en pesos y venderlo en dólares ----------
+const TIPO_MEP = { bono: "Bono", on: "ON", cedear: "CEDEAR" };
+function pintarDolarMep() {
+  const r = ESTADO.estado?.dolar_mep, box = $("#dolar-mep");
+  if (!box) return;
+  if (!r) { box.innerHTML = ""; return; }
+  const filas = r.filas || [];
+  if (!filas.length) {
+    box.innerHTML = '<div class="card"><div class="fila"><b>💵 Dólar MEP más barato</b></div><p class="tenue">En esta ronda no hay papeles con las dos líneas (pesos y dólares) operando para calcularlo.</p></div>';
+    return;
+  }
+  const m = filas[0], monto = r.ejemplo_ars || 1000000, n0 = (x) => num(x, 0);
+  const fila = (f) => `<tr><td class="n">${f.puesto}</td><td><b class="link" data-abrir-debate="${esc(f.ticker)}">${esc(f.ticker)}</b> <span class="tenue">${esc(TIPO_MEP[f.tipo] || f.tipo)}</span>${f.con_puntas ? "" : ' <span class="chip amar" title="Sin puntas: calculado con el último precio">aprox.</span>'}</td>
+    <td class="n"><b>$${num(f.tc_neto)}</b></td><td class="n">${f.vs_mejor_pct ? "+" + num(f.vs_mejor_pct) + "%" : "el mejor"}</td><td class="n">US$ ${num(f.ejemplo?.dolares)}</td></tr>`;
+  const det = (f) => `<p class="tenue">• <b>${esc(f.ticker)}</b>: comprás ${n0(f.ejemplo?.nominales)} ${f.tipo === "cedear" ? "CEDEARs" : "nominales"} de ${esc(f.ticker)} a $${num(f.precio_ars)}${f.factor === 100 ? " (cada 100)" : ""} y vendés ${esc(f.ticker_usd)} a US$ ${num(f.precio_usd)}${f.factor === 100 ? " (cada 100)" : ""}: gastás $${n0(f.ejemplo?.pesos)} y te quedan US$ ${num(f.ejemplo?.dolares)}.${f.punta_usd ? ` La punta compradora en dólares toma hasta US$ ${n0(f.punta_usd)}.` : ""}</p>`;
+  const ref = r.mep_al30 ? ` El MEP de referencia (AL30, sin comisiones) está en $${num(r.mep_al30)}.` : "";
+  box.innerHTML = `<div class="card"><div class="fila"><b>💵 Dólar MEP más barato</b><span class="tenue">de más barato a más caro</span></div>
+    <p class="tenue">Para comprar dólares comprás un papel en pesos y vendés el mismo papel en dólares (la línea que termina en D). Cada papel deja un dólar distinto. Precio de compra = punta vendedora en pesos, precio de venta = punta compradora en dólares, con ${num(r.comision_pct, 1)}% de comisión en cada punta.${ref}</p>
+    <p><b>Hoy conviene ${esc(m.ticker)}</b> (${esc(TIPO_MEP[m.tipo] || m.tipo)}): el dólar te sale <b>$${num(m.tc_neto)}</b>. Con $${n0(monto)} te quedan <b>US$ ${num(m.ejemplo?.dolares)}</b>.</p>
+    <div class="tabla-scroll"><table><tr><th class="n">#</th><th>Papel</th><th class="n">Dólar</th><th class="n">vs. el mejor</th><th class="n">Con $${n0(monto)}</th></tr>${filas.map(fila).join("")}</table></div>
+    <details><summary>Ver el ejemplo paso a paso</summary>${filas.map(det).join("")}
+      <p class="tenue">Desde 2025 no hace falta esperar (parking) entre la compra en pesos y la venta en dólares para personas. Los dólares quedan en tu cuenta del bróker (MEP). Los precios son de la ronda de las ${esc(ESTADO.estado?.hora || "")}: confirmá las puntas antes de operar.</p></details></div>`;
+}
+
 function pintarMinistro() {
   const r = ESTADO.estado?.ministro, box = $("#ministro");
   if (!box) return;
@@ -2020,6 +2045,7 @@ const SECCIONES = [
   { k: ["señales", "senales", "analistas"], t: "Señales de los analistas", v: "mercado", s: "#senales" },
   { k: ["noticias", "mundo"], t: "Noticias del mundo", v: "mercado", s: "#mundo" },
   { k: ["cripto", "bitcoin", "btc"], t: "Cripto", v: "mercado", s: "#cripto" },
+  { k: ["dolar", "dólar", "mep", "dolar mep", "comprar dolares"], t: "💵 Dólar MEP más barato", v: "mercado", s: "#dolar-mep" },
   { k: ["debate", "asistente", "chat"], t: "Debate", v: "asistente" },
   { k: ["cartera", "tengo", "lo que tengo", "posiciones"], t: "Lo que tengo", v: "lista", s: "#cartera" },
   { k: ["favoritos", "lista", "mi lista"], t: "Mis favoritos", v: "lista" },

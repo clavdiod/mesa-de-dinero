@@ -116,6 +116,7 @@ def data912(grupo: str) -> list[dict]:
                     "compra": f.get("px_bid") or None, "venta": f.get("px_ask") or None,
                     "volumen": f.get("v"), "monto": None, "apertura": None, "maximo": None, "minimo": None,
                     "cierre_anterior": None, "fuente": "data912",
+                    "cantidad_compra": f.get("q_bid") or None, "cantidad_venta": f.get("q_ask") or None,
                     "puntas_compra": [], "puntas_venta": []})
     return out
 
