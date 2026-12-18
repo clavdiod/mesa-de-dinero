@@ -46,3 +46,35 @@ def test_revisar_precio_agrega_analisis_y_ordena(monkeypatch):
     a = next(o for o in out["corto"] if o["ticker"] == "AAA")
     assert a["precio"]["titulo"] and a["precio"]["ficha"]
     assert "precio" not in next(o for o in out["corto"] if o["ticker"] == "BBB")
+
+
+def _o(**kw):
+    return {"ticker": "TECO2", "setup": "Quiebre con volumen", "plan": {"entrada": 4002.5, "stop": 3764.11, "objetivo": 4598.48}, **kw}
+
+
+def test_decidir_quiebre_que_volvio_abajo_es_esperar():
+    """18/12 TECO2: rompió 3.985, tocó 4.037 y volvió a 3.965: no es comprar, es esperar que cierre arriba."""
+    d = op.decidir(_o(nivel_quiebre=3985.0), {"vale": True, "titulo": "✅"}, 3965.0)
+    assert d["accion"] == "esperar" and "3.985" in d["cuando"] and d["titulo"] == "⏳ ESPERAR"
+
+
+def test_decidir_dudosa_dice_el_numero_en_contra():
+    c = op.conclusion({"veredicto": "dudosos", "alertas": ["el RSI está en 78: muy comprada"]}, 4000.0, 1.8)
+    d = op.decidir(_o(), c, 4000.0)
+    assert d["accion"] == "esperar" and "RSI" in d["motivo"]
+
+
+def test_decidir_compras_grandes_dijo_no_entrar():
+    d = op.decidir(_o(), {"vale": True}, 4000.0, {"hora": "12:00", "motivos": ["pegada a un techo"]})
+    assert d["accion"] == "esperar" and "no entrar" in d["motivo"] and "techo" in d["motivo"]
+
+
+def test_decidir_cara_y_en_contra():
+    assert op.decidir(_o(), {"vale": False, "mejor": 3800.0, "titulo": "❌ Cara"}, 4000.0)["accion"] == "esperar"
+    assert op.decidir(_o(), {"vale": False, "titulo": "❌ No vale la pena: los números no acompañan"}, 4000.0)["accion"] == "no_comprar"
+
+
+def test_decidir_comprar_y_precio_ya_escapado():
+    assert op.decidir(_o(), {"vale": True}, 4000.0)["accion"] == "comprar"
+    d = op.decidir(_o(), {"vale": True}, 4100.0)
+    assert d["accion"] == "esperar" and "2,4%" in d["motivo"]
