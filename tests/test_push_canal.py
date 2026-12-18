@@ -121,3 +121,26 @@ def test_con_avisos_cortados_el_ntfy_dice_como_reactivarlos(monkeypatch):
     a = Alm({"push/suscripciones": [], "push/corte": {"desde": "2026-12-01 13:32", "avisado": True}})
     push.avisar(a, "Ronda 14:00", "sin cambios", False)
     assert enviados[-1][0] == "Ronda 14:00" and "tocá acá" in enviados[-1][1]
+
+
+def test_aviso_importante_perdido_se_reenvia_al_volver(monkeypatch):
+    """18/12 (MOLI): el ENTRAR salió solo por ntfy porque la app estaba cortada; al volver la app, se repite."""
+    enviados, datos = [], []
+    monkeypatch.setattr(push, "_respaldo", lambda a, t, x, p=4: enviados.append(t) or True)
+    _sin_espera(monkeypatch)
+    estado = {"ok": False}
+
+    def enviar(subs, d=None):
+        datos.append(d)
+        return {"enviadas": len(subs) if estado["ok"] else 0, "vencidas": []}
+    monkeypatch.setattr(push, "enviar", enviar)
+    a = Alm({"push/suscripciones": [{"endpoint": "https://x"}], "push/acuse": {"t": 10**14}})
+    push.avisar(a, "⭐ Ronda 13:10: la mesa dice ENTRAR en MOLI", "Comprá 10 MOLI", True)
+    push.avisar(a, "Ronda 13:20: sin cambios", "nada", False)
+    assert len(a["push/perdidos"]) == 1
+    estado["ok"] = True
+    push.avisar(a, "Ronda 13:30: sin cambios", "nada", False)
+    perdidos = [d for d in datos if d and d.get("tag") == "mesa-perdidos"]
+    assert len(perdidos) == 1 and "MOLI" in perdidos[0]["cuerpo"] and a["push/perdidos"] == []
+    push.avisar(a, "Ronda 13:40: sin cambios", "nada", False)
+    assert len([d for d in datos if d and d.get("tag") == "mesa-perdidos"]) == 1
