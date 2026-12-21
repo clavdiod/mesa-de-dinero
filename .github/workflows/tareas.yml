@@ -48,6 +48,7 @@ jobs:
           esac
       - name: Correr
         env:
+          PYTHONUNBUFFERED: "1"  # 21/12: la revisión de la mañana se cortó a los 20 min sin dejar rastro
           MESA_WORKER_URL: ${{ secrets.MESA_WORKER_URL || 'https://mesa-de-dinero.clavdio81.workers.dev' }}
           MESA_INGESTA_TOKEN: ${{ secrets.MESA_INGESTA_TOKEN }}
           IOL_USUARIO: ${{ secrets.IOL_USUARIO }}

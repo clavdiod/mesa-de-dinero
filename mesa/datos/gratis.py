@@ -15,7 +15,8 @@ _UA = {"User-Agent": "mesa-de-dinero/1.0 (+uso personal)"}
 
 from ..nucleo.http import sesion as _sesion
 
-_S = _sesion()
+# Fuentes externas: si una no contesta a tiempo se saltea por el resto de la ronda (21/12, Nasdaq colgado).
+_S = _sesion(cortar_caidos=True)
 
 
 def _json(url: str):
