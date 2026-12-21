@@ -2190,6 +2190,11 @@ if __name__ == "__main__":
     ap.add_argument("--simular", action="store_true")
     a = ap.parse_args()
     import traceback
+    import faulthandler
+    import sys
+    # 21/12: las rondas de hoy se cortaban por el tope sin dejar rastro (la salida sale toda al final). Si a los 10 min
+    # sigue corriendo, se vuelca dónde está trabada cada parte del programa, antes de que GitHub la corte a los 12.
+    faulthandler.dump_traceback_later(600, exit=False, file=sys.stderr)
     try:
         r = correr(a.forzar, a.simular)
         print(json.dumps(r, ensure_ascii=False, indent=1, default=str))

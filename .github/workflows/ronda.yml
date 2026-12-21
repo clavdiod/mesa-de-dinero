@@ -32,6 +32,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Ronda de la mesa
         env:
+          PYTHONUNBUFFERED: "1"  # 21/12: cada línea sale en el registro con su hora, no todo junto al final
           MESA_WORKER_URL: ${{ secrets.MESA_WORKER_URL || 'https://mesa-de-dinero.clavdio81.workers.dev' }}
           MESA_INGESTA_TOKEN: ${{ secrets.MESA_INGESTA_TOKEN }}
           IOL_USUARIO: ${{ secrets.IOL_USUARIO }}
