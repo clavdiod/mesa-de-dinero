@@ -64,3 +64,21 @@ def test_almacen_e_iol_no_cortan(monkeypatch):
         except requests.exceptions.ConnectionError:
             pass
     assert len(llamadas) == 6 and not http._CAIDOS
+
+
+def test_precios_eeuu_no_vuelve_a_nasdaq(monkeypatch):
+    """21/12: el cierre perdía 12 s por CEDEAR (39 seguidos) esperando a Nasdaq."""
+    from mesa.datos import gratis
+    http._CAIDOS.clear()
+    pedidos = []
+
+    def get(url, **kw):
+        pedidos.append(url)
+        if "nasdaq" in url:
+            raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=12)")
+        raise requests.exceptions.ConnectionError("sin red en la prueba")
+    monkeypatch.setattr(gratis._S_RAPIDA, "get", get)
+    gratis.precios_eeuu("BRKB")
+    gratis.precios_eeuu("DISN")
+    assert sum("nasdaq" in u for u in pedidos) == 1
+    http._CAIDOS.clear()

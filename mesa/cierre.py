@@ -406,7 +406,7 @@ def diario(simular: bool = False) -> dict:
 
     # huecos (p. ej. un cierre que falló): se completan pidiendo SOLO las fechas faltantes, máx. 10 por día
     if iol is not None:
-        from datetime import date, timedelta
+        from datetime import date  # 21/12: timedelta ya viene de arriba (importarla acá la volvía local: "mae" fallaba)
         huecos = 0
         for tk in list(cache.indice):
             previas = [v["fecha"] for v in cache.velas(tk) if v["fecha"] < hoy.isoformat()]
@@ -889,6 +889,9 @@ if __name__ == "__main__":
     if os.environ.get("RESPALDO") and _hechas.get(tarea) == _hoy:
         print(f"::notice::{tarea}: ya se hizo hoy (respaldo sin trabajo)")
         sys.exit(0)
+    import faulthandler
+    # 21/12: el cierre se cortaba a los 20 min sin rastro; a los 17 se vuelca dónde está trabado
+    faulthandler.dump_traceback_later(17 * 60, exit=False, file=sys.stderr)
     try:
         r = fn()
         _hechas[tarea] = _hoy

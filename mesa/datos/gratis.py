@@ -177,7 +177,10 @@ def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
     from datetime import date, timedelta
     hasta = date.today()
     desde = hasta - timedelta(days=dias)
+    from ..nucleo import http as _http
     try:
+        if "api.nasdaq.com" in _http._CAIDOS:  # 21/12: si no contestó antes en esta corrida, directo a Yahoo
+            raise _http.HostCaido("api.nasdaq.com no contestó antes: se saltea")
         r = _S_RAPIDA.get(f"https://api.nasdaq.com/api/quote/{simbolo}/historical?assetclass=stocks&fromdate={desde}&todate={hasta}&limit=1000",
                    headers=_UA_JSON, timeout=_TIEMPO_EEUU)
         filas = ((r.json().get("data") or {}).get("tradesTable") or {}).get("rows") or [] if r.ok else []
@@ -191,7 +194,10 @@ def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
         if len(out) > 100:
             return sorted(out, key=lambda v: v["fecha"])
     except Exception as e:
-        print(f"[eeuu] nasdaq {simbolo}: {e}")
+        if _http._es_demora(e):
+            _http._CAIDOS.add("api.nasdaq.com")
+        if not isinstance(e, _http.HostCaido):
+            print(f"[eeuu] nasdaq {simbolo}: {e}")
     try:
         from datetime import datetime, timezone
         r = _S_RAPIDA.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?range=2y&interval=1d", headers=_UA_JSON,

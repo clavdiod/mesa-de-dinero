@@ -87,7 +87,7 @@ def cobros(desde: date, dias: int, ons_usuario: dict, interes: set[str] | None =
 
 def eeuu(tickers: set[str], desde: date, dias: int = 21) -> list[dict]:
     """Balances y dividendos de empresas de EE.UU. (para CEDEARs) desde el calendario público de Nasdaq."""
-    s, out = sesion(2), []
+    s, out = sesion(2, cortar_caidos=True), []  # 21/12: Nasdaq colgado trababa el cierre
     for k in range(dias + 1):
         d = desde + timedelta(days=k)
         if d.weekday() >= 5:
