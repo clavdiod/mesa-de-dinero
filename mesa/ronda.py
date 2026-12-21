@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import time
 import hashlib
 import json
 from collections import Counter
@@ -1454,6 +1455,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         # 16/12: el texto va dentro del push y se arma igual que en el Worker (textoAviso): antes el celular lo pedía
         # al Worker y KV podía devolver la ronda anterior (CLS 15:50 se mostró como "sin cambios", sin sonar).
         av = contenido_aviso(nuevas, parte, alertas_lista + previas, hoy.isoformat(), ctx.hora or "")
+        av = con_sonido_cada_hora(av, almacen.get("push/ultimo_sonoro"), time.time())
         push.avisar(almacen, av["titulo"], av["cuerpo"], av["importante"], av.get("silencioso", False), av.get("tag"))
     return {"corrio": True, "nuevas": len(nuevas), "senales": len(senales), "consumo": consumo.resumen(),
             "diagnostico": {"anticipo": ctx.extra.get("anticipo_diag"), "kv_escrituras": getattr(almacen, "escrituras", None), "kv_omitidas": getattr(almacen, "omitidas", None),
@@ -1468,6 +1470,23 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
 
 
 _IMP = re.compile(r"salir|stop|balance|cancel|vend|🚨", re.I)
+
+
+SONORO_CADA = 60 * 60  # 21/12 (Clau: "no veo mensajes"): un parte con sonido por hora aunque no haya novedades
+
+
+def con_sonido_cada_hora(av: dict, ultimo_sonoro, ahora_ts: float) -> dict:
+    """Si el aviso es un parte silencioso y no sonó nada en la última hora, sale con sonido para que se vea
+    que la mesa sigue andando."""
+    if not av.get("silencioso"):
+        return av
+    try:
+        ult = float(ultimo_sonoro or 0)
+    except (TypeError, ValueError):
+        ult = 0.0
+    if ahora_ts - ult < SONORO_CADA:
+        return av
+    return {**av, "silencioso": False, "tag": "mesa", "titulo": f"✅ La mesa sigue andando · {av.get('titulo') or 'sin cambios'}"}
 
 
 def contenido_aviso(nuevas: list, parte: dict | None, alertas: list, fecha: str, hora: str) -> dict:
