@@ -102,13 +102,22 @@ class CacheHistorico:
         return [v["cierre"] for v in self.velas(ticker) if v.get("cierre")]
 
     def asegurar_cedear(self, ticker: str, precio_hoy_ars: float) -> list[dict]:
-        """CEDEARs: IOL no da su historial diario, así que se arma gratis con el precio en EE.UU. × CCL."""
+        """CEDEARs: IOL no da su historial diario, así que se arma gratis con el precio en EE.UU. × CCL.
+        21/12: si hoy ya se intentó y no hubo historial (ANT: Nasdaq no contestaba), no se vuelve a pedir en el día."""
         velas = self.velas(ticker)
         if velas or not precio_hoy_ars:
             return velas
+        t = ticker.upper()
+        clave = f"cache/sin_historial/{ahora().date().isoformat()}"
+        fallidos = self.almacen.get(clave) or []
+        if t in fallidos:
+            return velas
         from .gratis import historial_cedear
         self.agregar(ticker, historial_cedear(ticker, precio_hoy_ars)[:-1], fuente="eeuu_x_ccl")  # hoy lo pone el panel
-        return self.velas(ticker)
+        velas = self.velas(ticker)
+        if not velas:
+            self.almacen.put(clave, sorted(set(fallidos) | {t}))
+        return velas
 
     def asegurar_mae(self, ticker: str, minimo: int = 20) -> bool:
         """Carga el historial desde nuestro histórico de cierres de MAE (gratis). Precio de MAE, no de BYMA:

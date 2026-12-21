@@ -27,3 +27,16 @@ def test_claves_del_dia_van_dentro_del_estado(tmp_path):
     a.put("adr/fotos/2026-10-21", [1, 2])
     a.put("otra/clave", 5)
     assert dia["adr/fotos/2026-10-21"] == [1, 2] and base.get("adr/fotos/2026-10-21") is None and base.get("otra/clave") == 5
+
+
+def test_cedear_sin_historial_no_se_repite_en_el_dia(tmp_path, monkeypatch):
+    """21/12: si el historial de un CEDEAR no se pudo armar (Nasdaq no contestaba con ANT), no se vuelve a pedir en el día."""
+    from mesa.datos import gratis
+    llamadas = []
+    monkeypatch.setattr(gratis, "historial_cedear", lambda tk, p: llamadas.append(tk) or [])
+    a = AlmacenLocal(tmp_path)
+    assert CacheHistorico(a).asegurar_cedear("ANT", 1000.0) == []
+    assert CacheHistorico(a).asegurar_cedear("ANT", 1000.0) == []   # otra ronda, mismo día: no pide de nuevo
+    assert llamadas == ["ANT"]
+    monkeypatch.setattr(gratis, "historial_cedear", lambda tk, p: [_v("2026-12-18", 900), _v("2026-12-19", 950), _v("2026-12-21", 1000)])
+    assert len(CacheHistorico(a).asegurar_cedear("KO", 1000.0)) == 2   # a otro papel sí lo carga

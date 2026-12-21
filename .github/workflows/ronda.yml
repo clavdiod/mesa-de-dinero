@@ -22,7 +22,7 @@ concurrency:
 jobs:
   ronda:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12  # 21/12: antes 8; margen si una fuente externa tarda
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

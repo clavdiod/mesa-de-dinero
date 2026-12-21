@@ -164,14 +164,21 @@ def _num_usd(x) -> float | None:
         return None
 
 
+# 21/12: sesión sin reintentos y con tiempo corto para el historial de EE.UU. Con la sesión común, cuando Nasdaq
+# no contestaba (ANT) se esperaban 30 s × 4 intentos × 3 vueltas ≈ 6,5 min y la ronda pasaba el tope de 8 min.
+_S_RAPIDA = requests.Session()
+_TIEMPO_EEUU = (5, 12)  # (conectar, leer) en segundos
+
+
 def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
-    """Velas diarias en dólares de una acción de EE.UU. Nasdaq primero; si falla, Yahoo."""
+    """Velas diarias en dólares de una acción de EE.UU. Nasdaq primero; si falla, Yahoo. Sin reintentos: si una
+    fuente no contesta rápido se pasa a la otra."""
     from datetime import date, timedelta
     hasta = date.today()
     desde = hasta - timedelta(days=dias)
     try:
-        r = _S.get(f"https://api.nasdaq.com/api/quote/{simbolo}/historical?assetclass=stocks&fromdate={desde}&todate={hasta}&limit=1000",
-                   headers=_UA_JSON, timeout=30)
+        r = _S_RAPIDA.get(f"https://api.nasdaq.com/api/quote/{simbolo}/historical?assetclass=stocks&fromdate={desde}&todate={hasta}&limit=1000",
+                   headers=_UA_JSON, timeout=_TIEMPO_EEUU)
         filas = ((r.json().get("data") or {}).get("tradesTable") or {}).get("rows") or [] if r.ok else []
         out = []
         for f in filas:
@@ -186,7 +193,8 @@ def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
         print(f"[eeuu] nasdaq {simbolo}: {e}")
     try:
         from datetime import datetime, timezone
-        r = _S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?range=2y&interval=1d", headers=_UA_JSON, timeout=30)
+        r = _S_RAPIDA.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?range=2y&interval=1d", headers=_UA_JSON,
+                          timeout=_TIEMPO_EEUU)
         res = ((r.json().get("chart") or {}).get("result") or [None])[0]
         q = res["indicators"]["quote"][0]
         out = []
