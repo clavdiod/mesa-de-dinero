@@ -102,6 +102,7 @@ def _caro_plazo(c: list[float], d_hoy: float, r_hoy: float, entrada: float, stop
 
 
 UMBRAL_PLAZO = 1.5
+OBJ_FUERA_RANGO = "el objetivo queda fuera del rango normal de un mes"
 
 
 def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None, votos: list[dict], grupo: str | None = None,
@@ -243,7 +244,7 @@ def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None,
     if h and h["mediana_pct"] < 0:
         malas.append(f"el caso típico terminó en {str(h['mediana_pct']).replace('.', ',')}% a un mes")
     if out["rango_1m"] and obj and obj > out["rango_1m"][1] * 1.05:
-        malas.append("el objetivo queda fuera del rango normal de un mes")
+        malas.append(OBJ_FUERA_RANGO)
     if (estructura or {}).get("estado") == "cayendo":
         if "GC" in REGLAS_APAGADAS:
             out["cayendo_dato"] = True
