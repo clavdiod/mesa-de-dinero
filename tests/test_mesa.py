@@ -93,6 +93,10 @@ def test_ronda_simulada_completa(almacen):
     assert est["indicadores"]["mep_al30"] == pytest.approx(85000 / 55.32, rel=1e-3)
     agentes = {s["agente"] for s in est["senales"]}
     assert {"macro_dolar", "cedears", "soberanos"} <= agentes
+    # 21/12: ratios entre pares con bandas (YPFD y PAMP tienen historia en la prueba)
+    yp = next(f for f in est["ratios"]["grupos"]["acciones"] if f["id"] == "YPFD/PAMP")
+    assert yp["estado"] != "sin_datos" and yp["banda_sup"] > yp["banda_inf"]
+    assert "dolar_mep" in est
     assert any(s["agente"] == "cedears" and s["ticker"] == "KO" and s["direccion"] == 1 for s in est["senales"])
     for e in est["evaluados"]:
         if e["ticker"] in ("GGAL", "BMA"):

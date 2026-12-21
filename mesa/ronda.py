@@ -911,6 +911,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         prot["frenados_hoy"] = castigados
     except Exception as ex:
         print(f"[protecciones] {ex}")
+    # 21/12: ratios entre pares con bandas (ALUA/TXAR, GD30/AL30, AL30/AL30D...): dato para Comité, debate y dólar MEP
+    try:
+        from .agentes import ratios as _ratios
+        ctx.extra["ratios"] = _ratios.calcular(cache.velas, lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat())
+    except Exception as ex:
+        print(f"[ratios] {ex}")
     # el Comité: votan los analistas, cada uno con el peso de lo que acertó de verdad (reemplaza al Jefe)
     comite_estado = {}
     try:
@@ -924,6 +930,8 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                 t_ = ctx.titulo(e_["ticker"]) or {}
                 e_["estructura"] = _leer_est(ctx.cache.velas(e_["ticker"]) if ctx.cache else [], t_.get("ultimo"), t_.get("grupo"))
                 e_["grupo"] = t_.get("grupo")
+                if ctx.extra.get("ratios"):
+                    e_["ratios"] = _ratios.dato(ctx.extra["ratios"], e_["ticker"])
             except Exception:
                 pass
         # 13/11: se revisan TODOS los aprobados en frío; el cupo del día cuenta solo los que pasan (antes KO y ERIC quedaban sin revisar)
@@ -1304,6 +1312,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "opciones": mesa_opciones,
         "ws_vivo": _ws_vivo(ctx, almacen, cartera, ya, hoy, simular),
         "dolar_mep": _dolar_mep(ctx, simular),
+        "ratios": ctx.extra.get("ratios"),
         "asimetria": _asimetria(ctx, cartera, hoy, None if simular else almacen),
         "curvas": None if simular else almacen.get("macro/curvas"),
         "graficos": _graficos(ctx, cartera, seg_cartera),
@@ -1511,8 +1520,14 @@ def _dolar_mep(ctx, simular) -> dict | None:
     try:
         from .agentes import dolar_mep
         ced912 = [] if simular else gratis.data912("cedears")  # las líneas D de CEDEARs que el panel de IOL no trae
-        return dolar_mep.calcular([("bono", ctx.grupo("soberanos")), ("bono", ctx.grupo("bonos")), ("on", ctx.grupo("ons")),
-                                   ("cedear", ctx.grupo("cedears")), ("cedear", ced912)], ctx.extra.get("mep_al30"))
+        r = dolar_mep.calcular([("bono", ctx.grupo("soberanos")), ("bono", ctx.grupo("bonos")), ("on", ctx.grupo("ons")),
+                                ("cedear", ctx.grupo("cedears")), ("cedear", ced912)], ctx.extra.get("mep_al30"))
+        try:  # 21/12: si el MEP de hoy está caro o barato contra su historia (ratio AL30/AL30D con bandas)
+            from .agentes import ratios as _ratios
+            r["historia"] = _ratios.mep_historia(ctx.extra.get("ratios"))
+        except Exception as e:
+            print(f"[dolar_mep] historia: {e}")
+        return r
     except Exception as e:
         print(f"[dolar_mep] {e}")
         return None

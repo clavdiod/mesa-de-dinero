@@ -58,6 +58,13 @@ def expediente(tk: str, c: dict | None, estado: dict, balance: dict | None, fund
         exp["proyeccion"] = str(proy["proyeccion"])[:300]
     if proy.get("rango_1m"):
         exp["rango_a_un_mes"] = proy["rango_1m"]
+    try:  # 21/12: cómo está contra sus pares (ratios con bandas): un caro/barato relativo sirve para rotar sin cambiar de tema
+        from .ratios import dato
+        rat = dato(estado.get("ratios"), tk)
+        if rat:
+            exp["ratios_con_pares"] = rat
+    except Exception:
+        pass
     if c:
         alarmas = [float(a["nivel"]) for a in c.get("alertas") or [] if a.get("tipo") == "baja" and a.get("nivel")]
         exp["plan"] = {"compra": c.get("precio"), "alarma": max(alarmas) if alarmas else None,

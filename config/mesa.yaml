@@ -107,6 +107,7 @@ fuentes:
     letras: "https://data912.com/live/arg_notes"
     bonos: "https://data912.com/live/arg_bonds"
     cedears: "https://data912.com/live/arg_cedears"   # solo para el ranking del dólar MEP (líneas D)
+  data912_historico: "https://data912.com/historical/{tipo}/{simbolo}"  # 21/12: siembra historia de los ratios (stocks/bonds/cedears)
   google_news: "https://news.google.com/rss/search?q={q}&hl=es-419&gl=AR&ceid=AR:es-419"
 
 # Dólar MEP más barato (18/12): comprar un bono, ON o CEDEAR en pesos y venderlo en dólares (línea D).
@@ -116,6 +117,36 @@ dolar_mep:
   ejemplo_ars: 1000000          # el ejemplo de cuántos dólares te quedan
   desvio_max_pct: 6.0           # más lejos que esto de la mediana = precio viejo, no oportunidad
   monto_min_usd: 5000           # la línea en dólares tiene que haber operado al menos esto hoy
+
+# Ratios entre pares con bandas móviles (21/12, idea del Monitor de Ratios de Matriz). Dato para los analistas y el dólar MEP.
+# Cada par: [primero, segundo, nombre]. Ratio = primero / segundo. Arriba de la banda: el primero está caro contra el segundo.
+ratios:
+  ventana: 20          # ruedas de la banda móvil
+  desvios: 2.0         # ancho de la banda (desvíos estándar)
+  ruedas_anio: 250     # para el percentil del año
+  ruedas_grafico: 60
+  ruedas_vuelta: 20    # prueba con la historia: ¿volvió a la media en estas ruedas?
+  pares:
+    acciones:
+      - [ALUA, TXAR, "Aluminio contra acero"]
+      - [GGAL, BMA, "Bancos"]
+      - [BBAR, BMA, "Bancos"]
+      - [YPFD, PAMP, "Petróleo y energía"]
+      - [TGSU2, TGNO4, "Transporte de gas"]
+      - [CEPU, PAMP, "Generadoras"]
+    bonos:
+      - [GD30, AL30, "Ley NY contra ley local (2030)"]
+      - [GD35, AL35, "Ley NY contra ley local (2035)"]
+      - [GD38, AE38, "Ley NY contra ley local (2038)"]
+      - [GD41, AL41, "Ley NY contra ley local (2041)"]
+    dolar:
+      - [AL30, AL30D, "Dólar MEP con AL30"]
+      - [GD30, GD30D, "Dólar MEP con GD30"]
+      - [AL30D, AL30C, "Canje: cable contra MEP"]
+    cedears:
+      - [QQQ, SPY, "Tecnológicas contra el S&P 500"]
+      - [NVDA, AMD, "Chips"]
+      - [GOOGL, META, "Publicidad digital"]
 
 # Banda cambiaria (12/11): el techo se actualiza todos los días con la inflación de dos meses atrás.
 # Ancla: techo al 31/10/2026 = 1.989,12 (31/11 según iProfesional) / 1,0193 (IPC de septiembre). Revisar si cambia el esquema.

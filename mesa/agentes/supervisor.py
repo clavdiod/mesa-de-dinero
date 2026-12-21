@@ -107,4 +107,15 @@ def expediente(tk: str, ctx, senales: list[dict], puntaje: float, evaluado: dict
             "clima": clima, "puntaje": puntaje, "favor": corta(a["favor"]), "contra": corta(a["contra"]),
             "neutral": corta(a["neutral"]), "plan": plan, "riesgo": riesgo, "debate": deb,
             "supervisor": op, "jefe": jefe,
-            "historiador": next((s.get("datos") for s in senales if s.get("agente") == "historiador"), None)}
+            "historiador": next((s.get("datos") for s in senales if s.get("agente") == "historiador"), None),
+            "ratios": _ratios_de(ctx, tk)}
+
+
+def _ratios_de(ctx, tk: str) -> list[dict]:
+    """21/12: cómo está el papel contra sus pares (ratios con bandas). Dato para el debate, no vota."""
+    try:
+        from .ratios import de_papel, dato
+        r = (getattr(ctx, "extra", None) or {}).get("ratios")
+        return [{"texto": t, "par": f} for t, f in zip(dato(r, tk), [f for f in de_papel(r, tk) if f["grupo"] != "dolar"])]
+    except Exception:
+        return []
