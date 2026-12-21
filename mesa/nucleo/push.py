@@ -232,7 +232,9 @@ def avisar(almacen, titulo: str | None = None, texto: str | None = None, importa
     datos = ({"titulo": titulo[:200], "cuerpo": cuerpo[:1500], "importante": bool(importante), "silencioso": bool(silencioso),
               "tag": tag or ("mesa-ronda" if silencioso else "mesa")} if titulo else None)
     res = enviar(subs, datos)
-    print(f"[push] {len(subs)} suscripciones, enviadas {res['enviadas']}: {res.get('codigos')}")
+    # 21/12: el tipo de aviso (sin el título: el registro es público) para saber si sonó o fue silencioso
+    tipo = "sin texto" if not datos else ("silencioso" if silencioso else ("importante" if importante else "normal"))
+    print(f"[push] {len(subs)} suscripciones, enviadas {res['enviadas']} ({tipo}): {res.get('codigos')}")
     t = ahora()
     if res["vencidas"]:
         almacen.put("push/suscripciones", [s for s in subs if s.get("endpoint") not in res["vencidas"]])
