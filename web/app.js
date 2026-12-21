@@ -265,6 +265,7 @@ function pintarEstado() {
   }
   pintarEconomista();
   try { pintarDolarMep(); } catch (_) {}
+  try { pintarRatios(); } catch (_) {}
   pintarWallStreet();
   pintarWsVivo();
   pintarAsimetria();
@@ -1296,12 +1297,65 @@ function pintarDolarMep() {
     <td class="n"><b>$${num(f.tc_neto)}</b></td><td class="n">${f.vs_mejor_pct ? "+" + num(f.vs_mejor_pct) + "%" : "el mejor"}</td><td class="n">US$ ${num(f.ejemplo?.dolares)}</td></tr>`;
   const det = (f) => `<p class="tenue">• <b>${esc(f.ticker)}</b>: comprás ${n0(f.ejemplo?.nominales)} ${f.tipo === "cedear" ? "CEDEARs" : "nominales"} de ${esc(f.ticker)} a $${num(f.precio_ars)}${f.factor === 100 ? " (cada 100)" : ""} y vendés ${esc(f.ticker_usd)} a US$ ${num(f.precio_usd)}${f.factor === 100 ? " (cada 100)" : ""}: gastás $${n0(f.ejemplo?.pesos)} y te quedan US$ ${num(f.ejemplo?.dolares_enteros ?? f.ejemplo?.dolares)}${f.ejemplo?.sobra_ars >= 1 ? ` (te sobran $${n0(f.ejemplo.sobra_ars)} porque se compran ${f.tipo === "cedear" ? "CEDEARs" : "nominales"} enteros)` : ""}.${f.punta_usd ? ` La punta compradora en dólares toma hasta US$ ${n0(f.punta_usd)}.` : ""}</p>`;
   const ref = r.mep_al30 ? ` El MEP de referencia (AL30, sin comisiones) está en $${num(r.mep_al30)}.` : "";
+  const h = r.historia, colH = h ? ({ caro: "rojo", barato: "verde" }[h.estado] || "") : "";
+  const hist = h ? `<p>${h.estado === "caro" || h.estado === "barato" ? `<span class="chip ${colH}">MEP ${h.estado}</span> ` : ""}<b>¿Está caro o barato?</b> ${esc(h.texto)}${h.canje_texto ? ` ${esc(h.canje_texto)}` : ""} <span class="link tenue" data-ir="mercado|#ratios">Ver ratios ›</span></p>` : "";
   box.innerHTML = `<div class="card"><div class="fila"><b>💵 Dólar MEP más barato</b><span class="tenue">de más barato a más caro</span></div>
     <p class="tenue">Para comprar dólares comprás un papel en pesos y vendés el mismo papel en dólares (la línea que termina en D). Cada papel deja un dólar distinto. Precio de compra = punta vendedora en pesos, precio de venta = punta compradora en dólares, con ${num(r.comision_pct, 1)}% de comisión en cada punta.${ref}</p>
-    <p><b>Hoy conviene ${esc(m.ticker)}</b> (${esc(TIPO_MEP[m.tipo] || m.tipo)}): el dólar te sale <b>$${num(m.tc_neto)}</b>. Con $${n0(monto)} te quedan <b>US$ ${num(m.ejemplo?.dolares)}</b>.</p>
+    ${hist}<p><b>Hoy conviene ${esc(m.ticker)}</b> (${esc(TIPO_MEP[m.tipo] || m.tipo)}): el dólar te sale <b>$${num(m.tc_neto)}</b>. Con $${n0(monto)} te quedan <b>US$ ${num(m.ejemplo?.dolares)}</b>.</p>
     <div class="tabla-scroll"><table><tr><th class="n">#</th><th>Papel</th><th class="n">Dólar</th><th class="n">vs. el mejor</th><th class="n">Con $${n0(monto)} te quedan</th></tr>${filas.map(fila).join("")}</table></div>
     <details><summary>Ver el ejemplo paso a paso</summary>${filas.map(det).join("")}
       <p class="tenue">Desde 2025 no hace falta esperar (parking) entre la compra en pesos y la venta en dólares para personas. Los dólares quedan en tu cuenta del bróker (MEP). Los precios son de la ronda de las ${esc(ESTADO.estado?.hora || "")}: confirmá las puntas antes de operar.</p></details></div>`;
+}
+
+// ---------- ratios entre pares con bandas (21/12, idea del Monitor de Ratios de Matriz) ----------
+let GRUPO_RATIO = "acciones";
+const COLOR_RATIO = { caro: "rojo", barato: "verde" };
+const decRatio = (x) => (x != null && Math.abs(x) >= 100 ? 2 : 4);
+function graficoRatio(g) {
+  if (!g || g.length < 2) return "";
+  const W = 320, H = 90, vals = g.flatMap((x) => [x[1], x[3], x[4]]), lo = Math.min(...vals), hi = Math.max(...vals), rg = hi - lo || 1;
+  const X = (i) => (i / (g.length - 1)) * (W - 4) + 2, Y = (v) => H - 4 - ((v - lo) / rg) * (H - 8);
+  const linea = (k) => g.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x[k]).toFixed(1)}`).join("");
+  const banda = linea(3) + g.slice().reverse().map((x, j) => `L${X(g.length - 1 - j).toFixed(1)},${Y(x[4]).toFixed(1)}`).join("") + "Z";
+  const u = g[g.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:420px;height:auto" role="img" aria-label="Ratio y bandas">
+    <path d="${banda}" fill="currentColor" opacity="0.08"/><path d="${linea(2)}" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity="0.5"/>
+    <path d="${linea(1)}" fill="none" stroke="#3b82f6" stroke-width="1.6"/><circle cx="${X(g.length - 1)}" cy="${Y(u[1])}" r="3" fill="#3b82f6"/></svg>
+    <p class="tenue" style="margin:0">${esc(/^\d{4}-/.test(g[0][0]) ? fecha(g[0][0]) : g[0][0])} → hoy · línea azul = ratio, punteada = media, sombra = banda</p>`;
+}
+function barraRatio(z) {
+  if (z === null || z === undefined) return "";
+  const p = Math.max(0, Math.min(100, 50 + (z / 3) * 50));
+  return `<span title="La raya negra dentro de la zona clara = adentro de la banda" style="display:inline-block;position:relative;width:80px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--verde) 0 16%,transparent 16% 84%,var(--rojo) 84%);vertical-align:middle;outline:1px solid #8884">
+    <span style="position:absolute;left:calc(${p}% - 2px);top:-3px;width:4px;height:14px;background:currentColor;border-radius:2px"></span></span>`;
+}
+function pintarRatios() {
+  const r = ESTADO.estado?.ratios, box = $("#ratios");
+  if (!box) return;
+  if (!r || !r.grupos) { box.innerHTML = ""; return; }
+  const grupos = Object.keys(r.grupos);
+  if (!grupos.includes(GRUPO_RATIO)) GRUPO_RATIO = grupos[0];
+  const filas = r.grupos[GRUPO_RATIO] || [];
+  const fila = (f) => {
+    const pr = f.prueba || {}, d = decRatio(f.media ?? f.ratio);
+    const chip = f.estado === "caro" || f.estado === "barato" ? `<span class="chip ${COLOR_RATIO[f.estado]}">${esc(f.a)} ${f.estado}</span>` : f.estado === "sin_datos" ? '<span class="chip">sin historia</span>' : "";
+    return `<details><summary><b>${esc(f.id)}</b> <span class="tenue">${esc(f.nombre || "")}</span> ${chip}
+      <span style="float:right">${f.ratio != null ? num(f.ratio, d) : "—"} ${barraRatio(f.z)}</span></summary>
+      <p>${esc(f.texto)}</p>
+      ${f.media != null ? `<div class="grilla"><div class="met"><span>Media ${r.ventana} ruedas</span><b>${num(f.media, d)}</b></div>
+        <div class="met"><span>Banda</span><b>${num(f.banda_inf, d)} a ${num(f.banda_sup, d)}</b></div>
+        <div class="met"><span>Contra la media</span><b>${pct(f.vs_media_pct, 1)}</b></div><div class="met"><span>Percentil del año</span><b>${f.percentil_anio ?? "—"}</b></div></div>
+        ${graficoRatio(f.grafico)}
+        ${pr.casos ? `<p class="tenue">Prueba con la historia (${f.ruedas} ruedas): salió de la banda ${pr.casos} veces y en ${pr.volvio} (${pr.pct}%) volvió a la media en menos de ${pr.plazo} ruedas${pr.ruedas_mediana ? ` (la mitad, en ${num(pr.ruedas_mediana, 0)} ruedas o menos)` : ""}.</p>` : ""}`
+        : `<p class="tenue">Faltan ruedas con los dos papeles (hay ${f.ruedas}; hacen falta ${r.ventana}). El cierre de la tarde les carga la historia.</p>`}
+      ${f.grupo !== "dolar" ? `<p><span class="link" data-abrir-debate="${esc(f.a)}">Debate ${esc(f.a)} ›</span> · <span class="link" data-abrir-debate="${esc(f.b)}">Debate ${esc(f.b)} ›</span></p>` : ""}</details>`;
+  };
+  const ext = (r.extremos || []).length;
+  box.innerHTML = `<div class="card"><div class="fila"><b>⚖️ Ratios entre pares</b><span class="tenue">${ext ? `${ext} fuera de la banda` : "todos adentro de su banda"}</span></div>
+    <p class="tenue">Precio de un papel dividido el de otro parecido. Si el ratio pasa la banda de arriba (media de ${r.ventana} ruedas ± ${num(r.desvios, 0)} desvíos), el primero está caro contra el segundo y conviene mirar rotar; si pasa la de abajo, al revés. Es un dato para los analistas: no vota ni propone solo.</p>
+    <div class="tiras">${grupos.map((g) => `<button class="chico${g === GRUPO_RATIO ? " prim" : ""}" data-gr="${esc(g)}">${esc((r.nombres || {})[g] || g)}</button>`).join("")}</div>
+    ${filas.length ? filas.map(fila).join("") : '<p class="tenue">Sin pares en este grupo.</p>'}</div>`;
+  box.querySelectorAll("[data-gr]").forEach((b) => b.addEventListener("click", () => { GRUPO_RATIO = b.dataset.gr; pintarRatios(); }));
 }
 
 function pintarMinistro() {
@@ -1698,6 +1752,8 @@ async function verDebate(tk) {
       html += `<h2>A favor (${e.favor.length})</h2>${e.favor.length ? `<div class="card">${filasAgentes(e.favor)}</div>` : '<p class="tenue">Ningún analista a favor.</p>'}`;
       html += `<h2>En contra (${e.contra.length})</h2>${e.contra.length ? `<div class="card">${filasAgentes(e.contra)}</div>` : '<p class="tenue">Ningún analista en contra.</p>'}`;
       if (e.neutral.length) html += `<details><summary>Neutrales (${e.neutral.length})</summary><div class="card">${filasAgentes(e.neutral)}</div></details>`;
+      if ((e.ratios || []).length) html += `<h2>Contra sus pares (ratios)</h2><div class="card">${e.ratios.map((x) => `<p>• ${esc(x.texto)}</p>`).join("")}
+        <p class="tenue">Dato para rotar sin cambiar de tema: no vota. <span class="link" data-ir="mercado|#ratios">Ver ratios ›</span></p></div>`;
       const det = (e.historiador?.detalle || []).slice().sort((a, b) => b.hasta.localeCompare(a.hasta));
       if (det.length) {
         const fx = (f) => `${f.slice(8, 10)}/${f.slice(5, 7)}/${f.slice(2, 4)}`;
@@ -2046,6 +2102,7 @@ const SECCIONES = [
   { k: ["noticias", "mundo"], t: "Noticias del mundo", v: "mercado", s: "#mundo" },
   { k: ["cripto", "bitcoin", "btc"], t: "Cripto", v: "mercado", s: "#cripto" },
   { k: ["dolar", "dólar", "mep", "dolar mep", "comprar dolares"], t: "💵 Dólar MEP más barato", v: "mercado", s: "#dolar-mep" },
+  { k: ["ratio", "ratios", "pares", "bandas", "rotar", "canje"], t: "⚖️ Ratios entre pares", v: "mercado", s: "#ratios" },
   { k: ["debate", "asistente", "chat"], t: "Debate", v: "asistente" },
   { k: ["cartera", "tengo", "lo que tengo", "posiciones"], t: "Lo que tengo", v: "lista", s: "#cartera" },
   { k: ["favoritos", "lista", "mi lista"], t: "Mis favoritos", v: "lista" },

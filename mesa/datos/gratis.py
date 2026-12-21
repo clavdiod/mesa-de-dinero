@@ -121,6 +121,37 @@ def data912(grupo: str) -> list[dict]:
     return out
 
 
+def data912_historial(tipo: str, simbolo: str, precio_hoy: float | None = None) -> list[dict]:
+    """21/12 (ratios entre pares): velas diarias gratis de data912 (tipo: stocks, bonds o cedears).
+    Si el precio de hoy viene en otra escala que la historia (cada 100 contra cada 1), se lleva la historia a la del panel."""
+    base = (config()["fuentes"].get("data912_historico") or "https://data912.com/historical/{tipo}/{simbolo}")
+    try:
+        filas = _json(base.format(tipo=tipo, simbolo=simbolo))
+    except Exception as e:
+        print(f"[data912] historial {simbolo}: {e}")
+        return []
+    out = []
+    for f in filas or []:
+        fe, c = str(f.get("date") or f.get("fecha") or "")[:10], f.get("c") or f.get("close")
+        try:
+            c = float(c)
+        except (TypeError, ValueError):
+            continue
+        if len(fe) == 10 and c > 0:
+            out.append({"fecha": fe, "apertura": float(f.get("o") or c), "maximo": float(f.get("h") or c),
+                        "minimo": float(f.get("l") or c), "cierre": c, "volumen": f.get("v") or 0})
+    out.sort(key=lambda v: v["fecha"])
+    if out and precio_hoy:
+        k = precio_hoy / out[-1]["cierre"]
+        for esc in (100.0, 0.01, 1000.0, 0.001):
+            if abs(k / esc - 1) <= 0.3:
+                for v in out:
+                    for x in ("apertura", "maximo", "minimo", "cierre"):
+                        v[x] = round(v[x] * esc, 6)
+                break
+    return out
+
+
 # ---------- historial de CEDEARs: precio en EE.UU. × CCL de cada día (gratis, sin IOL) ----------
 _UA_JSON = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)", "Accept": "application/json"}
 _CCL: dict[str, float] | None = None

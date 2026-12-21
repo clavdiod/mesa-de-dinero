@@ -57,6 +57,30 @@ def anticipo_arg(a, cache, hoy) -> int:
     return len(((a.get("anticipo_arg/lista") or {}).get("lista")) or [])
 
 
+def sembrar_ratios(cache, precios: dict, iol=None, consumo=None, maximo: int = 15) -> list[str]:
+    """Historia para los papeles de los ratios que todavía no tienen: CEDEARs gratis (EE.UU. × CCL), bonos con el
+    histórico de MAE y si no data912, acciones con data912 y si no IOL (1 consulta). Hasta `maximo` por día."""
+    from .agentes import ratios as _ratios
+    hechos = []
+    for tk in _ratios.tickers():
+        if len(hechos) >= maximo or cache.velas(tk):
+            continue
+        t = precios.get(tk) or {}
+        g = t.get("grupo")
+        if g == "cedears":
+            cache.asegurar_cedear(tk, t.get("ultimo"))
+        elif g in ("soberanos", "bonos", "ons", "letras") or (not g and tk[-1:] in ("D", "C")):
+            if not cache.asegurar_mae(tk):
+                cache.agregar(tk, gratis.data912_historial("bonds", tk, t.get("ultimo"))[-400:], fuente="data912")
+        else:
+            cache.agregar(tk, gratis.data912_historial("stocks", tk, t.get("ultimo"))[-400:], fuente="data912")
+            if not cache.velas(tk) and iol is not None and consumo is not None and consumo.puede_consultar(1):
+                cache.asegurar(tk, 1)
+        if cache.velas(tk):
+            hechos.append(tk)
+    return hechos
+
+
 def diario(simular: bool = False) -> dict:
     a = almacen_por_defecto()
     hoy = ahora().date()
@@ -104,6 +128,12 @@ def diario(simular: bool = False) -> dict:
             cache.asegurar(t["simbolo"], 1)
             nuevos_acc += 1 if cache.velas(t["simbolo"]) else 0
         print(f"[cierre] historial nuevo: {nuevos_ced} CEDEARs (gratis) y {nuevos_acc} acciones (IOL)")
+    # 21/12: los papeles de los ratios entre pares (ALUA/TXAR, GD30/AL30, AL30/AL30D...) necesitan historia: se siembra una vez
+    if not simular:
+        try:
+            print(f"[cierre] ratios: historia nueva para {sembrar_ratios(cache, precios, iol, consumo)}")
+        except Exception as e:
+            print(f"[cierre] ratios: {e}")
 
     # MAE: histórico propio de cierres de bonos/ONs/letras, comparación de cierres con BYMA e historial gratis
     if not simular:

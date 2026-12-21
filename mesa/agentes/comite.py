@@ -130,7 +130,8 @@ def decidir(candidatos: list[dict], pesos: dict, cupo: int) -> tuple[list[dict],
         v = votar(e, pesos)
         e["comite"] = v
         acta.append({"ticker": e["ticker"], "aprobada": v["aprobada"], "favor": v["favor"], "contra": v["contra"],
-                     "motivo": v["motivo"], "votos": v["votos"][:8], "ruedas": e.get("ruedas"), "principal": e.get("principal")})
+                     "motivo": v["motivo"], "votos": v["votos"][:8], "ruedas": e.get("ruedas"), "principal": e.get("principal"),
+                     **({"ratios": e["ratios"]} if e.get("ratios") else {})})  # 21/12: dato, no vota
         if v["aprobada"]:
             aprobados.append(e)
     aprobados.sort(key=lambda e: e["comite"]["neto"], reverse=True)
