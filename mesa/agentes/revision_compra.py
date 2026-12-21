@@ -66,6 +66,15 @@ def revisar(ctx, almacen, aviso: dict, noticias_de=None) -> dict:
                              None, nots, t.get("variacion"))
     except Exception as ex:
         print(f"[revision compra] ficha {tk}: {ex}")
+    if f and not f.get("entrada_cara") and ficha_frio.OBJ_FUERA_RANGO in (f.get("alertas") or []):
+        # 21/12/2026 (Clau, SUPV/CGPA2: "cómo se escaparon"): el objetivo lo arma esta misma revisión (2 veces la alarma),
+        # así que en papeles volátiles quedaba siempre fuera del rango de un mes y la regla se frenaba sola (8 de 10
+        # "no entrar" del 03 al 18/12). Prueba 10 años (scripts/probar_objetivo_compra_grande.py, 67 acciones, 1.694
+        # compras grandes, en pesos, 20 ruedas, neto): entran hoy 179 (+3,1%); sin contar esa alerta entran 197 (+3,9%);
+        # las 18 frenadas solo por ella dieron +11,7% (ganan 83%, tocan la alarma 6%). Recortar el objetivo al rango
+        # rendía menos (+3,3%). Las demás alertas siguen frenando igual.
+        resto = [m for m in f["alertas"] if m != ficha_frio.OBJ_FUERA_RANGO]
+        f = {**f, "alertas": resto, "veredicto": "acompañan" if not resto else "dudosos" if len(resto) == 1 else "en contra"}
     if not f:
         motivos.append("no se pudo armar la ficha en frío")
     elif f.get("veredicto") != "acompañan":
