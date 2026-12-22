@@ -1038,6 +1038,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                     noticias_de=lambda tks: _noticias_papeles(ctx, almacen, hoy, tks, simular), vetos=vetos)
         except Exception as ex:
             print(f"[posiciones] {ex}")
+    try:  # 22/12 (Clau): si un CEDEAR se paga con prima contra el CCL del resto, el límite baja al precio arbitrado
+        from .agentes import arbitraje as _arb
+        nuevas = [_arb.ajustar(ctx, e) for e in nuevas]
+    except Exception as ex:
+        print(f"[arbitraje] {ex}")
     try:  # 20/11 (Clau): cada propuesta con su ganancia esperada por mes, para ordenarlas 1º, 2º, 3º
         from .agentes.ranking import puntaje as _pje
         for e in nuevas:
