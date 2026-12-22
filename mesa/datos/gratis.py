@@ -169,6 +169,8 @@ def _num_usd(x) -> float | None:
 # no contestaba (ANT) se esperaban 30 s × 4 intentos × 3 vueltas ≈ 6,5 min y la ronda pasaba el tope de 8 min.
 _S_RAPIDA = requests.Session()
 _TIEMPO_EEUU = (5, 12)  # (conectar, leer) en segundos
+# 22/12: con 3 demoras de Nasdaq en la misma corrida se va directo a Yahoo (40 CEDEARs × 12 s eran 8 min del cierre)
+_DEMORAS_NASDAQ = {"n": 0}
 
 
 def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
@@ -178,6 +180,8 @@ def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
     hasta = date.today()
     desde = hasta - timedelta(days=dias)
     try:
+        if _DEMORAS_NASDAQ["n"] >= 3:
+            raise RuntimeError("no contestó 3 veces en esta corrida: se saltea")
         r = _S_RAPIDA.get(f"https://api.nasdaq.com/api/quote/{simbolo}/historical?assetclass=stocks&fromdate={desde}&todate={hasta}&limit=1000",
                    headers=_UA_JSON, timeout=_TIEMPO_EEUU)
         filas = ((r.json().get("data") or {}).get("tradesTable") or {}).get("rows") or [] if r.ok else []
@@ -191,6 +195,8 @@ def precios_eeuu(simbolo: str, dias: int = 420) -> list[dict]:
         if len(out) > 100:
             return sorted(out, key=lambda v: v["fecha"])
     except Exception as e:
+        if isinstance(e, requests.exceptions.Timeout):
+            _DEMORAS_NASDAQ["n"] += 1
         print(f"[eeuu] nasdaq {simbolo}: {e}")
     try:
         from datetime import datetime, timezone
