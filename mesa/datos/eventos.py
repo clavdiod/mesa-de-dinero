@@ -15,7 +15,7 @@ from datetime import date, timedelta
 import yaml
 
 from ..nucleo.config import RAIZ
-from ..nucleo.http import sesion
+from ..nucleo.http import HostCaido, _es_demora, sesion
 
 _UA = {"User-Agent": "Mozilla/5.0 (mesa-de-dinero, uso personal)", "Accept": "application/json"}
 
@@ -87,16 +87,20 @@ def cobros(desde: date, dias: int, ons_usuario: dict, interes: set[str] | None =
 
 def eeuu(tickers: set[str], desde: date, dias: int = 21) -> list[dict]:
     """Balances y dividendos de empresas de EE.UU. (para CEDEARs) desde el calendario público de Nasdaq."""
-    s, out = sesion(2, cortar_caidos=True), []  # 21/12: Nasdaq colgado trababa el cierre
+    # 22/12: Nasdaq dejó de contestar y este paso solo pasaba los 11 min: el cierre se cortaba a los 20 sin guardar las
+    # velas (17, 18 y 21/12). Ahora, si no contesta a tiempo, se corta enseguida y queda el calendario anterior.
+    s, out = sesion(1, cortar_caidos=True), []
     for k in range(dias + 1):
         d = desde + timedelta(days=k)
         if d.weekday() >= 5:
             continue
         for tipo, url in (("balance", "earnings"), ("dividendo", "dividends")):
             try:
-                r = s.get(f"https://api.nasdaq.com/api/calendar/{url}?date={d.isoformat()}", headers=_UA, timeout=20)
+                r = s.get(f"https://api.nasdaq.com/api/calendar/{url}?date={d.isoformat()}", headers=_UA, timeout=(5, 12))
                 datos = (r.json().get("data") or {}) if r.ok else {}
-            except Exception:
+            except Exception as ex:
+                if _es_demora(ex) or isinstance(ex, HostCaido):
+                    raise RuntimeError("Nasdaq no contesta: queda el calendario anterior") from ex
                 continue
             filas = (datos.get("rows") or (datos.get("calendar") or {}).get("rows") or [])
             for f in filas:

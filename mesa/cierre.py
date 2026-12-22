@@ -81,6 +81,38 @@ def sembrar_ratios(cache, precios: dict, iol=None, consumo=None, maximo: int = 1
     return hechos
 
 
+_TIPO_912 = {"acciones": "stocks", "cedears": "cedears", "soberanos": "bonds", "bonos": "bonds"}
+
+
+def completar_ruedas(cache, precios: dict, hoy, almacen=None, dias: int = 15, limite_seg: float = 180) -> dict:
+    """22/12: ruedas que faltan en los últimos `dias` corridos (cierres cortados), gratis con data912, sin IOL.
+    Empieza por lo más operado y tiene tope de tiempo: lo que no entra hoy sigue mañana. No pisa ruedas guardadas."""
+    import time
+    fin, papeles, ruedas = time.monotonic() + limite_seg, 0, 0
+    habiles = [d.isoformat() for d in (hoy - timedelta(days=i) for i in range(1, dias + 1)) if es_dia_habil(d, almacen)]
+    for tk in sorted(cache.indice, key=lambda x: -((precios.get(x) or {}).get("monto") or 0)):
+        if time.monotonic() > fin:
+            break
+        t = precios.get(tk) or {}
+        tipo, velas = _TIPO_912.get(t.get("grupo")), cache.velas(tk)
+        if not tipo or not velas:
+            continue
+        hay = {v["fecha"] for v in velas}
+        faltan = {f for f in habiles if f not in hay and f > velas[0]["fecha"]}
+        if not faltan:
+            continue
+        nuevas = []
+        for v in gratis.data912_historial(tipo, tk, t.get("ultimo")):
+            if v["fecha"] not in faltan:
+                continue
+            ant = next((x["cierre"] for x in reversed(velas) if x["fecha"] < v["fecha"] and x.get("cierre")), None)
+            if ant and 0.6 <= v["cierre"] / ant <= 1.6:  # otra escala o split: no se mezcla
+                nuevas.append(v)
+        n = cache.agregar(tk, nuevas, fuente="data912") if nuevas else 0
+        papeles, ruedas = papeles + (1 if n else 0), ruedas + n
+    return {"papeles": papeles, "ruedas": ruedas}
+
+
 def diario(simular: bool = False) -> dict:
     a = almacen_por_defecto()
     hoy = ahora().date()
@@ -107,6 +139,15 @@ def diario(simular: bool = False) -> dict:
             if cache.velas(s):
                 v = cache.vela_del_dia(t, hoy)
                 agregadas += cache.agregar(s, [v]) if v else 0
+    # 22/12: las velas del día se guardan YA, antes de los pasos que dependen de fuentes externas lentas
+    if not simular:
+        cache.guardar()
+        print(f"[cierre] velas del día guardadas: {agregadas}")
+        try:
+            print(f"[cierre] ruedas que faltaban (data912, gratis): {completar_ruedas(cache, precios, hoy, a)}")
+            cache.guardar()
+        except Exception as ex:
+            print(f"[cierre] completar ruedas: {ex}")
     # historial nuevo para los CEDEARs y acciones más operados (máx. 12 por día, cuida el cupo):
     # así Técnico, Historiador y Oportunidades también los analizan
     if iol is not None:
