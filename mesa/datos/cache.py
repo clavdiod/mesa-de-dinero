@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import time
 from datetime import date, timedelta
 
 from ..nucleo.config import config
@@ -63,6 +64,9 @@ class CacheHistorico:
         self._mem: dict[str, list[dict]] = {}
         self._sucio: set[str] = set()
         self._lotes: dict[str, dict] = {}
+        self._sin_hist: dict[str, set[str]] = {}   # clave del día -> papeles sin historial
+        self._sin_hist_pend: set[str] = set()
+        self._sin_hist_t: float | None = None
         self.indice = almacen.get("cache/indice") or {}
 
     # Los historiales se guardan agrupados por la primera letra del ticker ("lotes"): el cierre escribe
@@ -109,15 +113,30 @@ class CacheHistorico:
             return velas
         t = ticker.upper()
         clave = f"cache/sin_historial/{ahora().date().isoformat()}"
-        fallidos = self.almacen.get(clave) or []
-        if t in fallidos:
+        if clave not in self._sin_hist:
+            self._sin_hist[clave] = set(self.almacen.get(clave) or [])
+        if t in self._sin_hist[clave]:
             return velas
         from .gratis import historial_cedear
         self.agregar(ticker, historial_cedear(ticker, precio_hoy_ars)[:-1], fuente="eeuu_x_ccl")  # hoy lo pone el panel
         velas = self.velas(ticker)
         if not velas:
-            self.almacen.put(clave, sorted(set(fallidos) | {t}))
+            self._sin_hist[clave].add(t)
+            self._sin_hist_pend.add(clave)
+            if self._sin_hist_t is None or time.monotonic() - self._sin_hist_t > 5:
+                self._guardar_sin_historial()
         return velas
+
+    def _guardar_sin_historial(self) -> None:
+        """22/12: el cierre se cayó con un 500 por escribir esta clave varias veces por segundo (KV: 1 por segundo
+        y por clave). Se escribe espaciado, el resto va en guardar(), y si falla no tira nada: es solo un ahorro."""
+        self._sin_hist_t = time.monotonic()
+        for clave in sorted(self._sin_hist_pend):
+            try:
+                self.almacen.put(clave, sorted(self._sin_hist[clave]))
+                self._sin_hist_pend.discard(clave)
+            except Exception as ex:
+                print(f"[cache] sin_historial: {ex}")
 
     def asegurar_mae(self, ticker: str, minimo: int = 20) -> bool:
         """Carga el historial desde nuestro histórico de cierres de MAE (gratis). Precio de MAE, no de BYMA:
@@ -205,3 +224,4 @@ class CacheHistorico:
         if self._sucio:
             self.almacen.put("cache/indice", self.indice)
         self._sucio.clear()
+        self._guardar_sin_historial()

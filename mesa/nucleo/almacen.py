@@ -6,6 +6,7 @@ Para pruebas locales se usa una carpeta. Ambos exponen la misma interfaz get/put
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -85,8 +86,12 @@ class AlmacenWorker(Almacen):
         if self._foto.get(clave) == nuevo:
             self.omitidas += 1
             return
-        r = self.s.put(f"{self.url}/api/kv/{clave}", data=json.dumps(valor, ensure_ascii=False).encode(), timeout=30,
-                       headers={"Content-Type": "application/json"})
+        for i in range(3):
+            r = self.s.put(f"{self.url}/api/kv/{clave}", data=json.dumps(valor, ensure_ascii=False).encode(), timeout=30,
+                           headers={"Content-Type": "application/json"})
+            if r.status_code not in (429, 500) or i == 2:
+                break
+            time.sleep(1.5 * (i + 1))  # 22/12: KV acepta 1 escritura por segundo y por clave; si no, el Worker da 500
         r.raise_for_status()
         self.escrituras += 1
         self.escritas = getattr(self, "escritas", []) + [clave]

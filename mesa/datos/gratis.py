@@ -131,6 +131,10 @@ def data912_historial(tipo: str, simbolo: str, precio_hoy: float | None = None) 
     except Exception as e:
         print(f"[data912] historial {simbolo}: {e}")
         return []
+    if not isinstance(filas, list):  # 22/12: a veces contesta un objeto (p. ej. un error) y cortaba todo "completar ruedas"
+        print(f"[data912] historial {simbolo}: respuesta inesperada: {str(filas)[:120]}")
+        return []
+    filas = [f for f in filas if isinstance(f, dict)]
     out = []
     for f in filas or []:
         fe, c = str(f.get("date") or f.get("fecha") or "")[:10], f.get("c") or f.get("close")
