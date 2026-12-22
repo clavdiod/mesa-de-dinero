@@ -63,6 +63,7 @@ function tarjeta(p) {
       <div class="met"><span>Tamaño · R neto</span><b>${num(pl.tamano_r, 1)}R · ${num(p.riesgo?.r_neto, 2)}</b></div>
     </div>
     <p class="tenue" style="margin:6px 0">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? ", la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. Vence ${esc(fecha(pl.vence))}.</p>
+    ${p.arbitraje?.texto ? `<p class="tenue" style="margin:6px 0">💵 ${esc(p.arbitraje.texto)}</p>` : ""}
     ${ok ? `<div class="grilla" style="grid-template-columns:1fr 1fr"><button data-dec="rechazada" data-id="${esc(p.id)}">Rechazar</button>
       <button class="prim" data-dec="aprobada" data-id="${esc(p.id)}">Aprobar</button></div>
       <p class="tenue" style="margin:4px 0">Aprobar solo la anota: la orden la cargás vos en tu broker.</p>` : ""}

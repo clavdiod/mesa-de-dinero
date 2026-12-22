@@ -23,6 +23,7 @@ oportunidades:
   cedear_monto_min_ars: 20000000
   cedear_max: 3
   cedear_desvio_max_pct: 6.0   # más que esto no es oportunidad: es un precio viejo o un dato inconsistente
+  cedear_prima_max_pct: 1.0    # 22/12: si la propuesta paga más prima que esto, el límite baja al precio arbitrado
 
 comite:
   # una oportunidad solo se muestra si otros analistas la confirman y nadie la ataca en serio
