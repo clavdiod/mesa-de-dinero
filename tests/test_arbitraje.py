@@ -78,3 +78,13 @@ def test_acciones_y_lineas_en_dolares_quedan_igual_pero_amd_si_se_mira():
     for p in (_p(10000.0, "GGAL"), _p(10.0, "KOC", 9.0, 12.0)):
         assert arbitraje.ajustar(ctx, p) == p
     assert arbitraje.ajustar(ctx, _p(10000.0, "AMD"))["arbitraje"]["prima_pct"] == 0
+
+
+def test_revision_compara_con_y_sin_la_regla():
+    from scripts.ver_prima_cedears import fila
+    p = arbitraje.ajustar(_ctx(1.3), _p(10130.0, fecha="2026-12-23", seguimiento={"estado": "pendiente"}))
+    f = fila(p, 11000.0)   # subió sin tocar el límite: la regla hizo perder la compra
+    assert f["con_regla_pct"] == 0.0 and f["sin_regla_pct"] == 8.6
+    p["seguimiento"] = {"estado": "abierta", "fecha_entrada": "2026-12-24"}
+    f = fila(p, 11000.0)   # tocó el límite: se compró más barato
+    assert f["con_regla_pct"] == 10.0 and f["sin_regla_pct"] == 8.6
