@@ -54,6 +54,13 @@ P("nueva aún lejos del control: " + "; ".join(f"{r['t']} {r['n']['eps']} vs {r[
 P("desdoblamientos detectados: " + "; ".join(f"{r['t']} {r['v']['eps']:.2f}->{r['n']['eps']}" for r in am if r["n"]["desdobla"]))
 P("datos viejos (cierre de más de 200 días): " + "; ".join(f"{r['t']} {r['n']['al']}" for r in am if (date.today() - date.fromisoformat(r["n"]["al"])).days > 200))
 P("cambia gana/pierde: " + ("; ".join(f"{r['t']} {r['v']['eps']:.2f}->{r['n']['eps']}" for r in am if (r["v"]["eps"] < 0) != (r["n"]["eps"] < 0)) or "ninguna"))
+for t in ("SNDK", "HAL", "FCX", "VRSN", "NEE", "C", "BKR", "XOM", "BA"):
+    r = next((x for x in R if x["t"] == t), None)
+    try:
+        y = gratis._S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=2y&interval=1mo&events=split", headers=gratis._UA_JSON, timeout=30).json()["chart"]["result"][0]
+        sp = [(date.fromtimestamp(v["date"]).isoformat(), v["splitRatio"]) for v in ((y.get("events") or {}).get("splits") or {}).values()]
+        P(f"VER {t}: precio {y['meta'].get('regularMarketPrice')}, splits {sp}, nueva {r and r['n']}, vieja {r and r['v']}, control {r and r.get('ctrl')}")
+    except Exception as ex: P(f"VER {t}: {type(ex).__name__}")
 pr = gratis.yahoo_varios([r["t"] for r in am])
 
 

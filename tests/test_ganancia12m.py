@@ -40,3 +40,17 @@ def test_panico_usa_la_misma_cuenta():
     s = PH.hechos_sec(j)
     assert PH.estado_empresa(s, "2026-05-10")["pierde"] is True
     assert PH.estado_empresa(s, "2026-01-10")["pierde"] is False
+
+
+def test_sin_dato_antes_que_uno_viejo():
+    assert G.calcular(_empresa(), "2026-08-01") is not None
+    assert G.calcular(_empresa(), "2027-06-01") is None
+
+
+def test_si_la_ganancia_por_accion_quedo_vieja_usa_la_total():
+    g = _empresa(n25=10e6, n26=10e6)
+    e = g["EarningsPerShareDiluted"]["units"]["USD/shares"]
+    g["EarningsPerShareDiluted"]["units"]["USD/shares"] = e[:-1]  # falta el último trimestre por acción
+    for x in g["NetIncomeLoss"]["units"]["USD"]: x["val"] *= 1e5
+    r = G.calcular(g)
+    assert r["al"] == "2026-03-31" and abs(r["eps"] - 2.0) < 1e-6

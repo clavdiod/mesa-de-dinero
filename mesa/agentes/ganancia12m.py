@@ -12,6 +12,7 @@ from .trampa import GANANCIA, _dias, _hace, _serie, doce_meses
 
 EPS = ("EarningsPerShareDiluted", "EarningsPerShareBasic")
 ACCIONES = "WeightedAverageNumberOfDilutedSharesOutstanding"
+VIEJO = 250  # días desde el cierre: el balance anual tarda hasta 3 meses y el trimestre siguiente todavía no salió
 CLAVES = EPS + GANANCIA + (ACCIONES,)
 
 
@@ -40,11 +41,22 @@ def calcular(g: dict, hasta: str = "9999") -> dict | None:
     """{eps, al, crec, desdobla} con lo publicado hasta `hasta`. `g` = facts["us-gaap"] de la SEC."""
     xs = _u(g, EPS[0], "USD/shares") or _u(g, EPS[1], "USD/shares")
     e = {**_trimestres_seguidos(xs, hasta), **doce_meses(xs, hasta)}
-    if not e:
-        return None
-    fin = max(e)
-    eps, ant = e[fin], _hace(e, fin, 1)
     gan = _serie(g, GANANCIA, hasta)
+    if not e and not gan:
+        return None
+    fin = max(e) if e else ""
+    if gan and max(gan) > fin:  # la ganancia por acción quedó vieja (HAL: 2019): ganancia total sobre acciones
+        z = max(gan)
+        n = _acciones(g, z, hasta)
+        if n and n >= 1e6:  # menos que eso es un error de unidades de la empresa (miles por unidades)
+            g1 = _hace(gan, z, 1)
+            e, fin = {**e, z: gan[z] / n}, z
+            if g1 is not None:
+                e[(date.fromisoformat(z) - timedelta(days=365)).isoformat()] = g1 / n
+    tope = hasta if hasta < "9999" else date.today().isoformat()
+    if not e or _dias(fin, tope) > VIEJO:  # mejor sin dato que con uno de hace años
+        return None
+    eps, ant = e[fin], _hace(e, fin, 1)
     n0 = _acciones(g, fin, hasta)
     n1 = _acciones(g, (date.fromisoformat(fin) - timedelta(days=365)).isoformat(), hasta)
     # desdoblamiento (o agrupamiento) en el año: los datos viejos están en acciones de antes y no se pueden mezclar
