@@ -15,7 +15,7 @@ from mesa.agentes import fundamentos as FU
 from mesa.agentes.profesionales import compras_insiders
 from mesa.datos.gratis import _S
 
-set_identity("MesaDeDinero prueba clavdiod@users.noreply.github.com")
+set_identity(FU.H["User-Agent"])  # la misma identificación con la que la mesa ya entra a la SEC
 CONTROL = "NVDA MSFT KO XOM JPM MELI".split()
 AFUERA = ("BABA TSM VALE PBR NU ASML SAP SHEL BP AZN NVS TM HMC SONY JD BIDU NIO PDD SE GLOB ITUB BBD ABEV SPOT INFY RIO BHP UL HSBC NOK "
           "YPF GGAL BMA PAM VIST TGS CEPU BBAR SUPV TEO LOMA").split()
@@ -42,6 +42,10 @@ def crudo(cik):
 def con_edgar(t):
     c = Company(t)
     out = {"formularios": None, "afuera": bool(getattr(c, "is_foreign", False))}
+    try:  # XOM: cambió de número en la SEC y la mesa se quedó sin sus balances
+        out["predecesor"] = str(c.predecessor)[:200] if c.predecessor else None
+    except Exception as ex:
+        out["predecesor"] = "FALLA " + err(ex)
     f = c.get_facts()
     if f is None:
         return {**out, "falla": "sin datos"}
@@ -101,6 +105,10 @@ for t in CONTROL + AFUERA:
         res["segundos"][nom] = round(res["segundos"].get(nom, 0) + time.time() - t0, 1)
         time.sleep(0.25)
     res["balances"][t] = r
+try:  # XOM con su número anterior (Exxon Mobil Corp, 34088)
+    res["xom_numero_viejo"] = {"mesa": FU.base_sec("0000034088"), "crudo": crudo("0000034088")}
+except Exception as ex:
+    res["xom_numero_viejo"] = err(ex)
 t0 = time.time()
 for t in DIRECTIVOS:
     res["directivos"][t] = directivos(t)
