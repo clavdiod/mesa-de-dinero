@@ -139,7 +139,29 @@ POSITIVO = _r(r"nuevo desarrollo|descubr|inversi[oó]n de|invertir[aá]|adquiere
               r"(ganancias?|ventas|producci[oó]n|facturaci[oó]n) r[eé]cord|r[eé]cord de (ganancias|ventas|producci[oó]n)|"
               r"aprob|lanza|lanzamiento|expansi[oó]n|abre (nuevas|una nueva)|inaugur|dividendo|recompra|ganancia r[eé]cord|supera (las )?expectativas|"
               r"beats? (estimates|expectations)|raises? (its |the )?(price )?target|(jumps?|soars?|surges?|rallies) \d+%|sube (el |su )?precio objetivo|record (profit|revenue|sales)|approval|breakthrough|buyback|acquires?|partnership|upgrade|raises guidance")
+# 22/12 (Clau, METR: "Manzano frena la compra de Metrogas por la explosión de Lanús" contaba como buena noticia por "compra de"):
+# algo bueno que se frena, se suspende o se cae es una mala noticia. Solo si lo frenado es un negocio, no "frena la caída".
+_TRATO = (r"(?:compra|adquisici[oó]n|toma de control|operaci[oó]n|fusi[oó]n|acuerdo|contrato|inversi[oó]n|expansi[oó]n|lanzamiento|"
+          r"aprobaci[oó]n|dividendo|recompra|traspaso|venta de (?:la |su |sus )?(?:empresa|compa[nñ][ií]a|participaci[oó]n|acciones|activos?))")
+_DEAL = r"(?:acquisition|merger|takeover|deal|buyout|buyback|dividend|contract|partnership|approval|expansion|investment|launch)"
+FRENO = _r(r"\b(?:fren(?:a|an|[oó]|aron|ada|ado)|suspend(?:e|en|i[oó]|ieron|ida|ido)|cancel(?:a|an|[oó]|aron|ada|ado)|posterg(?:a|an|[oó]|aron)|"
+           r"paraliz(?:a|an|[oó]|aron)|trab(?:a|an|[oó]|aron)|rechaz(?:a|an|[oó]|aron)|desist(?:e|en|i[oó])(?: de)?|pone[n]? en (?:suspenso|duda)|puso en (?:suspenso|duda))"
+           r"\s+(?:(?:la|el|las|los|su|sus|una|un|toda|parte|de|del|con|millonaria|mega|nueva)\s+){0,3}" + _TRATO + r"\b|"
+           r"\bse (?:cae|cay[oó]) (?:la|el|su) " + _TRATO + r"\b|"
+           r"\b(?:halts?|halted|suspends?|suspended|blocks?|blocked|scraps?|scrapped|cancels?|cancell?ed|delays?|delayed|abandons?|abandoned|"
+           r"calls? off|called off|walks? away from|pauses?|paused|rejects?|rejected|terminates?|terminated)\s+(?:[\w$.,'’&-]+\s+){0,4}?" + _DEAL + r"\b")
 RUMOR = _r(r"rumor|versiones|trascendi[oó]|seg[uú]n fuentes|analiza|evaluar[ií]a|podr[ií]a|reportedly|sources say|people familiar|considering|in talks")
+
+
+def signo(t: str) -> tuple[int, str | None]:
+    """(-1, 0, +1) de un titular y la palabra que lo decidió. Si trae algo bueno y algo malo, 0; un negocio frenado, -1."""
+    fr = FRENO.search(t)
+    if fr:
+        return -1, fr.group(0)
+    neg, pos = NEGATIVO.search(t), POSITIVO.search(t)
+    if not (neg or pos) or (neg and pos):
+        return 0, None
+    return (-1 if neg else 1), (neg or pos).group(0)
 
 
 def url_google(q: str, idioma: str = "es") -> str:
@@ -274,18 +296,17 @@ def detectar_empresas(titulares: list[dict], claves: dict[str, list[str]]) -> li
     for n in titulares:
         t = n.get("titulo") or ""
         tl = f" {t.lower()} "
-        neg, pos = NEGATIVO.search(t), POSITIVO.search(t)
-        if not (neg or pos) or (neg and pos):
+        d, motivo = signo(t)
+        if not d:
             continue
         for tk, cl in claves.items():
             if any(re.search(rf"(?<![\w]){re.escape(c)}(?![\w])", tl) for c in cl):
-                d = -1 if neg else 1
                 rumor = bool(RUMOR.search(t))
                 e = out.setdefault(tk, {"ticker": tk, "dir": 0, "rumor": rumor, "titulares": []})
                 e["dir"] += d
                 e["rumor"] = e["rumor"] and rumor
                 e["titulares"].append({"titulo": t, "link": n.get("link"), "fuente": n.get("fuente"), "dir": d,
-                                       "motivo": (neg or pos).group(0)})
+                                       "motivo": motivo})
     return [e for e in out.values() if e["dir"] != 0]
 
 
@@ -456,10 +477,9 @@ def noticias_papel(ticker: str, nombre: str | None, local: bool) -> dict:
     clas = []
     for n in tit[:12]:
         t = n["titulo"]
-        neg, pos = NEGATIVO.search(t), POSITIVO.search(t)
-        d = 0 if (neg and pos) or not (neg or pos) else (-1 if neg else 1)
+        d, motivo = signo(t)
         clas.append({"titulo": t, "link": n.get("link"), "fuente": n.get("fuente"), "fecha": n.get("fecha"), "dir": d,
-                     "rumor": bool(RUMOR.search(t)), "motivo": (neg or pos).group(0) if d else None})
+                     "rumor": bool(RUMOR.search(t)), "motivo": motivo})
     return {"nombre": base, "titulares": clas}
 
 
