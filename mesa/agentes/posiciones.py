@@ -8,8 +8,8 @@ confirma son de meses, no de semanas. Esta línea propone solo esas, cada una co
    CCL). 10 años, 64 acciones: mediana +4,4% (promedio +10,1%, suben 56%) contra -4,4% de cualquier día. Una alarma
    cercana (13%) saltaba antes del rebote 58% de las veces: el riesgo se maneja con el MONTO (que se banque -30%) y la
    alarma va lejos (debajo del mínimo del año o -25%).
-2. GRAHAM (CEDEARs, 12 meses). Cumple 5+ de los 7 criterios del inversor defensivo y el precio está debajo de su valor
-   según Graham (margen de seguridad). 576 balances 2010-2025: las de 5+ criterios le ganaron al S&P 60 de cada 100 años (+3,3%).
+2. LYNCH y GREENBLATT (CEDEARs, 12 meses). Graham dejó de proponer el 22/12: su prueba (60 de cada 100, +3,3%) no deshacía los
+   desdoblamientos de acciones; corregida, su regla le ganó al S&P 49 de cada 100 veces. Queda como información en la ficha.
 
 El riesgo se maneja con el tamaño: cantidad = riesgo por operación (1R de la configuración) / distancia a la alarma.
 Cada propuesta dice de dónde puede salir la plata (lo que vence pronto en la cartera). Se mide sola en la simulación.
@@ -246,20 +246,16 @@ def retrocesos(ctx, velas_de, ccl: dict, precio_de) -> list[dict]:
     return out
 
 
-def graham(almacen) -> list[dict]:
+def de_libros(almacen) -> list[dict]:
+    """Candidatas a 12 meses por las reglas de Lynch y Greenblatt. Graham no propone más (22/12, con el ok de Clau): con la
+    prueba corregida (scripts/probar_guia_graham.py) no le gana al S&P; sigue como dato en la ficha."""
     t = almacen.get("biblioteca/graham") or {}
     out = []
-    for tk, x in t.items():
-        ev = x.get("ev") or {}
-        if ev.get("cumple", 0) >= 5 and (ev.get("margen_pct") or -1) >= 0:
-            out.append({"ticker": tk, "tipo": "graham", "cumple": ev["cumple"], "margen": ev["margen_pct"], "frase": x.get("frase")})
-    out = sorted(out, key=lambda c: (-c["cumple"], -c["margen"]))
     # 20/11 (Lynch, probado a 12 meses): caja neta de más de 10% del precio (+15% contra el S&P, sin bancos ni financieras) o crece + PEG<1 + poca deuda (+4,2%)
     from .biblioteca import es_combo_lynch
-    ya_ = {c["ticker"] for c in out}
     for tk, x in t.items():
         ly = x.get("lynch") or {}
-        if tk in ya_ or not ly or ly.get("categoria") == "ciclica" or (ly.get("deuda_patrimonio") or 0) > 1:
+        if not ly or ly.get("categoria") == "ciclica" or (ly.get("deuda_patrimonio") or 0) > 1:
             continue
         from .biblioteca import es_formula_magica
         if es_formula_magica(x.get("calidad")) and not ((ly.get("caja_neta_pct") or 0) > 10 or es_combo_lynch(ly)):
@@ -318,7 +314,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
         reb = rebotes(ctx, ctx.cache.velas, ccl, precio_de)
         reb += [x for x in retrocesos(ctx, ctx.cache.velas, ccl, precio_de) if x["ticker"] not in {r["ticker"] for r in reb}]
         en_reb = {r["ticker"] for r in reb}
-        cand = {"fecha": hoy_s, "hora": hora, "lista": reb + [k for k in kost if k["ticker"] not in en_reb] + graham(almacen)[:8]}
+        cand = {"fecha": hoy_s, "hora": hora, "lista": reb + [k for k in kost if k["ticker"] not in en_reb] + de_libros(almacen)[:8]}
         almacen.put(CLAVE_CAND, cand)
     mias = {c["ticker"] for c in cartera}
     out = []
@@ -380,11 +376,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
                           if (c.get("caja") or 0) > 10 else
                           f"crece, está barata para lo que crece (PEG {str(c['peg']).replace('.', ',')}) y debe poco: en 2009-2025 le ganaron al S&P 500 56 de cada 100 años (+4,2%). "))
         else:
-            stop = round(entrada * 0.75, 2)
-            meses, objetivo = 12, round(entrada * 1.30, 2)
-            por_que = (f"📅 Posición de 12 meses (Graham): cumple {c['cumple']} de 7 criterios del inversor defensivo y el precio está "
-                       f"{c['margen']}% debajo de lo que valdría según su fórmula (margen de seguridad). En 2010-2025, las que cumplían 5 o más "
-                       f"le ganaron al S&P 500 60 de cada 100 años (+3,3%).")
+            continue  # tipo sin regla probada (p. ej. una candidata de Graham guardada antes del 22/12)
         try:  # 20/11 (Clau): qué tiempo aprox hace falta tenerla para ganar (scripts/probar_plazos.py)
             from .cartera_hoy import PLAZOS
             pz = (PLAZOS["rebote"] if c["tipo"] in ("rebote", "retroceso") else

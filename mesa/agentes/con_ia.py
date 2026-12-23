@@ -68,7 +68,8 @@ def _noticias(items: list[dict], ia: IA) -> list[Senal]:
     for n in items:
         txt = f"{n['titulo']} {n['resumen']}"
         tks = _tickers_en(txt)
-        d = -1 if _NEG.search(txt) else (1 if _POS.search(txt) else 0)
+        from .mundo import FRENO  # 22/12: un negocio frenado ("suspende la compra de") no es una buena noticia
+        d = -1 if _NEG.search(txt) or FRENO.search(txt) else (1 if _POS.search(txt) else 0)
         for tk in tks:
             if d:
                 out.append(Senal("noticias", tk, d, 0.3, n["titulo"], {"link": n["link"], "regla": True}))
