@@ -890,6 +890,14 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
             contexto_txt += ". " + _to1.texto_corto()
     except Exception:
         pass
+    exposicion = None
+    try:  # 23/12 (Clau): cuánto de lo invertido está en acciones argentinas. Informa: no vota, no frena, no cambia cantidades
+        from .agentes import exposicion as _expo
+        exposicion = _expo.calcular(ctx, cartera, {} if simular else (almacen.get("ui/panel") or {}).get("titulos"))
+        if exposicion:
+            contexto_txt += ". " + _expo.texto(exposicion) + " Entre dos ideas parecidas, preferí la que no suma más Argentina; no descartes una por esto."
+    except Exception as ex:
+        print(f"[exposición] {type(ex).__name__}")  # sin detalle: los logs son públicos
     debatidos = [e for e in aprobados if "debate" in e]
     # Jefe que aprendió combinaciones: probabilidad de ganar más que la comisión a 20 ruedas
     modelo = almacen.get("jefe/modelo") or {}
@@ -1095,6 +1103,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                             float(cap.get("monto_ars") or 0) or None)
     except Exception as ex:  # el auditor nunca frena la ronda
         print(f"[auditor] propuestas: {ex}")
+    try:  # 23/12: de cuánto a cuánto pasa Argentina si comprás (va al final, con la cantidad y el precio ya definitivos)
+        from .agentes import exposicion as _expo
+        nuevas = [_expo.anotar(ctx, e, exposicion) for e in nuevas]
+    except Exception as ex:
+        print(f"[exposición] {type(ex).__name__}")
     reg.nuevas(nuevas)
 
     # --- simulación en papel: 1.000 nominales de cada oportunidad/propuesta, medida en pesos ---
@@ -1502,7 +1515,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         if not simular:
             from .agentes import entrenador as _ent
             entrenador_estado = _ent.armar(almacen.get("usuario/operaciones") or [], almacen.get("usuario/cartera") or [], cache.velas,
-                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado, seg_cartera)
+                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado, seg_cartera, exposicion)
     except Exception as ex:
         print(f"[entrenador] {ex}")
     almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,

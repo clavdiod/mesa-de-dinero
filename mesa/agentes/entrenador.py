@@ -220,7 +220,7 @@ def resumen(ventas: list[dict]) -> dict:
 
 
 def armar(operaciones, cartera, velas_de, precio_de, hoy: str, previo: dict | None = None,
-          seguimiento: dict | None = None) -> dict:
+          seguimiento: dict | None = None, exposicion: dict | None = None) -> dict:
     """previo: lo que dejó este agente en la ronda anterior (viaja en ui/estado, no suma escrituras)."""
     from datetime import date, timedelta
     previo = previo or {}
@@ -235,7 +235,9 @@ def armar(operaciones, cartera, velas_de, precio_de, hoy: str, previo: dict | No
     desde = (date.fromisoformat(hoy) - timedelta(days=DIAS_AVISO)).isoformat()
     avisos = (nuevos + [x for x in previo.get("avisos") or [] if x.get("fecha", "") >= desde])[:20]
     pend, esperas = pendientes(previo, seguimiento, f, precio_de, velas_de, hoy)
-    return {"fecha": hoy, "ventas": ventas[:30], "resumen": resumen(ventas), "avisos": avisos, "foto": f,
+    from .exposicion import seguir as _seguir
+    dias, l_expo = _seguir(exposicion, previo.get("exposicion_dias"), hoy)
+    return {"exposicion_dias": dias, "lineas_exposicion": l_expo, "fecha": hoy, "ventas": ventas[:30], "resumen": resumen(ventas), "avisos": avisos, "foto": f,
             "pendientes": pend, "esperas": esperas, "lineas_pendientes": lineas_pendientes(pend, esperas)}
 
 
@@ -252,4 +254,4 @@ def dato(e: dict | None, tk: str) -> list[str]:
 def lineas_semana(e: dict | None, lunes: str) -> list[str]:
     if not e:
         return []
-    return list(e.get("lineas_pendientes") or []) + list((e.get("resumen") or {}).get("lineas") or []) + [x["texto"] for x in e.get("avisos") or [] if x.get("fecha", "") >= lunes]
+    return list(e.get("lineas_pendientes") or []) + list(e.get("lineas_exposicion") or []) + list((e.get("resumen") or {}).get("lineas") or []) + [x["texto"] for x in e.get("avisos") or [] if x.get("fecha", "") >= lunes]

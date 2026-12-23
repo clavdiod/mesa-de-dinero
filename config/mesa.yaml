@@ -82,6 +82,11 @@ riesgo:
   clima_malo_tamano_r: 0.5
   no_perseguir_suba_pct: 2.5     # si hoy ya subió esto, la entrada va con límite más abajo
 
+# 23/12: cuánto de lo invertido está en acciones argentinas (mesa/agentes/exposicion.py). Solo informa.
+exposicion:
+  alerta_pct: 60                # desde acá la propuesta lleva el aviso con lo que pasó en la historia
+  cedears_argentinos: [VIST]    # cotizan como CEDEAR pero su negocio está en Argentina
+
 ia:
   modelo_jefe: "claude-sonnet-5-5"
   modelo_rapido: "claude-haiku-5-5"
