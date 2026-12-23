@@ -381,6 +381,13 @@ def diario(simular: bool = False) -> dict:
                 cur = _cur.armar(hoy, _ma.bcra_ultimos(), _ma.dolar_futuro(hoy), bonos_cer, _ma.bcra_serie(30, _d(2023, 1, 1)),
                                  prop_rf.get("lecaps") or [], _ma.bcra_serie(27, _d(2025, 1, 1)), _cfg().get("banda") or {},
                                  exp_[max(exp_)] if exp_ else None)
+                try:  # 23/12: tabla CER (TIR real, duración, desvío contra vecinos) e historia propia, gratis y sin IOL
+                    hist_cer = a.get("macro/cer_historia") or {}
+                    cur["tabla_cer"] = _cur.tabla_cer(cur.get("cer") or [], hist_cer, hoy.isoformat())
+                    if cur.get("cer"):
+                        a.put("macro/cer_historia", _cur.sumar_historia(hist_cer, cur["cer"], hoy.isoformat()))
+                except Exception as ex4:
+                    print(f"[cierre] tabla CER: {ex4}")
                 a.put("macro/curvas", cur)
             except Exception as ex3:
                 print(f"[cierre] curvas: {ex3}")

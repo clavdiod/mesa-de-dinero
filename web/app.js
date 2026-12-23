@@ -1074,6 +1074,17 @@ function pintarAsimetria() {
     <p class="tenue">⭐ = lo tenés. La regla: buscar mucho para ganar y poco para perder; 3 a 1 o más es asimétrico (una ganancia compensa tres pérdidas). Cuanto más bajan los bonos, mejor se pone. Solo información: no vota ni propone compras.</p></details>`;
 }
 
+// 23/12: bonos CER sin cupón: TIR real, duración y desvío contra los vecinos de plazo. Solo información.
+function tablaCer(filas) {
+  if (!(filas || []).length) return "";
+  const sg = (x) => (x > 0 ? "+" : "") + num(x, 2);
+  const chip = (f) => !f.opero ? `<span class="tenue">no operó</span>` : f.desvio == null ? `<span class="tenue">sin comparar</span>`
+    : `<span class="chip ${f.estado === "barato" ? "verde" : f.estado === "caro" ? "rojo" : "amar"}">${sg(f.desvio)} ${esc(f.estado)}</span>`;
+  return `<p class="tenue" style="margin-top:8px"><b>Bonos CER sin cupón:</b> cuánto rinden por encima de la inflación</p><div class="tabla-scroll"><table><tr><th>Bono</th><th class="n">TIR real</th><th>Contra vecinos</th><th class="n">Cambio</th><th class="n">Duración (años)</th><th>Vence</th></tr>
+    ${filas.map((f) => `<tr><td>${esc(f.ticker)}</td><td class="n"><b>${num(f.tir_real_pct, 2)}%</b></td><td style="white-space:nowrap">${chip(f)}</td><td class="n">${f.cambio_tir == null ? "—" : sg(f.cambio_tir)}</td><td class="n">${num(f.duracion, 2)}</td><td>${esc(fechaLarga(f.vence))}</td></tr>`).join("")}</table></div>
+    <p class="tenue">"Barato" = rinde al menos 0,3 puntos más que los bonos de plazo parecido. Ojo: si un vecino está muy caro, el de al lado parece barato. Sirve para elegir entre dos CER si ya ibas a comprar: en la prueba (junio a diciembre de 2026) la ventaja fue de 0,46% en un mes y no paga el costo de rotar.</p>`;
+}
+
 // 12/11: dólar, tasas e inflación esperada (banda, dólar futuro, CER contra LECAP)
 function pintarCurvas() {
   const r = ESTADO.estado?.curvas, el = $("#curvas");
@@ -1088,6 +1099,7 @@ function pintarCurvas() {
       ${r.futuros.map((f) => `<tr><td>${esc(f.contrato.slice(3, 5))}/${esc(f.contrato.slice(7))}</td><td class="n">${num(f.precio)}</td><td class="n">${num(f.devaluacion_total_pct, 1)}%</td><td class="n">${num(f.devaluacion_mensual_pct, 2)}%</td></tr>`).join("")}</table></div>` : ""}
     ${(r.breakeven || []).length ? `<p class="tenue" style="margin-top:8px"><b>Inflación que espera el mercado</b> (LECAP contra bono CER de plazo parecido)</p><div class="tabla-scroll"><table><tr><th>Vence</th><th>LECAP</th><th class="n">Tasa por mes</th><th>CER</th><th class="n">Tasa real por mes</th><th class="n">Inflación implícita</th></tr>
       ${r.breakeven.map((p) => `<tr><td>${esc(fecha(p.vence))}</td><td>${esc(p.lecap)}</td><td class="n">${num(p.tem_lecap, 2)}%</td><td>${esc(p.cer)}</td><td class="n">${num(p.tem_real_cer, 2)}%</td><td class="n"><b>${num(p.inflacion_implicita_mensual, 2)}%</b></td></tr>`).join("")}</table></div>` : ""}
+    ${tablaCer(r.tabla_cer)}
     <p class="tenue">Fuentes públicas y gratis: BCRA (dólar mayorista, CER, inflación, tasas), A3 Mercados (dólar futuro), BYMA y data912 (bonos). Se actualiza al cierre de cada día. Solo información: no vota.</p></details>`;
 }
 
