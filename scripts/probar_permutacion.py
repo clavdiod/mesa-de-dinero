@@ -12,6 +12,9 @@ Dos exámenes:
   MEZCLA (el del artículo): los días se barajan (el mismo orden para todos los papeles), se rearma el precio y se buscan de nuevo las
     señales. Conserva la suba total y el movimiento conjunto de cada día. Solo papeles con los 10 años completos.
   p = de cada 100 historias al azar, cuántas dieron igual o mejor que la real. Con 8 reglas se corrige por mirar muchas (Holm).
+Agregado DESPUÉS de la primera corrida (control de realismo, no para elegir el mejor número): "liquidas" = solo cuando el papel venía operando
+  US$ 100.000 o más por día (promedio de 20 ruedas); "al_cierre" = comprar al cierre del día siguiente en vez de la apertura (la apertura de
+  Yahoo para Buenos Aires no siempre es un precio que se pudo pagar). Se sacaron TECOD, TGN4D y TGSUD (ya están en dólares).
 Solo fuentes públicas. Sin IOL, IA, base de la mesa ni secretos. Límite: solo papeles que hoy existen (sesgo de supervivencia).
 """
 import json, sys, time
@@ -22,6 +25,22 @@ import pandas as pd
 
 COSTO = 1.2
 R = np.random.default_rng(20261223)
+OPC = {"entrada": "O", "monto": 0.0}  # se cambia solo para los controles de realismo
+VARIANTES = {"liquidas": {"entrada": "O", "monto": 1e5}, "liquidas_al_cierre": {"entrada": "C", "monto": 1e5}}
+
+
+def con_variantes(fn):
+    """La ficha normal más las de los controles de realismo."""
+    base = fn()
+    for k, o in VARIANTES.items():
+        antes = dict(OPC); OPC.update(o)
+        try:
+            v = fn()
+            base[k] = {c: v[c] for c in ("casos", "papeles", "promedio", "mediana", "suben", "ventaja", "neto_costo", "primera_mitad", "segunda_mitad", "calendario")}
+        except Exception as ex:
+            base[k] = f"{type(ex).__name__}: {ex}"[:100]
+        OPC.update(antes)
+    return base
 
 
 # ---------- panel ----------
@@ -59,11 +78,13 @@ def atras(X, n):
 
 def futuro(P, h):
     """% de comprar a la apertura del día siguiente y vender al cierre h ruedas después de la señal. NaN si no se podía operar."""
-    O, C, V = P["O"], P["C"], P["V"]
+    O, C, V = P[OPC["entrada"]], P["C"], P["V"]
     F = np.full_like(C, np.nan)
     F[:-h] = (C[h:] / O[1: len(O) - h + 1] - 1) * 100
     oper = np.zeros_like(C, bool); oper[:-1] = V[1:] > 0
     activo = rol((V > 0).astype(float), 20, "sum") >= 15
+    if OPC["monto"]:
+        activo &= rol(C * V, 20, "mean") >= OPC["monto"]
     return np.where(oper & activo, np.clip(F, -80, 150), np.nan)
 
 
@@ -211,12 +232,13 @@ def examen_modelo(nombre, series, entrenar, tks, fechas, P):
     s = np.hstack([np.ones((len(Z), 1)), Z, Z ** 2]) @ np.array(m["w"])
     um = np.sort(s)[-max(20, len(s) // 10)]
     pos, col = {f: i for i, f in enumerate(fechas)}, {t: i for i, t in enumerate(tks)}
-    F = futuro(P, 5)
     S = [(pos[f], col[t]) for (f, t), v in zip(ks, s) if v >= um and f in pos and t in col]
-    d, j = np.array(S).T
-    ok = np.isfinite(F[d, j]); d, j = d[ok], j[ok]
+    d0, j0 = np.array(S).T
     lo = pos[min(f for f, _ in ks if f in pos)]
-    r = ficha(nombre, d, j, F, float(np.nanmean(F[lo:])), 5, fechas, lo)
+    def una():
+        F = futuro(P, 5); ok = np.isfinite(F[d0, j0])
+        return ficha(nombre, d0[ok], j0[ok], F, float(np.nanmean(F[lo:])), 5, fechas, lo)
+    r = con_variantes(una)
     return {**r, "examen_desde": corte, "prueba_mesa": m["prueba"], "activo_10a": m["activo"]}
 
 
@@ -245,7 +267,7 @@ def universo(grupo):
     if grupo == "cedears":
         xs = {t for t in xs if t.isalpha() and not (t[-1] in "DCB" and t[:-1] in xs)} - COBERTURAS - APALANCADOS - NO_EMPRESA
     else:
-        xs = {t for t in xs if not (t[-1] in "DCB" and t[:-1] in xs)}
+        xs = {t for t in xs if not (t[-1] in "DCB" and t[:-1] in xs)} - {"TECOD", "TGN4D", "TGSUD"}
     return sorted(xs)
 
 
@@ -259,8 +281,10 @@ def correr_arg(n):
     out = []
     reglas = {"rebote": (s_rebote, 63), "retroceso": (s_retroceso, 63), "panico_arg": (s_panico, 63)}
     for k, (f, h) in reglas.items():
-        F = futuro(P, h); d, j = unicas(f(P), F)
-        out.append(ficha(k, d, j, F, float(np.nanmean(F)), h, fechas))
+        def una(k=k, f=f, h=h):
+            F = futuro(P, h); d, j = unicas(f(P), F)
+            return ficha(k, d, j, F, float(np.nanmean(F)), h, fechas)
+        out.append(con_variantes(una))
     out.append(examen_modelo("anticipador_arg", acc, lambda rf: AA.entrenar_arg(acc, merv, rp, ccl, rasgos_fn=rf), tks, fechas, P))
     mz = examen_mezcla(P, {k: ((lambda ll, f=f: f), h, False) for k, (f, h) in reglas.items()}, n)
     return {"papeles": tks, "desde": fechas[0], "hasta": fechas[-1], "ruedas": len(fechas), "reglas": out, "mezcla": mz}
@@ -268,14 +292,40 @@ def correr_arg(n):
 
 def correr_cedears(n):
     from mesa.agentes import anticipo as A, fundamentos as FU, ganancia12m as G
-    from mesa.agentes.profesionales import ETF_SECTOR, sector_de
+    from mesa.agentes.profesionales import ETF_SECTOR
     from mesa.datos import gratis
     ser = bajar(universo("cedears"))
     spy = bajar(["SPY"])["SPY"]; fechas = [x["fecha"] for x in spy]
     P, tks = panel(ser, fechas)
     etfs = sorted(set(ETF_SECTOR.values())); E, et = panel(bajar(etfs), fechas)
-    with ThreadPoolExecutor(4) as ex:
-        sec = dict(zip(tks, ex.map(lambda t: ETF_SECTOR.get(sector_de(t) or ""), tks)))
+    import requests
+    from mesa.agentes.profesionales import UA
+    sec, pend = {}, list(tks)
+    for vuelta in range(4):  # de a uno y con pausa: en la primera corrida Nasdaq cortó la conexión
+        for t in list(pend):
+            try:
+                x = requests.get(f"https://api.nasdaq.com/api/company/{t}/company-profile", headers=UA, timeout=12).json()
+                sec[t] = ETF_SECTOR.get((((x.get("data") or {}).get("Sector") or {}).get("value")) or ""); pend.remove(t)
+            except Exception as e_:
+                if len(pend) > 340: print("nasdaq", t, type(e_).__name__)
+                if vuelta == 0 and len(sec) == 0 and tks.index(t) > 8: break
+            time.sleep(0.15)
+        time.sleep(5)
+    fuente = "nasdaq"
+    if sum(1 for v in sec.values() if v) < 150:  # plan B: rubro (SIC) que cada empresa declara a la SEC, llevado al ETF de su sector
+        fuente = "SEC (rubro SIC)"; ck = FU._ciks()
+        def etf_sic(n):
+            for a, b, e in ((3570, 3579, "XLK"), (3661, 3679, "XLK"), (7370, 7374, "XLK"), (3820, 3829, "XLK"), (2830, 2836, "XLV"), (3840, 3851, "XLV"), (8000, 8099, "XLV"),
+                            (6320, 6324, "XLV"), (6798, 6798, "XLRE"), (6500, 6599, "XLRE"), (6000, 6799, "XLF"), (1300, 1389, "XLE"), (2900, 2999, "XLE"), (1200, 1299, "XLE"),
+                            (4900, 4999, "XLU"), (4800, 4899, "XLC"), (2700, 2799, "XLC"), (7800, 7999, "XLC"), (1000, 1499, "XLB"), (2600, 2699, "XLB"), (2800, 2829, "XLB"),
+                            (2860, 2899, "XLB"), (3200, 3399, "XLB"), (2000, 2199, "XLP"), (2840, 2844, "XLP"), (5400, 5499, "XLP"), (5140, 5149, "XLP"), (5331, 5331, "XLP"),
+                            (5912, 5912, "XLP"), (3710, 3716, "XLY"), (5200, 5999, "XLY"), (7000, 7099, "XLY"), (2300, 2399, "XLY"), (3000, 3199, "XLY"), (3400, 4799, "XLI")):
+                if a <= n <= b: return e
+        for t in tks:
+            if t not in ck: continue
+            try: sec[t] = etf_sic(int(gratis._S.get(f"https://data.sec.gov/submissions/CIK{ck[t]}.json", headers=FU.H, timeout=30).json().get("sic") or 0))
+            except Exception as e_: print("sic", t, type(e_).__name__)
+            time.sleep(0.15)
     Ec = [E["C"]]
     def sector(cols):
         ts = [t for t, c in zip(tks, cols) if c]
@@ -291,9 +341,13 @@ def correr_cedears(n):
         return fn
     todos = np.ones(len(tks), bool); out = []
     for h in (20, 60):
-        F = futuro(P, h); d, j = unicas(s_gap(P), F); out.append(ficha("gap" if h == 20 else "gap_60", d, j, F, float(np.nanmean(F)), h, fechas))
-        d, j = sector(todos)(P); ok = np.isfinite(F[d, j]); ref = np.nanmedian(F, axis=1)[:, None]
-        out.append(ficha("sector" if h == 20 else "sector_60", d[ok], j[ok], F, ref, h, fechas))
+        def g(h=h):
+            F = futuro(P, h); d, j = unicas(s_gap(P), F)
+            return ficha("gap" if h == 20 else "gap_60", d, j, F, float(np.nanmean(F)), h, fechas)
+        def sc(h=h):
+            F = futuro(P, h); d, j = sector(todos)(P); ok = np.isfinite(F[d, j])
+            return ficha("sector" if h == 20 else "sector_60", d[ok], j[ok], F, np.nanmedian(F, axis=1)[:, None], h, fechas)
+        out += [con_variantes(g), con_variantes(sc)]
     F = futuro(P, 63); d, j = unicas(s_panico(P), F)
     out.append(ficha("panico_ced_sin_filtro", d, j, F, float(np.nanmean(F)), 63, fechas))
     cik, sg = FU._ciks(), {}
@@ -309,7 +363,11 @@ def correr_cedears(n):
         return e["eps"] if e else np.nan
     e = np.array([eps(a, b) for a, b in zip(d, j)])
     for nom, m in (("panico_ced_gana", e > 0), ("panico_ced_pierde", e < 0)):
-        if m.sum() >= 20: out.append(ficha(nom, d[m], j[m], F, float(np.nanmean(F)), 63, fechas))
+        if m.sum() >= 20:
+            def pn(nom=nom, m=m):
+                F = futuro(P, 63); a, b = d[m], j[m]; ok = np.isfinite(F[a, b])
+                return ficha(nom, a[ok], b[ok], F, float(np.nanmean(F)), 63, fechas)
+            out.append(con_variantes(pn))
     ct = {k: dict(gratis.yahoo(s, "10y")) for k, s in (("spy", "SPY"), ("vix", "^VIX"), ("btc", "BTC-USD"))}
     out.append(examen_modelo("anticipador", ser, lambda rf: A.entrenar(ser, ct["spy"], ct["vix"], ct["btc"], rasgos_fn=rf), tks, fechas, P))
     def extra(o):  # los sectores se barajan con el mismo orden de días que los papeles
@@ -318,7 +376,7 @@ def correr_cedears(n):
     extra(np.arange(len(fechas) - 21))
     mz = examen_mezcla(P, {"gap": ((lambda ll: s_gap), 20, False), "gap_60": ((lambda ll: s_gap), 60, False), "sector": (sector, 20, True),
                            "sector_60": (sector, 60, True), "panico_ced_sin_filtro": ((lambda ll: s_panico), 63, False)}, n, extra)
-    return {"papeles": tks, "sin_sector": sum(1 for t in tks if not sec.get(t)), "desde": fechas[0], "hasta": fechas[-1], "ruedas": len(fechas), "reglas": out, "mezcla": mz}
+    return {"papeles": tks, "fuente_sector": fuente, "sectores": {t: sec.get(t) for t in tks}, "sin_sector": sum(1 for t in tks if not sec.get(t)), "desde": fechas[0], "hasta": fechas[-1], "ruedas": len(fechas), "reglas": out, "mezcla": mz}
 
 
 if __name__ == "__main__":
