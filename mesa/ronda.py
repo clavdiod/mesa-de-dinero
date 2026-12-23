@@ -1475,8 +1475,16 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         colas_estado = _colas.para_oficina(ctx, cartera or [], lista or [], ivs=termo_.get("ivs") if termo_.get("fecha") == hoy.isoformat() else None)
     except Exception as ex:
         print(f"[colas] oficina: {ex}")
+    entrenador_estado = estado_ui.get("entrenador")  # si falla, queda lo de la ronda anterior (con la foto de tus alarmas)
+    try:  # 23/12: el Entrenador mira cómo se opera (ventas, alarmas, hábitos). Informa: no vota ni frena
+        if not simular:
+            from .agentes import entrenador as _ent
+            entrenador_estado = _ent.armar(almacen.get("usuario/operaciones") or [], almacen.get("usuario/cartera") or [], cache.velas,
+                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado, seg_cartera)
+    except Exception as ex:
+        print(f"[entrenador] {ex}")
     almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,
-                              "auditor": auditor_estado, "colas": colas_estado})
+                              "auditor": auditor_estado, "colas": colas_estado, "entrenador": entrenador_estado})
     if alertas_lista:
         almacen.put("ui/alertas", (alertas_lista + previas)[:60])
     consumo.guardar()

@@ -65,6 +65,13 @@ def expediente(tk: str, c: dict | None, estado: dict, balance: dict | None, fund
             exp["ratios_con_pares"] = rat
     except Exception:
         pass
+    try:  # 23/12: el Entrenador aporta cómo se viene operando el papel (no opina del papel)
+        from .entrenador import dato as _dato_ent
+        con = _dato_ent(estado.get("entrenador"), tk)
+        if con:
+            exp["conducta_del_inversor"] = con
+    except Exception:
+        pass
     if c:
         alarmas = [float(a["nivel"]) for a in c.get("alertas") or [] if a.get("tipo") == "baja" and a.get("nivel")]
         exp["plan"] = {"compra": c.get("precio"), "alarma": max(alarmas) if alarmas else None,
@@ -107,6 +114,7 @@ def con_ia(ia, exp: dict) -> dict | None:
                "máximo 2 oraciones, en castellano rioplatense simple, sin jerga. Después decí qué pesa más hoy: "
                "'alcista', 'bajista' o 'parejo', y por qué en una oración. Si los fundamentos traen lo que diría Buffett "
                "(ventaja duradera, rendimiento para el dueño, valor), usalo como argumento de fondo, no de semanas. "
+               "Si hay conducta_del_inversor, es sobre cómo opera él: no la uses como argumento de que el papel sube o baja. "
                "Es una lectura, no una orden de venta. " + REGLAS_CLAU +
                ' Formato: {"alcista": "...", "bajista": "...", "pesa": "alcista|bajista|parejo", "por_que": "..."}')
     r = ia.json(sistema, json.dumps(exp, ensure_ascii=False, default=str)[:5000], rapido=True, max_tokens=500)

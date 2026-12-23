@@ -129,6 +129,13 @@ def armar(a, hoy: date, panel: dict, velas, sector, flujos: dict, macro: dict, a
             secciones.append({"titulo": "💼 Tu cartera", "lineas": lin})
     except Exception as ex:
         print(f"[informe] cartera: {ex}")
+    try:  # 23/12: el Entrenador, una vez por semana y de a 20 operaciones
+        from .entrenador import lineas_semana
+        le = lineas_semana(estado.get("entrenador"), lunes.isoformat())
+        if le:
+            secciones.append({"titulo": "🧘 Cómo venís operando", "lineas": le})
+    except Exception as ex:
+        print(f"[informe] entrenador: {ex}")
 
     # 4. lo que aprendieron los agentes
     pesos = ((estado.get("comite") or {}).get("pesos")) or {}
