@@ -1341,7 +1341,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "ratios": ctx.extra.get("ratios"),
         "asimetria": _asimetria(ctx, cartera, hoy, None if simular else almacen),
         "curvas": None if simular else almacen.get("macro/curvas"),
-        "graficos": _graficos(ctx, cartera, seg_cartera),
+        "graficos": _graficos(ctx, cartera, seg_cartera, proy_cartera, None if simular else almacen),
         "seguimiento_cartera": seg_cartera,
         "memoria": None if simular else (almacen.get("memoria/papeles") or {}),
         "pronosticos": libreta[:200],
@@ -1828,17 +1828,21 @@ def _mesa_opciones(ctx, almacen, iol, hoy, cartera, opinion, por_ticker, reg, ca
         return guard or None
 
 
-def _graficos(ctx, cartera: list[dict], seg: dict) -> dict:
+def _graficos(ctx, cartera: list[dict], seg: dict, proy: dict | None = None, almacen=None) -> dict:
     """Velas de un año y niveles (máx/mín, soportes, resistencias, línea de tendencia, tu plan) de cada papel de tu cartera."""
     from .agentes import grafico
-    out = {}
+    out, ops = {}, []
+    try:  # 23/12: tus compras y ventas anotadas, para marcarlas
+        ops = (almacen.get("usuario/operaciones") if almacen else None) or []
+    except Exception as ex:
+        print(f"[gráfico] operaciones: {type(ex).__name__}")
     for pos in cartera:
         tk = str(pos.get("ticker", "")).upper()
         t = ctx.titulo(tk) or {}
         if not tk or t.get("grupo") in ("ons", "soberanos", "letras", "bonos", "cauciones") or not ctx.cache:
             continue
         try:
-            g = grafico.armar(ctx.cache.velas(tk), t.get("ultimo") or 0, pos, (seg or {}).get(tk))
+            g = grafico.armar(ctx.cache.velas(tk), t.get("ultimo") or 0, pos, (seg or {}).get(tk), (proy or {}).get(tk), ops)
             if g:
                 out[tk] = g
         except Exception as ex:

@@ -286,3 +286,9 @@ details.reglas li { margin: 6px 0; }
 .pv-fila:first-of-type { border-top: 0; }
 .pv-fila .tk { font-weight: 700; }
 .card.pv-alerta { border: 1px solid var(--rojo); }
+/* 23/12: tu plan en cada papel */
+.plan-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0 4px; }
+@media (min-width: 560px) { .plan-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.plan-g .met span { display: block; }
+.plan-det { margin: 6px 0; } .plan-det summary { padding: 6px 0; font-size: 14px; }
+.graf-modo { display: flex; gap: 6px; margin: 4px 0 8px; }

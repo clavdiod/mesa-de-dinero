@@ -746,6 +746,7 @@ function pintarUsuario() {
         <span class="item-precio">${num(u)}${r === null ? "" : ` <span class="chip ${color(r)}">${pct(r)}</span>`}</span>
         <button class="quitar" data-quitar-cartera="${i}" aria-label="Quitar ${esc(x.ticker)}">✕</button></div>
       <div class="item-det">${num(x.cantidad, 0)} nominales · compra ${num(x.precio)}${u ? "" : " · sin cotización en la ronda"}</div>
+      ${planCartera(x.ticker.toUpperCase())}
       ${segCartera(x.ticker.toUpperCase())}
       ${(() => { const p = (ESTADO.estado?.proyeccion_cartera || {})[x.ticker.toUpperCase()]; if (!p) return "";
         const col = /Vender/.test(p.consejo) ? "rojo" : /Tomar|Vigilar/.test(p.consejo) ? "amar" : "verde";
@@ -2037,6 +2038,29 @@ setInterval(() => { if (!document.hidden && !BLOQUEADA) { cargar(); pintarSimula
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !BLOQUEADA) cargar(); });
 
 
+// ---------- 📈 tu plan en cada papel (23/12): cuánto vas, cuánto queda en la alarma, cuánto falta y el gráfico ----------
+const GRAF_ABIERTOS = new Set();
+function planCartera(tk) {
+  const p = (ESTADO.estado?.graficos || {})[tk]?.plan; if (!p) return "";
+  const pesos = (v) => (v === null || v === undefined ? "" : `${v < 0 ? "−" : "+"}$${num(Math.abs(v), 0)}`);
+  const cel = (t, v, sub) => `<div class="met"><span>${t}</span><b>${v}</b><span>${sub}</span></div>`;
+  const nomAl = p.alarma_origen === "mesa" ? "piso de la mesa" : "alarma";
+  return `<div class="plan-g">
+    ${cel(p.ganancia_pct < 0 ? "Vas perdiendo" : "Vas ganando", pct(p.ganancia_pct, 1), pesos(p.ganancia))}
+    ${p.alarma ? cel(`Si vendés en ${p.alarma_origen === "mesa" ? "el piso" : "la alarma"}`, pct(p.en_alarma_pct, 1), pesos(p.en_alarma)) : cel("Alarma", "—", "sin alarma cargada")}
+    ${p.objetivo ? cel("Hasta el objetivo", p.a_objetivo_pct > 0 ? pct(p.a_objetivo_pct, 1) : "ya lo pasó", `$${num(p.objetivo)}`) : cel("Objetivo", "—", "sin objetivo")}
+    ${p.alarma ? cel(`Hasta ${p.alarma_origen === "mesa" ? "el piso" : "la alarma"}`, p.tocada ? "ya la tocó" : pct(p.a_alarma_pct, 1), `$${num(p.alarma)}`) : ""}</div>
+    ${p.alarma_cerca ? `<div class="item-det">⚠️ La ${nomAl === "alarma" ? "alarma" : "salida"} está tan cerca que un día normal la puede tocar.</div>` : ""}
+    <details class="plan-det" data-graf-plan="${esc(tk)}" ${GRAF_ABIERTOS.has(tk) ? "open" : ""}><summary>📈 Ver gráfico con mis compras y ventas</summary><div></div></details>`;
+}
+// el gráfico se dibuja recién al abrirlo; si la pantalla se repinta con la ronda, queda abierto
+document.addEventListener("toggle", (ev) => {
+  const d = ev.target; if (!d.dataset?.grafPlan || !d.isConnected) return;
+  if (!d.open) { GRAF_ABIERTOS.delete(d.dataset.grafPlan); return; }
+  GRAF_ABIERTOS.add(d.dataset.grafPlan);
+  const caja = d.querySelector("div"); if (!caja.childElementCount) dibujarGrafico(caja, d.dataset.grafPlan, "plan");
+}, true);
+
 // ---------- gráfico de velas con soportes, máximos y tu plan (como los análisis técnicos) ----------
 let LWC = null;
 function cargarLWC() {
@@ -2046,12 +2070,14 @@ function cargarLWC() {
     sc.onload = () => ok(window.LightweightCharts); sc.onerror = mal; document.head.append(sc); });
   return LWC;
 }
-async function dibujarGrafico(caja, tk) {
+async function dibujarGrafico(caja, tk, modo = "tecnico") {
   const g = (ESTADO.estado?.graficos || {})[tk]; if (!g || !caja) return;
   caja.innerHTML = '<p class="tenue">Cargando gráfico…</p>';
   let L; try { L = await cargarLWC(); } catch (_) { caja.innerHTML = '<p class="tenue">No se pudo cargar el gráfico.</p>'; return; }
   const css = getComputedStyle(document.documentElement), col = (v, d) => (css.getPropertyValue(v).trim() || d);
-  caja.innerHTML = `<div class="graf" style="height:320px"></div><div class="graf-ley tenue"></div>`;
+  const esPlan = modo === "plan" && g.plan;
+  caja.innerHTML = `${g.plan ? `<div class="graf-modo"><button class="chico ${esPlan ? "prim" : ""}" data-m="plan" aria-pressed="${!!esPlan}">Mi plan</button><button class="chico ${esPlan ? "" : "prim"}" data-m="tecnico" aria-pressed="${!esPlan}">Técnico, un año</button></div>` : ""}<div class="graf" style="height:320px"></div><div class="graf-ley tenue"></div>`;
+  caja.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => dibujarGrafico(caja, tk, b.dataset.m));
   const ch = L.createChart(caja.querySelector(".graf"), { autoSize: true, layout: { background: { color: "transparent" }, textColor: col("--tenue", "#888") },
     grid: { vertLines: { visible: false }, horzLines: { color: col("--borde", "#333") } }, rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false } });
   const velas = ch.addCandlestickSeries({ upColor: col("--verde", "#22c55e"), downColor: col("--rojo", "#ef4444"), borderVisible: false,
@@ -2061,17 +2087,31 @@ async function dibujarGrafico(caja, tk) {
   const pm = ch.addLineSeries({ color: col("--azul", "#60a5fa"), lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
   pm.setData(g.velas.slice(19).map((_, i) => ({ time: g.velas[i + 19][0], value: g.velas.slice(i, i + 20).reduce((a, x) => a + x[4], 0) / 20 })));
   const linea = (precio, color, titulo, estilo = 2) => precio && velas.createPriceLine({ price: precio, color, lineWidth: 1, lineStyle: estilo, axisLabelVisible: true, title: titulo });
-  linea(g.max_1a, col("--tenue", "#888"), "máx. año", 0); linea(g.min_1a, col("--tenue", "#888"), "mín. año", 0);
+  if (!esPlan) { linea(g.max_1a, col("--tenue", "#888"), "máx. año", 0); linea(g.min_1a, col("--tenue", "#888"), "mín. año", 0);
   (g.resistencias || []).slice(0, 2).forEach((r) => linea(r.nivel, col("--amar", "#f59e0b"), `techo (${r.toques})`));
-  (g.soportes || []).slice(0, 2).forEach((r) => linea(r.nivel, col("--verde", "#22c55e"), `piso (${r.toques})`));
-  linea(g.compra, col("--txt", "#ddd"), "tu compra", 1); linea(g.alarma, col("--rojo", "#ef4444"), "alarma de venta", 0); linea(g.objetivo, col("--verde", "#22c55e"), "objetivo", 0);
-  if (g.linea) {  // línea de tendencia prolongada hasta hoy
+  (g.soportes || []).slice(0, 2).forEach((r) => linea(r.nivel, col("--verde", "#22c55e"), `piso (${r.toques})`)); }
+  linea(g.compra, col("--azul", "#60a5fa"), "tu compra", 2); linea(g.alarma, col("--amar", "#f59e0b"), g.plan?.alarma_origen === "mesa" ? "piso" : "alarma", 0); linea(g.objetivo, col("--verde", "#22c55e"), "objetivo", 0);
+  if (esPlan && g.plan.salida) linea(g.plan.salida, col("--txt", "#ddd"), "tu salida", 1);
+  if (g.linea && !esPlan) {  // línea de tendencia prolongada hasta hoy
     const [f1, p1] = g.linea.p1, [f2, p2] = g.linea.p2, idx = (f) => g.velas.findIndex((x) => x[0] === f), i1 = idx(f1), i2 = idx(f2), iu = g.velas.length - 1;
     if (i1 >= 0 && i2 > i1) { const pend = (p2 - p1) / (i2 - i1);
       const tl = ch.addLineSeries({ color: g.linea.tipo === "bajista" ? col("--rojo", "#ef4444") : col("--verde", "#22c55e"), lineWidth: 1, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
       tl.setData([{ time: f1, value: p1 }, { time: g.velas[iu][0], value: p1 + pend * (iu - i1) }]); }
   }
-  if (g.fecha_compra) velas.setMarkers([{ time: g.velas.find((x) => x[0] >= g.fecha_compra)?.[0] || g.fecha_compra, position: "belowBar", color: col("--azul", "#60a5fa"), shape: "arrowUp", text: "compra" }]);
+  // compras y ventas en la vela de su día (si ese día no hay vela, en la siguiente; si es de hoy, en la última)
+  const velaDe = (f) => g.velas.find((x) => x[0] >= f)?.[0] || g.velas[g.velas.length - 1][0];
+  const ops = g.ops || (g.fecha_compra ? [{ f: g.fecha_compra, t: "c" }] : []);
+  velas.setMarkers(ops.map((o) => ({ time: velaDe(o.f), position: o.t === "c" ? "belowBar" : "aboveBar", color: o.t === "c" ? col("--verde", "#22c55e") : col("--rojo", "#ef4444"),
+    shape: o.t === "c" ? "arrowUp" : "arrowDown", text: o.q ? `${num(o.q, 0)} a ${num(o.p, o.p >= 1000 ? 0 : 2)}` : "compra" })).sort((a, b) => a.time.localeCompare(b.time)));
+  if (esPlan) {  // desde un poco antes de la primera operación; las líneas del plan siempre entran en la escala
+    const n = g.velas.length, i0 = ops.length ? g.velas.findIndex((x) => x[0] >= ops[0].f) : n - 60;
+    ch.timeScale().setVisibleLogicalRange({ from: Math.max(0, Math.min(n - 45, (i0 < 0 ? n : i0) - 8)), to: n + 2 });
+    const niv = [g.compra, g.alarma, g.objetivo, g.plan.salida].filter(Boolean);
+    velas.applyOptions({ autoscaleInfoProvider: (orig) => { const r = orig(); if (!r) return r;
+      return { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, ...niv), maxValue: Math.max(r.priceRange.maxValue, ...niv) } }; } });
+    caja.querySelector(".graf-ley").textContent = "▲ compra · ▼ venta · azul punteada: tu compra · amarilla: alarma de venta · verde: objetivo · curva azul: promedio de 20 ruedas. Precio de la última ronda; ganancias sin comisiones.";
+    return;
+  }
   ch.timeScale().fitContent();
   caja.querySelector(".graf-ley").innerHTML = `Velas de un año · línea azul: promedio de 20 ruedas · <span style="color:var(--amar)">techos</span> y <span style="color:var(--verde)">pisos</span> donde el precio rebotó (entre paréntesis, cuántas veces)${g.linea ? ` · línea ${g.linea.tipo} punteada` : ""}.`;
 }
