@@ -17,7 +17,18 @@
     "moneda": "USD",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001045810.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2026-01-25",
+     "valor": 120067000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=226,256,000,000, periods=[Q4 2026, Q1 2027, Q2 2027, Q3 2027])"
+   }
   },
   "MSFT": {
    "mesa": {
@@ -34,7 +45,18 @@
     "moneda": "USD",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000789019.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2026-06-30",
+     "valor": 133749000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=142,631,000,000, periods=[Q2 2026, Q3 2026, Q4 2026, Q1 2027])"
+   }
   },
   "KO": {
    "mesa": {
@@ -51,12 +73,34 @@
     "moneda": "USD",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000021344.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 13107000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=14,629,000,000, periods=[Q4 2025, Q1 2026, Q2 2026, Q3 2026])"
+   }
   },
   "XOM": {
    "mesa": null,
    "crudo": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0002115436.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": "EXXON MOBIL CORP CIK:34088 • Petroleum Refining",
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 28844000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=40,622,000,000, periods=[Q4 2025, Q1 2026, Q2 2026, Q3 2026])"
+   }
   },
   "JPM": {
    "mesa": {
@@ -73,7 +117,18 @@
     "moneda": "USD",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000019617.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 57048000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=65,979,000,000, periods=[Q4 2025, Q1 2026, Q2 2026, Q3 2026])"
+   }
   },
   "MELI": {
    "mesa": {
@@ -90,7 +145,18 @@
     "moneda": "USD",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001099590.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 1997000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=1,890,000,000, periods=[Q4 2025, Q3 2026, Q3 2026, Q3 2026])"
+   }
   },
   "BABA": {
    "mesa": null,
@@ -101,7 +167,18 @@
     "moneda": "CNY",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001577552.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2026-03-31",
+     "valor": 103592000000.0,
+     "moneda": "CNY"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "TSM": {
    "mesa": null,
@@ -112,7 +189,18 @@
     "moneda": "TWD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001046179.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 1158380200000.0,
+     "moneda": "TWD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "VALE": {
    "mesa": null,
@@ -123,7 +211,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000917851.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 2352000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=12,035,000,000, periods=[ 2022, Q2 2023, Q2 2024, Q2 2025])"
+   }
   },
   "PBR": {
    "mesa": null,
@@ -134,7 +233,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001119639.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 7528000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=21,332,000,000, periods=[Q2 2022, Q2 2023, Q2 2024, Q2 2025])"
+   }
   },
   "NU": {
    "mesa": null,
@@ -145,7 +255,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001691493.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 1972112000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "ASML": {
    "mesa": null,
@@ -156,7 +277,18 @@
     "moneda": "EUR",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000937966.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 9609400000.0,
+     "moneda": "EUR"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "SAP": {
    "mesa": null,
@@ -167,7 +299,18 @@
     "moneda": "EUR",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001000184.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 7161000000.0,
+     "moneda": "EUR"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "SHEL": {
    "mesa": null,
@@ -178,7 +321,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001306965.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": false,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 17837000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=19,608,000,000, periods=[Q2 2024, Q2 2024, Q2 2025, Q2 2025])"
+   }
   },
   "BP": {
    "mesa": null,
@@ -189,7 +343,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000313807.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 55000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=13,488,000,000, periods=[Q2 2022, Q2 2023, Q2 2024, Q2 2025])"
+   }
   },
   "AZN": {
    "mesa": null,
@@ -200,7 +365,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000901832.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 10225000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=6,556,000,000, periods=[Q2 2022, Q2 2023, Q2 2024, Q2 2025])"
+   }
   },
   "NVS": {
    "mesa": null,
@@ -211,7 +387,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001114448.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 13984000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=11,282,000,000, periods=[Q2 2022, Q2 2023, Q2 2024, Q2 2025])"
+   }
   },
   "TM": {
    "mesa": null,
@@ -222,7 +409,18 @@
     "moneda": "JPY",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001094517.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-03-31",
+     "valor": 4765086000000.0,
+     "moneda": "JPY"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=2,578,322,000,000, periods=[ 2020, Q4 2020,  2021, Q4 2021])"
+   }
   },
   "HMC": {
    "mesa": null,
@@ -233,7 +431,18 @@
     "moneda": "JPY",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000715153.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-03-31",
+     "valor": 835837000000.0,
+     "moneda": "JPY"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=874,975,000,000, periods=[ 2021, Q4 2021,  2022, Q4 2022])"
+   }
   },
   "SONY": {
    "mesa": null,
@@ -244,7 +453,18 @@
     "moneda": "JPY",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000313838.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-03-31",
+     "valor": 1141600000000.0,
+     "moneda": "JPY"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "JD": {
    "mesa": null,
@@ -255,7 +475,18 @@
     "moneda": "CNY",
     "etiqueta": "ProfitLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001549802.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 23142000000.0,
+     "moneda": "CNY"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "BIDU": {
    "mesa": null,
@@ -266,7 +497,18 @@
     "moneda": "CNY",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001329099.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 5589000000.0,
+     "moneda": "CNY"
+    },
+    "ttm": "TTMMetric(concept='us-gaap:NetIncomeLoss', value=26,586,000,000, periods=[Q3 2017, Q4 2017, Q3 2018, Q4 2018])"
+   }
   },
   "NIO": {
    "mesa": null,
@@ -277,7 +519,18 @@
     "moneda": "CNY",
     "etiqueta": "ProfitLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001736541.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": -14942601000.0,
+     "moneda": "CNY"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "PDD": {
    "mesa": null,
@@ -288,7 +541,18 @@
     "moneda": "CNY",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001737806.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 97842539000.0,
+     "moneda": "CNY"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "SE": {
    "mesa": null,
@@ -299,7 +563,18 @@
     "moneda": "USD",
     "etiqueta": "NetIncomeLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001703399.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "us-gaap",
+     "fin": "2025-12-31",
+     "valor": 1578149000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "GLOB": {
    "mesa": null,
@@ -310,7 +585,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001557860.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 102918000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "ITUB": {
    "mesa": null,
@@ -321,7 +607,18 @@
     "moneda": "BRL",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001132597.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 41085000000.0,
+     "moneda": "BRL"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "BBD": {
    "mesa": null,
@@ -332,7 +629,18 @@
     "moneda": "BRL",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001160330.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 23672706000.0,
+     "moneda": "BRL"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "ABEV": {
    "mesa": null,
@@ -343,7 +651,18 @@
     "moneda": "BRL",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001565025.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 15503400000.0,
+     "moneda": "BRL"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "SPOT": {
    "mesa": null,
@@ -354,7 +673,18 @@
     "moneda": "EUR",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001639920.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 2212000000.0,
+     "moneda": "EUR"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "INFY": {
    "mesa": null,
@@ -365,7 +695,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001067491.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-03-31",
+     "valor": 3158000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "RIO": {
    "mesa": null,
@@ -376,7 +717,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000863064.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 9966000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "BHP": {
    "mesa": null,
@@ -387,7 +739,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000811809.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-06-30",
+     "valor": 9019000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "UL": {
    "mesa": null,
@@ -398,7 +761,18 @@
     "moneda": "EUR",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000217410.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 9469000000.0,
+     "moneda": "EUR"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "HSBC": {
    "mesa": null,
@@ -409,7 +783,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001089113.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 23131000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "NOK": {
    "mesa": null,
@@ -420,7 +805,18 @@
     "moneda": "EUR",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000924613.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": 651000000.0,
+     "moneda": "EUR"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "YPF": {
    "mesa": null,
@@ -431,7 +827,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000904851.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": -826000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "GGAL": {
    "mesa": null,
@@ -442,7 +849,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001114700.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 1624744805000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=1,524,123,551,000, periods=[Q1 2024, Q3 2024, Q4 2024, Q1 2025])"
+   }
   },
   "BMA": {
    "mesa": null,
@@ -453,7 +871,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001347426.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 325502107000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "PAM": {
    "mesa": null,
@@ -464,7 +893,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001469395.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 619000000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "VIST": {
    "mesa": null,
@@ -475,7 +915,18 @@
     "moneda": "USD",
     "etiqueta": "ProfitLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001762506.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 477521000.0,
+     "moneda": "USD"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "TGS": {
    "mesa": null,
@@ -486,7 +937,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000931427.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 370163706000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "CEPU": {
    "mesa": null,
@@ -497,7 +959,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001717161.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 49598138000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "BBAR": {
    "mesa": null,
@@ -508,7 +981,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLoss"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000913059.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 364815580000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "SUPV": {
    "mesa": null,
@@ -519,7 +1003,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001517399.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 104493377000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   },
   "TEO": {
    "mesa": null,
@@ -530,7 +1025,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000932470.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2025-12-31",
+     "valor": -170006000000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "TTMMetric(concept='ifrs-full:ProfitLoss', value=24,565,000,000, periods=[Q3 2024, Q4 2024, Q3 2025, Q4 2025])"
+   }
   },
   "LOMA": {
    "mesa": null,
@@ -541,7 +1047,18 @@
     "moneda": "ARS",
     "etiqueta": "ProfitLossAttributableToOwnersOfParent"
    },
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001711375.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": {
+    "formularios": null,
+    "afuera": true,
+    "predecesor": null,
+    "ganancia": {
+     "tax": "ifrs-full",
+     "fin": "2024-12-31",
+     "valor": 153809532000.0,
+     "moneda": "ARS"
+    },
+    "ttm": "FALLA KeyError: 'Could not find net income concept in company facts'"
+   }
   }
  },
  "directivos": {
@@ -556,18 +1073,33 @@
      9709680
     ]
    ],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000050863.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [
+    [
+     "2026-08-11",
+     9999985
+    ],
+    [
+     "2026-11-02",
+     9709680
+    ]
+   ],
+   "leidos": 5,
+   "total": 5,
+   "sin_leer": 0
   },
   "NKE": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000320187.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 37,
+   "total": 37,
+   "sin_leer": 0
   },
   "UNH": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000731766.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 52,
+   "total": 52,
+   "sin_leer": 0
   },
   "PFE": {
    "hoy": [
@@ -584,13 +1116,30 @@
      1000920
     ]
    ],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000078003.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [
+    [
+     "2026-08-05",
+     960369
+    ],
+    [
+     "2026-08-05",
+     998821
+    ],
+    [
+     "2026-08-12",
+     1000920
+    ]
+   ],
+   "leidos": 30,
+   "total": 30,
+   "sin_leer": 0
   },
   "KO": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000021344.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 15,
+   "total": 15,
+   "sin_leer": 0
   },
   "ORCL": {
    "hoy": [
@@ -599,8 +1148,15 @@
      3483800
     ]
    ],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001341439.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [
+    [
+     "2026-09-29",
+     3483800
+    ]
+   ],
+   "leidos": 30,
+   "total": 30,
+   "sin_leer": 0
   },
   "CRM": {
    "hoy": [
@@ -609,40 +1165,73 @@
      999451
     ]
    ],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001108524.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [
+    [
+     "2026-09-18",
+     999451
+    ]
+   ],
+   "leidos": 36,
+   "total": 36,
+   "sin_leer": 0
   },
   "TGT": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000027419.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 17,
+   "total": 17,
+   "sin_leer": 0
   },
   "PYPL": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001633917.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 33,
+   "total": 33,
+   "sin_leer": 0
   },
   "MRK": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000310158.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 15,
+   "total": 15,
+   "sin_leer": 0
   },
   "DOW": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001751788.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 9,
+   "total": 9,
+   "sin_leer": 0
   },
   "OXY": {
    "hoy": [],
-   "edgar": null,
-   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000797468.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+   "edgar": [],
+   "leidos": 3,
+   "total": 3,
+   "sin_leer": 0
   }
  },
  "segundos": {
-  "mesa": 6.7,
-  "crudo": 0.6,
-  "edgar": 0.7,
-  "directivos": 1.9
+  "mesa": 8.2,
+  "crudo": 0.8,
+  "edgar": 11.2,
+  "directivos": 63.1
+ },
+ "xom_numero_viejo": {
+  "mesa": {
+   "eps_12m": 6.16,
+   "al": "2026-03-31",
+   "crec": -0.264,
+   "ciclica": false,
+   "fcf_accion": 5.6966
+  },
+  "crudo": {
+   "tax": "us-gaap",
+   "fin": "2025-12-31",
+   "valor": 28844000000,
+   "moneda": "USD",
+   "etiqueta": "NetIncomeLoss"
+  }
  },
  "openinsider_mercado_30d": 28
 }
