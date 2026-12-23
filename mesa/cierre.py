@@ -878,6 +878,9 @@ def manana(simular: bool = False) -> dict:
     if not inf:
         return {"corrio": True, "papeles": 0}
     inf["hora"] = t.strftime("%H:%M")
+    # 23/12: semáforo previo a la apertura (solo informa; en "sombra" se anota y no se muestra)
+    from .agentes import semaforo
+    inf = semaforo.correr(a, cartera, estado, t, inf, guardar=not simular)
     if simular:
         from .agentes import auditor as _aud
         _aud._PENDIENTES.clear()
