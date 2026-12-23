@@ -43,8 +43,8 @@ def test_empresa_con_foso():
     assert q["margen_bruto_pct"] == 60 and q["rinde_duenio"] > 4.3  # (200+30-40) / 4000 ≈ 4,8%
     assert q["margen_pct"] is not None and q["margen_pct"] > 0
     f = B.frase_buffett(q)
-    assert "8 de 8 señales de ventaja duradera → tiene foso" in f and "le gana al bono" in f and "dato, no voto" in f
-    assert "Probado: con foso y precio razonable" in f
+    assert "8 de 8 señales de ventaja duradera → tiene foso" in f and "le gana al bono" in f and "no decide una compra ni una venta" in f
+    assert "Historia: la calidad a buen precio" in f  # 23/12: prueba corregida y extendida
 
 
 def test_empresa_sin_foso():
@@ -72,7 +72,7 @@ def test_banco_no_se_juzga_por_margenes():
 def test_cara_y_margen_de_seguridad():
     barata = B.evaluar_buffett(_con_foso(), precio=15.0)
     cara = B.evaluar_buffett(_con_foso(), precio=200.0)
-    assert barata["margen_pct"] >= 25 and "con margen de seguridad" in B.resumen_buffett(barata)
+    assert barata["margen_pct"] >= 25 and "barata según la fórmula" in B.resumen_buffett(barata)
     assert cara["margen_pct"] < 0 and "cara" in B.resumen_buffett(cara)
 
 
