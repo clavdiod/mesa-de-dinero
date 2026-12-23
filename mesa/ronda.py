@@ -1479,8 +1479,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     try:  # 23/12: el Entrenador mira cómo se opera (ventas, alarmas, hábitos). Informa: no vota ni frena
         if not simular:
             from .agentes import entrenador as _ent
+            _g_ent = lambda tk_: (ctx.titulo(tk_) or {}).get("grupo")
+            # el mercado de cada grupo, con lo ya guardado (sin las líneas en dólares D y C, que repiten el papel)
+            pap_ent = {g_: [t_ for t_ in cache.indice if _g_ent(t_) == g_ and not (t_[-1:] in ("D", "C") and ctx.titulo(t_[:-1]))] for g_ in _ent.GRUPOS}
             entrenador_estado = _ent.armar(almacen.get("usuario/operaciones") or [], almacen.get("usuario/cartera") or [], cache.velas,
-                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado, seg_cartera)
+                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado, seg_cartera,
+                                           _g_ent, pap_ent)
     except Exception as ex:
         print(f"[entrenador] {ex}")
     almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,

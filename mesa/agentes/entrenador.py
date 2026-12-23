@@ -4,7 +4,9 @@ No mira el mercado: mira CÓMO se opera. Adaptado a Clau (ideas de más de una s
 ganadoras), no al que opera todos los días. Por reglas, sin IA y sin consultas a IOL.
 
 - Qué pasó con cada venta 20 y 60 ruedas después: ¿convino vender o se regaló suba? (Odean 1998: se venden antes las ganadoras.)
-- Cuánto se aguantan las ganadoras y cuánto las perdedoras.
+- Separa argentinas de CEDEARs y descuenta el mercado (la mediana de los papeles del mismo grupo en las mismas fechas): el 23/12 el
+  promedio de todo junto daba "casi parejo" y tapaba que las argentinas vendidas habían subido y los CEDEARs vendidos, caído.
+- Cuánto se aguantan las ganadoras y cuánto las perdedoras, y si lo que se pierde por operación es más de lo que se gana.
 - Hábitos: alarma de venta bajada o sacada, promediar a la baja, vender antes de una semana, perder más de 8%.
 - Se juzga de a 20 operaciones, nunca por una.
 
@@ -27,6 +29,10 @@ GRUPO = 20             # se evalúa de a 20 operaciones
 MIN_CASOS = 5          # con menos ventas medidas no se saca conclusión
 RUEDAS_MINIMAS = 5     # Clau: más de una semana, si no las comisiones se comen la ganancia
 PERDIDA_TOPE = 8.0     # Clau: 5-8% como máximo
+COSTO = 1.2            # % de comisiones de ida y vuelta
+MAYORIA = 0.7          # para concluir algo, al menos 7 de cada 10 casos tienen que ir para el mismo lado (uno solo no arrastra el promedio)
+MIN_MERCADO = 10       # papeles del grupo que hacen falta para hablar de "el mercado"
+GRUPOS = {"acciones": "Argentinas", "cedears": "CEDEARs"}
 DIAS_AVISO = 30        # cuánto queda a la vista un aviso de hábito
 
 
@@ -72,11 +78,51 @@ def juntar(operaciones) -> list[dict]:
     return sorted(out, key=lambda x: (x["fecha"], x["ticker"]), reverse=True)
 
 
-def seguir_venta(o: dict, velas: list[dict], precio_hoy: float | None = None) -> dict:
+class Mercado:
+    """Cuánto se movió el grupo entre dos fechas: mediana de sus papeles (uno solo que vuela no mueve la vara)."""
+
+    def __init__(self, papeles: dict[str, list[str]] | None, velas_de, precio_de):
+        self.papeles, self.velas_de, self.precio_de = papeles or {}, velas_de, precio_de
+        self._s: dict[str, tuple[list[str], list[float]]] = {}
+        self._m: dict[tuple, float | None] = {}
+
+    def _serie(self, tk: str) -> tuple[list[str], list[float]]:
+        if tk not in self._s:
+            vs = sorted((str(v["fecha"]), float(v["cierre"])) for v in self.velas_de(tk) or [] if v.get("fecha") and v.get("cierre"))
+            self._s[tk] = ([f for f, _ in vs], [c for _, c in vs])
+        return self._s[tk]
+
+    def _cierre(self, tk: str, fecha: str) -> float | None:
+        from bisect import bisect_right
+        fs, cs = self._serie(tk)
+        i = bisect_right(fs, fecha) - 1
+        # sin vela cerca de la fecha (papel nuevo o hueco largo) no sirve de referencia
+        return cs[i] if i >= 0 and _dias(fs[i], fecha) <= 7 else None
+
+    def movio(self, grupo: str | None, desde: str, hasta: str | None) -> float | None:
+        """hasta=None: hasta el precio de ahora."""
+        k = (grupo, desde, hasta)
+        if k not in self._m:
+            xs = []
+            for tk in self.papeles.get(grupo or "", []):
+                a = self._cierre(tk, desde)
+                b = self._cierre(tk, hasta) if hasta else _num(self.precio_de(tk))
+                if a and b and 1 / 3 < b / a < 3:  # más que eso es un split sin ajustar
+                    xs.append((b / a - 1) * 100)
+            self._m[k] = round(st.median(xs), 1) if len(xs) >= MIN_MERCADO else None
+        return self._m[k]
+
+
+def _dias(a: str, b: str) -> int:
+    from datetime import date
+    return (date.fromisoformat(b[:10]) - date.fromisoformat(a[:10])).days
+
+
+def seguir_venta(o: dict, velas: list[dict], precio_hoy: float | None = None, grupo: str | None = None, mercado: Mercado | None = None) -> dict:
     """Cuánto se movió el papel desde la venta: a 20 y 60 ruedas y hasta hoy (en % sobre el precio de venta)."""
     vs = [v for v in velas or [] if v.get("fecha") and v.get("cierre")]
     out = {"ticker": o["ticker"], "fecha": o["fecha"], "precio": round(o["precio"], 2), "resultado_pct": o["resultado_pct"],
-           "ruedas_tenida": None, "a20": None, "a60": None, "hoy": None, "ruedas": 0}
+           "ruedas_tenida": None, "a20": None, "a60": None, "hoy": None, "ruedas": 0, "grupo": grupo, "m20": None, "m60": None, "mhoy": None}
     antes = [v for v in vs if v["fecha"] <= o["fecha"]]
     if not antes:
         return out
@@ -90,10 +136,13 @@ def seguir_venta(o: dict, velas: list[dict], precio_hoy: float | None = None) ->
     for n in PLAZOS:
         if len(desp) >= n:
             out[f"a{n}"] = round((desp[n - 1]["cierre"] / o["precio"] - 1) * 100, 1)
+            out[f"m{n}"] = mercado.movio(grupo, o["fecha"], desp[n - 1]["fecha"]) if mercado else None
     ult = desp[-1]["cierre"] if desp else antes[-1]["cierre"]
     p = _num(precio_hoy)
     ult = p if p and 0.6 <= p / ult <= 1.6 else ult
     out["hoy"] = round((ult / o["precio"] - 1) * 100, 1)
+    if mercado and desp:
+        out["mhoy"] = mercado.movio(grupo, o["fecha"], None)
     return out
 
 
@@ -201,12 +250,35 @@ def resumen(ventas: list[dict]) -> dict:
     if r["operaciones"]:
         ls.append(f"Últimas {r['operaciones']} operaciones: {r['ganadoras']} con ganancia" + (f" ({_s(r['media_ganadoras'])} promedio)" if gan else "")
                   + f" y {r['perdedoras']} con pérdida" + (f" ({_s(r['media_perdedoras'])} promedio)" if per else "") + ", antes de comisiones.")
-    if len(a20) >= MIN_CASOS:
-        m = r["media_20"]
-        ls.append(f"20 ruedas después de vender, {r['subieron_20']} de {len(a20)} papeles estaban más arriba; en promedio, {_s(m)}. "
-                  + ("Venís vendiendo antes de tiempo: dejaste suba en la mesa." if m >= 3 else "Vender te convino: después bajaron." if m <= -3 else "Casi parejo: no se ve un problema al vender."))
+    if len(gan) >= 3 and len(per) >= 3 and -r["media_perdedoras"] > r["media_ganadoras"]:
+        g, q = st.mean(v["resultado_pct"] for v in gan), -st.mean(v["resultado_pct"] for v in per)
+        nec = (q + COSTO) / (g + q) * 100
+        r["acierto_necesario"] = round(nec)
+        ls.append(f"Perdés más cuando errás ({_n(q)}%) de lo que ganás cuando acertás ({_n(g)}%). "
+                  + (f"Con las comisiones, así hay que acertar {_n(nec, 0)} de cada 100 para empatar" if nec < 100 else "Con las comisiones, así no alcanza ni acertando siempre")
+                  + f"; venís en {_n(len(gan) / len(con) * 100, 0)}. Se arregla dejando correr más las ganadoras o cortando antes las perdedoras.")
+    r["grupos"] = {}
+    for g_, nom in GRUPOS.items():  # argentinas y CEDEARs por separado: juntas se tapan
+        x = [v for v in u if v["grupo"] == g_ and v["hoy"] is not None and v["ruedas"] >= 1]
+        if not x:
+            continue
+        cm = [v for v in x if v["mhoy"] is not None]
+        d = {"ventas": len(x), "hoy": _media([v["hoy"] for v in x]), "con_mercado": len(cm), "mercado": _media([v["mhoy"] for v in cm]),
+             "exceso": _media([v["hoy"] - v["mhoy"] for v in cm])}
+        r["grupos"][g_] = d
+        t = f"{nom} que vendiste ({len(x)}): desde entonces {_s(d['hoy'])} en promedio"
+        if len(cm) == len(x):
+            t += f"; su mercado, {_s(d['mercado'])}. " + (f"Subieron {_n(d['exceso'])} puntos más que el resto" if d["exceso"] > 0 else f"Rindieron {_n(-d['exceso'])} puntos menos que el resto" if d["exceso"] < 0 else "Igual que el resto")
+        ls.append(t + (f" (menos de {MIN_CASOS} casos: es un dato, no una conclusión)." if len(x) < MIN_CASOS else "."))
+    e20 = [round(v["a20"] - v["m20"], 1) for v in a20 if v["m20"] is not None]
+    r["medidas_exceso_20"], r["exceso_20"] = len(e20), _media(e20)
+    if len(e20) >= MIN_CASOS:
+        m, b = r["exceso_20"], sum(1 for x in e20 if x > 0)
+        ls.append(f"Descontando el mercado, 20 ruedas después de vender {b} de {len(e20)} papeles rindieron más que su grupo; en promedio, {_s(m)}. "
+                  + ("Venís vendiendo papeles que después le ganan al resto." if m >= 3 and b >= MAYORIA * len(e20)
+                     else "Vender esos papeles te convino." if m <= -3 and len(e20) - b >= MAYORIA * len(e20) else "Está repartido: no se ve una tendencia clara."))
     elif u:
-        ls.append(f"Todavía hay {len(a20)} ventas con 20 ruedas pasadas: con menos de {MIN_CASOS} no saco conclusiones.")
+        ls.append(f"Todavía hay {len(e20)} ventas con 20 ruedas pasadas para comparar con el mercado: con menos de {MIN_CASOS} no saco conclusiones.")
     if len(g20) >= MIN_CASOS and r["ganadoras_media_20"] >= 3:
         ls.append(f"Las que vendiste ganando subieron {_s(r['ganadoras_media_20'])} más en las 20 ruedas siguientes ({len(g20)} casos).")
     if len(tg) >= 3 and len(tp) >= 3 and r["ruedas_perdedoras"] > r["ruedas_ganadoras"] * 1.3:
@@ -220,14 +292,16 @@ def resumen(ventas: list[dict]) -> dict:
 
 
 def armar(operaciones, cartera, velas_de, precio_de, hoy: str, previo: dict | None = None,
-          seguimiento: dict | None = None) -> dict:
-    """previo: lo que dejó este agente en la ronda anterior (viaja en ui/estado, no suma escrituras)."""
+          seguimiento: dict | None = None, grupo_de=None, papeles: dict[str, list[str]] | None = None) -> dict:
+    """previo: lo que dejó este agente en la ronda anterior (viaja en ui/estado, no suma escrituras).
+    grupo_de(tk) -> "acciones" / "cedears"; papeles: los de cada grupo, para medir cuánto se movió el mercado."""
     from datetime import date, timedelta
     previo = previo or {}
     ventas = []
+    merc = Mercado(papeles, velas_de, precio_de)
     for o in juntar(operaciones)[:60]:
         try:
-            ventas.append(seguir_venta(o, velas_de(o["ticker"]), precio_de(o["ticker"])))
+            ventas.append(seguir_venta(o, velas_de(o["ticker"]), precio_de(o["ticker"]), grupo_de(o["ticker"]) if grupo_de else None, merc))
         except Exception as ex:  # un papel roto no tira los demás
             print(f"[entrenador] una venta no se pudo seguir: {type(ex).__name__}")  # sin el papel: los logs son públicos
     f = foto(cartera)
@@ -245,7 +319,8 @@ def dato(e: dict | None, tk: str) -> list[str]:
     out = [x["texto"] for x in (e or {}).get("avisos") or [] if x.get("ticker") == tk][:2]
     v = next((x for x in (e or {}).get("ventas") or [] if x["ticker"] == tk and x["hoy"] is not None and x["ruedas"] >= 1), None)
     if v:
-        out.append(f"Ya lo vendió el {_f(v['fecha'])}; desde entonces {_s(v['hoy'])} en {v['ruedas']} ruedas.")
+        out.append(f"Ya lo vendió el {_f(v['fecha'])}; desde entonces {_s(v['hoy'])} en {v['ruedas']} ruedas"
+                   + (f" (su mercado, {_s(v['mhoy'])})." if v.get("mhoy") is not None else "."))
     return out
 
 
