@@ -78,6 +78,8 @@ def frenos_caida(tipo: str, sec: str | None, grupo: str | None, rp: float | None
     out = []
     if rp and tope_rp and rp > tope_rp and sec in ("bancos", "soberanos"):
         out.append(f"riesgo país {rp:.0f} arriba de {tope_rp:.0f}: no se compran {sec}")
+    elif tope_rp and not rp and sec in ("bancos", "soberanos"):  # 22/12: sin dato no se puede controlar el tope
+        out.append(f"no hay dato de riesgo país para controlar el tope de {tope_rp:.0f}: no se compran {sec}")
     if noticias_txt and _BALANCE.search(noticias_txt) and _BALANCE_MALO.search(noticias_txt):
         out.append("la caída viene de un balance malo (no es miedo): esperar el próximo balance o que el precio se acomode")
     h = (ficha or {}).get("historia") or {}
@@ -292,6 +294,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
     import hashlib
     from ..nucleo.calc import spread_pct
     from ..nucleo.config import sector
+    from ..nucleo.faltantes import riesgo_pais_tope
     # 18/12 (Clau: "no importa en qué horario, si hay algo atractivo mandalo a la hora que sea"): toda la rueda (antes 11:20
     # a 16:30). Los primeros minutos los cubre el control de diferencia entre puntas (SPREAD_MAX).
     if not (INICIO <= (hora or "") < FIN) or not un_r:
@@ -438,7 +441,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             tope_rp = (_cfg().get("riesgo") or {}).get("riesgo_pais_tope_bancos")
         except Exception:
             tope_rp = None
-        frenos = frenos_caida(c["tipo"], sector(tk), t.get("grupo"), (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), tope_rp,
+        frenos = frenos_caida(c["tipo"], sector(tk), t.get("grupo"), riesgo_pais_tope(ctx), tope_rp,
                               ficha, " ".join(n.get("texto") or "" for n in nots))
         fund_ = None
         if t.get("grupo") == "cedears":
@@ -462,7 +465,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
                 if t.get("grupo") == "acciones":
                     from ..datos import gratis as _g
                     kw_ = {"velas_arg": ctx.cache.velas(tk), "ccl": _g.ccl_historico(),
-                           "riesgo_pais": (getattr(ctx, "riesgo_pais", None) or {}).get("valor"), "tope_rp": tope_rp}
+                           "riesgo_pais": riesgo_pais_tope(ctx), "tope_rp": tope_rp}
                 hist_ = _PH.juzgar(tk, c["tipo"], "acciones" if t.get("grupo") == "acciones" else "cedears", hoy, almacen, **kw_)
             except Exception as ex_h:
                 hist_ = {"ok": False, "motivo": f"no se pudo comparar con la historia ({ex_h})", "frase": "", "grupo": ""}

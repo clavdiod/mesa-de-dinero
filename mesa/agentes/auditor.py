@@ -127,6 +127,8 @@ def revisar_propuesta(p: dict, hoy: date, debates: dict | None = None, tomados: 
             sec = None
     if riesgo_pais and tope_rp and riesgo_pais > tope_rp and sec in ("bancos", "soberanos"):
         h("riesgo_pais", f"Riesgo país {riesgo_pais:.0f}, arriba del tope de {tope_rp:.0f}: no se compran {sec}")
+    elif tope_rp and not riesgo_pais and sec in ("bancos", "soberanos"):  # 22/12: sin dato no se puede controlar el tope
+        h("riesgo_pais", f"No hay dato de riesgo país para controlar el tope de {tope_rp:.0f}: no se compran {sec}")
     # 5) una noticia fuerte de la empresa en contra (de la empresa, no del país)
     try:
         from .revision_manana import de_la_empresa
