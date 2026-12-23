@@ -57,7 +57,25 @@ def hechos_sec(j: dict) -> dict:
                 eps.append((x["filed"], x["end"], x["val"]))
     dei = ((j.get("facts") or {}).get("dei") or {}).get("EntityCommonStockSharesOutstanding") or {}
     acc = [(x["filed"], x["end"], x["val"]) for x in ((dei.get("units") or {}).get("shares") or []) if x.get("filed")]
-    return {"eps": sorted(eps), "acc": sorted(acc)}
+    from .ganancia12m import CLAVES
+    return {"eps": sorted(eps), "acc": sorted(acc), "crudo": {k: g[k] for k in CLAVES if k in g}}
+
+
+def _eps_12m(s: dict, f: str, q: dict, fins: list[str]) -> float | None:
+    """23/12: ganancia de 12 meses de verdad (ver ganancia12m.py). Sin datos crudos, solo suma 4 trimestres si son seguidos."""
+    if s.get("crudo"):
+        from .ganancia12m import calcular
+        memo = s.setdefault("_memo", {})  # se pregunta por muchos días con los mismos balances
+        if "_pubs" not in s:
+            s["_pubs"] = sorted({x["filed"] for c in s["crudo"].values() for u in (c.get("units") or {}).values() for x in u if x.get("filed")})
+        import bisect
+        k = bisect.bisect_right(s["_pubs"], f)
+        if k not in memo:
+            memo[k] = calcular(s["crudo"], f)
+        return memo[k]["eps"] if memo[k] else None
+    if len(fins) >= 4 and (date.fromisoformat(fins[-1]) - date.fromisoformat(fins[-4])).days <= 290:
+        return sum(q[e][1] for e in fins[-4:])
+    return None
 
 
 def estado_empresa(s: dict | None, f: str) -> dict:
@@ -70,8 +88,9 @@ def estado_empresa(s: dict | None, f: str) -> dict:
         if fi <= f and en not in q:
             q[en] = (fi, v)
     fins = sorted(q)
-    if len(fins) >= 4:
-        out["eps_12m"] = round(sum(q[e][1] for e in fins[-4:]), 3)
+    e12 = _eps_12m(s, f, q, fins)
+    if e12 is not None:
+        out["eps_12m"] = round(e12, 3)
         out["pierde"] = out["eps_12m"] < 0
     if fins:
         ult_pub = max(q[e][0] for e in fins)

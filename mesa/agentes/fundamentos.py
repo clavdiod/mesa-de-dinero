@@ -42,10 +42,12 @@ def base_sec(cik: str) -> dict | None:
     if len(eps) < 8:
         return None
     v = [x for _, x in eps]
-    ttm, ant = sum(v[-4:]), sum(v[-8:-4])
+    from .ganancia12m import calcular  # 23/12: antes sumaba 4 trimestres sueltos y se salteaba el cuarto del año
+    g12 = calcular(g)
+    if not g12:
+        return None
     ult5 = v[-20:]
-    out = {"eps_12m": round(ttm, 4), "al": eps[-1][0],
-           "crec": round(ttm / ant - 1, 4) if ant > 0 and ttm > 0 else None,
+    out = {"eps_12m": g12["eps"], "al": g12["al"], "crec": g12["crec"],
            "ciclica": bool(pstdev(ult5) / (abs(mean(ult5)) + 1e-9) > 0.8)}
     ocf = _periodos(u("NetCashProvidedByUsedInOperatingActivities"), 350, 380)
     capex = dict(_periodos(u("PaymentsToAcquirePropertyPlantAndEquipment"), 350, 380))
