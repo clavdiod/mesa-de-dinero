@@ -7,6 +7,12 @@
 
 SOLO INFORMA: no vota, no frena ni propone compras. Usa la ganancia total de la empresa (no por acción) para que los
 desdoblamientos no rompan la comparación.
+
+Probado (23/12, scripts/probar_trampa.py): 8.063 balances de 179 empresas de EE.UU., 2009-2026. Al año siguiente la ganancia
+se partió al medio (o peor) en 19 de cada 100 con señal contra 9 sin señal (con dos o más señales, 38). Pero el precio no
+rindió distinto a 1 mes, 3 meses ni 1 año: por eso avisa y no decide. La "prueba de la mitad" de la guía no sirvió
+(las que la pasaban perdieron la mitad de la ganancia MÁS seguido: 28 contra 13) y no se incluyó.
+Límite: casi todas son empresas que siguen cotizando (sesgo de supervivencia).
 """
 from __future__ import annotations
 
@@ -85,3 +91,22 @@ def evaluar(j: dict, hasta: str = "9999") -> dict | None:
     out["senales"] = [k for k in ("salto", "ventas_baja", "unica_vez") if out[k]]
     out["medidas"] = sum(out[k] is not None for k in ("salto", "ventas_baja", "unica_vez"))
     return out
+
+
+def frase(t: dict | None) -> str:
+    """En criollo, para la ficha en frío. Vacía si no hay ninguna señal."""
+    s = (t or {}).get("senales") or []
+    if not s:
+        return ""
+    c = lambda x: str(x).replace(".", ",")
+    p = []
+    if "salto" in s:
+        p.append(f"la ganancia es {c(t['veces'])} veces su promedio de los años anteriores" if t.get("veces")
+                 else "gana plata, pero en promedio venía perdiendo")
+    if "ventas_baja" in s:
+        p.append(f"las ventas bajaron {c(abs(t['ventas_pct']))}% en un año")
+    if "unica_vez" in s:
+        p.append("parte de la ganancia no viene del negocio (puede ser por única vez)")
+    n = 38 if len(s) >= 2 else 19
+    return (f"🪤 Chequeo de trampa (dato, sin voto): {'; '.join(p)}. Ojo con fiarse del P/E. Probado: en casos así la ganancia cayó a la"
+            f" mitad o peor al año siguiente {n} de cada 100 veces, contra 9 sin señales. El precio no rindió distinto: no es motivo de venta.")

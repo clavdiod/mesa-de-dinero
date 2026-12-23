@@ -54,6 +54,13 @@ def base_sec(cik: str) -> dict | None:
     if ocf and acciones:
         fin, o = ocf[-1]
         out["fcf_accion"] = round((o - capex.get(fin, 0)) / acciones, 4)
+    try:  # 23/12: chequeo de trampa (solo informa), con los mismos datos ya bajados
+        from . import trampa as _tr
+        tr = _tr.evaluar(j)
+        if tr:
+            out["trampa"] = {k: tr.get(k) for k in ("al", "senales", "medidas", "veces", "ventas_pct")}
+    except Exception as ex:
+        print(f"[trampa] {ex}")
     return out
 
 
