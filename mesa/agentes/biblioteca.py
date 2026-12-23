@@ -234,7 +234,8 @@ def de(a, ticker: str) -> str:
     fr = frase(x.get("ev")) if x.get("ev") else x.get("frase")
     fl = frase_lynch(x["lynch"]) if x.get("lynch") else x.get("frase_lynch")
     fc = frase_calidad(x["calidad"]) if x.get("calidad") else x.get("frase_calidad")
-    return " ".join(f for f in (fr, fl, fc, x.get("frase_buffett")) if f)
+    fb = frase_buffett(x["buffett"]) if (x.get("buffett") or {}).get("senales") else x.get("frase_buffett")
+    return " ".join(f for f in (fr, fl, fc, fb) if f)
 
 
 def buffett_de(a, ticker: str) -> dict | None:
@@ -537,6 +538,9 @@ def evaluar_buffett(s: dict, precio: float, hasta: str | None = None, ticker: st
             "financiera": financiera, "al": gan_s[-1][0]}
 
 
+HISTORIA_CALIDAD = ("la calidad a buen precio le ganó al mercado entre 1963 y 2008 y desde 2009 quedó abajo; en empresas grandes casi no hubo ventaja")
+
+
 def resumen_buffett(q: dict | None) -> str:
     """Corto, para la línea de la revisión de la mañana: '🎩 Buffett: con foso (7/8), precio razonable'."""
     if not q or not q.get("evaluadas"):
@@ -544,7 +548,7 @@ def resumen_buffett(q: dict | None) -> str:
     t = f"🎩 Buffett: {'con ventaja duradera' if q.get('foso') else 'sin ventaja duradera clara'} ({q['cumple']}/{q['evaluadas']})"
     m = q.get("margen_pct")
     if m is not None:
-        t += (f", con margen de seguridad ({m}% abajo de lo que valdría)" if m >= 25 else
+        t += (f", barata según la fórmula (valdría {m}% más)" if m >= 25 else
               ", precio razonable" if m >= 0 else f", cara ({abs(m)}% arriba de lo que valdría)" if m > -50 else ", muy cara para lo que deja")
     return t
 
@@ -568,16 +572,11 @@ def frase_buffett(q: dict | None) -> str:
     if q.get("margen_pct") is not None:
         m = q["margen_pct"]
         t += (f". Valor estimado (Buffettología, crecimiento {c(q['crec_pct'] if q.get('crec_pct') is not None else 0)}% con tope 12%, descontado al 10%): "
-              + (f"valdría {m}% más que el precio: hay margen de seguridad" if m >= 25 else
+              + (f"valdría {m}% más que el precio según la fórmula (eso solo no dio ventaja)" if m >= 25 else
                  f"valdría {m}% más que el precio: poco margen" if m >= 0 else
                  f"el precio está {abs(m)}% arriba de lo que valdría"))
-    # 02/12, probado con 1.271 balances de 88 empresas (SEC, solo lo publicado a cada fecha), a 12 meses contra el S&P 500
-    pr = []
-    if q.get("foso") and q.get("margen_pct") is not None:
-        pr.append("con foso y precio razonable le ganaron al S&P 57 de cada 100 años (+5,2%); con foso pero caras, -2,0%"
-                  if q["margen_pct"] >= 0 else "con foso pero caras quedaron 2% abajo del S&P (con precio razonable, +5,2%)")
-    elif q.get("foso"):
-        pr.append("las que tienen foso le ganaron al S&P 54 de cada 100 años (+5,2%)")
-    elif q.get("evaluadas", 0) >= 6 and q["cumple"] <= 3:
-        pr.append("con 3 señales o menos quedaron 2,2% abajo del S&P")
-    return t + (". Probado: " + "; ".join(pr) if pr else "") + ". Mirada de un año o más: dato, no voto."
+    # 23/12, prueba corregida y extendida (scripts/probar_foso_buffett.py y probar_foso_extendida.py). Nuestra fórmula, 2.893 balances de
+    # 197 empresas (2009-2025): foso 44 de cada 100 a un año y 43 a cinco; no confirma el +5,2% que se mostraba. Límites: pocos casos,
+    # solo EE. UU. y años malos para la calidad. Historia larga (Kenneth French, 1963-2026, mide rentabilidad, parecido al foso).
+    pr = [HISTORIA_CALIDAD] if q.get("foso") else []
+    return t + (". Historia: " + "; ".join(pr) if pr else "") + ". Describe la calidad de la empresa, para mirar a varios años: no decide una compra ni una venta."

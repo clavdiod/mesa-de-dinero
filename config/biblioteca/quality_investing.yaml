@@ -24,7 +24,7 @@ ideas:
   - clave: calidad_tambien_tiene_precio
     idea: 'Pagar un precio alto por calidad puede estar bien porque el negocio compone durante años, pero hay un límite: pagar cualquier precio deja sin ganancia aun con la mejor empresa.'
     en_criollo: 'Se puede pagar un poco más por lo bueno, pero no cualquier cosa.'
-    en_la_mesa: 'Prueba del 02/12 del analista 🎩 Buffett: con foso y precio razonable +5,2% contra el S&P; con foso pero caras -2,0%.'
+    en_la_mesa: 'Corregido el 23/12: la calidad a buen precio le ganó al mercado entre 1963 y 2008 y desde 2009 quedó abajo; en empresas grandes casi no hubo ventaja.'
     medible: valor_buffett
     situaciones: [valuacion, euforia]
 fuentes_resumen:
