@@ -2195,7 +2195,7 @@ const OF_CARA = { acciones: "🧑‍💼", soberanos: "🏛️", ons: "🏢", pe
   calificadoras: "🏅", hechos_emisor: "📑", anticipador_arg: "🔭", cedears: "🌎", wallstreet: "🗽", adr: "🌙", profesionales: "🧮",
   ganadores: "🏹", anticipo: "⏩", anticipador: "🔮", anticipador_mundo: "🛰️", cripto: "🪙", tecnico: "📐", fuerza_relativa: "🏋️",
   volumen_flujo: "🌊", panico: "😱", historiador: "📜", oportunidades_corto: "⚡", oportunidades_mediano: "🌱", noticias: "📰", mundo: "🗞️",
-  comite: "🗳️", riesgo: "🛡️", vigia: "👀", bibliotecario: "📚", colas: "📉", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩", auditor: "🕵️" };
+  comite: "🗳️", riesgo: "🛡️", vigia: "👀", bibliotecario: "📚", colas: "📉", alcista: "🐂", bajista: "🐻", balances: "📊", buffett: "🎩", auditor: "🕵️", entrenador: "🧘" };
 // 10/12 (Clau: "¿por qué tan callado?"): los que hablan solo cuando pasa algo dicen cuándo, así el silencio no parece una falla
 const OF_CUANDO = {
   noticias: "Está al tanto de todo y todos le consultan: el debate de cada papel, la revisión de la mañana, las alarmas y las compras grandes le piden las noticias del papel. Vota solo cuando un titular nombra a una empresa argentina con algo claro (dividendo, RIGI, inversión, default, renuncia…).",
@@ -2286,6 +2286,7 @@ function ofReunion() {
     ofAuditor(),
     ofColas(),
     ofBibliotecario(),
+    ofEntrenador(),
   ] };
 }
 
@@ -2326,6 +2327,20 @@ function ofColas() {
     cuando: "Mide las caídas y subas extremas con valores extremos (Pareto generalizada sobre la volatilidad del momento, McNeil y Frey). Probado con 12.697 pronósticos en 438 papeles: cuando dice 27%, pasó 26%. No vota ni frena: informa en la ficha en frío de cada papel, el Auditor lo usa para marcar stops dentro del ruido o cantidades que la cola no aguanta, y acá muestra tu cartera y Mi lista en cada ronda." };
 }
 
+// 23/12: el Entrenador mira cómo se opera, no el mercado. Solo informa.
+function ofEntrenador() {
+  const e = (ESTADO.estado || {}).entrenador || {}, r = e.resumen || {}, av = e.avisos || [], vs = e.ventas || [];
+  const sg = (x) => (x > 0 ? "+" : "") + num(x, 1) + "%";
+  const hoy = av.filter((x) => x.fecha === HOY());
+  const lineas = [...av.map((x) => ({ ticker: x.ticker, texto: `⚠️ ${fecha(x.fecha)}: ${x.texto}` })), ...(r.lineas || []).map((t) => ({ texto: t })),
+    ...vs.map((v) => ({ ticker: v.ticker, texto: `Vendida el ${fecha(v.fecha)} a ${num(v.precio)}${v.resultado_pct == null ? "" : ` (${sg(v.resultado_pct)})`}. ` + (v.hoy == null ? "Sin historia para seguirla."
+      : `Desde entonces ${sg(v.hoy)} en ${v.ruedas} ruedas` + (v.a20 == null ? "" : ` · a 20 ruedas ${sg(v.a20)}`) + (v.a60 == null ? "" : ` · a 60 ruedas ${sg(v.a60)}`)) }))];
+  return { ag: "entrenador", nombre: "Entrenador", cara: OF_CARA.entrenador, est: hoy.length ? "trabaja" : "consulta",
+    txt: hoy.length ? `Hoy marcó ${hoy.length} hábito${hoy.length > 1 ? "s" : ""}` : vs.length ? `Sigue ${vs.length} venta${vs.length > 1 ? "s" : ""} tuya${vs.length > 1 ? "s" : ""}` : "Todavía no hay ventas anotadas",
+    frase: hoy[0]?.texto || (r.lineas || [])[1] || (r.lineas || [])[0] || "", lineas, voto: "",
+    cuando: "No opina del mercado: mira cómo operás. Sigue cada venta 20 y 60 ruedas para ver si convino, y marca si bajás una alarma, promediás a la baja, vendés antes de una semana o perdés más de 8%. Juzga de a 20 operaciones. No vota ni frena; en el debate de cada papel aporta tu conducta, no una opinión del papel." };
+}
+
 // 10/12 (Clau: "no veo al bibliotecario dando soporte ante las dudas, es el teórico que todos pueden consultar"):
 // las consultas que le hicieron hoy (lo que dicen los libros probados en cada propuesta, Buffett en la revisión de la
 // mañana) y la lección de la semana.
@@ -2350,7 +2365,7 @@ function pintarOficina() {
   const est = ESTADO.estado || {};
   const abierto = mercadoAbierto() && est.fecha === HOY();
   const salas = [ofReunion(), ...ofPuestos(), ofManana()].filter(Boolean);
-  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia", "bibliotecario", "auditor", "colas"].includes(p.ag)));
+  const todos = salas.flatMap((s) => s.puestos.filter((p) => !["alcista", "bajista", "balances", "buffett", "comite", "riesgo", "vigia", "bibliotecario", "auditor", "colas", "entrenador"].includes(p.ag)));
   const n = (e) => todos.filter((p) => p.est === e).length;
   const ESTxt = { trabaja: "trabajando", calla: "callado", mudo: "callado de más", consulta: "atiende consultas" };
   const escritorio = (p, sala) => `<button type="button" class="of-puesto of-${p.est}${OF_SEL === sala + "/" + p.ag ? " sel" : ""}${abierto ? "" : " noche"}" data-of="${esc(sala + "/" + p.ag)}">
@@ -2374,7 +2389,7 @@ function pintarOficina() {
       <p class="tenue">${est.fecha ? `${abierto ? "Última ronda" : "Así quedó en la ronda"} de las <b>${esc(est.hora)}</b>${est.fecha === HOY() ? "" : ` del ${esc(fecha(est.fecha))}`}` : "Todavía no corrió ninguna ronda"}
         · <b style="color:var(--verde)">${n("trabaja")}</b> trabajando · ${n("calla")} callados${n("mudo") ? ` · <b style="color:var(--rojo)">${n("mudo")} callado${n("mudo") > 1 ? "s" : ""} de más</b>` : ""}</p>
       ${est.parte?.texto ? `<p style="margin:6px 0 0">📣 ${esc(est.parte.texto)}</p>` : ""}
-      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · 🔵 atiende consultas de todos (Redacción, Bibliotecario y Colas) o controla sin hallazgos (Auditor) · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
+      <p class="tenue" style="margin-top:6px">Tocá un puesto para ver todo lo que dijo. 🟢 opinó en la última ronda · 🔵 atiende consultas de todos (Redacción, Bibliotecario, Colas y Entrenador) o controla sin hallazgos (Auditor) · ⚪ callado (muchos hablan solo cuando pasa algo) · 🔴 el Vigía cree que se le cayó una fuente.</p></div>
     ${salas.map((s) => {
       const sel = s.puestos.find((p) => OF_SEL === s.id + "/" + p.ag);
       const activos = s.puestos.filter((p) => p.est === "trabaja").length;
