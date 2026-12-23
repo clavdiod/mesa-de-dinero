@@ -1,0 +1,648 @@
+{
+ "fecha": "2026-12-23",
+ "version": "6.7.0",
+ "balances": {
+  "NVDA": {
+   "mesa": {
+    "eps_12m": 8.85,
+    "al": "2026-10-25",
+    "crec": 1.69,
+    "ciclica": true,
+    "fcf_accion": 4.2799
+   },
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2026-01-25",
+    "valor": 120067000000,
+    "moneda": "USD",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001045810.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "MSFT": {
+   "mesa": {
+    "eps_12m": 18.07,
+    "al": "2026-09-30",
+    "crec": 0.3975,
+    "ciclica": false,
+    "fcf_accion": 9.0204
+   },
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2026-06-30",
+    "valor": 133749000000,
+    "moneda": "USD",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000789019.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "KO": {
+   "mesa": {
+    "eps_12m": 3.73,
+    "al": "2026-10-02",
+    "crec": 0.2997,
+    "ciclica": false,
+    "fcf_accion": 1.2311
+   },
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 13107000000,
+    "moneda": "USD",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000021344.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "XOM": {
+   "mesa": null,
+   "crudo": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0002115436.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "JPM": {
+   "mesa": {
+    "eps_12m": 24.28,
+    "al": "2026-09-30",
+    "crec": 0.1673,
+    "ciclica": false,
+    "fcf_accion": -55.649
+   },
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 57048000000,
+    "moneda": "USD",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000019617.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "MELI": {
+   "mesa": {
+    "eps_12m": 34.57,
+    "al": "2026-09-30",
+    "crec": -0.0988,
+    "ciclica": false,
+    "fcf_accion": 238.9894
+   },
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 1997000000,
+    "moneda": "USD",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001099590.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BABA": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2026-03-31",
+    "valor": 103592000000,
+    "moneda": "CNY",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001577552.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "TSM": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 1158380200000,
+    "moneda": "TWD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001046179.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "VALE": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 2352000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000917851.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "PBR": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 7528000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001119639.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "NU": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 1972112000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001691493.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "ASML": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 9609400000,
+    "moneda": "EUR",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000937966.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "SAP": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 7161000000,
+    "moneda": "EUR",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001000184.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "SHEL": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 17837000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001306965.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BP": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 55000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000313807.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "AZN": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 10225000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000901832.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "NVS": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 13984000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001114448.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "TM": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-03-31",
+    "valor": 4765086000000,
+    "moneda": "JPY",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001094517.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "HMC": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-03-31",
+    "valor": 835837000000,
+    "moneda": "JPY",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000715153.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "SONY": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-03-31",
+    "valor": 1141600000000,
+    "moneda": "JPY",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000313838.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "JD": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 23142000000,
+    "moneda": "CNY",
+    "etiqueta": "ProfitLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001549802.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BIDU": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 5589000000,
+    "moneda": "CNY",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001329099.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "NIO": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": -14942601000,
+    "moneda": "CNY",
+    "etiqueta": "ProfitLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001736541.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "PDD": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 97842539000,
+    "moneda": "CNY",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001737806.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "SE": {
+   "mesa": null,
+   "crudo": {
+    "tax": "us-gaap",
+    "fin": "2025-12-31",
+    "valor": 1578149000,
+    "moneda": "USD",
+    "etiqueta": "NetIncomeLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001703399.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "GLOB": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 102918000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001557860.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "ITUB": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 41085000000,
+    "moneda": "BRL",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001132597.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BBD": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 23672706000,
+    "moneda": "BRL",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001160330.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "ABEV": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 15503400000,
+    "moneda": "BRL",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001565025.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "SPOT": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 2212000000,
+    "moneda": "EUR",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001639920.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "INFY": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-03-31",
+    "valor": 3158000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001067491.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "RIO": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 9966000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000863064.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BHP": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-06-30",
+    "valor": 9019000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000811809.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "UL": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 9469000000,
+    "moneda": "EUR",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000217410.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "HSBC": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 23131000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001089113.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "NOK": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": 651000000,
+    "moneda": "EUR",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000924613.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "YPF": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": -826000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000904851.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "GGAL": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 1624744805000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001114700.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BMA": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 325502107000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001347426.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "PAM": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 619000000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001469395.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "VIST": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 477521000,
+    "moneda": "USD",
+    "etiqueta": "ProfitLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001762506.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "TGS": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 370163706000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000931427.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "CEPU": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 49598138000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001717161.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "BBAR": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 364815580000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLoss"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000913059.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "SUPV": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 104493377000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001517399.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "TEO": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2025-12-31",
+    "valor": -170006000000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000932470.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "LOMA": {
+   "mesa": null,
+   "crudo": {
+    "tax": "ifrs-full",
+    "fin": "2024-12-31",
+    "valor": 153809532000,
+    "moneda": "ARS",
+    "etiqueta": "ProfitLossAttributableToOwnersOfParent"
+   },
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001711375.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  }
+ },
+ "directivos": {
+  "INTC": {
+   "hoy": [
+    [
+     "2026-08-11",
+     9999985
+    ],
+    [
+     "2026-11-02",
+     9709680
+    ]
+   ],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000050863.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "NKE": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000320187.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "UNH": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000731766.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "PFE": {
+   "hoy": [
+    [
+     "2026-08-05",
+     960369
+    ],
+    [
+     "2026-08-05",
+     998821
+    ],
+    [
+     "2026-08-12",
+     1000920
+    ]
+   ],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000078003.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "KO": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000021344.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "ORCL": {
+   "hoy": [
+    [
+     "2026-09-29",
+     3483800
+    ]
+   ],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001341439.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "CRM": {
+   "hoy": [
+    [
+     "2026-09-18",
+     999451
+    ]
+   ],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001108524.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "TGT": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000027419.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "PYPL": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001633917.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "MRK": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000310158.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "DOW": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0001751788.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  },
+  "OXY": {
+   "hoy": [],
+   "edgar": null,
+   "edgar_falla": "TransportError: HTTP 403 from https://data.sec.gov/submissions/CIK0000797468.json\nSuggestions: a 404 means the path is wrong — it is not the same as a filin"
+  }
+ },
+ "segundos": {
+  "mesa": 6.7,
+  "crudo": 0.6,
+  "edgar": 0.7,
+  "directivos": 1.9
+ },
+ "openinsider_mercado_30d": 28
+}
