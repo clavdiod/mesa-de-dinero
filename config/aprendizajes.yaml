@@ -83,7 +83,7 @@
 - fecha: '2026-11-20'
   caso: 'El Bibliotecario: El inversor inteligente (Graham) probado con los CEDEARs'
   que_paso: 'Clau pidió un analista que aprenda de los libros y lo enseñe en criollo. Primer libro: El inversor inteligente. Se midieron sus 7 criterios del inversor defensivo y el margen de seguridad con lo publicado en la SEC hasta cada fecha (576 balances anuales, 56 empresas, 2010-2025), a 12 meses contra el S&P 500, usando la ganancia total y no la ganancia por acción (que la SEC no corrige por los desdoblamientos: NVDA). Cumplen 5 a 7: +3,3% contra el S&P, le ganan 60 de cada 100, y el 10% peor pierde menos (-13% contra -22%). Cumplen 0 a 2: -4,2%. Las que pierden plata: -6,4%. Los criterios que más separan: poca deuda (+4,1%), gana todos los años y finanzas sólidas; precio moderado, dividendos y crecimiento solos no separan.'
-  leccion: 'Graham sirve a un año: elegir empresas que cumplen la mayoría de sus criterios le ganó al mercado y con menos sustos. No sirve para operaciones de semanas.'
+  leccion: 'Corregido el 22/12: la prueba original no deshacía los desdoblamientos de acciones y hacía parecer baratas a futuras ganadoras. Bien medido, Graham no le gana al mercado a un año (53 de cada 100). Queda como información.'
   cambio: 'El Bibliotecario agrega a la ficha en frío de cada CEDEAR cuántos criterios de Graham cumple y si hay margen de seguridad (dato, no voto en las operaciones cortas), y el informe del viernes trae la lección de la semana de los libros. Cada libro nuevo que pase Clau se resume en config/biblioteca y lo que se pueda medir se prueba antes de usarse.'
 - fecha: '2026-11-20'
   caso: 'Rebote en dólares después de una caída fuerte (YPFD, TGSU2): ¿sirve para todas las acciones argentinas?'

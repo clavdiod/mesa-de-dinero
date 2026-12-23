@@ -172,9 +172,9 @@ def frase(ev: dict | None) -> str:
               f". Sin margen de seguridad: el precio está {abs(m)}% arriba de lo que valdría según su fórmula")
     elif cfg:
         t += ". Su fórmula de valor no se puede calcular (pierde plata o patrimonio negativo)"
-    # 20/11, probado con 576 balances de 56 empresas (2010-2025), a 12 meses contra el S&P 500
-    return t + (". Probado: las que cumplen 5 o más le ganaron al S&P 60 de cada 100 años (+3,3%) y las que cumplen 2 o menos quedaron 4% abajo."
-                " Es una mirada de un año, no de semanas: dato, no voto.")
+    # 22/12, prueba corregida (deshace los desdoblamientos): 1.691 balances de 136 empresas (2010-2025), a 12 meses contra el S&P 500
+    return t + (". Probado: las que cumplen 5 o más le ganaron al S&P 53 de cada 100 veces a un año, casi lo mismo que tirar una moneda."
+                " Sirve para conocer la empresa, no para decidir la compra: dato, no voto.")
 
 
 def actualizar(a, universo: list[str], hoy: date, maximo: int = 25, solo: bool = False) -> dict:
@@ -230,7 +230,9 @@ def de(a, ticker: str) -> str:
     t = ticker.upper()
     tabla = a.get(CLAVE) or {}
     x = tabla.get(t) or (tabla.get(t[:-1]) if t[-1:] in ("D", "C") else None) or {}
-    return " ".join(f for f in (x.get("frase"), x.get("frase_lynch"), x.get("frase_calidad"), x.get("frase_buffett")) if f)
+    # 22/12: la de Graham se arma acá (la guardada, de hasta 7 días, puede traer el dato viejo de la prueba)
+    fr = frase(x.get("ev")) if x.get("ev") else x.get("frase")
+    return " ".join(f for f in (fr, x.get("frase_lynch"), x.get("frase_calidad"), x.get("frase_buffett")) if f)
 
 
 def buffett_de(a, ticker: str) -> dict | None:

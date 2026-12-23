@@ -3,7 +3,7 @@
 Cada propuesta lleva cuánto se espera ganar POR MES (neto de comisión) y qué tan seguido llegó a +5% en un mes, según la
 prueba con historia de su propia regla. La app las ordena 1º, 2º, 3º... por ganancia esperada por mes.
 - Posiciones de 3 meses: rendimiento típico de su regla (en dólares) dividido 3.
-- Posiciones de 12 meses (Graham, Lynch, Greenblatt): lo que le ganaron al S&P más lo que rindió el S&P típico (~12% anual), dividido 12.
+- Posiciones de 12 meses (Lynch, Greenblatt; Graham no propone desde el 22/12): lo que le ganaron al S&P más lo que rindió el S&P típico (~12% anual), dividido 12.
 - Operaciones cortas del Comité: (veces que llegó al objetivo × objetivo − veces que tocó el stop × stop − comisión) / meses del plazo,
   con los casos parecidos del propio papel (ficha en frío)."""
 from __future__ import annotations
@@ -11,7 +11,7 @@ from __future__ import annotations
 SP_ANUAL = 12.0
 TIPOS = {  # ganancia típica por mes (%), llegó a +5% en un mes (%) — scripts/probar_rebote_usd, probar_kostolany, probar_plazos, probar_murphy
     "rebote": (4.4 / 3, 69), "retroceso": (3.9 / 3, None), "panico_cedears": (6.8 / 3, 61), "panico_acciones": (3.9 / 3, 64),
-    "graham": ((3.3 + SP_ANUAL) / 12, None), "greenblatt": ((3.4 + SP_ANUAL) / 12, None),
+    "graham": (SP_ANUAL / 12, None), "greenblatt": ((3.4 + SP_ANUAL) / 12, None),
     "lynch_caja": ((15.2 + SP_ANUAL) / 12, None), "lynch_combo": ((4.2 + SP_ANUAL) / 12, None),
 }
 
