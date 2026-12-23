@@ -8,8 +8,9 @@ confirma son de meses, no de semanas. Esta línea propone solo esas, cada una co
    CCL). 10 años, 64 acciones: mediana +4,4% (promedio +10,1%, suben 56%) contra -4,4% de cualquier día. Una alarma
    cercana (13%) saltaba antes del rebote 58% de las veces: el riesgo se maneja con el MONTO (que se banque -30%) y la
    alarma va lejos (debajo del mínimo del año o -25%).
-2. LYNCH y GREENBLATT (CEDEARs, 12 meses). Graham dejó de proponer el 22/12: su prueba (60 de cada 100, +3,3%) no deshacía los
-   desdoblamientos de acciones; corregida, su regla le ganó al S&P 49 de cada 100 veces. Queda como información en la ficha.
+Graham (22/12), Lynch y Greenblatt (23/12) dejaron de proponer, con el ok de Clau: sus pruebas no deshacían los desdoblamientos de
+acciones y miraban el futuro. Corregidas (scripts/probar_guia_graham.py y probar_lynch_greenblatt.py), a un año no le ganan al S&P
+con claridad. Quedan como información en la ficha.
 
 El riesgo se maneja con el tamaño: cantidad = riesgo por operación (1R de la configuración) / distancia a la alarma.
 Cada propuesta dice de dónde puede salir la plata (lo que vence pronto en la cartera). Se mide sola en la simulación.
@@ -246,28 +247,6 @@ def retrocesos(ctx, velas_de, ccl: dict, precio_de) -> list[dict]:
     return out
 
 
-def de_libros(almacen) -> list[dict]:
-    """Candidatas a 12 meses por las reglas de Lynch y Greenblatt. Graham no propone más (22/12, con el ok de Clau): con la
-    prueba corregida (scripts/probar_guia_graham.py) no le gana al S&P; sigue como dato en la ficha."""
-    t = almacen.get("biblioteca/graham") or {}
-    out = []
-    # 20/11 (Lynch, probado a 12 meses): caja neta de más de 10% del precio (+15% contra el S&P, sin bancos ni financieras) o crece + PEG<1 + poca deuda (+4,2%)
-    from .biblioteca import es_combo_lynch
-    for tk, x in t.items():
-        ly = x.get("lynch") or {}
-        if not ly or ly.get("categoria") == "ciclica" or (ly.get("deuda_patrimonio") or 0) > 1:
-            continue
-        from .biblioteca import es_formula_magica
-        if es_formula_magica(x.get("calidad")) and not ((ly.get("caja_neta_pct") or 0) > 10 or es_combo_lynch(ly)):
-            q_ = x["calidad"]
-            out.append({"ticker": tk, "tipo": "greenblatt", "ey": q_["ey"], "roc": q_["roc"], "frase": x.get("frase_calidad")})
-            continue
-        if (ly.get("caja_neta_pct") or 0) > 10 or es_combo_lynch(ly):
-            out.append({"ticker": tk, "tipo": "lynch", "caja": ly.get("caja_neta_pct"), "peg": ly.get("peg"), "categoria": ly.get("categoria"),
-                        "frase": x.get("frase_lynch")})
-    return out
-
-
 def fondeo(almacen, cartera: list[dict], hoy: date) -> str:
     """De dónde puede salir la plata: lo que vence pronto en la cartera (Clau: "no tengo disponible")."""
     try:
@@ -314,7 +293,7 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
         reb = rebotes(ctx, ctx.cache.velas, ccl, precio_de)
         reb += [x for x in retrocesos(ctx, ctx.cache.velas, ccl, precio_de) if x["ticker"] not in {r["ticker"] for r in reb}]
         en_reb = {r["ticker"] for r in reb}
-        cand = {"fecha": hoy_s, "hora": hora, "lista": reb + [k for k in kost if k["ticker"] not in en_reb] + de_libros(almacen)[:8]}
+        cand = {"fecha": hoy_s, "hora": hora, "lista": reb + [k for k in kost if k["ticker"] not in en_reb]}
         almacen.put(CLAVE_CAND, cand)
     mias = {c["ticker"] for c in cartera}
     out = []
@@ -362,26 +341,12 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
             # historia de los casos PARECIDOS a este se agrega abajo (panico_historia), y sin esa prueba no se propone.
             por_que = (f"📅 Posición de 3 meses (pánico de Kostolany): cayó {abs(c['r20']):.0f}% en un mes con {str(c['vol']).replace('.', ',')} veces "
                        "su volumen normal: los que tiemblan están vendiendo. Puede seguir cayendo antes de rebotar: alarma lejos y monto chico.")
-        elif c["tipo"] == "greenblatt":
-            stop = round(entrada * 0.75, 2)
-            meses, objetivo = 12, round(entrada * 1.30, 2)
-            por_que = (f"📅 Posición de 12 meses (fórmula mágica de Greenblatt): rinde {str(c['ey']).replace('.', ',')}% sobre lo que vale toda la empresa "
-                       f"y gana {c['roc']}% sobre el capital que usa: buen negocio a buen precio. En 2009-2025 las que la cumplían le ganaron al S&P 500 "
-                       "56 de cada 100 años (+3,4%). Greenblatt avisa: puede fallar años enteros; es para tener paciencia.")
-        elif c["tipo"] == "lynch":
-            stop = round(entrada * 0.75, 2)
-            meses, objetivo = 12, round(entrada * 1.30, 2)
-            por_que = ("📅 Posición de 12 meses (Lynch): "
-                       + (f"tiene caja neta por {str(c['caja']).replace('.', ',')}% de su precio: en 2009-2025 las empresas así le ganaron al S&P 500 69 de cada 100 años (+15%). "
-                          if (c.get("caja") or 0) > 10 else
-                          f"crece, está barata para lo que crece (PEG {str(c['peg']).replace('.', ',')}) y debe poco: en 2009-2025 le ganaron al S&P 500 56 de cada 100 años (+4,2%). "))
         else:
-            continue  # tipo sin regla probada (p. ej. una candidata de Graham guardada antes del 22/12)
+            continue  # tipo sin regla probada (p. ej. una candidata de Graham, Lynch o Greenblatt guardada antes del 23/12)
         try:  # 20/11 (Clau): qué tiempo aprox hace falta tenerla para ganar (scripts/probar_plazos.py)
             from .cartera_hoy import PLAZOS
             pz = (PLAZOS["rebote"] if c["tipo"] in ("rebote", "retroceso") else
-                  PLAZOS["panico_ced" if c.get("mercado") == "cedears" else "panico_acc"] if c["tipo"] == "panico" else
-                  "pensada para un año: la ventaja de estas reglas se midió a 12 meses")
+                  PLAZOS["panico_ced" if c.get("mercado") == "cedears" else "panico_acc"])
             por_que += f" ⏳ Tiempo: {pz}."
         except Exception:
             pass

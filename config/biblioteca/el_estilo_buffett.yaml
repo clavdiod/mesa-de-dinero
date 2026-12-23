@@ -11,7 +11,7 @@ ideas:
   - clave: retorno_sobre_patrimonio
     idea: 'Un gran negocio gana mucho sobre el patrimonio de los dueños (más de 15% por año), sin necesitar mucha deuda.'
     en_criollo: 'Si por cada 100 que pusieron los dueños gana 15 o más todos los años, y sin deber mucho, es un buen negocio.'
-    en_la_mesa: 'Probado el 20/11: las que ganaron 15% o más sobre su patrimonio los 3 últimos años y deben poco le ganaron al S&P 54 de cada 100 años (+2,6%), contra +0,6% de las de retorno bajo o irregular. Juntas con la fórmula mágica de Greenblatt: +4,6% (48 casos). Entra en la ficha de cada CEDEAR.'
+    en_la_mesa: 'Corregido el 23/12: las que ganaron 15% o más sobre su patrimonio los 3 últimos años y deben poco le ganaron al S&P 53 de cada 100 veces a un año (+1,6%, puede ser azar). Entra en la ficha de cada CEDEAR.'
     medible: buffett
     situaciones: [compra, valuacion]
   - clave: precio_razonable
