@@ -32,6 +32,7 @@ from .nucleo.registro import Registro
 from .nucleo.simulacion import Simulador
 from .nucleo import combinador
 from .nucleo import familias
+from .nucleo import faltantes
 from .nucleo import calc
 from .nucleo.reloj import ahora, en_horario, es_dia_habil, toca_correr
 
@@ -599,6 +600,13 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         fx = json.loads((RAIZ / "tests" / "fixtures" / "contexto.json").read_text(encoding="utf-8"))
         ctx.dolares, ctx.riesgo_pais, ctx.riesgo_pais_ayer = fx["dolares"], fx["riesgo_pais"], fx["riesgo_pais_ayer"]
 
+    if not ctx.riesgo_pais.get("valor"):  # 22/12: el tope de bancos y soberanos no se apaga porque falte el dato
+        try:
+            ctx.extra["riesgo_pais_guardado"] = faltantes.riesgo_pais_guardado(almacen, hoy)
+        except Exception as ex:
+            print(f"[riesgo país] guardado: {ex}")
+        print(f"[riesgo país] no llegó el de hoy; para el tope se usa {ctx.extra.get('riesgo_pais_guardado')}")
+
     ctx.extra["ons_usuario"] = almacen.get("usuario/ons") or {}
     ctx.extra["licitaciones"] = almacen.get("licitaciones/ultimo") or {}
     abiertas = [p["ticker"] for p in reg.abiertas()]
@@ -1059,7 +1067,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         except NameError:
             deb_aud = almacen.get("ui/debates") or {}
         nuevas, _ = _aud.auditar_propuestas(nuevas, hoy, reg.propuestas, cartera or [], deb_aud,
-                                            (getattr(ctx, "riesgo_pais", None) or {}).get("valor"),
+                                            faltantes.riesgo_pais_tope(ctx),
                                             (config().get("riesgo") or {}).get("riesgo_pais_tope_bancos"),
                                             [s_.dict() for s_ in senales],
                                             float(cap.get("monto_ars") or 0) or None)
@@ -1199,6 +1207,18 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                                [] if simular else (almacen.get("pronosticos/libreta") or []))
     except Exception as ex:
         print(f"[proyeccion] {ex}")
+
+    # 22/12: lo tuyo que en esta ronda vino sin precio (antes figuraba como "Renta fija: mantener" y el parte decía "sin alarmas")
+    faltan_precio = []
+    try:
+        faltan_precio = faltantes.sin_precio(cartera, ctx.titulo, {} if simular else (almacen.get("ui/panel") or {}).get("titulos") or {},
+                                             set(flujos_cartera) | set(ctx.extra.get("ons_usuario") or {}) | set(eventos_mod.flujos_bonos(almacen)))
+        for tk_ in faltan_precio:
+            if not (proy_cartera.get(tk_) or {}).get("precio"):
+                proy_cartera[tk_] = faltantes.ficha_sin_precio(tk_)
+    except Exception as ex:
+        print(f"[faltantes] {ex}")
+    fallo_veredicto = False
 
     seg_cartera, avisos_cartera = {}, []
     from .agentes import seguimiento_compras as _sc
@@ -1371,10 +1391,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         print(f"[alertas de nivel] {ex}")
         alertas_niv = []
     try:
-        avisos_cartera, avisos_ver = _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est_va, ia, simular)
+        avisos_cartera, avisos_ver = _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est_va, ia, simular,
+                                                          faltan_precio)
         alertas_niv += avisos_ver
     except Exception as ex:
         print(f"[veredicto del día] {ex}")
+        fallo_veredicto = True
     # 02/11: a vos solo te llega lo que es tuyo (cartera y Mi lista), tus cobros y las compras que aprueba el Comité.
     # El radar del resto del mercado lo usan los agentes por dentro y se ve en Hoy › Más del mercado, sin aviso.
     tuyos_ = {str(c.get("ticker", "")).upper() for c in cartera} | {str((x.get("ticker") if isinstance(x, dict) else x) or "").upper() for x in lista or []}
@@ -1422,8 +1444,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     # 17/11: parte de cada ronda ("Ronda 14:05: sin cambios" o "Atención: ..."). Va dentro de ui/estado, que ya se
     # guarda en cada ronda: no suma escrituras de KV. El Worker lo usa para el aviso al celular cuando no hay otro.
     try:
-        parte = _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas_lista, evaluados, debatidos, elegidos, cupo, cartera)
+        sin_rev = faltan_precio or fallo_veredicto or faltantes.sin_seguimiento(cartera, ctx.titulo, seg_cartera)
+        parte = _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas_lista, evaluados, debatidos, elegidos, cupo, cartera, bool(sin_rev))
         prev_p = estado_ui.get("partes") if (estado_ui.get("partes") or [{}])[0].get("fecha") == hoy.isoformat() else []
+        # si falló el veredicto, nada de lo tuyo con precio se terminó de revisar
+        parte = faltantes.marcar_parte(parte, list(dict.fromkeys(
+            faltan_precio + faltantes.sin_seguimiento(cartera, ctx.titulo, {} if fallo_veredicto else seg_cartera))), prev_p)
         modo = (almacen.get("usuario/aviso_ronda") or {}).get("modo") or "cada_ronda"
         ult_push = next((x["hora"] for x in prev_p if x.get("push")), "")
         parte["push"] = bool(not simular and (parte["nivel"] != "sin_cambios" or modo == "cada_ronda"
@@ -1491,6 +1517,8 @@ def con_sonido_cada_hora(av: dict, ultimo_sonoro, ahora_ts: float) -> dict:
         ult = 0.0
     if ahora_ts - ult < SONORO_CADA:
         return av
+    if str(av.get("titulo") or "").startswith("⚠️"):  # 22/12: si algo no se pudo revisar, no va con "✅ La mesa sigue andando"
+        return {**av, "silencioso": False, "tag": "mesa"}
     return {**av, "silencioso": False, "tag": "mesa", "titulo": f"✅ La mesa sigue andando · {av.get('titulo') or 'sin cambios'}"}
 
 
@@ -1599,7 +1627,7 @@ def _compras_grandes(ctx, lista: list) -> list[dict]:
     return out
 
 
-def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos, elegidos, cupo, cartera) -> dict:
+def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos, elegidos, cupo, cartera, sin_revisar: bool = False) -> dict:
     """17/11: una línea por ronda: qué se decidió (incluido "no invertir") y por qué, en criollo."""
     hora = ctx.hora or ""
     corto = lambda t, n=150: (t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…")
@@ -1667,7 +1695,7 @@ def _parte_ronda(ctx, hoy, nuevas, avisos_cartera, alertas, evaluados, debatidos
     clima = ctx.extra.get("clima_estado")
     rp = (ctx.riesgo_pais or {}).get("valor")
     marco = ", ".join(x for x in [f"clima {clima}" if clima else "", f"riesgo país {rp:,.0f}".replace(",", ".") if rp else ""] if x)
-    texto = f"Se decidió no invertir: {porque}." + (" Lo tuyo, sin alarmas." if cartera else "") \
+    texto = f"Se decidió no invertir: {porque}." + (" Lo tuyo, sin alarmas." if cartera and not sin_revisar else "") \
             + (f" Miró {n_mira} papeles" + (f"; {marco}." if marco else ".") if n_mira else "")
     out = {"fecha": hoy.isoformat(), "hora": hora, "nivel": "sin_cambios", "titulo": f"✅ Ronda {hora}: sin cambios", "texto": corto(texto, 700 if " · " in texto else 220)}
     return completo(out, texto)
@@ -1923,7 +1951,7 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
 CAIDA_FUERTE = -8.0  # % en el día: dispara el análisis en el momento (no vende solo)
 
 
-def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est, ia, simular):
+def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est, ia, simular, faltan: list[str] | None = None):
     """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias
     que pueden influir"). Para cada acción o CEDEAR que tenés:
     - todas las rondas: "Decidir" ya no sugiere subir alarmas, y no pide vender si el análisis (analistas + noticias, con
@@ -2042,7 +2070,9 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
         vs = sorted((completo(tk) for tk in tks), key=lambda v: {"salir": 0, "atento": 1, "mantener": 2}[v["veredicto"]])
         dia["hecho"], dia["ver"] = True, {v["ticker"]: v["veredicto"] for v in vs}
         salir = [v["ticker"] for v in vs if v["veredicto"] == "salir"]
-        cab = (f"🚨 Salir: {', '.join(salir)}." if salir else "Todo para mantener.")
+        cab = (f"🚨 Salir: {', '.join(salir)}." if salir else "Todo para mantener." if not faltan else "Lo que pude revisar, para mantener.")
+        if faltan:  # 22/12
+            cab = f"⚠️ Sin precio, no los pude revisar: {', '.join(faltan)}. " + cab
         out.append({"fecha": hoy.isoformat(), "hora": hora, "ticker": "🧑‍⚖️ Veredicto del día", "tipo": "veredicto",
                     "texto": (cab + " " + " ".join(("🚨 " if v["veredicto"] == "salir" else "👀 " if v["veredicto"] == "atento" else "• ")
                                                     + (v["texto"] if v["veredicto"] != "mantener" else v["linea"]) for v in vs))[:6000]})

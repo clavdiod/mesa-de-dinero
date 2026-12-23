@@ -16,6 +16,7 @@ from datetime import timedelta
 from ..nucleo import calc
 from ..nucleo.config import config, sector
 from ..nucleo.contexto import Contexto
+from ..nucleo.faltantes import riesgo_pais_tope
 from ..nucleo.modelos import Plan
 
 
@@ -101,7 +102,9 @@ def evaluar(ctx: Contexto, plan: Plan, estado: dict, vetos: set[str]) -> dict:
     en_sector = sum(1 for p in estado.get("abiertas", []) + estado.get("propuestas_hoy", []) if sector(p["ticker"]) == sec)
     if en_sector >= c["max_por_sector"]:
         motivos.append(f"Ya hay {en_sector} operaciones en el sector {sec}.")
-    rp = ctx.riesgo_pais.get("valor")
+    rp = riesgo_pais_tope(ctx)
+    if not rp and sec in ("bancos", "soberanos"):  # 22/12: sin el dato, el tope se apagaba solo y pasaban
+        motivos.append(f"No hay dato de riesgo país (ni de hoy ni guardado): sin eso no se compran {sec}.")
     if rp and rp > c["riesgo_pais_tope_bancos"] and sec in ("bancos", "soberanos"):
         motivos.append(f"Riesgo país {rp:.0f} > {c['riesgo_pais_tope_bancos']}: no se compran {sec}.")
     base = plan.ticker[:-1] if plan.ticker.endswith(("D", "C")) and ctx.titulo(plan.ticker[:-1]) else plan.ticker
