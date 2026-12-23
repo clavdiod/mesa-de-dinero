@@ -1,0 +1,40 @@
+name: prueba-permutacion
+# Solo en la rama claude/prueba-permutacion. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-permutacion]
+    paths: ["scripts/probar_permutacion.py", ".github/workflows/prueba-permutacion.yml"]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {cual: [arg, cedears]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          set -o pipefail
+          PYTHONPATH=. python -W ignore scripts/probar_permutacion.py ${{ matrix.cual }} 1000 2>&1 | tee salida_${{ matrix.cual }}.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "r-${{ matrix.cual }}", path: "*_${{ matrix.cual }}.*"}
+  guardar:
+    needs: probar
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: scripts/resultados, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f scripts/resultados && git commit -m "Resultado del test de permutacion" && git push
