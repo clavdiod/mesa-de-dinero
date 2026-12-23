@@ -15,10 +15,13 @@ from datetime import date
 
 # 02/11: los que pueden PROPONER una compra (probados con años de historia o con el análisis técnico medido).
 # El resto (Comprador de pánico, Economista, Corresponsal, Anticipo NY...) solo confirma o frena.
-PROPONEN = {"anticipador_arg", "anticipador", "anticipador_mundo", "ganadores", "profesionales", "wallstreet", "tecnico",
+# 23/12 (Clau, test de permutación con 10 años): el Anticipador de CEDEARs acierta más que el azar, pero a 5 ruedas deja +1,5% y la
+# comisión es 1,2%: solo confirma. Ya no podía proponer (trabaja a menos de 10 ruedas); ahora tampoco alcanza como el único analista
+# probado con la historia y su peso tiene tope. El Anticipador ARG no cambia: a su plazo (20 ruedas) pasó el examen.
+PROPONEN = {"anticipador_arg", "anticipador_mundo", "ganadores", "profesionales", "wallstreet", "tecnico",
             "oportunidades_mediano", "historiador"}
-HISTORIA = {"anticipador_arg", "anticipador", "anticipador_mundo", "ganadores", "profesionales", "wallstreet", "tecnico"}
-SOLO_CONFIRMA = {"panico": 0.5, "mundo": 0.7, "anticipo": 0.7, "adr": 0.7}  # tope de su peso
+HISTORIA = {"anticipador_arg", "anticipador_mundo", "ganadores", "profesionales", "wallstreet", "tecnico"}
+SOLO_CONFIRMA = {"panico": 0.5, "mundo": 0.7, "anticipo": 0.7, "adr": 0.7, "anticipador": 0.7}  # tope de su peso
 
 ORIGENES = ("anticipador", "anticipador_arg", "anticipador_mundo", "anticipo", "mundo", "ganadores", "profesionales")
 MINIMO_FAVOR, RELACION, MIN_AGENTES = 1.0, 1.6, 2
@@ -88,7 +91,7 @@ def votar(e: dict, pesos: dict) -> dict:
     ok = (n_favor >= MIN_AGENTES + (1 if eco_contra else 0) and favor >= MINIMO_FAVOR and favor >= RELACION * contra
           and n_hist >= 1 and not cayendo_arg)
     if n_hist < 1:
-        motivo = "Ningún analista probado con la historia (Anticipadores, Cazador, Wall Street, Técnico) la marca: no se propone."
+        motivo = "Ningún analista probado con la historia (Anticipador ARG o Mundo, Cazador, Wall Street, Técnico) la marca: no se propone."
     elif cayendo_arg:
         motivo = "Acción argentina que sigue cayendo (o perforó su mínimo anual): la historia dice esperar a que deje de caer."
     elif eco_contra and n_favor < MIN_AGENTES + 1:
