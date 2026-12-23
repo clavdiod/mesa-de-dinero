@@ -98,7 +98,9 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
     tabla = a.get(CLAVE) or {}
     emp = [t for t in universo if t not in NO_EMPRESA]
     viejo = (hoy - timedelta(days=7)).isoformat()
-    pend = [t for t in emp if (tabla.get(t) or {}).get("sec_fecha", "") < viejo][:maximo]
+    vieja_cuenta = lambda f: f.get("eps_12m") is not None and "pub" not in f  # 23/12: guardadas con la suma equivocada
+    pend = [t for t in emp if (tabla.get(t) or {}).get("sec_fecha", "") < viejo or vieja_cuenta(tabla[t])]
+    pend = sorted(pend, key=lambda t: not vieja_cuenta(tabla.get(t) or {}))[:maximo]
     if pend:
         try:
             cik = _ciks()

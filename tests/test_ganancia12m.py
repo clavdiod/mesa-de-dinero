@@ -77,3 +77,4 @@ def test_actualizar_guarda_todo_coherente(monkeypatch):
     for _ in range(2):
         r = fu.actualizar(a, ["SNDK"], date(2026, 12, 23))["SNDK"]
         assert r["pe"] == 10.0 and r["eps_12m"] == 10.0 and r["peg"] == 0.2
+        a[fu.CLAVE]["SNDK"].pop("pub")  # guardada con la cuenta vieja hoy mismo: se rehace igual
