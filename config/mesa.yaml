@@ -68,6 +68,7 @@ riesgo:
   salida_por_tiempo_dias: 10
   spread_max_pct: 1.0     # punta compradora vs vendedora
   monto_min_operado_ars: 50000000
+  max_pct_operado: 1.0    # 23/12: avisa si tu orden supera este % de lo que el papel opera en un día típico (no frena)
   riesgo_pais_tope_bancos: 670   # arriba de esto no se compran bancos ni soberanos
   clima_malo_tamano_r: 0.5
   no_perseguir_suba_pct: 2.5     # si hoy ya subió esto, la entrada va con límite más abajo

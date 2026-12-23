@@ -98,9 +98,16 @@ def revisar(ctx, almacen, aviso: dict, noticias_de=None) -> dict:
     base["entrar"] = True
     base["ticker"] = f"⭐ {tk}: la mesa dice ENTRAR"
     base["plan"] = {**plan, "cantidad": cant}
+    liq = None
+    try:  # 23/12: tu orden contra lo que opera en un día típico (avisa, no frena)
+        from .tamano import liquidez
+        liq = liquidez(vel, cant)
+    except Exception as ex:
+        print(f"[revision compra] liquidez {tk}: {ex}")
+    base["liquidez"] = liq
     base["texto"] = (f"Compra grande revisada por la mesa: ✅ entrar. Comprá {cant} {tk} con límite {_n(entrada, 2)} (≈ ${_n(cant * entrada)}). "
                      f"Alarma de venta {_n(stop, 2)} (-{_n(dist * 100, 1)}%: si llega, perdés ≈ ${_n(cant * (entrada - stop))}, "
                      f"{_n(riesgo_ars / monto * 100, 1)}% de tu capital). Objetivo {_n(obj, 2)} (+{_n(2 * dist * 100, 1)}%: ≈ +${_n(cant * (obj - entrada))}). "
                      "⏳ Plazo: alrededor de un mes (en 10 años, compras así después de una caída subieron 54 de cada 100 veces en el mes siguiente; "
-                     "1 de cada 3, más de 10%)." + nota_n + " " + ficha_frio.texto(f))
+                     "1 de cada 3, más de 10%)." + (f" {liq['texto']}" if liq else "") + nota_n + " " + ficha_frio.texto(f))
     return base

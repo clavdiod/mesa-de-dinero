@@ -1028,6 +1028,13 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         mitad = bool(prot.get("mitad"))
         if mitad and cantidad:
             cantidad = max(1, cantidad // 2)  # mala racha: se compra la mitad
+        tope_txt = None
+        try:  # 23/12: el tope por posición también para el Comité (con un stop cercano la cantidad se iba de tamaño)
+            from .agentes import tamano as _tam
+            cantidad, tope_txt = _tam.tope_cantidad(ctx, e["ticker"], cantidad, pl["entrada"], cap)
+        except Exception as ex:
+            print(f"[tope por posición] {e['ticker']}: {ex}")
+            tope_txt = "No se pudo controlar el tope por posición: revisá la cantidad."
         t_ = ctx.titulo(e["ticker"]) or {}  # 19/11: precio al proponer, para mostrar cuánto tiene que bajar hasta el límite
         try:  # 20/11: lo que dicen los libros probados también en las propuestas del Comité
             from .agentes.biblioteca import revision_libros as _rl
@@ -1035,7 +1042,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         except Exception:
             pass
         nuevas.append({**e, "fecha": hoy.isoformat(), "hora": ctx.hora, "decision": "pendiente", "precio_al_proponer": t_.get("ultimo"),
-                       "cantidad_sugerida": cantidad, "tamano_mitad": mitad, "seguimiento": {"estado": "pendiente"}})
+                       "cantidad_sugerida": cantidad, "tamano_mitad": mitad, "tope_posicion": tope_txt, "seguimiento": {"estado": "pendiente"}})
     # 20/11: línea de posiciones de 1 a 12 meses (rebote en dólares, Graham), con su propia prueba; no pasan por el
     # Comité de corto plazo. Se miden solas en la simulación.
     if not simular and (almacen.get("avisos/cartera_hoy") or "") == hoy.isoformat():  # 20/11: después de revisar tu cartera
@@ -1051,6 +1058,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         nuevas = [_arb.ajustar(ctx, e) for e in nuevas]
     except Exception as ex:
         print(f"[arbitraje] {ex}")
+    try:  # 23/12: tu orden contra lo que opera el papel en un día típico (avisa, no frena)
+        from .agentes import tamano as _tam
+        nuevas = [_tam.anotar(ctx, e, hoy.isoformat()) for e in nuevas]
+    except Exception as ex:
+        print(f"[liquidez] {ex}")
     try:  # 20/11 (Clau): cada propuesta con su ganancia esperada por mes, para ordenarlas 1º, 2º, 3º
         from .agentes.ranking import puntaje as _pje
         for e in nuevas:
