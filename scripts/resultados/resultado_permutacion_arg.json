@@ -1,0 +1,347 @@
+{
+ "papeles": [
+  "A3",
+  "AGRO",
+  "ALUA",
+  "AUSO",
+  "BBAR",
+  "BHIP",
+  "BMA",
+  "BOLT",
+  "BPAT",
+  "BYMA",
+  "CADO",
+  "CAPX",
+  "CARC",
+  "CECO2",
+  "CELU",
+  "CEPU",
+  "CGPA2",
+  "COME",
+  "CRES",
+  "CTIO",
+  "CVH",
+  "DGCU2",
+  "DOME",
+  "ECOG",
+  "EDN",
+  "EDSH",
+  "FERR",
+  "FIPL",
+  "GAMI",
+  "GARO",
+  "GBAN",
+  "GCDI",
+  "GCLA",
+  "GGAL",
+  "GRIM",
+  "HARG",
+  "HAVA",
+  "HSAT",
+  "INAG",
+  "INTR",
+  "INVJ",
+  "IRSA",
+  "LEDE",
+  "LOMA",
+  "LONG",
+  "METR",
+  "MIRG",
+  "MOLA",
+  "MOLI",
+  "MORI",
+  "OEST",
+  "PAMP",
+  "PATA",
+  "POLL",
+  "REGE",
+  "RICH",
+  "RIGO",
+  "ROSE",
+  "SAMI",
+  "SEMI",
+  "SUPV",
+  "TECO2",
+  "TECOD",
+  "TGN4D",
+  "TGNO4",
+  "TGSU2",
+  "TGSUD",
+  "TRAN",
+  "TXAR",
+  "VALO",
+  "YPFD"
+ ],
+ "desde": "2016-12-26",
+ "hasta": "2026-12-23",
+ "ruedas": 2438,
+ "reglas": [
+  {
+   "regla": "rebote",
+   "plazo": 63,
+   "casos": 1169,
+   "papeles": 65,
+   "fechas_distintas": 472,
+   "promedio": 11.57,
+   "mediana": 7.25,
+   "suben": 59.3,
+   "ventaja": 9.6,
+   "ventaja_sin_5_mejores": 9.01,
+   "neto_costo": 10.37,
+   "primera_mitad": 1.28,
+   "segunda_mitad": 20.32,
+   "por_anio": {
+    "2017": [
+     16,
+     23.1
+    ],
+    "2018": [
+     233,
+     -19.5
+    ],
+    "2019": [
+     200,
+     10.2
+    ],
+    "2020": [
+     172,
+     13.4
+    ],
+    "2021": [
+     37,
+     18.4
+    ],
+    "2022": [
+     85,
+     29.2
+    ],
+    "2023": [
+     77,
+     45.8
+    ],
+    "2024": [
+     54,
+     11.4
+    ],
+    "2025": [
+     248,
+     16.8
+    ],
+    "2026": [
+     47,
+     -8.7
+    ]
+   },
+   "calendario": {
+    "p": 0.0089,
+    "corridas": 2249,
+    "azar_p95": 7.04,
+    "azar_media": 0.68
+   }
+  },
+  {
+   "regla": "retroceso",
+   "plazo": 63,
+   "casos": 124,
+   "papeles": 49,
+   "fechas_distintas": 79,
+   "promedio": 8.93,
+   "mediana": 6.46,
+   "suben": 61.3,
+   "ventaja": 6.96,
+   "ventaja_sin_5_mejores": 4.25,
+   "neto_costo": 7.73,
+   "primera_mitad": -1.54,
+   "segunda_mitad": 11.48,
+   "por_anio": {
+    "2017": [
+     3,
+     -6.5
+    ],
+    "2018": [
+     13,
+     -33.8
+    ],
+    "2019": [
+     5,
+     -5.7
+    ],
+    "2020": [
+     2,
+     -0.4
+    ],
+    "2021": [
+     20,
+     21.1
+    ],
+    "2022": [
+     18,
+     4.5
+    ],
+    "2023": [
+     32,
+     28.6
+    ],
+    "2024": [
+     6,
+     10.4
+    ],
+    "2025": [
+     16,
+     -2.7
+    ],
+    "2026": [
+     9,
+     -9.5
+    ]
+   },
+   "calendario": {
+    "p": 0.2249,
+    "corridas": 2249,
+    "azar_p95": 20.32,
+    "azar_media": 1.45
+   }
+  },
+  {
+   "regla": "panico_arg",
+   "plazo": 63,
+   "casos": 624,
+   "papeles": 65,
+   "fechas_distintas": 455,
+   "promedio": 5.6,
+   "mediana": 0.1,
+   "suben": 50.0,
+   "ventaja": 3.63,
+   "ventaja_sin_5_mejores": 2.48,
+   "neto_costo": 4.4,
+   "primera_mitad": -6.2,
+   "segunda_mitad": 14.67,
+   "por_anio": {
+    "2017": [
+     15,
+     -0.7
+    ],
+    "2018": [
+     111,
+     -23.1
+    ],
+    "2019": [
+     90,
+     -3.4
+    ],
+    "2020": [
+     71,
+     6.9
+    ],
+    "2021": [
+     43,
+     7.9
+    ],
+    "2022": [
+     67,
+     20.1
+    ],
+    "2023": [
+     50,
+     23.4
+    ],
+    "2024": [
+     57,
+     1.6
+    ],
+    "2025": [
+     90,
+     23.2
+    ],
+    "2026": [
+     30,
+     -12.6
+    ]
+   },
+   "calendario": {
+    "p": 0.088,
+    "corridas": 2249,
+    "azar_p95": 4.86,
+    "azar_media": 0.17
+   }
+  },
+  {
+   "regla": "anticipador_arg",
+   "plazo": 5,
+   "casos": 2152,
+   "papeles": 69,
+   "fechas_distintas": 284,
+   "promedio": 4.33,
+   "mediana": 1.8,
+   "suben": 57.1,
+   "ventaja": 4.34,
+   "ventaja_sin_5_mejores": 4.1,
+   "neto_costo": 3.13,
+   "primera_mitad": 4.17,
+   "segunda_mitad": 4.49,
+   "por_anio": {
+    "2024": [
+     730,
+     3.1
+    ],
+    "2025": [
+     1234,
+     5.1
+    ],
+    "2026": [
+     188,
+     4.0
+    ]
+   },
+   "calendario": {
+    "p": 0.0045,
+    "corridas": 667,
+    "azar_p95": 1.98,
+    "azar_media": -0.04
+   },
+   "examen_desde": "2024-03-11",
+   "prueba_mesa": {
+    "casos": 23235,
+    "base_pct": 26.6,
+    "top5_pct": 55.0,
+    "top10_pct": 49.2,
+    "lift10": 1.85,
+    "caen5_top10_pct": 41.7,
+    "caen5_base_pct": 33.1,
+    "ret5_top10": 4.14,
+    "ret5_base": 0.43
+   },
+   "activo_10a": true
+  }
+ ],
+ "mezcla": {
+  "rebote": {
+   "papeles": 43,
+   "ventaja": 8.67,
+   "casos": 932,
+   "casos_azar": 983.0,
+   "mezclas": 1000,
+   "p": 0.002,
+   "azar_p95": 4.65
+  },
+  "retroceso": {
+   "papeles": 43,
+   "ventaja": 8.22,
+   "casos": 95,
+   "casos_azar": 86.0,
+   "mezclas": 1000,
+   "p": 0.045,
+   "azar_p95": 7.77
+  },
+  "panico_arg": {
+   "papeles": 43,
+   "ventaja": 5.69,
+   "casos": 478,
+   "casos_azar": 338.0,
+   "mezclas": 1000,
+   "p": 0.003,
+   "azar_p95": 3.06
+  }
+ },
+ "segundos": 44
+}
