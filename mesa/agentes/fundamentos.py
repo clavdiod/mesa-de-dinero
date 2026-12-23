@@ -47,7 +47,7 @@ def base_sec(cik: str) -> dict | None:
     if not g12:
         return None
     ult5 = v[-20:]
-    out = {"eps_12m": g12["eps"], "al": g12["al"], "crec": g12["crec"],
+    out = {"eps_12m": g12["eps"], "al": g12["al"], "pub": g12["pub"], "crec": g12["crec"],
            "ciclica": bool(pstdev(ult5) / (abs(mean(ult5)) + 1e-9) > 0.8)}
     ocf = _periodos(u("NetCashProvidedByUsedInOperatingActivities"), 350, 380)
     capex = dict(_periodos(u("PaymentsToAcquirePropertyPlantAndEquipment"), 350, 380))
@@ -64,6 +64,32 @@ def base_sec(cik: str) -> dict | None:
     except Exception as ex:
         print(f"[trampa] {ex}")
     return out
+
+
+def desdoblamientos(t: str) -> list[tuple[str, float]]:
+    """[(fecha, acciones nuevas por cada vieja)] de los últimos 2 años (Yahoo, gratis)."""
+    from datetime import datetime, timezone
+    from ..datos.gratis import _UA_JSON
+    r = _S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?range=2y&interval=1mo&events=split", headers=_UA_JSON, timeout=30)
+    sp = ((r.json()["chart"]["result"][0].get("events") or {}).get("splits") or {}).values()
+    return sorted((datetime.fromtimestamp(s["date"], timezone.utc).date().isoformat(), s["numerator"] / s["denominator"])
+                  for s in sp if s.get("numerator") and s.get("denominator"))
+
+
+def ajustar_desdoblamiento(f: dict, splits: list[tuple[str, float]]) -> bool:
+    """Si la acción se desdobló DESPUÉS del último balance, lleva los datos por acción a las acciones de hoy (SNDK, 8 a 1 el 20/11)."""
+    desde = max(f.get("pub") or f.get("al") or "9999", f.get("split_al") or "")
+    k = 1.0
+    for d, r in splits:
+        if d > desde:
+            k *= r
+            f["split_al"] = d
+    if k == 1.0:
+        return False
+    for c in ("eps_12m", "fcf_accion"):
+        if f.get(c) is not None:
+            f[c] = round(f[c] / k, 4)
+    return True
 
 
 def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
@@ -94,6 +120,18 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
                     continue  # error de red: se reintenta otro día
                 tabla[t] = {**(b or {"sin_datos": True}), "sec_fecha": hoy.isoformat()}
     precios = yahoo_varios([t for t in emp if (tabla.get(t) or {}).get("eps_12m")])
+    def raro(t):  # recién bajado de la SEC, o el P/E pegó un salto que no es del precio: ¿hubo desdoblamiento?
+        f = tabla[t]; ayer, hoy_ = f.get("pe"), precios[t]["precio"] / f["eps_12m"]
+        return t in pend or (ayer and hoy_ > 0 and not 0.67 < hoy_ / ayer < 1.5)
+
+    def ver(t):
+        try:
+            ajustar_desdoblamiento(tabla[t], desdoblamientos(t))
+        except Exception as ex:
+            print(f"[fundamentos] desdoblamiento {t}: {ex}")
+
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(ver, [t for t in precios if raro(t)]))
     for t, p in precios.items():
         f = tabla[t]
         pr = p["precio"]

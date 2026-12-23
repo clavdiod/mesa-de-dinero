@@ -64,5 +64,7 @@ def calcular(g: dict, hasta: str = "9999") -> dict | None:
     if desdobla:
         g1 = _hace(gan, fin, 1)
         eps, ant = gan[fin] / n0, (g1 / n0 if g1 is not None else None)
-    return {"eps": round(eps, 4), "al": fin, "desdobla": desdobla,
+    pub = min((x["filed"] for k in EPS + GANANCIA for un in ("USD/shares", "USD") for x in _u(g, k, un)
+               if x.get("end") == fin and x.get("filed") and x["filed"] <= hasta), default=fin)
+    return {"eps": round(eps, 4), "al": fin, "pub": pub, "desdobla": desdobla,
             "crec": round(eps / ant - 1, 4) if ant and ant > 0 and eps > 0 else None}
