@@ -371,10 +371,10 @@
    "papeles": 65,
    "fechas_distintas": 284,
    "promedio": 3.95,
-   "mediana": 1.6,
+   "mediana": 1.59,
    "suben": 56.3,
    "ventaja": 4.0,
-   "ventaja_sin_5_mejores": 3.77,
+   "ventaja_sin_5_mejores": 3.76,
    "neto_costo": 2.75,
    "primera_mitad": 3.58,
    "segunda_mitad": 4.42,
@@ -434,7 +434,7 @@
    },
    "examen_desde": "2024-02-16",
    "prueba_mesa": {
-    "casos": 23013,
+    "casos": 23014,
     "base_pct": 26.8,
     "top5_pct": 52.8,
     "top10_pct": 49.3,
@@ -443,6 +443,170 @@
     "caen5_base_pct": 33.1,
     "ret5_top10": 3.91,
     "ret5_base": 0.45
+   },
+   "activo_10a": true
+  },
+  {
+   "regla": "anticipador_arg_20r",
+   "plazo": 20,
+   "casos": 2019,
+   "papeles": 64,
+   "fechas_distintas": 251,
+   "promedio": 12.71,
+   "mediana": 4.84,
+   "suben": 59.6,
+   "ventaja": 12.49,
+   "ventaja_sin_5_mejores": 12.15,
+   "neto_costo": 11.51,
+   "primera_mitad": 3.63,
+   "segunda_mitad": 22.49,
+   "por_anio": {
+    "2024": [
+     889,
+     2.1
+    ],
+    "2025": [
+     1038,
+     21.8
+    ],
+    "2026": [
+     92,
+     7.0
+    ]
+   },
+   "calendario": {
+    "p": 0.0015,
+    "corridas": 650,
+    "azar_p95": 5.86,
+    "azar_media": -0.65
+   },
+   "liquidas": {
+    "casos": 828,
+    "papeles": 41,
+    "promedio": 14.79,
+    "mediana": 5.93,
+    "suben": 61.8,
+    "ventaja": 13.61,
+    "neto_costo": 13.59,
+    "primera_mitad": 5.21,
+    "segunda_mitad": 24.54,
+    "calendario": {
+     "p": 0.0015,
+     "corridas": 650,
+     "azar_p95": 8.15,
+     "azar_media": -0.3
+    }
+   },
+   "liquidas_al_cierre": {
+    "casos": 828,
+    "papeles": 41,
+    "promedio": 15.33,
+    "mediana": 5.99,
+    "suben": 62.9,
+    "ventaja": 13.88,
+    "neto_costo": 14.13,
+    "primera_mitad": 5.43,
+    "segunda_mitad": 24.87,
+    "calendario": {
+     "p": 0.0015,
+     "corridas": 650,
+     "azar_p95": 7.73,
+     "azar_media": -0.3
+    }
+   },
+   "examen_desde": "2024-01-29",
+   "prueba_mesa": {
+    "casos": 22854,
+    "base_pct": 27.3,
+    "top5_pct": 54.6,
+    "top10_pct": 54.0,
+    "lift10": 1.98,
+    "caen5_top10_pct": 34.2,
+    "caen5_base_pct": 32.8,
+    "ret5_top10": 12.32,
+    "ret5_base": 2.35
+   },
+   "activo_10a": true
+  },
+  {
+   "regla": "anticipador_arg_20r_un_caso",
+   "plazo": 20,
+   "casos": 564,
+   "papeles": 64,
+   "fechas_distintas": 148,
+   "promedio": 10.55,
+   "mediana": 3.79,
+   "suben": 58.5,
+   "ventaja": 10.34,
+   "ventaja_sin_5_mejores": 9.37,
+   "neto_costo": 9.35,
+   "primera_mitad": 6.5,
+   "segunda_mitad": 16.35,
+   "por_anio": {
+    "2024": [
+     277,
+     4.4
+    ],
+    "2025": [
+     233,
+     17.6
+    ],
+    "2026": [
+     54,
+     9.3
+    ]
+   },
+   "calendario": {
+    "p": 0.0061,
+    "corridas": 650,
+    "azar_p95": 6.55,
+    "azar_media": -0.27
+   },
+   "liquidas": {
+    "casos": 264,
+    "papeles": 41,
+    "promedio": 10.45,
+    "mediana": 3.8,
+    "suben": 58.7,
+    "ventaja": 9.27,
+    "neto_costo": 9.25,
+    "primera_mitad": 5.87,
+    "segunda_mitad": 15.74,
+    "calendario": {
+     "p": 0.0276,
+     "corridas": 650,
+     "azar_p95": 7.3,
+     "azar_media": 0.05
+    }
+   },
+   "liquidas_al_cierre": {
+    "casos": 264,
+    "papeles": 41,
+    "promedio": 10.41,
+    "mediana": 4.37,
+    "suben": 60.6,
+    "ventaja": 8.96,
+    "neto_costo": 9.21,
+    "primera_mitad": 5.8,
+    "segunda_mitad": 14.97,
+    "calendario": {
+     "p": 0.0323,
+     "corridas": 650,
+     "azar_p95": 7.0,
+     "azar_media": 0.03
+    }
+   },
+   "examen_desde": "2024-01-29",
+   "prueba_mesa": {
+    "casos": 22854,
+    "base_pct": 27.3,
+    "top5_pct": 54.6,
+    "top10_pct": 54.0,
+    "lift10": 1.98,
+    "caen5_top10_pct": 34.2,
+    "caen5_base_pct": 32.8,
+    "ret5_top10": 12.32,
+    "ret5_base": 2.35
    },
    "activo_10a": true
   }
@@ -455,7 +619,7 @@
    "casos_azar": 983.0,
    "mezclas": 1000,
    "p": 0.002,
-   "azar_p95": 4.64
+   "azar_p95": 4.66
   },
   "retroceso": {
    "papeles": 43,
@@ -473,8 +637,8 @@
    "casos_azar": 337.0,
    "mezclas": 1000,
    "p": 0.002,
-   "azar_p95": 3.06
+   "azar_p95": 3.05
   }
  },
- "segundos": 46
+ "segundos": 43
 }
