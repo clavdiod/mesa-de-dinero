@@ -167,6 +167,24 @@ def frenos_concentracion(tk: str, tickers_tomados: list[str], max_n: int = MAX_P
     return []
 
 
+# 23/12/2026 (Clau): test de permutación con 10 años (scripts/probar_permutacion.py, rama claude/prueba-permutacion). Cuántas de cada
+# 100 historias armadas al azar dieron igual o mejor que la regla, solo con papeles que operaban US$ 100.000 o más por día:
+#   rebote 15 (428 casos) · pánico en acciones argentinas 29 (233) · retroceso 38 (48). Para confiar tiene que dar menos de 5.
+# "No probada" no es "no sirve": hay pocos casos y caen en las mismas crisis. Siguen proponiendo con la mitad del monto y el aviso.
+# El pánico en CEDEARs que ganan plata sí pasó (0,7): no cambia.
+AZAR = {"rebote": 15, "panico": 29, "retroceso": 38}
+
+
+def mitad_no_probada(tipo: str, grupo: str | None, cant: int | None) -> tuple[int | None, str]:
+    """(cantidad, aviso) para las reglas de acciones argentinas cuya ventaja no se pudo probar. Las demás, igual que siempre."""
+    if grupo != "acciones" or tipo not in AZAR:
+        return cant, ""
+    nueva = max(1, cant // 2) if cant else cant
+    monto = ("la cantidad ya es la mínima" if cant == 1 else "la cantidad sugerida va a la mitad") if cant else "si comprás, que sea con la mitad del monto"
+    return nueva, (f"⚠️ Ventaja no probada: mezclando la historia al azar, {AZAR[tipo]} de cada 100 veces salió igual o mejor "
+                   f"(para confiar, menos de 5). Por eso {monto}.")
+
+
 CLAVE_KOST = "posiciones/kostolany"
 # ETFs apalancados: pierden valor solos con la volatilidad; no son para posiciones de meses (20/11)
 APALANCADOS = {"TQQQ", "SQQQ", "SPXL", "SPXU", "UPRO", "SOXL", "SOXS", "TNA", "TZA", "LABU", "FAS", "TECL", "NUGT", "UVXY", "SDS", "SSO", "QLD"}
@@ -381,6 +399,9 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
                         " solo duelen más: la cantidad sugerida va a la mitad.")
         if cant and max_monto and cant * entrada > max_monto:
             cant = int(max_monto / entrada)  # tope por posición (usuario/capital tope_posicion_pct; 25% desde el 20/11)
+        cant, no_probada = mitad_no_probada(c["tipo"], t.get("grupo"), cant)  # 23/12: después del tope, así siempre es la mitad
+        if no_probada:
+            por_que += " " + no_probada
         f_ = fondeo(almacen, cartera, hoy)
         ficha, ficha_txt = None, ""
         try:
@@ -449,7 +470,8 @@ def proponer(ctx, almacen, hoy: date, cartera: list[dict], previas: list[dict], 
                     "monto_sugerido": round(cant * entrada) if cant else None, "confianza": "media",
                     "resumen_jefe": por_que + (f" {f_}" if f_ else "") + " La alarma escalonada deja correr la ganancia.",
                     "senales": [{"agente": "posiciones", "direccion": 1, "fuerza": 0.6, "texto": por_que}],
-                    "riesgo": {"ok": True, "tamano_r": 1.0, "motivos": [], "avisos": [f"Diferencia entre puntas {sp:.1f}%." if sp else ""]},
+                    "riesgo": {"ok": True, "tamano_r": 1.0, "motivos": [], "avisos": [f"Diferencia entre puntas {sp:.1f}%." if sp else ""] + ([no_probada] if no_probada else [])},
+                    **({"ventaja_no_probada": True} if no_probada else {}),
                     "seguimiento": {"estado": "pendiente"}, "ficha_frio": ficha, "ficha_txt": ficha_txt, "libros": libros,
                     "noticias": nots,
                     "fundamentos": {"eps_12m": (fund_ or {}).get("eps_12m")} if fund_ else None,

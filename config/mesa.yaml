@@ -25,6 +25,11 @@ oportunidades:
   cedear_desvio_max_pct: 6.0   # más que esto no es oportunidad: es un precio viejo o un dato inconsistente
   cedear_prima_max_pct: 1.0    # 22/12: si la propuesta paga más prima que esto, el límite baja al precio arbitrado
 
+semaforo:
+  # 23/12: cómo vienen en Nueva York tus papeles antes de abrir (revisión de las 8:15). Solo informa.
+  modo: sombra            # sombra = se anota y se mide, no se muestra | visible | apagado
+  umbral_pct: 1.5         # desde este % se pinta verde o rojo
+
 comite:
   # una oportunidad solo se muestra si otros analistas la confirman y nadie la ataca en serio
   confirmacion_min: 0.5   # puntaje de los otros analistas (sin contar al de oportunidades)
@@ -68,6 +73,11 @@ riesgo:
   salida_por_tiempo_dias: 10
   spread_max_pct: 1.0     # punta compradora vs vendedora
   monto_min_operado_ars: 50000000
+  # 23/12: tu orden contra lo que el papel opera en un día típico. Avisa, no frena. Probado con 13.641 salidas por alarma
+  # (rama claude/prueba-liquidez, scripts/probar_liquidez.py): desde 2% la orden pesa más del 10% de lo operado el día de
+  # salir en 10-14% de los casos; desde 5%, en 30%.
+  max_pct_operado: 2.0
+  max_pct_operado_fuerte: 5.0
   riesgo_pais_tope_bancos: 670   # arriba de esto no se compran bancos ni soberanos
   clima_malo_tamano_r: 0.5
   no_perseguir_suba_pct: 2.5     # si hoy ya subió esto, la entrada va con límite más abajo

@@ -16,9 +16,26 @@ CLAVE = "fundamentos/cedears"
 NO_EMPRESA = {"SPY", "QQQ", "DIA", "IWM", "GLD", "SLV", "EWZ", "XLE", "ARKK", "IBB", "BITO", "IBIT", "ETHA", "EEM", "XLF", "SMH", "URA"}
 
 
+# 23/12: empresas que cambiaron de número en la SEC. El nuevo arranca vacío y la historia queda en el anterior: {nuevo: [anteriores]}
+NUMERO_ANTERIOR = {"0002115436": ["0000034088"]}  # Exxon Mobil (XOM)
+
+
 def _ciks() -> dict[str, str]:
     j = _S.get("https://www.sec.gov/files/company_tickers.json", headers=H, timeout=30).json()
     return {v["ticker"].upper(): str(v["cik_str"]).zfill(10) for v in j.values()}
+
+
+def hechos(cik: str) -> dict:
+    """El archivo de balances de la SEC (companyfacts). Si la empresa cambió de número, le suma lo publicado con el anterior."""
+    baja = lambda c: _S.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json", headers=H, timeout=40).json()
+    j = baja(cik)
+    for viejo in NUMERO_ANTERIOR.get(cik, []):
+        for tax, conceptos in (baja(viejo).get("facts") or {}).items():
+            for k, d in conceptos.items():
+                destino = j.setdefault("facts", {}).setdefault(tax, {}).setdefault(k, {}).setdefault("units", {})
+                for un, xs in (d.get("units") or {}).items():
+                    destino[un] = xs + destino.get(un, [])
+    return j
 
 
 def _periodos(unidades: list[dict], dmin: int, dmax: int) -> list[tuple[str, float]]:
@@ -35,17 +52,21 @@ def _periodos(unidades: list[dict], dmin: int, dmax: int) -> list[tuple[str, flo
 
 def base_sec(cik: str) -> dict | None:
     """Lo que no cambia con el precio: ganancias 12m, crecimiento, si es cíclica, flujo de caja libre por acción."""
-    j = _S.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", headers=H, timeout=40).json()
+    j = hechos(cik)
+    from . import afuera as _af  # 23/12: las de afuera publican una vez por año, con otros nombres y en su moneda
     g = j.get("facts", {}).get("us-gaap", {})
     u = lambda k, un="USD": ((g.get(k) or {}).get("units") or {}).get(un) or []
     eps = _periodos(u("EarningsPerShareDiluted", "USD/shares") or u("EarningsPerShareBasic", "USD/shares"), 80, 100)
+    otra = lambda: {"afuera": e} if (e := _af.evaluar(j)) else None
     if len(eps) < 8:
-        return None
+        return otra()
     v = [x for _, x in eps]
-    ttm, ant = sum(v[-4:]), sum(v[-8:-4])
+    from .ganancia12m import calcular  # 23/12: antes sumaba 4 trimestres sueltos y se salteaba el cuarto del año
+    g12 = calcular(g)
+    if not g12:
+        return otra()
     ult5 = v[-20:]
-    out = {"eps_12m": round(ttm, 4), "al": eps[-1][0],
-           "crec": round(ttm / ant - 1, 4) if ant > 0 and ttm > 0 else None,
+    out = {"eps_12m": g12["eps"], "al": g12["al"], "pub": g12["pub"], "crec": g12["crec"],
            "ciclica": bool(pstdev(ult5) / (abs(mean(ult5)) + 1e-9) > 0.8)}
     ocf = _periodos(u("NetCashProvidedByUsedInOperatingActivities"), 350, 380)
     capex = dict(_periodos(u("PaymentsToAcquirePropertyPlantAndEquipment"), 350, 380))
@@ -54,7 +75,40 @@ def base_sec(cik: str) -> dict | None:
     if ocf and acciones:
         fin, o = ocf[-1]
         out["fcf_accion"] = round((o - capex.get(fin, 0)) / acciones, 4)
+    try:  # 23/12: chequeo de trampa (solo informa), con los mismos datos ya bajados
+        from . import trampa as _tr
+        tr = _tr.evaluar(j)
+        if tr:
+            out["trampa"] = {k: tr.get(k) for k in ("al", "senales", "medidas", "veces", "ventas_pct")}
+    except Exception as ex:
+        print(f"[trampa] {ex}")
     return out
+
+
+def desdoblamientos(t: str) -> list[tuple[str, float]]:
+    """[(fecha, acciones nuevas por cada vieja)] de los últimos 2 años (Yahoo, gratis)."""
+    from datetime import datetime, timezone
+    from ..datos.gratis import _UA_JSON
+    r = _S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?range=2y&interval=1mo&events=split", headers=_UA_JSON, timeout=30)
+    sp = ((r.json()["chart"]["result"][0].get("events") or {}).get("splits") or {}).values()
+    return sorted((datetime.fromtimestamp(s["date"], timezone.utc).date().isoformat(), s["numerator"] / s["denominator"])
+                  for s in sp if s.get("numerator") and s.get("denominator"))
+
+
+def ajustar_desdoblamiento(f: dict, splits: list[tuple[str, float]]) -> bool:
+    """Si la acción se desdobló DESPUÉS del último balance, lleva los datos por acción a las acciones de hoy (SNDK, 8 a 1 el 20/11)."""
+    desde = max(f.get("pub") or f.get("al") or "9999", f.get("split_al") or "")
+    k = 1.0
+    for d, r in splits:
+        if d > desde:
+            k *= r
+            f["split_al"] = d
+    if k == 1.0:
+        return False
+    for c in ("eps_12m", "fcf_accion"):
+        if f.get(c) is not None:
+            f[c] = round(f[c] / k, 4)
+    return True
 
 
 def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
@@ -63,13 +117,15 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
     tabla = a.get(CLAVE) or {}
     emp = [t for t in universo if t not in NO_EMPRESA]
     viejo = (hoy - timedelta(days=7)).isoformat()
-    pend = [t for t in emp if (tabla.get(t) or {}).get("sec_fecha", "") < viejo][:maximo]
+    vieja_cuenta = lambda f: f.get("eps_12m") is not None and "pub" not in f  # 23/12: guardadas con la suma equivocada
+    pend = [t for t in emp if (tabla.get(t) or {}).get("sec_fecha", "") < viejo or vieja_cuenta(tabla[t])]
+    pend = sorted(pend, key=lambda t: not vieja_cuenta(tabla.get(t) or {}))[:maximo]
     if pend:
         try:
             cik = _ciks()
         except Exception as ex:
             print(f"[fundamentos] SEC: {ex}")
-            cik = {}
+            cik, pend = {}, []  # 23/12: sin el listado no se toca nada (antes quedaban todas "sin datos" una semana)
 
         def uno(t):
             c = cik.get(t.replace(".", "-"))
@@ -83,8 +139,26 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
             for t, b in ex.map(uno, pend):
                 if b is False:
                     continue  # error de red: se reintenta otro día
-                tabla[t] = {**(b or {"sin_datos": True}), "sec_fecha": hoy.isoformat()}
+                previo = tabla.get(t) or {}
+                if not b:  # 23/12 (XOM): si antes había balances y ahora no, que se vea
+                    perdio = previo.get("se_perdio") or (hoy.isoformat() if previo.get("eps_12m") is not None or previo.get("afuera") else None)
+                    b = {"sin_datos": True, **({"se_perdio": perdio} if perdio else {})}
+                    if perdio:
+                        print(f"[fundamentos] OJO {t}: antes tenía balances en la SEC y ahora no (¿cambió de número?)")
+                tabla[t] = {**b, "sec_fecha": hoy.isoformat()}
     precios = yahoo_varios([t for t in emp if (tabla.get(t) or {}).get("eps_12m")])
+    def raro(t):  # recién bajado de la SEC, o el P/E pegó un salto que no es del precio: ¿hubo desdoblamiento?
+        f = tabla[t]; ayer, hoy_ = f.get("pe"), precios[t]["precio"] / f["eps_12m"]
+        return t in pend or (ayer and hoy_ > 0 and not 0.67 < hoy_ / ayer < 1.5)
+
+    def ver(t):
+        try:
+            ajustar_desdoblamiento(tabla[t], desdoblamientos(t))
+        except Exception as ex:
+            print(f"[fundamentos] desdoblamiento {t}: {ex}")
+
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(ver, [t for t in precios if raro(t)]))
     for t, p in precios.items():
         f = tabla[t]
         pr = p["precio"]
@@ -103,7 +177,7 @@ def de(a, ticker: str) -> dict | None:
     tabla = a.get(CLAVE) or {}
     t = ticker.upper()
     f = tabla.get(t) or (tabla.get(t[:-1]) if t[-1:] in ("D", "C") else None)
-    if not (f and f.get("eps_12m") is not None):
+    if not (f and (f.get("eps_12m") is not None or f.get("afuera") or f.get("se_perdio"))):
         return None
     try:  # 20/11: lo que diría Graham (el Bibliotecario) va junto con los fundamentos
         from .biblioteca import de as _g
@@ -116,6 +190,11 @@ def de(a, ticker: str) -> dict | None:
 def frase(f: dict | None) -> str:
     if not f:
         return ""
+    if f.get("afuera"):
+        from .afuera import frase as _fa
+        return _fa(f["afuera"])
+    if f.get("se_perdio"):
+        return "⚠️ Fundamentos: la mesa dejó de encontrar sus balances en la SEC (antes los tenía). Falta el dato; no quiere decir que esté mal."
     c = lambda x: str(x).replace(".", ",")
     p = []
     if f.get("pe"):

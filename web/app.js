@@ -63,6 +63,8 @@ function tarjeta(p) {
       <div class="met"><span>Tamaño · R neto</span><b>${num(pl.tamano_r, 1)}R · ${num(p.riesgo?.r_neto, 2)}</b></div>
     </div>
     <p class="tenue" style="margin:6px 0">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? ", la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. Vence ${esc(fecha(pl.vence))}.</p>
+    ${p.tope_posicion ? `<p class="tenue" style="margin:6px 0">📏 ${esc(p.tope_posicion)}</p>` : ""}
+    ${p.liquidez?.texto ? `<p class="${p.liquidez.alerta ? "" : "tenue"}" style="margin:6px 0">${p.liquidez.fuerte ? "🚨" : p.liquidez.alerta ? "⚠️" : "💧"} ${esc(p.liquidez.texto)}</p>` : ""}
     ${p.arbitraje?.texto ? `<p class="tenue" style="margin:6px 0">💵 ${esc(p.arbitraje.texto)}</p>` : ""}
     ${p.exposicion?.texto ? `<p class="${p.exposicion.alerta ? "" : "tenue"}" style="margin:6px 0">${p.exposicion.alerta ? "⚠️ " : ""}🇦🇷 ${esc(p.exposicion.texto)}</p>` : ""}
     ${ok ? `<div class="grilla" style="grid-template-columns:1fr 1fr"><button data-dec="rechazada" data-id="${esc(p.id)}">Rechazar</button>
@@ -251,10 +253,13 @@ function pintarEstado() {
   pintarAvisos();
   if (ABRIR_REV_PEND && (ESTADO.alertas || []).length) { ABRIR_REV_PEND = false; setTimeout(abrirRevision, 0); }
   const d = est.dolares || {};
-  const mets = [["MEP (AL30)", num(ind.mep_al30)], ["CCL (AL30)", num(ind.ccl_al30)], ["Canje MEP/CCL", pct(ind.canje_pct)],
-    ["GD30 vs AL30", pct(ind.spread_gd_al_30)], ["Brecha MEP", pct(ind.brecha_mep_pct)], ["Caución corta TNA", ind.caucion_tna == null ? "—" : num(ind.caucion_tna) + "%"],
-    ["Oficial", num(d.oficial?.venta)], ["Reservas BCRA (M US$)", num(est.reservas?.valor, 0)]];
-  $("#indicadores").innerHTML = mets.map(([a, b]) => `<div class="met"><span>${a}</span><b>${b}</b></div>`).join("");
+  // 23/12: cada número con su fuente y su fecha real (web/sello.js); si falta el dato, lo dice
+  const iol = `IOL · ronda ${est.hora || "—"}`;
+  const mets = [["MEP (AL30)", num(ind.mep_al30), "calculado con AL30"], ["CCL (AL30)", num(ind.ccl_al30), "calculado con AL30"], ["Canje MEP/CCL", pct(ind.canje_pct), "calculado con AL30"],
+    ["GD30 vs AL30", pct(ind.spread_gd_al_30), iol], ["Brecha MEP", pct(ind.brecha_mep_pct), "MEP contra oficial"], ["Caución corta TNA", ind.caucion_tna == null ? "—" : num(ind.caucion_tna) + "%", iol],
+    ["Oficial", num(d.oficial?.venta), selloFecha("DolarApi", d.oficial?.fecha, HOY())], ["Reservas BCRA (M US$)", num(est.reservas?.valor, 0), selloFecha("BCRA", est.reservas?.fecha, HOY())],
+    ["Riesgo país", num(rp.valor, 0), selloFecha("ArgentinaDatos", rp.fecha, HOY())]];
+  $("#indicadores").innerHTML = mets.map(([a, b, c]) => `<div class="met"><span>${a}</span><b>${b === "—" ? "sin dato" : b}</b>${b === "—" ? "" : `<small class="sello">${esc(c)}</small>`}</div>`).join("");
   // a qué hora son los datos del mercado
   if (est.fecha) {
     const hoyBA = HOY(), ahora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
@@ -728,6 +733,7 @@ document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-
 $("#decidir-fondo").addEventListener("click", (ev) => { if (ev.target.id === "decidir-fondo") cerrarDecidir(); });
 
 // ---------- Mi lista, cartera, capital ----------
+const selloHtml = (q) => { const s = selloPrecio(q, ESTADO.estado); return s ? `<div class="sello${s.viejo ? " viejo" : ""}">${esc(s.txt)}</div>` : ""; };
 function pintarUsuario() {
   const precios = ESTADO.estado?.precios || {};
   const color = (v) => (v > 0 ? "verde" : v < 0 ? "rojo" : "");
@@ -736,6 +742,7 @@ function pintarUsuario() {
     return `<div class="item"><div class="item-cab"><b class="link" data-abrir-debate="${esc(x.ticker)}">${esc(x.ticker)}</b>
         <span class="item-precio">${num(q.ultimo)} <span class="chip ${color(q.variacion)}">${pct(q.variacion)}</span></span>
         <button class="quitar" data-quitar-lista="${i}" aria-label="Quitar ${esc(x.ticker)}">✕</button></div>
+      ${selloHtml(q)}
       ${(() => { const pr = ultimoPronostico(x.ticker); if (!pr) return ""; const [c, e] = ESTADO_PRON[pr.estado] || ["", pr.estado];
         return `<div class="item-det"><span class="chip ${c}">${e}</span> ${esc(ORIGEN_PRON[pr.origen] || pr.origen)} (${esc(fecha(pr.fecha))}): ${pr.dir > 0 ? "sube" : "baja"} ${num(pr.objetivo_pct, 1)}%${pr.ref ? ` · va ${pct(pr.ahora_pct, 1)}` : ""}</div>`; })()}
       ${alertasItem(x, i)}
@@ -747,6 +754,7 @@ function pintarUsuario() {
         <span class="item-precio">${num(u)}${r === null ? "" : ` <span class="chip ${color(r)}">${pct(r)}</span>`}</span>
         <button class="quitar" data-quitar-cartera="${i}" aria-label="Quitar ${esc(x.ticker)}">✕</button></div>
       <div class="item-det">${num(x.cantidad, 0)} nominales · compra ${num(x.precio)}${u ? "" : " · sin cotización en la ronda"}</div>
+      ${selloHtml(precios[x.ticker])}
       ${segCartera(x.ticker.toUpperCase())}
       ${(() => { const p = (ESTADO.estado?.proyeccion_cartera || {})[x.ticker.toUpperCase()]; if (!p) return "";
         const col = /Vender/.test(p.consejo) ? "rojo" : /Tomar|Vigilar/.test(p.consejo) ? "amar" : "verde";
@@ -800,7 +808,7 @@ $("#form-cartera").addEventListener("submit", async (ev) => {
 });
 $("#form-capital").addEventListener("submit", async (ev) => {
   ev.preventDefault(); const d = leerForm(ev.target);
-  USUARIO.capital = { monto_ars: aNum(d.monto_ars), riesgo_pct: aNum(d.riesgo_pct) || 1 }; await put("usuario/capital", USUARIO.capital); pintarUsuario(); toast("Guardado");
+  USUARIO.capital = { ...(USUARIO.capital || {}), monto_ars: aNum(d.monto_ars), riesgo_pct: aNum(d.riesgo_pct) || 1 }; await put("usuario/capital", USUARIO.capital); pintarUsuario(); toast("Guardado");
 });
 
 // ---------- ONs: calendario y simulador ----------

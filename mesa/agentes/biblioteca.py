@@ -67,9 +67,8 @@ def _instantes(unidades: list[dict]) -> list[tuple[str, str, float]]:
 
 
 def datos_sec(cik: str) -> dict | None:
-    from ..datos.gratis import _S
-    from .fundamentos import H
-    j = _S.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", headers=H, timeout=40).json()
+    from .fundamentos import hechos
+    j = hechos(cik)
     g = j.get("facts", {}).get("us-gaap", {})
     u = lambda k, un="USD": ((g.get(k) or {}).get("units") or {}).get(un) or []
     prim = lambda *ks, un="USD": next((u(k, un) for k in ks if u(k, un)), [])
@@ -196,7 +195,7 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 25, solo: bool =
             cik = _ciks()
         except Exception as ex:
             print(f"[biblioteca] SEC: {ex}")
-            cik = {}
+            cik, pend = {}, []  # 23/12: sin el listado no se toca nada
 
         def uno(t):
             c = cik.get(t.replace(".", "-"))

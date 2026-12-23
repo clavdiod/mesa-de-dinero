@@ -78,6 +78,16 @@ def refrescar_puntas(ctx: Contexto, iol, consumo: Consumo, tickers: list[str]) -
             print(f"[puntas] {tk}: {e}")
 
 
+def origen_precio(t: dict) -> dict:
+    """23/12 (pedido de Clau): de dónde sale el precio y cuándo se movió por última vez, para mostrarlo en la web.
+    IOL manda una hora propia por papel; data912 (ONs y letras) no manda ninguna: ahí la hora queda en None, no se inventa.
+    Si IOL refrescó un papel de data912, el precio y la hora ya son de IOL."""
+    f = str(t.get("fecha") or "")[:16]
+    if len(f) == 16 and f[10] == "T" and f[:4] >= "2020":
+        return {"fuente": "IOL", "operado": f}
+    return {"fuente": t.get("fuente") or "IOL", "operado": None}
+
+
 def _calendario(almacen, ctx, hoy, ops, abiertas, cartera, simular: bool = False) -> list[dict]:
     """Eventos de los próximos 45 días que importan: los de mis activos, oportunidades y los CEDEARs más operados."""
     try:
@@ -1036,6 +1046,13 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         mitad = bool(prot.get("mitad"))
         if mitad and cantidad:
             cantidad = max(1, cantidad // 2)  # mala racha: se compra la mitad
+        tope_txt = None
+        try:  # 23/12: el tope por posición también para el Comité (con un stop cercano la cantidad se iba de tamaño)
+            from .agentes import tamano as _tam
+            cantidad, tope_txt = _tam.tope_cantidad(ctx, e["ticker"], cantidad, pl["entrada"], cap)
+        except Exception as ex:
+            print(f"[tope por posición] {e['ticker']}: {ex}")
+            tope_txt = "No se pudo controlar el tope por posición: revisá la cantidad."
         t_ = ctx.titulo(e["ticker"]) or {}  # 19/11: precio al proponer, para mostrar cuánto tiene que bajar hasta el límite
         try:  # 20/11: lo que dicen los libros probados también en las propuestas del Comité
             from .agentes.biblioteca import revision_libros as _rl
@@ -1043,7 +1060,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         except Exception:
             pass
         nuevas.append({**e, "fecha": hoy.isoformat(), "hora": ctx.hora, "decision": "pendiente", "precio_al_proponer": t_.get("ultimo"),
-                       "cantidad_sugerida": cantidad, "tamano_mitad": mitad, "seguimiento": {"estado": "pendiente"}})
+                       "cantidad_sugerida": cantidad, "tamano_mitad": mitad, "tope_posicion": tope_txt, "seguimiento": {"estado": "pendiente"}})
     # 20/11: línea de posiciones de 1 a 12 meses (rebote en dólares, Graham), con su propia prueba; no pasan por el
     # Comité de corto plazo. Se miden solas en la simulación.
     if not simular and (almacen.get("avisos/cartera_hoy") or "") == hoy.isoformat():  # 20/11: después de revisar tu cartera
@@ -1059,6 +1076,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         nuevas = [_arb.ajustar(ctx, e) for e in nuevas]
     except Exception as ex:
         print(f"[arbitraje] {ex}")
+    try:  # 23/12: tu orden contra lo que opera el papel en un día típico (avisa, no frena)
+        from .agentes import tamano as _tam
+        nuevas = [_tam.anotar(ctx, e, hoy.isoformat()) for e in nuevas]
+    except Exception as ex:
+        print(f"[liquidez] {ex}")
     try:  # 20/11 (Clau): cada propuesta con su ganancia esperada por mes, para ordenarlas 1º, 2º, 3º
         from .agentes.ranking import puntaje as _pje
         for e in nuevas:
@@ -1320,7 +1342,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "evaluados": [{k: e[k] for k in ("ticker", "puntaje", "plan", "riesgo")} for e in evaluados],
         "nuevas": [n["id"] for n in nuevas],
         "lista": {tk: ctx.por_simbolo.get(tk) for tk in ctx.tickers_lista()},
-        "precios": {tk: {k: ctx.por_simbolo[tk].get(k) for k in ("ultimo", "variacion", "compra", "venta", "grupo")}
+        "precios": {tk: {**{k: ctx.por_simbolo[tk].get(k) for k in ("ultimo", "variacion", "compra", "venta", "grupo")}, **origen_precio(ctx.por_simbolo[tk])}
                     for tk in set(ctx.tickers_lista()) | set(abiertas) | set(ctx.extra["ons_usuario"])
                     | {c.get("ticker", "").upper() for c in cartera} if tk in ctx.por_simbolo},
         "tir_ons": ctx.extra.get("tir_ons"),
