@@ -9,6 +9,8 @@ de tu cartera. Va en la revisión de las 8:15, que hasta ahora solo miraba los p
 - Solo CEDEARs. Los ADR argentinos se probaron y quedaron afuera: con ~2 años de historia, de los avisos de 1,5% o más
   en CEDEARs líquidos el 95% abrió para ese lado; en los ADR, el 64%, y el salto típico fue apenas el 16% de lo avisado
   (a esa hora casi no operan). Ver scripts/probar_semaforo.py.
+- Cada CEDEAR se gana el color con su propia historia (`confiable`): los poco operados (BAK, SID, GGB, VIST...) muestran a
+  esa hora precios sueltos que no se cumplen al abrir. Esos se nombran aparte, sin color ni porcentaje.
 - Sirve para saber cómo abre, no para ganar: después de abrir, el papel no siguió para el mismo lado (promedio ~0%).
 - config semaforo.modo: "sombra" (se anota y se mide, no se muestra) | "visible" | "apagado".
 """
@@ -28,6 +30,10 @@ UMBRAL = 1.5          # % desde el que se pinta verde o rojo
 DIAS_REF_MAX = 6      # un cierre de referencia más viejo que esto no sirve
 MOV_MAX = 60.0        # más que esto es casi seguro un split o un dato roto
 DIAS_REGISTRO = 60
+HISTORIA = "730d"
+CASOS_MIN = 20        # avisos pasados que hacen falta para juzgar un papel
+IGUAL_MIN = 85        # % de esos avisos que abrió para el mismo lado
+PARTE_MIN = 60        # % del movimiento de las 8:15 que seguía en la apertura (caso típico)
 
 
 def _cfg() -> dict:
@@ -120,6 +126,9 @@ def color(var: float, umbral: float) -> str:
 def armar(cartera: list[dict], precios: dict, ahora: datetime, bajar_fn=bajar) -> dict | None:
     """{hora, papeles: {tk: {...}}, contexto, sin_dato, linea} o None si no tenés CEDEARs."""
     from concurrent.futures import ThreadPoolExecutor
+    from functools import partial
+    if bajar_fn is bajar:
+        bajar_fn = partial(bajar, rango=HISTORIA)
     mios = simbolos(cartera, precios)
     if not mios:
         return None
@@ -129,12 +138,19 @@ def armar(cartera: list[dict], precios: dict, ahora: datetime, bajar_fn=bajar) -
     def uno(s):
         try:
             res = bajar_fn(s)
-            return medir(*leer_velas(res), ahora) if res else None
+            if not res:
+                return None
+            velas, horario = leer_velas(res)
+            m = medir(velas, horario, ahora)
+            if m and s not in CONTEXTO:
+                hoy = ahora.astimezone(NY).date().isoformat()
+                m["confiable"] = confiable([x for x in historia(velas, horario) if x["fecha"] < hoy], umbral)
+            return m
         except Exception:
             return None
     with ThreadPoolExecutor(8) as ex:
         d = {s: r for s, r in zip(todos, ex.map(uno, todos)) if r}
-    papeles = {tk: {"ny": s, **d[s], "color": color(d[s]["var"], umbral)} for tk, s in mios.items() if s in d}
+    papeles = {tk: {"ny": s, **d[s], "color": color(d[s]["var"], umbral) if d[s].get("confiable", True) else ""} for tk, s in mios.items() if s in d}
     out = {"fecha": ahora.date().isoformat(), "hora": ahora.strftime("%H:%M"), "umbral": umbral, "papeles": papeles,
            "contexto": {s: d[s]["var"] for s in CONTEXTO if s in d}, "sin_dato": [t for t in mios if t not in papeles]}
     out["linea"] = linea(out)
@@ -144,14 +160,17 @@ def armar(cartera: list[dict], precios: dict, ahora: datetime, bajar_fn=bajar) -
 def linea(s: dict) -> str:
     if not s["papeles"] and not s["contexto"]:
         return "🌙 Antes de abrir: sin dato de Nueva York (feriado allá o no respondió la fuente)."
-    mov = sorted((x for x in s["papeles"].items() if x[1]["color"] != "🟡"), key=lambda x: -abs(x[1]["var"]))
-    quietos = len(s["papeles"]) - len(mov)
+    mov = sorted((x for x in s["papeles"].items() if x[1]["color"] in ("🟢", "🔴")), key=lambda x: -abs(x[1]["var"]))
+    quietos = sum(1 for x in s["papeles"].values() if x["color"] == "🟡")
+    flojos = [tk for tk, x in s["papeles"].items() if not x["color"]]
     partes = [f"{x['color']} {tk} {_p(x['var'])}" for tk, x in mov]
     if quietos:
         partes.append(f"🟡 {'el resto' if mov else 'tus papeles'} sin cambios grandes ({quietos})")
     txt = "🌙 Tus CEDEARs antes de abrir, en Nueva York: " + " · ".join(partes) + "." if partes else "🌙 Antes de abrir, en Nueva York:"
     if s["contexto"]:
         txt += " " + ", ".join(f"{CONTEXTO[k]} {_p(v)}" for k, v in s["contexto"].items()) + "."
+    if flojos:
+        txt += " Sin precio confiable a esta hora: " + ", ".join(flojos) + "."
     if s["sin_dato"]:
         txt += " Sin dato: " + ", ".join(s["sin_dato"]) + "."
     return txt + " Hay poco volumen a esta hora: puede cambiar. Solo informa."
@@ -168,7 +187,7 @@ def mostrar(inf: dict, s: dict | None) -> dict:
 def anotar(registro: list | None, s: dict) -> list:
     """Un día por fila; si se repite el día, vale la última lectura."""
     fila = {"fecha": s["fecha"], "hora": s["hora"], "sin_dato": len(s["sin_dato"]),
-            "papeles": {x["ny"]: {"var": x["var"], "ref_fecha": x["ref_fecha"]} for x in s["papeles"].values()}}
+            "papeles": {x["ny"]: {"var": x["var"], "ref_fecha": x["ref_fecha"], "confiable": x.get("confiable", True)} for x in s["papeles"].values()}}
     return ([x for x in registro or [] if x["fecha"] != s["fecha"]] + [fila])[-DIAS_REGISTRO:]
 
 
@@ -189,6 +208,33 @@ def dia_real(velas: list, horario: dict, fecha: str) -> dict | None:
     if not (ref and ap and ci):
         return None
     return {"apertura": round((ap / ref - 1) * 100, 2), "cierre": round((ci / ref - 1) * 100, 2)}
+
+
+def historia(velas: list, horario: dict) -> list[dict]:
+    """[{fecha, var, apertura, cierre}] de cada día: lo que se veía a las 8:15 y lo que pasó. Solo velas de una hora ya
+    terminadas a las 8:15 (empezaron 7:15 o antes), para no mirar el futuro."""
+    from ..nucleo.reloj import TZ
+    por_dia: dict[str, list] = {}
+    for v in velas:
+        por_dia.setdefault(datetime.fromtimestamp(v[0], NY).date().isoformat(), []).append(v)
+    dias, out = sorted(por_dia), []
+    for i in range(1, len(dias)):
+        cerca = [v for d in dias[max(0, i - 2): i + 1] for v in por_dia[d]]
+        m = medir(cerca, horario, datetime.fromisoformat(dias[i] + "T07:15:00").replace(tzinfo=TZ))
+        r = dia_real(cerca, horario, dias[i])
+        if m and r and abs(r["apertura"]) < MOV_MAX:
+            out.append({"fecha": dias[i], "var": m["var"], **r})
+    return out
+
+
+def confiable(filas: list[dict], umbral: float) -> bool:
+    """¿Los avisos pasados de este papel se cumplieron al abrir? Con pocos avisos (papeles tranquilos) mira movimientos más
+    chicos; si ni así alcanza, no se lo da por bueno."""
+    for u in (umbral, umbral / 2):
+        r = resumen(filas, u)
+        if r["n"] >= CASOS_MIN:
+            return r["apertura_igual"] >= IGUAL_MIN and r["parte_mediana"] >= PARTE_MIN
+    return False
 
 
 def completar(registro: list, hoy: str, bajar_fn=bajar) -> list:

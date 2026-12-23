@@ -1,5 +1,7 @@
 from datetime import datetime
 
+import pytest
+
 from mesa.agentes import semaforo as sf
 from mesa.nucleo.reloj import TZ
 
@@ -22,6 +24,12 @@ BASE = [("2026-12-21T15:30", 90, 90), ("2026-12-22T09:30", 95, 96), ("2026-12-22
 MAÑANA = datetime(2026, 12, 23, 8, 15, tzinfo=TZ)
 PRECIOS = {"MU": {"grupo": "cedears"}, "MUD": {"grupo": "cedears"}, "DISN": {"grupo": "cedears"}, "YPFD": {"grupo": "acciones"},
            "KO": {"grupo": "cedears"}, "ALUA": {"grupo": "acciones"}, "AL30": {"grupo": "soberanos"}}
+
+
+@pytest.fixture(autouse=True)
+def _todos_confiables(request, monkeypatch):
+    if "filtro" not in request.node.name:
+        monkeypatch.setattr(sf, "confiable", lambda f, u: True)
 
 
 def _cart(*tks):
@@ -111,3 +119,25 @@ def test_completa_con_lo_que_paso_despues_y_resume():
 
 def test_en_la_config_arranca_en_sombra():
     assert sf.modo() == "sombra"
+
+
+def _dias(n, var, apertura):
+    return [{"fecha": f"2026-{1 + k // 28:02d}-{1 + k % 28:02d}", "var": var, "apertura": apertura, "cierre": apertura} for k in range(n)]
+
+
+def test_filtro_por_historia_propia():
+    assert sf.confiable(_dias(30, 2.0, 1.9), 1.5)
+    assert not sf.confiable(_dias(30, 2.0, 0.2), 1.5)                          # abre casi sin moverse
+    assert not sf.confiable(_dias(20, 2.0, 1.9) + _dias(10, 2.0, -1.0), 1.5)   # un tercio abrió para el otro lado
+    assert not sf.confiable(_dias(5, 2.0, 2.0), 1.5)                           # pocos casos
+    assert sf.confiable(_dias(3, 2.0, 2.0) + _dias(30, 1.0, 0.9), 1.5)         # papel tranquilo: mira movimientos chicos
+
+
+def test_filtro_papel_flojo_se_nombra_sin_color_ni_porcentaje():
+    s = sf.armar(_cart("MU"), PRECIOS, MAÑANA, lambda x: _res(BASE) if x == "MU" else None)
+    assert "Sin precio confiable a esta hora: MU" in s["linea"] and "%" not in s["linea"] and "🔴" not in s["linea"]
+
+
+def test_filtro_historia_no_usa_velas_posteriores_a_las_815():
+    h = sf.historia(*sf.leer_velas(_res(BASE)))
+    assert h[-1] == {"fecha": "2026-12-23", "var": -3.0, "apertura": -2.0, "cierre": 2.0}
