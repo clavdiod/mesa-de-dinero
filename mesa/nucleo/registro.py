@@ -18,23 +18,37 @@ ESTADOS_ABIERTOS = ("pendiente", "abierta")
 A_PRUEBA = {"mundo": 0.5}
 
 
+MIN_TRAMOS = 4       # ventanas de dos semanas (10 ruedas) para poder decir algo
+CORR_TRAMOS = 1.22   # dos tramos seguidos comparten parte de las mismas ruedas: el error real es ~22% más grande
+
+
+def _error_equivalente(t: float, n: int) -> float:
+    """Pasa el t de una muestra chica (n tramos) a la escala de una grande (aproximación de Wallace a la t de Student)."""
+    import math
+    gl = n - 1
+    z = math.sqrt(gl * math.log(1 + t * t / gl)) * (8 * gl + 1) / (8 * gl + 3)
+    return math.copysign(z, t)
+
+
 def habilidad(d: dict) -> dict:
     """¿Acierta de verdad o es suerte? (el "IC" y la prueba t de los fondos cuantitativos, en simple).
-    Se mira el resultado promedio de cada DÍA (las señales de un mismo día se mueven juntas, no cuentan como
-    casos separados) y cuántos "errores de medición" está por encima de cero."""
+    22/12/2026: el resultado de cada señal se mide a 10 ruedas, así que las de días seguidos miran casi las mismas ruedas
+    y NO son casos distintos. Contando cada día por separado, agentes al azar que sostenían la misma opinión se llevaban el
+    sello "probada" unas 2 de cada 10 veces. Ahora se junta todo lo de cada ventana de dos semanas (10 ruedas) en un solo caso.
+    Es solo la etiqueta del ranking: no cambia los votos."""
     import math
     import statistics as st
-    dias = [v[1] / v[0] for v in (d.get("dias10") or {}).values() if v and v[0]]
-    if len(dias) >= 10:
-        mu, sd = st.mean(dias), st.pstdev(dias) or 1e-9
-        t, base = mu / sd * math.sqrt(len(dias)), f"{len(dias)} días"
-    else:
-        h = d.get("10") or d.get("5") or {}
-        n = h.get("casos", 0)
-        if n < 20:
-            return {"etiqueta": "sin_datos", "texto": "Faltan casos para saber", "t": None}
-        # sin el detalle por día se castiga a la mitad: muchas señales del mismo día inflan la cuenta
-        t, base = (h["aciertos"] - n / 2) / math.sqrt(n / 4) / 2, f"{n} señales"
+    tramos: dict[int, list[float]] = {}
+    for f, v in (d.get("dias10") or {}).items():
+        if v and v[0]:
+            tramos.setdefault((date.fromisoformat(f[:10]).toordinal() - 1) // 14, []).append(v[1] / v[0])
+    n = len(tramos)
+    if n < MIN_TRAMOS:
+        return {"etiqueta": "sin_datos", "texto": f"Faltan semanas para saber si es habilidad o suerte ({n} de {MIN_TRAMOS} "
+                "ventanas de dos semanas)", "t": None}
+    xs = [st.mean(v) for v in tramos.values()]
+    t = _error_equivalente(st.mean(xs) / (st.stdev(xs) or 1e-9) * math.sqrt(n) / CORR_TRAMOS, n)
+    base = f"{n} ventanas de dos semanas"
     t = round(t, 2)
     if t >= 2.5:
         e, txt = "probada", "Habilidad probada: es muy difícil que sea suerte"
