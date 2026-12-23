@@ -49,6 +49,52 @@ def _cer_en(cer: dict[str, float], d: date, habiles_antes: int = 10) -> float | 
     return cer[fs[i]] if i >= 0 else None
 
 
+# ---------- tabla CER (23/12, idea de ChuchoTriz; aprobada por Clau como información) ----------
+# Prueba con la historia (24/06 a 23/12/2026, 12 bonos sin cupón, 6 tramos de un mes): comprar los más baratos contra la curva NO
+# rindió más que el promedio. El barato contra sus VECINOS de plazo les ganó 13 de 15 veces, pero por 0,46% promedio: no paga una
+# rotación (1,2%). Sirve para elegir entre dos CER parecidos si ya se va a comprar. No vota ni propone.
+DESVIO_CER = 0.3        # puntos de TIR contra los vecinos (el mismo corte de la prueba)
+DIAS_MIN_DESVIO = 60    # más corto que esto, un centavo de precio mueve mucho la TIR
+
+
+def tabla_cer(reales: list[dict], historia: dict | None = None, hoy: str | None = None) -> list[dict]:
+    """TIR real, duración modificada y desvío (en puntos) contra la TIR interpolada entre el vecino más corto y el más largo.
+    Los que no operaron hoy se muestran, pero no se comparan ni sirven de vecinos. Las puntas quedan sin desvío."""
+    filas = []
+    for b in reales or []:
+        r = b["tir_real_pct_exacta"] if b.get("tir_real_pct_exacta") is not None else b["tir_real_pct"]
+        prev = [x for x in (historia or {}).get(b["ticker"], []) if not hoy or x[0] < hoy]
+        filas.append({"ticker": b["ticker"], "vence": b["vence"], "dias": b["dias"], "precio": b["precio"], "tir_real_pct": round(r, 2), "_r": r,
+                      "duracion": round(b["dias"] / 365 / (1 + r / 100), 2), "opero": b.get("volumen") is None or b["volumen"] > 0,
+                      "desvio": None, "estado": "sin_comparar",
+                      "cambio_tir": round(r - prev[-1][3], 2) if prev else None, "cambio_desde": prev[-1][0] if prev else None})
+    filas.sort(key=lambda x: x["dias"])
+    ok = [f for f in filas if f["opero"] and f["dias"] >= DIAS_MIN_DESVIO]
+    for i in range(1, len(ok) - 1):
+        a, f, c = ok[i - 1], ok[i], ok[i + 1]
+        if c["dias"] == a["dias"]:
+            continue
+        w = (f["dias"] - a["dias"]) / (c["dias"] - a["dias"])
+        f["desvio"] = round(f["_r"] - (a["_r"] * (1 - w) + c["_r"] * w), 2)
+        f["estado"] = "barato" if f["desvio"] >= DESVIO_CER else "caro" if f["desvio"] <= -DESVIO_CER else "normal"
+    for f in filas:
+        del f["_r"]
+    return filas
+
+
+def sumar_historia(historia: dict | None, reales: list[dict], hoy: str, maximo: int = 400) -> dict:
+    """{ticker: [[fecha, precio, valor técnico, TIR real %], ...]}. Una fila por rueda; si el cierre corre dos veces, queda la última.
+    Va en su propia clave y NO en el índice de velas: ese lo recorren los demás analistas y no tienen que empezar a mirar estos bonos."""
+    out = {k: list(v) for k, v in (historia or {}).items()}
+    for b in reales or []:
+        if b.get("volumen") is not None and b["volumen"] <= 0:
+            continue  # no operó: el precio es viejo
+        s = [x for x in out.get(b["ticker"], []) if x[0] != hoy]
+        s.append([hoy, b["precio"], b["valor_tecnico"], b.get("tir_real_pct_exacta", b["tir_real_pct"])])
+        out[b["ticker"]] = sorted(s)[-maximo:]
+    return out
+
+
 def armar(hoy: date, bcra: dict, futuros: list[dict], cer_bonos: list[dict], cer: dict[str, float],
           lecaps: list[dict], inflacion: dict[str, float], banda_cfg: dict, rem_12m: float | None = None) -> dict:
     a3500 = (bcra.get("a3500") or {}).get("valor")
@@ -83,7 +129,7 @@ def armar(hoy: date, bcra: dict, futuros: list[dict], cer_bonos: list[dict], cer
         valor = 100 * cer_hoy / c_em
         t = dias / 365
         r = (valor / b["precio"]) ** (1 / t) - 1
-        reales.append({**b, "dias": dias, "valor_tecnico": round(valor, 2), "tir_real_pct": round(r * 100, 1),
+        reales.append({**b, "dias": dias, "valor_tecnico": round(valor, 2), "tir_real_pct": round(r * 100, 1), "tir_real_pct_exacta": round(r * 100, 3),
                        "tem_real_pct": round(((1 + r) ** (1 / 12) - 1) * 100, 2)})
     out["cer"] = sorted(reales, key=lambda x: x["vence"])
     # inflación que espera el mercado: LECAP contra CER de plazo parecido

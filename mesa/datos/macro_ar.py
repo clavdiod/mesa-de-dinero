@@ -97,5 +97,6 @@ def bonos_cer(panel_bonos: list[dict] | None = None, fichas: dict | None = None)
         cer_ok = "CER" in fa.upper() or "CER" in str((fi or {}).get("denominacion") or "").upper()
         if not fi or not fi.get("fechaEmision") or not cer_ok or "vencimiento" not in fa.lower() or "cuota" in fa.lower():
             continue
-        out.append({"ticker": tk, "precio": float(f["ultimo"]), "emision": fi["fechaEmision"][:10], "vence": fi["fechaVencimiento"][:10]})
+        out.append({"ticker": tk, "precio": float(f["ultimo"]), "emision": fi["fechaEmision"][:10], "vence": fi["fechaVencimiento"][:10],
+                    "volumen": f.get("volumen")})  # 23/12: para no usar precios de bonos que no operaron
     return out
