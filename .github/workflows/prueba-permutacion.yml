@@ -6,6 +6,7 @@ on:
     paths: ["scripts/probar_permutacion.py", ".github/workflows/prueba-permutacion.yml"]
 permissions:
   contents: read
+concurrency: {group: permutacion, cancel-in-progress: true}
 jobs:
   probar:
     runs-on: ubuntu-latest

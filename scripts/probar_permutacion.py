@@ -298,21 +298,8 @@ def correr_cedears(n):
     spy = bajar(["SPY"])["SPY"]; fechas = [x["fecha"] for x in spy]
     P, tks = panel(ser, fechas)
     etfs = sorted(set(ETF_SECTOR.values())); E, et = panel(bajar(etfs), fechas)
-    import requests
-    from mesa.agentes.profesionales import UA
-    sec, pend = {}, list(tks)
-    for vuelta in range(4):  # de a uno y con pausa: en la primera corrida Nasdaq cortó la conexión
-        for t in list(pend):
-            try:
-                x = requests.get(f"https://api.nasdaq.com/api/company/{t}/company-profile", headers=UA, timeout=12).json()
-                sec[t] = ETF_SECTOR.get((((x.get("data") or {}).get("Sector") or {}).get("value")) or ""); pend.remove(t)
-            except Exception as e_:
-                if len(pend) > 340: print("nasdaq", t, type(e_).__name__)
-                if vuelta == 0 and len(sec) == 0 and tks.index(t) > 8: break
-            time.sleep(0.15)
-        time.sleep(5)
-    fuente = "nasdaq"
-    if sum(1 for v in sec.values() if v) < 150:  # plan B: rubro (SIC) que cada empresa declara a la SEC, llevado al ETF de su sector
+    sec = {}  # Nasdaq (lo que usa la mesa) no le contesta a GitHub desde estas pruebas: se usa el rubro declarado en la SEC
+    if True:
         fuente = "SEC (rubro SIC)"; ck = FU._ciks()
         def etf_sic(n):
             for a, b, e in ((3570, 3579, "XLK"), (3661, 3679, "XLK"), (7370, 7374, "XLK"), (3820, 3829, "XLK"), (2830, 2836, "XLV"), (3840, 3851, "XLV"), (8000, 8099, "XLV"),
