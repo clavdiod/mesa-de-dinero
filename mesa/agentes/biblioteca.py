@@ -230,9 +230,11 @@ def de(a, ticker: str) -> str:
     t = ticker.upper()
     tabla = a.get(CLAVE) or {}
     x = tabla.get(t) or (tabla.get(t[:-1]) if t[-1:] in ("D", "C") else None) or {}
-    # 22/12: la de Graham se arma acá (la guardada, de hasta 7 días, puede traer el dato viejo de la prueba)
+    # 22/12: las frases se arman acá (las guardadas, de hasta 7 días, pueden traer el dato viejo de la prueba)
     fr = frase(x.get("ev")) if x.get("ev") else x.get("frase")
-    return " ".join(f for f in (fr, x.get("frase_lynch"), x.get("frase_calidad"), x.get("frase_buffett")) if f)
+    fl = frase_lynch(x["lynch"]) if x.get("lynch") else x.get("frase_lynch")
+    fc = frase_calidad(x["calidad"]) if x.get("calidad") else x.get("frase_calidad")
+    return " ".join(f for f in (fr, fl, fc, x.get("frase_buffett")) if f)
 
 
 def buffett_de(a, ticker: str) -> dict | None:
@@ -321,16 +323,16 @@ def frase_lynch(ev: dict | None, probado: dict | None = None) -> str:
         p.append(f"caja neta de {str(ev['caja_neta_pct']).replace('.', ',')}% del precio")
     if ev.get("recompra"):
         p.append(f"recompra acciones ({str(ev['acciones_1a_pct']).replace('.', ',')}% en un año)")
-    # 20/11 (números con deuda y caja de la etiqueta más reciente), probado con 1.040 balances de 84 empresas (2009-2025), a 12 meses contra el S&P 500
+    # 23/12, prueba corregida (deshace los desdoblamientos, sin extranjeras): 3.093 balances de 215 empresas (2009-2025), a 12 meses contra el S&P 500
     pr = []
     if (ev.get("caja_neta_pct") or 0) > 10:
-        pr.append("con caja neta así (sin bancos ni financieras) le ganaron al S&P 69 de cada 100 años (+15%)")
+        pr.append("con caja neta así (sin bancos ni financieras) le ganaron al S&P 49 de cada 100 veces: sin ventaja a un año")
     if es_combo_lynch(ev):
-        pr.append("crece, PEG menor a 1 y poca deuda: le ganaron al S&P 56 de cada 100 años (+4,2%)")
+        pr.append("crece, PEG menor a 1 y poca deuda: le ganaron al S&P 53 de cada 100 veces (+2,4%, puede ser azar)")
     if ev["categoria"] == "ciclica":
-        pr.append("las cíclicas quedaron 7% abajo del S&P (le ganaron 39 de cada 100)")
+        pr.append("las cíclicas quedaron 5,6% abajo del S&P (le ganaron 43 de cada 100)")
     if (ev.get("deuda_patrimonio") or 0) > 1:
-        pr.append("con mucha deuda quedaron 4% abajo del S&P")
+        pr.append("con mucha deuda quedaron 0,9% abajo del S&P (le ganaron 48 de cada 100)")
     return ", ".join(p) + "." + (" Probado: " + "; ".join(pr) + "." if pr else "") + " Mirada de un año: dato, no voto."
 
 
@@ -403,16 +405,16 @@ def es_buffett(q: dict | None) -> bool:
 
 
 def frase_calidad(q: dict | None) -> str:
-    """20/11, probado con 982 balances de 72 empresas (2009-2025), a 12 meses contra el S&P 500."""
+    """23/12, prueba corregida: 3.093 balances de 215 empresas (2009-2025), a 12 meses contra el S&P 500."""
     if not q:
         return ""
     p = []
     if es_formula_magica(q):
         p.append(f"📚 Greenblatt: cumple la fórmula mágica (rinde {str(q['ey']).replace('.', ',')}% sobre lo que vale y {q['roc']}% sobre su capital);"
-                 " probado: le ganaron al S&P 56 de cada 100 años (+3,4%)")
+                 " probado: le ganaron al S&P 51 de cada 100 veces (+0,6%): sin ventaja a un año")
     if es_buffett(q):
         p.append(f"📚 Buffett: gana {str(q['roe_min']).replace('.', ',')}%+ sobre su patrimonio los últimos 3 años y debe poco;"
-                 " probado: le ganaron al S&P 54 de cada 100 años (+2,6%)")
+                 " probado: le ganaron al S&P 53 de cada 100 veces (+1,6%, puede ser azar)")
     return (". ".join(p) + ".") if p else ""
 
 

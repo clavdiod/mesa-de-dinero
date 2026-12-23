@@ -37,7 +37,7 @@ ideas:
   - clave: retorno_patrimonio_alto
     idea: 'Ganar mucho sobre lo que pusieron los dueños (15% o más, año tras año) sin apoyarse en deuda.'
     en_criollo: 'Por cada 100 de los dueños, que gane 15 o más todos los años.'
-    en_la_mesa: 'Señal 8 de 8 (ya probada con "El estilo Buffett": +2,6% contra el S&P a un año).'
+    en_la_mesa: 'Señal 8 de 8 (ya probada con "El estilo Buffett": +1,6% contra el S&P a un año, corregido el 23/12).'
     medible: foso_buffett
     situaciones: [compra, elegir_acciones]
 fuentes_resumen:

@@ -17,13 +17,13 @@ ideas:
   - clave: peg
     idea: 'Una empresa de crecimiento está a buen precio cuando su P/E (precio sobre ganancias) es parecido a cuánto crece por año; si el P/E es la mitad del crecimiento, es una ganga.'
     en_criollo: 'Si gana 20% más cada año y la pagás 20 veces sus ganancias, está bien; si la pagás 40 veces, está cara.'
-    en_la_mesa: 'PEG = P/E / crecimiento. Probado el 20/11 (1.040 balances de 84 empresas, 2009-2025, 12 meses contra el S&P 500): el PEG solo no da ventaja (menor a 0,5: -2,6%; entre 0,5 y 2: +0,6 a +0,8%). Sirve combinado: crece + PEG menor a 1 + poca deuda le ganó al S&P 56 de cada 100 años (+4,2%).'
+    en_la_mesa: 'PEG = P/E / crecimiento. Probado el 20/11 (1.040 balances de 84 empresas, 2009-2025, 12 meses contra el S&P 500): el PEG solo no da ventaja (menor a 0,5: -2,6%; entre 0,5 y 2: +0,6 a +0,8%). Combinado (crece + PEG menor a 1 + poca deuda), corregido el 23/12: le ganó al S&P 53 de cada 100 veces (+2,4%, puede ser azar).'
     medible: peg
     situaciones: [compra, valuacion]
   - clave: el_balance_importa
     idea: 'Las peores pérdidas vienen de empresas con mucha deuda. Una empresa con caja y poca deuda aguanta las crisis; una endeudada puede quebrar.'
     en_criollo: 'Antes de enamorarte, fijate cuánto debe.'
-    en_la_mesa: 'Deuda sobre patrimonio y caja neta por acción en la ficha. Probado el 20/11 (1.040 balances de 84 empresas, 2009-2025, 12 meses contra el S&P 500): caja neta de más de 10% del precio le ganó al S&P 69 de cada 100 años (+15%, sin bancos ni financieras); deuda baja o moderada +1,1%; deuda mayor que el patrimonio -4,1%.'
+    en_la_mesa: 'Deuda sobre patrimonio y caja neta por acción en la ficha. Probado el 20/11 (1.040 balances de 84 empresas, 2009-2025, 12 meses contra el S&P 500): deuda baja o moderada +1,1%. Corregido el 23/12: caja neta de más de 10% del precio le ganó al S&P 49 de cada 100 veces (sin ventaja a un año); deuda mayor que el patrimonio -0,9%.'
     medible: deuda
     situaciones: [compra, caida_fuerte]
   - clave: ciclicas_al_reves
