@@ -1,2 +1,2 @@
 [yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
-44 71
+46 68

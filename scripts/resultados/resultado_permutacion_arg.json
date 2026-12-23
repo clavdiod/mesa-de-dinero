@@ -62,11 +62,8 @@
   "SEMI",
   "SUPV",
   "TECO2",
-  "TECOD",
-  "TGN4D",
   "TGNO4",
   "TGSU2",
-  "TGSUD",
   "TRAN",
   "TXAR",
   "VALO",
@@ -79,17 +76,17 @@
   {
    "regla": "rebote",
    "plazo": 63,
-   "casos": 1169,
-   "papeles": 65,
-   "fechas_distintas": 472,
-   "promedio": 11.57,
-   "mediana": 7.25,
-   "suben": 59.3,
-   "ventaja": 9.6,
-   "ventaja_sin_5_mejores": 9.01,
-   "neto_costo": 10.37,
-   "primera_mitad": 1.28,
-   "segunda_mitad": 20.32,
+   "casos": 1152,
+   "papeles": 62,
+   "fechas_distintas": 471,
+   "promedio": 11.48,
+   "mediana": 7.19,
+   "suben": 59.0,
+   "ventaja": 9.44,
+   "ventaja_sin_5_mejores": 8.84,
+   "neto_costo": 10.28,
+   "primera_mitad": 1.21,
+   "segunda_mitad": 20.4,
    "por_anio": {
     "2017": [
      16,
@@ -97,19 +94,19 @@
     ],
     "2018": [
      233,
-     -19.5
+     -19.6
     ],
     "2019": [
      200,
-     10.2
+     10.1
     ],
     "2020": [
      172,
-     13.4
+     13.3
     ],
     "2021": [
      37,
-     18.4
+     18.3
     ],
     "2022": [
      85,
@@ -121,42 +118,76 @@
     ],
     "2024": [
      54,
-     11.4
+     11.3
     ],
     "2025": [
-     248,
-     16.8
+     232,
+     16.5
     ],
     "2026": [
-     47,
-     -8.7
+     46,
+     -8.1
     ]
    },
    "calendario": {
-    "p": 0.0089,
+    "p": 0.0098,
     "corridas": 2249,
-    "azar_p95": 7.04,
-    "azar_media": 0.68
+    "azar_p95": 6.99,
+    "azar_media": 0.62
+   },
+   "liquidas": {
+    "casos": 428,
+    "papeles": 37,
+    "promedio": 7.99,
+    "mediana": 4.36,
+    "suben": 54.9,
+    "ventaja": 7.06,
+    "neto_costo": 6.79,
+    "primera_mitad": -1.89,
+    "segunda_mitad": 20.91,
+    "calendario": {
+     "p": 0.1493,
+     "corridas": 2249,
+     "azar_p95": 10.36,
+     "azar_media": 2.15
+    }
+   },
+   "liquidas_al_cierre": {
+    "casos": 428,
+    "papeles": 37,
+    "promedio": 7.41,
+    "mediana": 3.75,
+    "suben": 54.0,
+    "ventaja": 6.36,
+    "neto_costo": 6.21,
+    "primera_mitad": -2.55,
+    "segunda_mitad": 20.16,
+    "calendario": {
+     "p": 0.1751,
+     "corridas": 2249,
+     "azar_p95": 10.43,
+     "azar_media": 2.12
+    }
    }
   },
   {
    "regla": "retroceso",
    "plazo": 63,
-   "casos": 124,
-   "papeles": 49,
+   "casos": 123,
+   "papeles": 48,
    "fechas_distintas": 79,
-   "promedio": 8.93,
-   "mediana": 6.46,
-   "suben": 61.3,
-   "ventaja": 6.96,
-   "ventaja_sin_5_mejores": 4.25,
-   "neto_costo": 7.73,
-   "primera_mitad": -1.54,
-   "segunda_mitad": 11.48,
+   "promedio": 8.88,
+   "mediana": 6.43,
+   "suben": 61.0,
+   "ventaja": 6.84,
+   "ventaja_sin_5_mejores": 4.1,
+   "neto_costo": 7.68,
+   "primera_mitad": -1.61,
+   "segunda_mitad": 11.38,
    "por_anio": {
     "2017": [
      3,
-     -6.5
+     -6.6
     ],
     "2018": [
      13,
@@ -168,62 +199,96 @@
     ],
     "2020": [
      2,
-     -0.4
+     -0.5
     ],
     "2021": [
      20,
-     21.1
+     21.0
     ],
     "2022": [
      18,
-     4.5
+     4.4
     ],
     "2023": [
      32,
-     28.6
+     28.5
     ],
     "2024": [
      6,
-     10.4
+     10.3
     ],
     "2025": [
-     16,
-     -2.7
+     15,
+     -3.9
     ],
     "2026": [
      9,
-     -9.5
+     -9.6
     ]
    },
    "calendario": {
-    "p": 0.2249,
+    "p": 0.2289,
     "corridas": 2249,
-    "azar_p95": 20.32,
-    "azar_media": 1.45
+    "azar_p95": 20.25,
+    "azar_media": 1.39
+   },
+   "liquidas": {
+    "casos": 48,
+    "papeles": 23,
+    "promedio": 5.56,
+    "mediana": 5.38,
+    "suben": 56.2,
+    "ventaja": 4.63,
+    "neto_costo": 4.36,
+    "primera_mitad": -15.46,
+    "segunda_mitad": 18.99,
+    "calendario": {
+     "p": 0.3751,
+     "corridas": 2249,
+     "azar_p95": 21.76,
+     "azar_media": 2.49
+    }
+   },
+   "liquidas_al_cierre": {
+    "casos": 48,
+    "papeles": 23,
+    "promedio": 6.61,
+    "mediana": 4.7,
+    "suben": 58.3,
+    "ventaja": 5.56,
+    "neto_costo": 5.41,
+    "primera_mitad": -15.07,
+    "segunda_mitad": 20.3,
+    "calendario": {
+     "p": 0.3467,
+     "corridas": 2249,
+     "azar_p95": 22.06,
+     "azar_media": 2.46
+    }
    }
   },
   {
    "regla": "panico_arg",
    "plazo": 63,
-   "casos": 624,
-   "papeles": 65,
-   "fechas_distintas": 455,
-   "promedio": 5.6,
-   "mediana": 0.1,
-   "suben": 50.0,
-   "ventaja": 3.63,
-   "ventaja_sin_5_mejores": 2.48,
-   "neto_costo": 4.4,
-   "primera_mitad": -6.2,
-   "segunda_mitad": 14.67,
+   "casos": 611,
+   "papeles": 62,
+   "fechas_distintas": 450,
+   "promedio": 5.61,
+   "mediana": 0.2,
+   "suben": 50.1,
+   "ventaja": 3.57,
+   "ventaja_sin_5_mejores": 2.4,
+   "neto_costo": 4.41,
+   "primera_mitad": -6.28,
+   "segunda_mitad": 15.13,
    "por_anio": {
     "2017": [
      15,
-     -0.7
+     -0.8
     ],
     "2018": [
      111,
-     -23.1
+     -23.2
     ],
     "2019": [
      90,
@@ -235,81 +300,149 @@
     ],
     "2021": [
      43,
-     7.9
+     7.8
     ],
     "2022": [
      67,
-     20.1
+     20.0
     ],
     "2023": [
      50,
-     23.4
+     23.3
     ],
     "2024": [
-     57,
-     1.6
+     54,
+     3.0
     ],
     "2025": [
-     90,
-     23.2
+     83,
+     23.1
     ],
     "2026": [
-     30,
-     -12.6
+     27,
+     -12.4
     ]
    },
    "calendario": {
-    "p": 0.088,
+    "p": 0.0867,
     "corridas": 2249,
-    "azar_p95": 4.86,
-    "azar_media": 0.17
+    "azar_p95": 4.78,
+    "azar_media": 0.12
+   },
+   "liquidas": {
+    "casos": 233,
+    "papeles": 43,
+    "promedio": 4.67,
+    "mediana": -0.0,
+    "suben": 49.8,
+    "ventaja": 3.74,
+    "neto_costo": 3.47,
+    "primera_mitad": -7.81,
+    "segunda_mitad": 21.77,
+    "calendario": {
+     "p": 0.2916,
+     "corridas": 2249,
+     "azar_p95": 10.43,
+     "azar_media": 1.96
+    }
+   },
+   "liquidas_al_cierre": {
+    "casos": 233,
+    "papeles": 43,
+    "promedio": 4.61,
+    "mediana": -1.63,
+    "suben": 48.5,
+    "ventaja": 3.56,
+    "neto_costo": 3.41,
+    "primera_mitad": -7.9,
+    "segunda_mitad": 21.43,
+    "calendario": {
+     "p": 0.3044,
+     "corridas": 2249,
+     "azar_p95": 10.44,
+     "azar_media": 1.93
+    }
    }
   },
   {
    "regla": "anticipador_arg",
    "plazo": 5,
-   "casos": 2152,
-   "papeles": 69,
+   "casos": 2126,
+   "papeles": 65,
    "fechas_distintas": 284,
-   "promedio": 4.33,
-   "mediana": 1.8,
-   "suben": 57.1,
-   "ventaja": 4.34,
-   "ventaja_sin_5_mejores": 4.1,
-   "neto_costo": 3.13,
-   "primera_mitad": 4.17,
-   "segunda_mitad": 4.49,
+   "promedio": 3.95,
+   "mediana": 1.6,
+   "suben": 56.3,
+   "ventaja": 4.0,
+   "ventaja_sin_5_mejores": 3.77,
+   "neto_costo": 2.75,
+   "primera_mitad": 3.58,
+   "segunda_mitad": 4.42,
    "por_anio": {
     "2024": [
-     730,
-     3.1
+     798,
+     2.5
     ],
     "2025": [
-     1234,
-     5.1
+     1154,
+     5.0
     ],
     "2026": [
-     188,
-     4.0
+     174,
+     4.3
     ]
    },
    "calendario": {
-    "p": 0.0045,
-    "corridas": 667,
-    "azar_p95": 1.98,
+    "p": 0.0044,
+    "corridas": 683,
+    "azar_p95": 1.91,
     "azar_media": -0.04
    },
-   "examen_desde": "2024-03-11",
+   "liquidas": {
+    "casos": 907,
+    "papeles": 40,
+    "promedio": 3.8,
+    "mediana": 1.97,
+    "suben": 56.4,
+    "ventaja": 3.67,
+    "neto_costo": 2.6,
+    "primera_mitad": 3.89,
+    "segunda_mitad": 3.43,
+    "calendario": {
+     "p": 0.0117,
+     "corridas": 683,
+     "azar_p95": 2.38,
+     "azar_media": 0.03
+    }
+   },
+   "liquidas_al_cierre": {
+    "casos": 907,
+    "papeles": 40,
+    "promedio": 4.23,
+    "mediana": 2.06,
+    "suben": 58.2,
+    "ventaja": 3.86,
+    "neto_costo": 3.03,
+    "primera_mitad": 4.03,
+    "segunda_mitad": 3.67,
+    "calendario": {
+     "p": 0.0044,
+     "corridas": 683,
+     "azar_p95": 2.13,
+     "azar_media": 0.03
+    }
+   },
+   "examen_desde": "2024-02-16",
    "prueba_mesa": {
-    "casos": 23235,
-    "base_pct": 26.6,
-    "top5_pct": 55.0,
-    "top10_pct": 49.2,
-    "lift10": 1.85,
-    "caen5_top10_pct": 41.7,
+    "casos": 23013,
+    "base_pct": 26.8,
+    "top5_pct": 52.8,
+    "top10_pct": 49.3,
+    "lift10": 1.84,
+    "caen5_top10_pct": 42.0,
     "caen5_base_pct": 33.1,
-    "ret5_top10": 4.14,
-    "ret5_base": 0.43
+    "ret5_top10": 3.91,
+    "ret5_base": 0.45
    },
    "activo_10a": true
   }
@@ -322,7 +455,7 @@
    "casos_azar": 983.0,
    "mezclas": 1000,
    "p": 0.002,
-   "azar_p95": 4.65
+   "azar_p95": 4.64
   },
   "retroceso": {
    "papeles": 43,
@@ -330,18 +463,18 @@
    "casos": 95,
    "casos_azar": 86.0,
    "mezclas": 1000,
-   "p": 0.045,
-   "azar_p95": 7.77
+   "p": 0.044,
+   "azar_p95": 7.84
   },
   "panico_arg": {
    "papeles": 43,
    "ventaja": 5.69,
    "casos": 478,
-   "casos_azar": 338.0,
+   "casos_azar": 337.0,
    "mezclas": 1000,
-   "p": 0.003,
+   "p": 0.002,
    "azar_p95": 3.06
   }
  },
- "segundos": 44
+ "segundos": 46
 }

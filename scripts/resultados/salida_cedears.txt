@@ -7,8 +7,8 @@
 [yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
 [yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
 [yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
-[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
 [yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
 [yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
 [yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
 [yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
@@ -17,8 +17,4 @@
 [yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
 [yahoo ohlcv] WBO: 'timestamp'
 [yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
-[http] api.nasdaq.com no contesta a tiempo: se saltea por el resto de la ronda
-[http] api.nasdaq.com no contesta a tiempo: se saltea por el resto de la ronda
-[http] api.nasdaq.com no contesta a tiempo: se saltea por el resto de la ronda
-[http] api.nasdaq.com no contesta a tiempo: se saltea por el resto de la ronda
-456 353
+408 353
