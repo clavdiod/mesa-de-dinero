@@ -55,6 +55,7 @@ def uno(t):
                 if f > fs[i]: k *= r
             p = cs[i] * k
             ev = B.evaluar(s, p, pub)
+            viejo = B.evaluar(s, cs[i], pub) or {}
             if not ev or ev["anios_eps"] < 5: continue
             ult = lambda n: ([v for e, f, v in s.get(n) or [] if f <= pub] or [None])[-1]
             acc, ac, pt = ult("acciones"), ult("act_corr"), ult("pas_tot")
@@ -66,7 +67,7 @@ def uno(t):
                 g = min(max(((e3 / v3) ** (1 / (len(g10) - 3)) - 1) * 100, 0), 15)
                 val = e3 * (8.5 + 2 * g)
             j0 = bisect.bisect_left(SF, fs[i])
-            fila = {"t": t, "a": pub[:4], "n": ev["cumple"], "m": 1 - p / ev["numero_graham"] if ev.get("numero_graham") else None,
+            fila = {"split": k != 1, "vn": viejo.get("cumple") or 0, "vm": viejo.get("margen_pct"), "t": t, "a": pub[:4], "n": ev["cumple"], "m": 1 - p / ev["numero_graham"] if ev.get("numero_graham") else None,
                     "gf": 1 - p / val if val else None, "nn": bool(ac and pt and p < (ac - pt) / acc * 2 / 3), "r": {}, "e": {}, "sal": {}}
             for nom, d in (("1a", 252), ("2a", 504), ("3a", 756)):
                 if i + d < len(ad) and j0 + d < len(SA):
@@ -134,6 +135,9 @@ for nom, f in (("5+ y margen>=0", lambda x: x["n"] >= 5 and m(x) >= 0), ("todas"
         h = np.array([x["r"]["3a"] for x in y])
         print(f"::notice::SALIDA {nom} ({len(y)}): aguantar 3 años med {np.median(h)*100:+.1f}% prom {h.mean()*100:+.1f}% peor10 {np.percentile(h,10)*100:+.0f}% | " + " | ".join(
             f"{k}: med {np.median(v)*100:+.1f}% prom {v.mean()*100:+.1f}% peor10 {np.percentile(v,10)*100:+.0f}% mejor que aguantar {np.mean(v>h)*100:.0f}%" for k in y[0]["sal"] for v in [np.array([x["sal"][k] for x in y])]))
+linea("COMO ANTES (sin deshacer splits): cumple 5-7", [x for x in F if x["vn"] >= 5])
+linea("COMO ANTES: 5+ y margen>=0", [x for x in F if x["vn"] >= 5 and (x["vm"] if x["vm"] is not None else -1) >= 0])
+linea("COMO ANTES: las que entraban solo por el error", [x for x in F if x["vn"] >= 5 and (x["vm"] if x["vm"] is not None else -1) >= 0 and not (x["n"] >= 5 and m(x) >= 0)])
 # regla 25-75, con S&P y bonos del Tesoro de EE. UU. (IEF)
 bf, _, ba, _ = precios("IEF"); mb = dict(zip(bf, ba)); ms = dict(zip(SF, SA)); fe = sorted(set(mb) & set(ms))
 rs = np.array([ms[b] / ms[a] - 1 for a, b in zip(fe, fe[1:])]); rb = np.array([mb[b] / mb[a] - 1 for a, b in zip(fe, fe[1:])])

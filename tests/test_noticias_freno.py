@@ -28,3 +28,10 @@ def test_lo_bueno_sigue_bueno(t):
 @pytest.mark.parametrize("t", ["El Gobierno frena la caída del peso", "El dólar frena la suba", "Metrogas traba amistad", "Frenó la inflación"])
 def test_frenar_otra_cosa_no_cuenta(t):
     assert signo(t)[0] == 0
+
+
+@pytest.mark.parametrize("t", ["ITC Hotels in focus on block deal", "Chevron Win Four Greek Offshore Blocks in Landmark Hydrocarbon Deal",
+                               "Chevron Completes Block 49 & 50 Seismic Acquisition in Angola"])
+def test_block_deal_no_es_freno(t):
+    from mesa.agentes.mundo import FRENO
+    assert not FRENO.search(t)

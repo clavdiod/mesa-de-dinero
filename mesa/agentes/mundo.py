@@ -148,7 +148,7 @@ FRENO = _r(r"\b(?:fren(?:a|an|[oó]|aron|ada|ado)|suspend(?:e|en|i[oó]|ieron|id
            r"paraliz(?:a|an|[oó]|aron)|trab(?:a|an|[oó]|aron)|rechaz(?:a|an|[oó]|aron)|desist(?:e|en|i[oó])(?: de)?|pone[n]? en (?:suspenso|duda)|puso en (?:suspenso|duda))"
            r"\s+(?:(?:la|el|las|los|su|sus|una|un|toda|parte|de|del|con|millonaria|mega|nueva)\s+){0,3}" + _TRATO + r"\b|"
            r"\bse (?:cae|cay[oó]) (?:la|el|su) " + _TRATO + r"\b|"
-           r"\b(?:halts?|halted|suspends?|suspended|blocks?|blocked|scraps?|scrapped|cancels?|cancell?ed|delays?|delayed|abandons?|abandoned|"
+           r"\b(?:halts?|halted|suspends?|suspended|blocks?(?! (?:deal|trade|in|\d))|blocked|scraps?|scrapped|cancels?|cancell?ed|delays?(?! in)|delayed|abandons?|abandoned|"
            r"calls? off|called off|walks? away from|pauses?|paused|rejects?|rejected|terminates?|terminated)\s+(?:[\w$.,'’&-]+\s+){0,4}?" + _DEAL + r"\b")
 RUMOR = _r(r"rumor|versiones|trascendi[oó]|seg[uú]n fuentes|analiza|evaluar[ií]a|podr[ií]a|reportedly|sources say|people familiar|considering|in talks")
 
