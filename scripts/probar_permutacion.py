@@ -216,7 +216,7 @@ def examen_mezcla(P, reglas, n, extra=None):
 
 
 # ---------- anticipadores: aprenden con el 70% y se examinan en el 30% final (como en la mesa) ----------
-def examen_modelo(nombre, series, entrenar, tks, fechas, P):
+def examen_modelo(nombre, series, entrenar, tks, fechas, P, h=5, sep=1):
     from mesa.agentes import anticipo as A
     memo = {}
     def rasgos_fn(f, i, cx, tk):
@@ -236,8 +236,10 @@ def examen_modelo(nombre, series, entrenar, tks, fechas, P):
     d0, j0 = np.array(S).T
     lo = pos[min(f for f, _ in ks if f in pos)]
     def una():
-        F = futuro(P, 5); ok = np.isfinite(F[d0, j0])
-        return ficha(nombre, d0[ok], j0[ok], F, float(np.nanmean(F[lo:])), 5, fechas, lo)
+        F = futuro(P, h)
+        M = np.zeros(F.shape, bool); M[d0, j0] = True
+        d, j = unicas(M, F, sep)
+        return ficha(nombre, d, j, F, float(np.nanmean(F[lo:])), h, fechas, lo)
     r = con_variantes(una)
     return {**r, "examen_desde": corte, "prueba_mesa": m["prueba"], "activo_10a": m["activo"]}
 
@@ -286,6 +288,10 @@ def correr_arg(n):
             return ficha(k, d, j, F, float(np.nanmean(F)), h, fechas)
         out.append(con_variantes(una))
     out.append(examen_modelo("anticipador_arg", acc, lambda rf: AA.entrenar_arg(acc, merv, rp, ccl, rasgos_fn=rf), tks, fechas, P))
+    # 23/12, segunda vuelta: la mesa lo usa a 20 ruedas buscando +12% (no a 5). Con todas las marcas y con un caso por papel cada 20 ruedas
+    en = lambda rf: AA.entrenar_arg(acc, merv, rp, ccl, rasgos_fn=rf, horizonte=20, meta=12.0)
+    out.append(examen_modelo("anticipador_arg_20r", acc, en, tks, fechas, P, 20))
+    out.append(examen_modelo("anticipador_arg_20r_un_caso", acc, en, tks, fechas, P, 20, 20))
     mz = examen_mezcla(P, {k: ((lambda ll, f=f: f), h, False) for k, (f, h) in reglas.items()}, n)
     return {"papeles": tks, "desde": fechas[0], "hasta": fechas[-1], "ruedas": len(fechas), "reglas": out, "mezcla": mz}
 

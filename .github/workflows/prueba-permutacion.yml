@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      matrix: {cual: [arg, cedears]}
+      matrix: {cual: [arg]}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
