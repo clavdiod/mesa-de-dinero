@@ -12,7 +12,9 @@ from mesa.agentes.adr import ADRS
 from mesa.nucleo.reloj import TZ
 
 CED = ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "NVDA", "AMD", "MU", "AVGO", "TSM", "INTC", "MELI", "KO", "WMT", "DIS",
-       "NFLX", "BA", "JPM", "XOM", "CVX", "PBR", "VALE", "BABA", "PFE", "NKE", "UBER", "PLTR", "COIN", "MSTR", "NU", "VIST", "GLOB", "SPY", "QQQ", "GLD"]
+       "NFLX", "BA", "JPM", "XOM", "CVX", "PBR", "VALE", "BABA", "PFE", "NKE", "UBER", "PLTR", "COIN", "MSTR", "NU", "VIST", "GLOB", "SPY", "QQQ", "GLD",
+       # menos operados
+       "ETSY", "BAK", "SID", "GGB", "STNE", "PAGS", "ERJ", "HMY", "CRM", "ADBE", "PYPL", "SBUX", "MCD", "CAT", "DE", "MMM", "BIOX", "ARCO"]
 ARG = sorted(set(ADRS.values()))
 
 
@@ -50,6 +52,8 @@ print("::notice::% de días con dato por ADR argentino: " + ", ".join(f"{s} {rou
 ced = [x for s in CED for x in bien.get(s, [])]
 arg = [x for s in ARG for x in bien.get(s, [])]
 contar("CEDEARs", ced)
+por = sorted(((k["apertura_igual"], k["parte_mediana"], k["n"], s) for s in CED if (k := sf.resumen(bien.get(s, []), 1.5))["n"]))
+print("::notice::por papel, umbral 1.5 (igual lado %, parte %, n): " + ", ".join(f"{s} {a}/{b}/{n}" for a, b, n, s in por))
 contar("ADR", arg)
 fe = sorted({x["fecha"] for x in ced})
 if fe:

@@ -21,7 +21,7 @@ BASE = [("2026-12-21T15:30", 90, 90), ("2026-12-22T09:30", 95, 96), ("2026-12-22
         ("2026-12-23T05:00", 98, 97), ("2026-12-23T09:30", 98, 99), ("2026-12-23T15:30", 101, 102)]
 MAÑANA = datetime(2026, 12, 23, 8, 15, tzinfo=TZ)
 PRECIOS = {"MU": {"grupo": "cedears"}, "MUD": {"grupo": "cedears"}, "DISN": {"grupo": "cedears"}, "YPFD": {"grupo": "acciones"},
-           "ALUA": {"grupo": "acciones"}, "AL30": {"grupo": "soberanos"}}
+           "KO": {"grupo": "cedears"}, "ALUA": {"grupo": "acciones"}, "AL30": {"grupo": "soberanos"}}
 
 
 def _cart(*tks):
@@ -49,14 +49,14 @@ def test_media_rueda_usa_el_horario_del_dia():
     assert m["ref"] == 100 and m["var"] == 1.0
 
 
-def test_simbolos_traduce_y_deja_afuera_lo_que_no_cotiza_en_nueva_york():
-    assert sf.simbolos(_cart("MU", "MUD", "DISN", "YPFD", "ALUA", "AL30"), PRECIOS) == {"MU": "MU", "MUD": "MU", "DISN": "DIS", "YPFD": "YPF"}
-    assert sf.armar(_cart("ALUA", "AL30"), PRECIOS, MAÑANA, lambda s: None) is None
+def test_simbolos_traduce_y_solo_toma_cedears():
+    assert sf.simbolos(_cart("MU", "MUD", "DISN", "YPFD", "ALUA", "AL30"), PRECIOS) == {"MU": "MU", "MUD": "MU", "DISN": "DIS"}
+    assert sf.armar(_cart("ALUA", "AL30", "YPFD"), PRECIOS, MAÑANA, lambda s: None) is None
 
 
 def test_linea_con_colores_y_sin_dato():
-    s = sf.armar(_cart("MU", "DISN", "YPFD"), PRECIOS, MAÑANA, lambda x: {"MU": _res(BASE), "DIS": _res(BASE[:4] + [("2026-12-23T05:00", 100, 100.5)])}.get(x))
-    assert "🔴 MU -3,0%" in s["linea"] and "🟡 el resto" in s["linea"] and "Sin dato: YPFD" in s["linea"] and "0,0%" not in s["linea"]
+    s = sf.armar(_cart("MU", "DISN", "KO"), PRECIOS, MAÑANA, lambda x: {"MU": _res(BASE), "DIS": _res(BASE[:4] + [("2026-12-23T05:00", 100, 100.5)])}.get(x))
+    assert "🔴 MU -3,0%" in s["linea"] and "🟡 el resto" in s["linea"] and "Sin dato: KO" in s["linea"] and "0,0%" not in s["linea"]
 
 
 def test_todo_caido_dice_sin_dato():

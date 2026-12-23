@@ -6,6 +6,10 @@ de tu cartera. Va en la revisión de las 8:15, que hasta ahora solo miraba los p
 - El cierre de referencia se saca de las velas con fecha (última vela de la rueda regular anterior), no del "cierre
   anterior" que informa Yahoo, que antes de la apertura puede ser el de otro día.
 - Sin operaciones de hoy en Nueva York (feriado allá, papel sin movimiento, Yahoo caído) dice "sin dato", nunca 0%.
+- Solo CEDEARs. Los ADR argentinos se probaron y quedaron afuera: con ~2 años de historia, de los avisos de 1,5% o más
+  en CEDEARs líquidos el 95% abrió para ese lado; en los ADR, el 64%, y el salto típico fue apenas el 16% de lo avisado
+  (a esa hora casi no operan). Ver scripts/probar_semaforo.py.
+- Sirve para saber cómo abre, no para ganar: después de abrir, el papel no siguió para el mismo lado (promedio ~0%).
 - config semaforo.modo: "sombra" (se anota y se mide, no se muestra) | "visible" | "apagado".
 """
 from __future__ import annotations
@@ -97,8 +101,7 @@ def bajar(simbolo: str, rango: str = "10d") -> dict | None:
 
 # ---------- semáforo ----------
 def simbolos(cartera: list[dict], precios: dict) -> dict[str, str]:
-    """{ticker tuyo: símbolo en Nueva York}, solo CEDEARs y acciones argentinas con ADR."""
-    from .adr import ADRS
+    """{ticker tuyo: símbolo en Nueva York}, solo CEDEARs (los ADR no pasaron la prueba)."""
     out = {}
     for c in cartera or []:
         tk = str(c.get("ticker") or "").upper()
@@ -107,8 +110,6 @@ def simbolos(cartera: list[dict], precios: dict) -> dict[str, str]:
         base = tk[:-1] if tk[-1:] in ("D", "C") and tk[:-1] in precios else tk
         if (precios.get(tk) or {}).get("grupo") == "cedears" or (precios.get(base) or {}).get("grupo") == "cedears":
             out[tk] = A_NY.get(base, base.replace(".", "-"))
-        elif tk in ADRS or base in ADRS:
-            out[tk] = ADRS.get(tk) or ADRS[base]
     return out
 
 
@@ -117,7 +118,7 @@ def color(var: float, umbral: float) -> str:
 
 
 def armar(cartera: list[dict], precios: dict, ahora: datetime, bajar_fn=bajar) -> dict | None:
-    """{hora, papeles: {tk: {...}}, contexto, sin_dato, linea} o None si no tenés papeles que coticen en Nueva York."""
+    """{hora, papeles: {tk: {...}}, contexto, sin_dato, linea} o None si no tenés CEDEARs."""
     from concurrent.futures import ThreadPoolExecutor
     mios = simbolos(cartera, precios)
     if not mios:
@@ -148,7 +149,7 @@ def linea(s: dict) -> str:
     partes = [f"{x['color']} {tk} {_p(x['var'])}" for tk, x in mov]
     if quietos:
         partes.append(f"🟡 {'el resto' if mov else 'tus papeles'} sin cambios grandes ({quietos})")
-    txt = "🌙 Antes de abrir, en Nueva York: " + " · ".join(partes) + "." if partes else "🌙 Antes de abrir, en Nueva York:"
+    txt = "🌙 Tus CEDEARs antes de abrir, en Nueva York: " + " · ".join(partes) + "." if partes else "🌙 Antes de abrir, en Nueva York:"
     if s["contexto"]:
         txt += " " + ", ".join(f"{CONTEXTO[k]} {_p(v)}" for k, v in s["contexto"].items()) + "."
     if s["sin_dato"]:
