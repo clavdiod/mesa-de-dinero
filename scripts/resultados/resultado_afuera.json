@@ -1,0 +1,484 @@
+{
+ "XOM": {
+  "frase": "Fundamentos (dato, sin voto): ganancias +41% en un año. En 10 años esto no separó ganadoras de perdedoras.",
+  "crudo": {
+   "eps_12m": 9.72,
+   "al": "2026-09-30",
+   "pub": "2026-11-02",
+   "crec": 0.4128,
+   "fcf_accion": 5.7884,
+   "trampa": {
+    "al": "2026-09-30",
+    "senales": [],
+    "medidas": 2,
+    "veces": 1.0,
+    "ventas_pct": 19.0
+   }
+  },
+  "libros": {
+   "eps": [
+    "2025-12-31",
+    "2026-02-18",
+    6.7
+   ],
+   "ganancia": [
+    "2025-12-31",
+    "2026-02-18",
+    28844000000
+   ],
+   "ventas": [
+    "2025-12-31",
+    "2026-02-18",
+    332238000000
+   ],
+   "acciones": [
+    "2026-09-30",
+    "2026-11-02",
+    4079222444
+   ],
+   "patrimonio": [
+    "2026-09-30",
+    "2026-11-02",
+    265789000000
+   ]
+  }
+ },
+ "NVDA": {
+  "frase": "Fundamentos (dato, sin voto): ganancias +130% en un año; ganancias muy variables (cíclica: el P/E bajo puede ser el pico). En 10 años esto no separó ganadoras de perdedoras.",
+  "crudo": {
+   "eps_12m": 9.31,
+   "al": "2026-10-25",
+   "pub": "2026-12-09",
+   "crec": 1.3045,
+   "fcf_accion": 4.2799,
+   "trampa": {
+    "al": "2026-10-25",
+    "senales": [
+     "salto"
+    ],
+    "medidas": 3,
+    "veces": 4.8,
+    "ventas_pct": 93.3
+   }
+  }
+ },
+ "KO": {
+  "frase": "Fundamentos (dato, sin voto): ganancias +12% en un año. En 10 años esto no separó ganadoras de perdedoras.",
+  "crudo": {
+   "eps_12m": 3.39,
+   "al": "2026-10-02",
+   "pub": "2026-10-28",
+   "crec": 0.1225,
+   "fcf_accion": 1.2311,
+   "trampa": {
+    "al": "2026-10-02",
+    "senales": [],
+    "medidas": 3,
+    "veces": 1.3,
+    "ventas_pct": 7.1
+   }
+  },
+  "libros": {
+   "eps": [
+    "2025-12-31",
+    "2026-02-20",
+    3.04
+   ],
+   "ganancia": [
+    "2025-12-31",
+    "2026-02-20",
+    13107000000
+   ],
+   "ventas": [
+    "2025-12-31",
+    "2026-02-20",
+    47941000000
+   ],
+   "acciones": [
+    "2026-10-26",
+    "2026-10-28",
+    4301902335
+   ],
+   "patrimonio": [
+    "2026-10-02",
+    "2026-10-28",
+    37372000000
+   ]
+  }
+ },
+ "JPM": {
+  "frase": "Fundamentos (dato, sin voto): ganancias +18% en un año. En 10 años esto no separó ganadoras de perdedoras.",
+  "crudo": {
+   "eps_12m": 23.84,
+   "al": "2026-09-30",
+   "pub": "2026-11-03",
+   "crec": 0.1808,
+   "fcf_accion": -55.649,
+   "trampa": {
+    "al": "2026-09-30",
+    "senales": [],
+    "medidas": 1,
+    "veces": 1.3,
+    "ventas_pct": null
+   }
+  }
+ },
+ "MELI": {
+  "frase": "Fundamentos (dato, sin voto): ganancias -9% en un año. En 10 años esto no separó ganadoras de perdedoras.",
+  "crudo": {
+   "eps_12m": 37.28,
+   "al": "2026-09-30",
+   "pub": "2026-11-05",
+   "crec": -0.0901,
+   "fcf_accion": 238.9894,
+   "trampa": {
+    "al": "2026-09-30",
+    "senales": [],
+    "medidas": 3,
+    "veces": 1.6,
+    "ventas_pct": 43.6
+   }
+  }
+ },
+ "BABA": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/03/2026: ganó 103.592 millones de yuanes (-20% contra el año anterior); ventas +2,7%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2026-03-31",
+   "pub": "2026-05-20",
+   "moneda": "CNY",
+   "ganancia": 103592000000,
+   "ganancia_antes": 130109000000,
+   "ventas_pct": 2.7
+  }
+ },
+ "TSM": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2024: ganó 1.158.380 millones de dólares de Taiwán (+36% contra el año anterior); ventas +33,9%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2024-12-31",
+   "pub": "2025-04-17",
+   "moneda": "TWD",
+   "ganancia": 1158380200000,
+   "ganancia_antes": 851740000000,
+   "ventas_pct": 33.9
+  }
+ },
+ "VALE": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 2.352 millones de dólares (-62% contra el año anterior); ventas +0,9%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-27",
+   "moneda": "USD",
+   "ganancia": 2352000000,
+   "ganancia_antes": 6166000000,
+   "ventas_pct": 0.9
+  }
+ },
+ "PBR": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2024: ganó 7.528 millones de dólares (-70% contra el año anterior); ventas -10,7%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2024-12-31",
+   "pub": "2025-04-03",
+   "moneda": "USD",
+   "ganancia": 7528000000,
+   "ganancia_antes": 24884000000,
+   "ventas_pct": -10.7
+  }
+ },
+ "NU": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2024: ganó 1.972 millones de dólares (+91% contra el año anterior); ventas +43,4%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2024-12-31",
+   "pub": "2025-04-16",
+   "moneda": "USD",
+   "ganancia": 1972112000,
+   "ganancia_antes": 1030530000,
+   "ventas_pct": 43.4
+  }
+ },
+ "ASML": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 9.609 millones de euros (+27% contra el año anterior); ventas +15,6%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-25",
+   "moneda": "EUR",
+   "ganancia": 9609400000,
+   "ganancia_antes": 7571600000,
+   "ventas_pct": 15.6
+  }
+ },
+ "SAP": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 7.161 millones de euros (+129% contra el año anterior); ventas +7,7%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-26",
+   "moneda": "EUR",
+   "ganancia": 7161000000,
+   "ganancia_antes": 3124000000,
+   "ventas_pct": 7.7
+  }
+ },
+ "SHEL": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 17.837 millones de dólares (+11% contra el año anterior); ventas -6,1%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-12",
+   "moneda": "USD",
+   "ganancia": 17837000000,
+   "ganancia_antes": 16094000000,
+   "ventas_pct": -6.1
+  }
+ },
+ "BP": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 55 millones de dólares (-86% contra el año anterior); ventas -1,1%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-06",
+   "moneda": "USD",
+   "ganancia": 55000000,
+   "ganancia_antes": 381000000,
+   "ventas_pct": -1.1
+  }
+ },
+ "AZN": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 10.225 millones de dólares (+45% contra el año anterior); ventas +8,6%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-24",
+   "moneda": "USD",
+   "ganancia": 10225000000,
+   "ganancia_antes": 7035000000,
+   "ventas_pct": 8.6
+  }
+ },
+ "NVS": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 13.984 millones de dólares (+17% contra el año anterior). Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-04",
+   "moneda": "USD",
+   "ganancia": 13984000000,
+   "ganancia_antes": 11941000000,
+   "ventas_pct": null
+  }
+ },
+ "TM": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/03/2025: ganó 4.765.086 millones de yenes (-4% contra el año anterior); ventas +6,5%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-03-31",
+   "pub": "2025-06-18",
+   "moneda": "JPY",
+   "ganancia": 4765086000000,
+   "ganancia_antes": 4944933000000,
+   "ventas_pct": 6.5
+  }
+ },
+ "HMC": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/03/2025: ganó 835.837 millones de yenes (-25% contra el año anterior); ventas +6,2%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-03-31",
+   "pub": "2025-06-18",
+   "moneda": "JPY",
+   "ganancia": 835837000000,
+   "ganancia_antes": 1107174000000,
+   "ventas_pct": 6.2
+  }
+ },
+ "SONY": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/03/2025: ganó 1.141.600 millones de yenes (+18% contra el año anterior); ventas -0,5%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-03-31",
+   "pub": "2025-06-20",
+   "moneda": "JPY",
+   "ganancia": 1141600000000,
+   "ganancia_antes": 970573000000,
+   "ventas_pct": -0.5
+  }
+ },
+ "JD": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 19.631 millones de yuanes (-53% contra el año anterior); ventas +13,0%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-04-16",
+   "moneda": "CNY",
+   "ganancia": 19631000000,
+   "ganancia_antes": 41359000000,
+   "ventas_pct": 13.0
+  }
+ },
+ "BIDU": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 5.589 millones de yuanes (-76% contra el año anterior); ventas -3,0%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-17",
+   "moneda": "CNY",
+   "ganancia": 5589000000,
+   "ganancia_antes": 23760000000,
+   "ventas_pct": -3.0
+  }
+ },
+ "NIO": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: perdió 15.571 millones de yuanes (el año anterior perdió 22.658 millones); ventas +33,1%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-04-10",
+   "moneda": "CNY",
+   "ganancia": -15570678000,
+   "ganancia_antes": -22657692000,
+   "ventas_pct": 33.1
+  }
+ },
+ "PDD": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 97.843 millones de yuanes (-13% contra el año anterior); ventas +9,7%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-04-29",
+   "moneda": "CNY",
+   "ganancia": 97842539000,
+   "ganancia_antes": 112434512000,
+   "ventas_pct": 9.7
+  }
+ },
+ "SE": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 1.578 millones de dólares (+255% contra el año anterior); ventas +36,4%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-04-17",
+   "moneda": "USD",
+   "ganancia": 1578149000,
+   "ganancia_antes": 444321000,
+   "ventas_pct": 36.4
+  }
+ },
+ "GLOB": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 103 millones de dólares (-38% contra el año anterior); ventas +1,6%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-27",
+   "moneda": "USD",
+   "ganancia": 102918000,
+   "ganancia_antes": 165732000,
+   "ventas_pct": 1.6
+  }
+ },
+ "ITUB": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2024: ganó 41.085 millones de reales (+24% contra el año anterior); ventas +8,4%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2024-12-31",
+   "pub": "2025-04-28",
+   "moneda": "BRL",
+   "ganancia": 41085000000,
+   "ganancia_antes": 33105000000,
+   "ventas_pct": 8.4
+  }
+ },
+ "BBD": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 23.673 millones de reales (+37% contra el año anterior). Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-25",
+   "moneda": "BRL",
+   "ganancia": 23672706000,
+   "ganancia_antes": 17252900000,
+   "ventas_pct": null
+  }
+ },
+ "ABEV": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 15.503 millones de reales (+7% contra el año anterior); ventas -1,4%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-03",
+   "moneda": "BRL",
+   "ganancia": 15503400000,
+   "ganancia_antes": 14437200000,
+   "ventas_pct": -1.4
+  }
+ },
+ "SPOT": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 2.212 millones de euros (+94% contra el año anterior); ventas +9,7%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-10",
+   "moneda": "EUR",
+   "ganancia": 2212000000,
+   "ganancia_antes": 1138000000,
+   "ventas_pct": 9.7
+  }
+ },
+ "INFY": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/03/2025: ganó 3.158 millones de dólares (+0% contra el año anterior); ventas +3,9%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-03-31",
+   "pub": "2025-07-01",
+   "moneda": "USD",
+   "ganancia": 3158000000,
+   "ganancia_antes": 3167000000,
+   "ventas_pct": 3.9
+  }
+ },
+ "RIO": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 9.966 millones de dólares (-14% contra el año anterior); ventas +7,4%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-19",
+   "moneda": "USD",
+   "ganancia": 9966000000,
+   "ganancia_antes": 11552000000,
+   "ventas_pct": 7.4
+  }
+ },
+ "BHP": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 30/06/2025: ganó 9.019 millones de dólares (+14% contra el año anterior); ventas -7,9%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-06-30",
+   "pub": "2025-08-22",
+   "moneda": "USD",
+   "ganancia": 9019000000,
+   "ganancia_antes": 7897000000,
+   "ventas_pct": -7.9
+  }
+ },
+ "UL": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 9.469 millones de euros (+65% contra el año anterior); ventas -3,8%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-12",
+   "moneda": "EUR",
+   "ganancia": 9469000000,
+   "ganancia_antes": 5744000000,
+   "ventas_pct": -3.8
+  }
+ },
+ "HSBC": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 23.131 millones de dólares (-7% contra el año anterior). Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-02-26",
+   "moneda": "USD",
+   "ganancia": 23131000000,
+   "ganancia_antes": 24999000000,
+   "ventas_pct": null
+  }
+ },
+ "NOK": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2025: ganó 651 millones de euros (-49% contra el año anterior); ventas +3,5%. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2025-12-31",
+   "pub": "2026-03-05",
+   "moneda": "EUR",
+   "ganancia": 651000000,
+   "ganancia_antes": 1277000000,
+   "ventas_pct": 3.5
+  }
+ },
+ "VIST": {
+  "frase": "Fundamentos (dato, sin voto): empresa de afuera de EE.UU., balance anual cerrado el 31/12/2024: ganó 478 millones de dólares (+20% contra el año anterior); ventas +41,0%. ⚠️ Es un dato viejo: todavía no aparece uno más nuevo en la SEC. Sin P/E: publica en otra moneda o en acciones locales.",
+  "crudo": {
+   "al": "2024-12-31",
+   "pub": "2025-04-09",
+   "moneda": "USD",
+   "ganancia": 477521000,
+   "ganancia_antes": 396955000,
+   "ventas_pct": 41.0
+  }
+ }
+}
