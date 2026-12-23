@@ -88,3 +88,26 @@ def test_debate_recibe_conducta_pero_no_pesa():
 def test_vacio():
     e = E.armar(None, None, lambda t: [], lambda t: None, "2026-12-23")
     assert e["ventas"] == [] and e["resumen"]["lineas"] == [] and E.dato(None, "AAA") == [] and E.lineas_semana(None, "2026-12-21") == []
+
+
+def _pend(prev, sug, precio, hoy, cant=10, vs=None):
+    return E.armar([], [pos(cant=cant)], lambda t: vs or [], lambda t: precio, hoy, prev, {"AAA": {"sugerida": sug}} if sug else {})
+
+
+def test_venta_sugerida_sin_decidir():
+    e = _pend(None, "vender_todo", 100, "2026-12-21")
+    assert e["pendientes"][0]["ruedas"] == 0 and e["lineas_pendientes"] == []  # el mismo día ya avisó la mesa
+    vs = [{"fecha": "2026-12-21", "cierre": 100}, {"fecha": "2026-12-22", "cierre": 98}]
+    e = _pend(e, "vender_todo", 95, "2026-12-23", vs=vs)
+    assert e["pendientes"][0]["ruedas"] == 2 and "-5,0% en 2 ruedas" in e["lineas_pendientes"][0] and "21/12" in e["lineas_pendientes"][0]
+    assert _pend(e, None, 95, "2026-12-23")["pendientes"][0]["desde"] == "2026-12-21"  # ronda sin revisión: no se pierde
+    v = _pend(e, "vender_todo", 95, "2026-12-23", cant=4)["pendientes"][0]
+    assert v["desde"] == "2026-12-23" and v["ruedas"] == 0  # vendió una parte
+    f = _pend(e, "mantener", 104, "2026-12-28")
+    assert f["pendientes"] == [] and f["esperas"][0]["va_pct"] == 4.0
+    assert E.armar([], [], lambda t: [], lambda t: None, "2026-12-28", e, {})["pendientes"] == []  # vendió todo
+
+
+def test_balance_de_esperas_con_casos():
+    es = [{"ticker": "A", "desde": "2026-12-01", "hasta": "2026-12-05", "va_pct": x} for x in (5, -3, -4, -6, 2)]
+    assert E.lineas_pendientes([], es[:4]) == [] and "en 2 te convino" in E.lineas_pendientes([], es)[0]

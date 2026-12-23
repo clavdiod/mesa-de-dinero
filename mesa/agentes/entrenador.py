@@ -8,6 +8,13 @@ ganadoras), no al que opera todos los días. Por reglas, sin IA y sin consultas 
 - Hábitos: alarma de venta bajada o sacada, promediar a la baja, vender antes de una semana, perder más de 8%.
 - Se juzga de a 20 operaciones, nunca por una.
 
+- "La mesa dijo vender y seguís": desde cuándo, y qué pasó desde entonces. Al final cuenta si convino esperar o no.
+
+Por qué NO inventa su propia señal de venta (probado el 23/12/2026: 77 papeles, 8.667 días de papeles que venían subiendo, 20 ruedas
+después, contra los demás papeles del mismo día): perder la media de 20 o 50, divergencia de RSI, rechazo en el máximo o caer 6% desde
+el máximo no se distinguen del azar; y RSI arriba de 75-80 fue al revés, siguieron subiendo más que el resto. El momento lo dan la
+alarma, el objetivo, el plazo y las noticias, que ya mira la mesa; el Entrenador cuida que se cumpla.
+
 No vota, no frena y no propone. Lo que le pasa al equipo es sobre la conducta del inversor y NO es un motivo para comprar o vender
 un papel: haber vendido más abajo no lo hace mejor compra.
 """
@@ -127,6 +134,49 @@ def cambios(antes: dict | None, ahora_: dict, hoy: str) -> list[dict]:
     return out
 
 
+VENDER = {"vender_todo": "vender todo", "vender_mitad": "vender la mitad"}
+
+
+def pendientes(previo: dict | None, seguimiento: dict | None, foto_: dict, precio_de, velas_de, hoy: str) -> tuple[list[dict], list[dict]]:
+    """(pendientes, cerradas). Pendiente: la mesa sugirió vender y la posición sigue igual. Se cierra si vendiste (no se cuenta) o si la mesa
+    dejó de sugerirlo (se guarda cómo te fue por esperar)."""
+    antes = {x["ticker"]: x for x in (previo or {}).get("pendientes") or []}
+    cerradas = list((previo or {}).get("esperas") or [])
+    out = []
+    for tk, f in foto_.items():
+        s = (seguimiento or {}).get(tk)
+        v = antes.get(tk)
+        if s is None:
+            if v:
+                out.append(v)  # en esta ronda no se pudo revisar: no se pierde la cuenta
+            continue
+        p, acc = _num(precio_de(tk)), s.get("sugerida")
+        if v and (f.get("cantidad") or 0) < (v.get("cantidad") or 0) * 0.999:
+            v = None  # vendiste (todo o parte): arranca de nuevo si la mesa insiste
+        if v and p and not 0.5 <= p / v["precio"] <= 2:
+            v = None  # split
+        if acc in VENDER and p:
+            x = v or {"ticker": tk, "desde": hoy, "precio": p, "cantidad": f.get("cantidad")}
+            r = sum(1 for z in velas_de(tk) or [] if x["desde"] < str(z.get("fecha")) < hoy) + (1 if hoy > x["desde"] else 0)
+            out.append({**x, "accion": acc, "ruedas": r, "va_pct": round((p / x["precio"] - 1) * 100, 1)})
+        elif v and p and v["desde"] < hoy:
+            cerradas.insert(0, {"ticker": tk, "desde": v["desde"], "hasta": hoy, "va_pct": round((p / v["precio"] - 1) * 100, 1)})
+    return out, cerradas[:GRUPO]
+
+
+def lineas_pendientes(pend: list[dict], esperas: list[dict]) -> list[str]:
+    ls = []
+    for x in pend:
+        if x["ruedas"] < 1:
+            continue  # recién lo dijo hoy: el aviso ya te lo dio la mesa
+        ls.append(f"La mesa dice {VENDER[x['accion']]} {x['ticker']} desde el {_f(x['desde'])} y seguís con ella: {_s(x['va_pct'])} en {x['ruedas']} rueda{'s' if x['ruedas'] > 1 else ''}. "
+                  + ("Decidilo hoy con el precio de hoy, no con el de tu compra." if x["va_pct"] <= 0 else "Por ahora esperar te convino; revisá si el motivo para vender sigue."))
+    if len(esperas) >= MIN_CASOS:
+        b = sum(1 for x in esperas if x["va_pct"] > 0)
+        ls.append(f"De {len(esperas)} veces que la mesa dijo vender y esperaste hasta que cambió de idea, en {b} te convino (promedio {_s(_media([x['va_pct'] for x in esperas]))}).")
+    return ls
+
+
 def _media(xs: list[float]) -> float | None:
     return round(st.mean(xs), 1) if xs else None
 
@@ -169,7 +219,8 @@ def resumen(ventas: list[dict]) -> dict:
     return r
 
 
-def armar(operaciones, cartera, velas_de, precio_de, hoy: str, previo: dict | None = None) -> dict:
+def armar(operaciones, cartera, velas_de, precio_de, hoy: str, previo: dict | None = None,
+          seguimiento: dict | None = None) -> dict:
     """previo: lo que dejó este agente en la ronda anterior (viaja en ui/estado, no suma escrituras)."""
     from datetime import date, timedelta
     previo = previo or {}
@@ -183,7 +234,9 @@ def armar(operaciones, cartera, velas_de, precio_de, hoy: str, previo: dict | No
     nuevos = cambios(previo.get("foto"), f, hoy)
     desde = (date.fromisoformat(hoy) - timedelta(days=DIAS_AVISO)).isoformat()
     avisos = (nuevos + [x for x in previo.get("avisos") or [] if x.get("fecha", "") >= desde])[:20]
-    return {"fecha": hoy, "ventas": ventas[:30], "resumen": resumen(ventas), "avisos": avisos, "foto": f}
+    pend, esperas = pendientes(previo, seguimiento, f, precio_de, velas_de, hoy)
+    return {"fecha": hoy, "ventas": ventas[:30], "resumen": resumen(ventas), "avisos": avisos, "foto": f,
+            "pendientes": pend, "esperas": esperas, "lineas_pendientes": lineas_pendientes(pend, esperas)}
 
 
 def dato(e: dict | None, tk: str) -> list[str]:
@@ -199,4 +252,4 @@ def dato(e: dict | None, tk: str) -> list[str]:
 def lineas_semana(e: dict | None, lunes: str) -> list[str]:
     if not e:
         return []
-    return list((e.get("resumen") or {}).get("lineas") or []) + [x["texto"] for x in e.get("avisos") or [] if x.get("fecha", "") >= lunes]
+    return list(e.get("lineas_pendientes") or []) + list((e.get("resumen") or {}).get("lineas") or []) + [x["texto"] for x in e.get("avisos") or [] if x.get("fecha", "") >= lunes]

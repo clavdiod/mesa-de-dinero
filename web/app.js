@@ -2331,14 +2331,14 @@ function ofColas() {
 function ofEntrenador() {
   const e = (ESTADO.estado || {}).entrenador || {}, r = e.resumen || {}, av = e.avisos || [], vs = e.ventas || [];
   const sg = (x) => (x > 0 ? "+" : "") + num(x, 1) + "%";
-  const hoy = av.filter((x) => x.fecha === HOY());
-  const lineas = [...av.map((x) => ({ ticker: x.ticker, texto: `⚠️ ${fecha(x.fecha)}: ${x.texto}` })), ...(r.lineas || []).map((t) => ({ texto: t })),
+  const hoy = av.filter((x) => x.fecha === HOY()), pe = e.lineas_pendientes || [], np = (e.pendientes || []).filter((x) => x.ruedas > 0).length;
+  const lineas = [...pe.map((t) => ({ texto: `🔔 ${t}` })), ...av.map((x) => ({ ticker: x.ticker, texto: `⚠️ ${fecha(x.fecha)}: ${x.texto}` })), ...(r.lineas || []).map((t) => ({ texto: t })),
     ...vs.map((v) => ({ ticker: v.ticker, texto: `Vendida el ${fecha(v.fecha)} a ${num(v.precio)}${v.resultado_pct == null ? "" : ` (${sg(v.resultado_pct)})`}. ` + (v.hoy == null ? "Sin historia para seguirla."
       : `Desde entonces ${sg(v.hoy)} en ${v.ruedas} ruedas` + (v.a20 == null ? "" : ` · a 20 ruedas ${sg(v.a20)}`) + (v.a60 == null ? "" : ` · a 60 ruedas ${sg(v.a60)}`)) }))];
-  return { ag: "entrenador", nombre: "Entrenador", cara: OF_CARA.entrenador, est: hoy.length ? "trabaja" : "consulta",
-    txt: hoy.length ? `Hoy marcó ${hoy.length} hábito${hoy.length > 1 ? "s" : ""}` : vs.length ? `Sigue ${vs.length} venta${vs.length > 1 ? "s" : ""} tuya${vs.length > 1 ? "s" : ""}` : "Todavía no hay ventas anotadas",
-    frase: hoy[0]?.texto || (r.lineas || [])[1] || (r.lineas || [])[0] || "", lineas, voto: "",
-    cuando: "No opina del mercado: mira cómo operás. Sigue cada venta 20 y 60 ruedas para ver si convino, y marca si bajás una alarma, promediás a la baja, vendés antes de una semana o perdés más de 8%. Juzga de a 20 operaciones. No vota ni frena; en el debate de cada papel aporta tu conducta, no una opinión del papel." };
+  return { ag: "entrenador", nombre: "Entrenador", cara: OF_CARA.entrenador, est: hoy.length || np ? "trabaja" : "consulta",
+    txt: np ? `${np} venta${np > 1 ? "s" : ""} sugerida${np > 1 ? "s" : ""} sin decidir` : hoy.length ? `Hoy marcó ${hoy.length} hábito${hoy.length > 1 ? "s" : ""}` : vs.length ? `Sigue ${vs.length} venta${vs.length > 1 ? "s" : ""} tuya${vs.length > 1 ? "s" : ""}` : "Todavía no hay ventas anotadas",
+    frase: (np ? pe[0] : "") || hoy[0]?.texto || (r.lineas || [])[1] || (r.lineas || [])[0] || "", lineas, voto: "",
+    cuando: "No opina del mercado: mira cómo operás. Te recuerda si la mesa dice vender y no decidiste. Sigue cada venta 20 y 60 ruedas para ver si convino, y marca si bajás una alarma, promediás a la baja, vendés antes de una semana o perdés más de 8%. Juzga de a 20 operaciones. No vota ni frena; en el debate de cada papel aporta tu conducta, no una opinión del papel." };
 }
 
 // 10/12 (Clau: "no veo al bibliotecario dando soporte ante las dudas, es el teórico que todos pueden consultar"):

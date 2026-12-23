@@ -1480,7 +1480,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         if not simular:
             from .agentes import entrenador as _ent
             entrenador_estado = _ent.armar(almacen.get("usuario/operaciones") or [], almacen.get("usuario/cartera") or [], cache.velas,
-                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado)
+                                           lambda tk_: (ctx.titulo(tk_) or {}).get("ultimo"), hoy.isoformat(), entrenador_estado, seg_cartera)
     except Exception as ex:
         print(f"[entrenador] {ex}")
     almacen.put("ui/estado", {**estado_ui, **resumen, "dia": dia, "parte": parte, "partes": estado_ui_partes, "vigia": vigia_estado,
