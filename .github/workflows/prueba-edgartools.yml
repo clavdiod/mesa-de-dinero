@@ -1,0 +1,35 @@
+name: prueba-edgartools
+# Solo en la rama claude/prueba-edgartools. No usa secretos ni IOL y no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-edgartools]
+    paths: ["scripts/probar_edgartools.py", ".github/workflows/prueba-edgartools.yml"]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt edgartools==6.7.0
+      - run: PYTHONPATH=. python scripts/probar_edgartools.py
+      - uses: actions/upload-artifact@v4
+        with: {name: resultado, path: resultado_edgartools.json}
+  guardar:  # aparte, para que la librería de afuera nunca corra con permiso de escritura
+    needs: probar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: resultado, path: scripts/resultados}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f scripts/resultados/resultado_edgartools.json
+          git commit -m "Resultado de la prueba de edgartools" && git push
