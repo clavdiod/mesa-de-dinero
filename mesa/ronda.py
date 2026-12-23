@@ -78,6 +78,16 @@ def refrescar_puntas(ctx: Contexto, iol, consumo: Consumo, tickers: list[str]) -
             print(f"[puntas] {tk}: {e}")
 
 
+def origen_precio(t: dict) -> dict:
+    """23/12 (pedido de Clau): de dónde sale el precio y cuándo se movió por última vez, para mostrarlo en la web.
+    IOL manda una hora propia por papel; data912 (ONs y letras) no manda ninguna: ahí la hora queda en None, no se inventa.
+    Si IOL refrescó un papel de data912, el precio y la hora ya son de IOL."""
+    f = str(t.get("fecha") or "")[:16]
+    if len(f) == 16 and f[10] == "T" and f[:4] >= "2020":
+        return {"fuente": "IOL", "operado": f}
+    return {"fuente": t.get("fuente") or "IOL", "operado": None}
+
+
 def _calendario(almacen, ctx, hoy, ops, abiertas, cartera, simular: bool = False) -> list[dict]:
     """Eventos de los próximos 45 días que importan: los de mis activos, oportunidades y los CEDEARs más operados."""
     try:
@@ -1307,7 +1317,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         "evaluados": [{k: e[k] for k in ("ticker", "puntaje", "plan", "riesgo")} for e in evaluados],
         "nuevas": [n["id"] for n in nuevas],
         "lista": {tk: ctx.por_simbolo.get(tk) for tk in ctx.tickers_lista()},
-        "precios": {tk: {k: ctx.por_simbolo[tk].get(k) for k in ("ultimo", "variacion", "compra", "venta", "grupo")}
+        "precios": {tk: {**{k: ctx.por_simbolo[tk].get(k) for k in ("ultimo", "variacion", "compra", "venta", "grupo")}, **origen_precio(ctx.por_simbolo[tk])}
                     for tk in set(ctx.tickers_lista()) | set(abiertas) | set(ctx.extra["ons_usuario"])
                     | {c.get("ticker", "").upper() for c in cartera} if tk in ctx.por_simbolo},
         "tir_ons": ctx.extra.get("tir_ons"),
