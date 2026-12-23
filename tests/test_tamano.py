@@ -53,14 +53,16 @@ def test_en_dolares_pasa_por_el_mep():
     assert cant == 100 and "falta el dólar MEP" in txt  # si no se puede controlar, se dice
 
 
-@pytest.mark.parametrize("cant,alerta", [(100, False), (101, True)])
-def test_umbral_de_liquidez(cant, alerta):
-    assert tamano.liquidez(velas([10_000] * 20), cant)["alerta"] is alerta
+@pytest.mark.parametrize("cant,alerta,fuerte", [(200, False, False), (201, True, False), (499, True, False), (500, True, True)])
+def test_umbrales_de_liquidez(cant, alerta, fuerte):
+    x = tamano.liquidez(velas([10_000] * 20), cant)
+    assert x["alerta"] is alerta and bool(x.get("fuerte")) is fuerte
+    assert ("MUY POCA LIQUIDEZ" in x["texto"]) is fuerte
 
 
 def test_un_dia_raro_no_infla_lo_normal():
     x = tamano.liquidez(velas([1_000] * 19 + [5_000_000]), 50)
-    assert x["pct"] == 5 and x["alerta"] and "serían 10 unidades" in x["texto"]
+    assert x["pct"] == 5 and x["alerta"] and "serían 20 unidades" in x["texto"]
 
 
 def test_sin_historia_lo_dice_y_no_alerta():

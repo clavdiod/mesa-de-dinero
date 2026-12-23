@@ -3,8 +3,9 @@
 1. Tope por posición en el Comité. La cantidad sale de lo que se arriesga (1R / distancia al stop): con un stop cercano
    daba compras muy grandes. Las posiciones a meses y las compras grandes ya tenían tope; el Comité no.
 2. Tu orden contra lo que ese papel opera en un día típico (mediana de las últimas 20 ruedas con volumen, para que un
-   solo día raro no la infle). SOLO AVISA: no frena ni cambia la cantidad. El umbral (riesgo.max_pct_operado) es un punto
-   de partida, todavía sin probar con la historia.
+   solo día raro no la infle). SOLO AVISA: no frena ni cambia la cantidad. Los umbrales (2% y 5%) salen de la historia:
+   13.641 salidas por alarma en 210 papeles de BYMA, 2013-2026 (scripts/probar_liquidez.py, rama claude/prueba-liquidez).
+   La prueba no ve el efecto de la propia orden ni las puntas de cada época: el costo real es mayor.
 """
 from __future__ import annotations
 
@@ -14,7 +15,8 @@ from ..nucleo.config import config
 from ..nucleo.simulacion import _factor, _moneda, _tc
 
 TOPE_PCT = 25.0       # % del capital por posición si no hay uno cargado (el pedido el 20/11)
-MAX_PCT_OPERADO = 1.0
+MAX_PCT_OPERADO = 2.0
+MAX_PCT_FUERTE = 5.0
 RUEDAS = 20
 MIN_RUEDAS = 10
 # el volumen de estas velas no es el de BYMA: MAE es otro mercado; eeuu_x_ccl es Nueva York en pesos
@@ -56,13 +58,19 @@ def liquidez(velas: list[dict] | None, cantidad: int | None, hoy: str | None = N
                 "texto": f"Liquidez: sin dato suficiente ({len(vols)} ruedas con volumen). Mirá cuánto opera antes de comprar."}
     tipico = st.median(vols)
     pct = cantidad / tipico * 100
-    tope = float((config().get("riesgo") or {}).get("max_pct_operado", MAX_PCT_OPERADO))
+    c = config().get("riesgo") or {}
+    tope, fuerte = float(c.get("max_pct_operado", MAX_PCT_OPERADO)), float(c.get("max_pct_operado_fuerte", MAX_PCT_FUERTE))
     if pct <= tope:
         como = "menos de 0,1%" if pct < 0.1 else f"{_n(pct, 1)}%"
         return {"pct": round(pct, 3), "alerta": False, "texto": f"Liquidez: tu orden es {como} de lo que opera en un día típico."}
-    return {"pct": round(pct, 3), "alerta": True,
-            "texto": f"Ojo, liquidez: tu orden es {_n(pct, 1)}% de lo que opera en un día típico (aviso desde {_n(tope, 1)}%). "
-                     f"Salir rápido puede costarte precio; para quedar debajo serían {_n(int(tipico * tope / 100))} unidades."}
+    menos = f"Para quedar en {_n(tope)}% serían {_n(int(tipico * tope / 100))} unidades."
+    if pct >= fuerte:
+        return {"pct": round(pct, 3), "alerta": True, "fuerte": True,
+                "texto": f"MUY POCA LIQUIDEZ: tu orden es {_n(pct, 1)}% de lo que opera en un día típico. En la historia, desde "
+                         f"{_n(fuerte)}%, al menos 3 de cada 10 veces la orden pesaba más del 10% de lo operado el día de salir: "
+                         f"podés no lograr vender al precio de la alarma. {menos}"}
+    return {"pct": round(pct, 3), "alerta": True, "fuerte": False,
+            "texto": f"Ojo, liquidez: tu orden es {_n(pct, 1)}% de lo que opera en un día típico. Salir rápido puede costarte precio. {menos}"}
 
 
 def anotar(ctx, p: dict, hoy: str | None = None) -> dict:
