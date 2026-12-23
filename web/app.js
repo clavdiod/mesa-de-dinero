@@ -64,6 +64,7 @@ function tarjeta(p) {
     </div>
     <p class="tenue" style="margin:6px 0">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? ", la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. Vence ${esc(fecha(pl.vence))}.</p>
     ${p.arbitraje?.texto ? `<p class="tenue" style="margin:6px 0">💵 ${esc(p.arbitraje.texto)}</p>` : ""}
+    ${p.exposicion?.texto ? `<p class="${p.exposicion.alerta ? "" : "tenue"}" style="margin:6px 0">${p.exposicion.alerta ? "⚠️ " : ""}🇦🇷 ${esc(p.exposicion.texto)}</p>` : ""}
     ${ok ? `<div class="grilla" style="grid-template-columns:1fr 1fr"><button data-dec="rechazada" data-id="${esc(p.id)}">Rechazar</button>
       <button class="prim" data-dec="aprobada" data-id="${esc(p.id)}">Aprobar</button></div>
       <p class="tenue" style="margin:4px 0">Aprobar solo la anota: la orden la cargás vos en tu broker.</p>` : ""}
@@ -2344,7 +2345,7 @@ function ofEntrenador() {
   const e = (ESTADO.estado || {}).entrenador || {}, r = e.resumen || {}, av = e.avisos || [], vs = e.ventas || [];
   const sg = (x) => (x > 0 ? "+" : "") + num(x, 1) + "%";
   const hoy = av.filter((x) => x.fecha === HOY()), pe = e.lineas_pendientes || [], np = (e.pendientes || []).filter((x) => x.ruedas > 0).length;
-  const lineas = [...pe.map((t) => ({ texto: `🔔 ${t}` })), ...av.map((x) => ({ ticker: x.ticker, texto: `⚠️ ${fecha(x.fecha)}: ${x.texto}` })), ...(r.lineas || []).map((t) => ({ texto: t })),
+  const lineas = [...pe.map((t) => ({ texto: `🔔 ${t}` })), ...(e.lineas_exposicion || []).map((t) => ({ texto: t })), ...av.map((x) => ({ ticker: x.ticker, texto: `⚠️ ${fecha(x.fecha)}: ${x.texto}` })), ...(r.lineas || []).map((t) => ({ texto: t })),
     ...vs.map((v) => ({ ticker: v.ticker, texto: `Vendida el ${fecha(v.fecha)} a ${num(v.precio)}${v.resultado_pct == null ? "" : ` (${sg(v.resultado_pct)})`}. ` + (v.hoy == null ? "Sin historia para seguirla."
       : `Desde entonces ${sg(v.hoy)} en ${v.ruedas} ruedas` + (v.a20 == null ? "" : ` · a 20 ruedas ${sg(v.a20)}`) + (v.a60 == null ? "" : ` · a 60 ruedas ${sg(v.a60)}`)) }))];
   return { ag: "entrenador", nombre: "Entrenador", cara: OF_CARA.entrenador, est: hoy.length || np ? "trabaja" : "consulta",

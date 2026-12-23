@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-23'
+  caso: 'Cuánto comprar: tope por posición y exposición a Argentina'
+  que_paso: 'A partir de una guía de tamaño de posiciones que trajo Clau se probaron sus reglas con 10 años de 63 acciones argentinas (en dólares) y 379 de EE.UU., con carteras al azar. Recortar al tope casi no cambió nada a 3 meses; a un año costó cerca de 0,8 puntos en EE.UU. y sumó 0,6 en Argentina (evidencia débil, 9 tramos). Vender lo que pasa el tope con una alarma pegada costó unos 3 puntos en EE.UU. Lo que más cambió el riesgo fue el país: en el peor 10% de los casos, 5 argentinas perdieron 32% o más en 3 meses; 3 argentinas y 2 de EE.UU., 21%; 2 y 3, 16%.'
+  leccion: 'El tope por posición es para las compras nuevas, no para recortar ganadoras. Y repartir entre sectores argentinos casi no protege: caen juntos. Es una medida de riesgo, no un pronóstico de que Argentina vaya a rendir menos.'
+  cambio: 'Cada propuesta dice cuánto de lo invertido está en acciones argentinas (VIST incluida) y cuánto pasaría a haber con esa compra; desde 60% avisa. El Entrenador lo sigue día a día. Solo informa: no vota, no frena, no cambia cantidades, y no entra al debate de la cartera para que nadie lo use de motivo para vender. Límites de la prueba: compras al azar y sin las empresas que desaparecieron.'
 - fecha: '2026-12-17'
   caso: 'Las opciones informan a toda la mesa (Termómetro de Opciones)'
   que_paso: 'A partir de un manual de opciones, Clau pidió que lo que muestra el mercado de opciones llegue al resto de la mesa y que los analistas usen esos análisis para decidir. Hasta hoy la Mesa de Opciones le preguntaba a la mesa la dirección del papel, pero nada volvía.'
