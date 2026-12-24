@@ -1123,12 +1123,13 @@ function pintarManana() {
     const d = p.debate, pe = d && PESA[d.pesa];
     const chips = (pe ? `<span class="chip ${pe[0]}">⚖️ ${pe[1]}</span> ` : "") + (BAL[p.balance_veredicto] ? `<span class="chip ${BAL[p.balance_veredicto]}">📊 balance ${p.balance_veredicto === "malo" ? "flojo" : esc(p.balance_veredicto)}</span>` : "")
       + (p.buffett ? ` <span class="chip ${p.buffett_foso ? "verde" : "amar"}">🎩 ${p.buffett_foso ? "con foso" : "sin foso claro"}</span>` : "");
-    if (!d && !p.balance && !p.buffett) return `<p style="margin:4px 0">${esc(p.linea)}</p>`;
+    if (!d && !p.balance && !p.buffett && !p.exigido) return `<p style="margin:4px 0">${esc(p.linea)}</p>`;
     return `<details style="margin:4px 0"><summary>${esc(p.linea)} ${chips}</summary>
       ${d ? `<div class="agente"><b>🐂 Alcista</b><span>${esc(d.alcista)}</span></div><div class="agente"><b>🐻 Bajista</b><span>${esc(d.bajista)}</span></div>
         <p class="tenue">⚖️ ${esc(pe ? pe[1] : "")}${d.por_que ? ": " + esc(d.por_que) : ""}</p>` : ""}
       ${p.balance ? `<div class="agente"><b>📊 Balances</b><span>${esc(p.balance)}</span></div>` : ""}
-      ${p.buffett ? `<div class="agente"><b>🎩 Buffett</b><span>${esc(p.buffett)}</span></div>` : ""}</details>`;
+      ${p.buffett ? `<div class="agente"><b>🎩 Buffett</b><span>${esc(p.buffett)}</span></div>` : ""}
+      ${p.exigido ? `<div class="agente"><b>🧮 Precio</b><span>${esc(p.exigido)}</span></div>` : ""}</details>`;
   };
   const car = r.papeles.filter((p) => p.de === "cartera"), lis = r.papeles.filter((p) => p.de === "lista");
   el.innerHTML = `<details class="card eco"><summary><div class="fila"><b>🌅 Revisión de la mañana</b><span class="tenue">${esc(r.hora || "")}</span></div><span class="tenue">${esc(r.corto)}</span></summary>

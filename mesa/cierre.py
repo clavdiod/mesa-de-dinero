@@ -813,7 +813,7 @@ def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
     """01/12 (pedido de Clau): analista de balances (último informe de resultados) y debate alcista/bajista de cada
     acción y CEDEAR que tenés o seguís; 02/12: lo que diría Buffett (solo CEDEARs: los datos salen de la SEC).
     Si algo falla, la revisión sale igual, sin esto."""
-    from .agentes import balances, debate_cartera, fundamentos
+    from .agentes import balances, debate_cartera, exigido, fundamentos
     from .nucleo.ia import IA
     precios, seg = estado.get("precios") or {}, estado.get("seguimiento_cartera") or {}
     tk_ = lambda x: str((x.get("ticker") if isinstance(x, dict) else x) or "").upper()
@@ -837,10 +837,13 @@ def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
         buf = {t: q for t in ced if (q := biblioteca.buffett_de(a, t))}
     except Exception as ex:
         print(f"[mañana] buffett: {ex}")
-    fund = {}
+    fund, exi = {}, {}
     for t, _ in papeles:
         try:
-            fund[t] = fundamentos.frase(fundamentos.de(a, t))
+            f_ = fundamentos.de(a, t)
+            fund[t] = fundamentos.frase(f_)
+            # 24/12: crecimiento exigido por el precio. Va a la vista de Clau y NO al debate: no es motivo de venta
+            exi[t] = exigido.frase((f_ or {}).get("exigido"), f_, motivos=True)
         except Exception:
             pass
         if buf.get(t):
@@ -851,7 +854,7 @@ def _extras_manana(a, cartera: list, estado: dict, lista: list, hoy) -> dict:
         print(f"[mañana] debate: {ex}")
         deb = {}
     print(f"[mañana] balances {len(bal)}, debates {len(deb)} ({sum(1 for d in deb.values() if d.get('fuente') == 'ia')} con IA), buffett {len(buf)}")
-    return {t: {"debate": deb.get(t), "balance": bal.get(t), "buffett": buf.get(t)} for t, _ in papeles}
+    return {t: {"debate": deb.get(t), "balance": bal.get(t), "buffett": buf.get(t), "exigido": exi.get(t) or None} for t, _ in papeles}
 
 
 def manana(simular: bool = False) -> dict:
