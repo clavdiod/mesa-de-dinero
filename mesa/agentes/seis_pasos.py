@@ -5,21 +5,26 @@ Sale de una guía de bonos que pasó Clau (5 pasos para EE.UU.); el sexto, el ri
 2. Forma de la curva: 3 meses y 2 años contra 10 años.
 3. Qué movió el 10 años en el mes: la tasa real o la inflación esperada.
 4. Prima por plazo: si los bonos largos suben sin que suba el de 2 años.
-5. Crédito: si los spreads de las empresas se abren o se cierran.
+5. Crédito: si a las empresas les piden más o menos que al Tesoro. Se mide con fondos (HYG contra IEI, LQD contra IEF).
 6. Riesgo país: cuánto se movió, qué se gana si sigue bajando y qué se pierde si vuelve al máximo reciente.
 
 - Solo INFORMA: no vota, no propone compras ni ventas. Los umbrales son de lectura, NO están probados con la historia.
-- Gratis (FRED, con el Tesoro de EE.UU. de respaldo para la curva; argentinadatos para el riesgo país). No gasta IOL ni IA.
+- Gratis: Tesoro de EE.UU. (curvas), Fed de Nueva York (tasa), Yahoo (fondos), argentinadatos (riesgo país). No gasta IOL ni IA.
+- FRED, la fuente de la guía, no contesta desde GitHub Actions (probado el 23/12): por eso el crédito va por fondos y no por el spread.
 - Corre una vez por día, en el cierre. Lo que falta se dice "sin dato"; nunca se completa con un número inventado.
-- Cada paso lleva la fecha de su dato: FRED publica con uno o dos días de atraso."""
+- Cada paso lleva la fecha de su dato."""
 from __future__ import annotations
 
 import csv
 import io
-from datetime import date, timedelta
+import json
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
-FRED = {"fed_piso": "DFEDTARL", "fed_techo": "DFEDTARU", "m3": "DGS3MO", "a2": "DGS2", "a10": "DGS10", "a30": "DGS30",
-        "real10": "DFII10", "ig": "BAMLC0A0CM", "hy": "BAMLH0A0HYM2"}
+NY = ZoneInfo("America/New_York")
+
+FED_NY = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/10.json"
+FONDOS = ("HYG", "IEI", "LQD", "IEF")
 TESORO = {"daily_treasury_yield_curve": {"3 Mo": "m3", "2 Yr": "a2", "10 Yr": "a10", "30 Yr": "a30"},
           "daily_treasury_real_yield_curve": {"10 YR": "real10"}}
 MES = 20              # ruedas
@@ -27,20 +32,19 @@ VIEJO_DIAS = 10       # un dato con más días que esto no se usa
 FED_DIF = 0.25        # puntos entre el 2 años y la Fed para decir que espera subas o bajas (una movida de la Fed)
 PLANA = 0.10
 MOVIO = 0.10          # puntos en el mes para decir que el 10 años se movió
-HY_ABRE = 0.30
-IG_ABRE = 0.10
+HY_MUEVE = 1.0        # % en el mes de HYG contra IEI: con ~3 años de duración, cerca de 0,30 puntos de spread
+IG_MUEVE = 0.8        # % en el mes de LQD contra IEF: con ~8 años de duración, cerca de 0,10 puntos
 RP_MUEVE = 30         # igual que el Economista
 DURACION = 5          # bono de ejemplo para traducir riesgo país a precio
 
 
 # ---------- datos ----------
-def leer_fred(texto: str) -> dict[str, float]:
-    out = {}
-    for f in list(csv.reader(io.StringIO(texto)))[1:]:
-        try:
-            out[date.fromisoformat(f[0]).isoformat()] = float(f[1])
-        except (ValueError, IndexError):
-            continue  # feriado: viene vacío o con un punto
+def leer_fed(d: dict) -> dict[str, dict[str, float]]:
+    out: dict[str, dict[str, float]] = {"fed_piso": {}, "fed_techo": {}}
+    for x in d.get("refRates") or []:
+        if x.get("targetRateFrom") is not None and x.get("targetRateTo") is not None:
+            out["fed_piso"][x["effectiveDate"]] = float(x["targetRateFrom"])
+            out["fed_techo"][x["effectiveDate"]] = float(x["targetRateTo"])
     return out
 
 
@@ -67,25 +71,36 @@ def _texto(url: str) -> str:
     return r.text
 
 
-def bajar(hoy: date, texto_fn=_texto) -> dict[str, dict[str, float]]:
+def _fondo(simbolo: str) -> dict[str, float]:
+    """Cierres AJUSTADOS por dividendos: estos fondos pagan todos los meses y sin ajustar parecería que caen."""
+    from ..datos.gratis import _S, _UA_JSON
+    r = _S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?range=3mo&interval=1d", headers=_UA_JSON, timeout=20)
+    r.raise_for_status()
+    x = r.json()["chart"]["result"][0]
+    return {datetime.fromtimestamp(t, NY).date().isoformat(): float(c)
+            for t, c in zip(x["timestamp"], x["indicators"]["adjclose"][0]["adjclose"]) if c}
+
+
+def bajar(hoy: date, texto_fn=_texto, fondo_fn=_fondo) -> dict[str, dict[str, float]]:
     s: dict[str, dict[str, float]] = {}
-    desde = (hoy - timedelta(days=120)).isoformat()
-    for k, serie in FRED.items():
-        try:
-            s[k] = leer_fred(texto_fn(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={desde}"))
-        except Exception as ex:
-            print(f"[6 pasos] FRED {serie}: {type(ex).__name__}")
     for tipo, cols in TESORO.items():
-        if all(s.get(k) for k in cols.values()):
-            continue
         for anio in sorted({(hoy - timedelta(days=45)).year, hoy.year}):
             try:
                 url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
                        f"{anio}/all?type={tipo}&field_tdr_date_value={anio}&page&_format=csv")
                 for k, v in leer_tesoro(texto_fn(url), cols).items():
-                    s[k] = {**v, **(s.get(k) or {})}
+                    s[k] = {**(s.get(k) or {}), **v}
             except Exception as ex:
                 print(f"[6 pasos] Tesoro {anio}: {type(ex).__name__}")
+    try:
+        s.update(leer_fed(json.loads(texto_fn(FED_NY))))
+    except Exception as ex:
+        print(f"[6 pasos] Fed: {type(ex).__name__}")
+    for f in FONDOS:
+        try:
+            s[f] = fondo_fn(f)
+        except Exception as ex:
+            print(f"[6 pasos] {f}: {type(ex).__name__}")
     return s
 
 
@@ -182,17 +197,23 @@ def paso_prima(s, hoy):
     return _p(4, "Prima por plazo", "amar", "sin cambios grandes", t.strip(), u[0])
 
 
+def _contra(a: dict | None, b: dict | None, hoy) -> tuple[str, float] | None:
+    """Cuánto rindió `a` más que `b` en el mes, en %."""
+    c = {f: a[f] / b[f] for f in set(a or {}) & set(b or {})}
+    u, d = _ult(c, hoy), _cambio(c, hoy)
+    return (u[0], d / (u[1] - d) * 100) if u and d is not None else None
+
+
 def paso_credito(s, hoy):
-    ig, hy = _ult(s.get("ig"), hoy), _ult(s.get("hy"), hoy)
-    di, dh = _cambio(s.get("ig"), hoy), _cambio(s.get("hy"), hoy)
-    if not (ig and hy) or di is None or dh is None:
+    hy, ig = _contra(s.get("HYG"), s.get("IEI"), hoy), _contra(s.get("LQD"), s.get("IEF"), hoy)
+    if not (hy and ig):
         return _sin(5, "El crédito")
-    t = (f"Las empresas riesgosas pagan {_n(hy[1])} puntos más que el Tesoro ({_n(dh, signo=True)} en un mes) "
-         f"y las sólidas {_n(ig[1])} ({_n(di, signo=True)}). ")
-    if round(dh, 3) >= HY_ABRE or round(di, 3) >= IG_ABRE:
-        return _p(5, "El crédito", "rojo", "se abre", t + "El mercado pide más por el riesgo de no cobrar: suele pegarle también a Argentina.", hy[0])
-    if round(dh, 3) <= -HY_ABRE:
-        return _p(5, "El crédito", "verde", "se cierra", t + "Hay más apetito por riesgo.", hy[0])
+    t = (f"En un mes, los bonos de empresas riesgosas rindieron {_n(hy[1], 1, True)}% contra los del Tesoro "
+         f"y los de empresas sólidas {_n(ig[1], 1, True)}%. ")
+    if hy[1] <= -HY_MUEVE or ig[1] <= -IG_MUEVE:
+        return _p(5, "El crédito", "rojo", "se pone más caro", t + "El mercado pide más por el riesgo de no cobrar: suele pegarle también a Argentina.", hy[0])
+    if hy[1] >= HY_MUEVE:
+        return _p(5, "El crédito", "verde", "se abarata", t + "Hay más apetito por riesgo.", hy[0])
     return _p(5, "El crédito", "amar", "estable", t.strip(), hy[0])
 
 

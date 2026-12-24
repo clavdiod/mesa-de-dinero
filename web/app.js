@@ -1099,7 +1099,7 @@ function seisPasos(r) {
   if (!(r?.pasos || []).length) return "";
   return `<details class="card eco"><summary><div class="fila"><b>🪜 Los 6 pasos de las tasas</b><span class="tenue">${esc(fecha(r.fecha))}</span></div><span class="tenue">${esc(r.resumen)}</span></summary>
     ${r.pasos.map((p) => `<p><b>${esc(p.n)}. ${esc(p.nombre)}</b> <span class="chip ${esc(p.color)}">${esc(p.titulo)}</span><br>${esc(p.texto)}${p.fecha ? ` <span class="tenue">(dato del ${esc(fecha(p.fecha))})</span>` : ""}</p>`).join("")}
-    <p class="tenue">Verde = ayuda a los bonos, rojo = en contra. Fuentes gratis: FRED y Tesoro de EE.UU., argentinadatos. Se actualiza al cierre. Solo información: no vota, y estas señales todavía no se probaron con la historia.</p></details>`;
+    <p class="tenue">Verde = ayuda a los bonos, rojo = en contra. Fuentes gratis: Tesoro de EE.UU., Fed de Nueva York, Yahoo y argentinadatos. Se actualiza al cierre. Solo información: no vota, y estas señales todavía no se probaron con la historia.</p></details>`;
 }
 
 // 12/11: dólar, tasas e inflación esperada (banda, dólar futuro, CER contra LECAP)

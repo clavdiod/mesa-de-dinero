@@ -4,10 +4,8 @@ from mesa.nucleo.reloj import ahora
 
 hoy = ahora().date()
 s = sp.bajar(hoy)
-for k in sp.FRED:
-    print("DATO", k, len(s.get(k) or {}), sp._ult(s.get(k), hoy))
-t = sp.bajar(hoy, lambda u: (_ for _ in ()).throw(OSError()) if "fred" in u else sp._texto(u))
-print("RESPALDO", {k: sp._ult(v, hoy) for k, v in t.items()})
+for k, v in s.items():
+    print("DATO", k, len(v), sp._ult(v, hoy))
 r = sp.correr(hoy)
 print("RESUMEN", r["resumen"])
 for p in r["pasos"]:
