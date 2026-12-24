@@ -296,4 +296,5 @@ def _papel(tk: str, linea: str, nivel: int, ex: dict, de: str) -> dict:
             "debate_txt": linea_debate(deb) if deb else "",
             "balance": (bal.get("frase") if bal else None), "balance_veredicto": (bal.get("veredicto") if bal else None),
             "buffett": (frase_buffett(bf) or None) if bf else None, "buffett_foso": (bool(bf.get("foso")) if bf else None),
-            "buffett_margen": (bf.get("margen_pct") if bf else None)}
+            "buffett_margen": (bf.get("margen_pct") if bf else None),
+            "exigido": ex.get("exigido") or None}  # 24/12: solo para leer, no cambia la acción

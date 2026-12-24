@@ -216,6 +216,8 @@ def ficha(velas: list[dict], precio: float, plan: dict, estructura: dict | None,
         out["graham"] = fundamentos.get("graham") or None
         from .trampa import frase as _ftr  # 23/12: ¿la ganancia se puede sostener? Solo informa
         out["trampa"] = _ftr(fundamentos.get("trampa")) or None
+        from .exigido import frase as _fex  # 24/12: ¿cuánto crecimiento ya está pagado en el precio? Solo informa
+        out["exigido"] = _fex(fundamentos.get("exigido"), fundamentos) or None
     # noticias de la empresa (Corresponsal, Hechos del emisor, Calificadoras): explican movimientos raros de los indicadores
     nots = [n for n in noticias or [] if n.get("texto")]
     out["noticias"] = [{"dir": n.get("dir") or 0, "texto": str(n["texto"])[:220]} for n in nots[:3]]
@@ -325,6 +327,8 @@ def texto(f: dict | None) -> str:
         p.append(f["graham"])
     if f.get("trampa"):
         p.append(f["trampa"])
+    if f.get("exigido"):
+        p.append(f["exigido"])
     if (f.get("volumen_rel") or 0) >= 2:
         p.append(f"Hoy opera {str(f['volumen_rel']).replace('.', ',')} veces su volumen normal (en acciones argentinas eso rindió +2,8% a un mes contra +0,5%).")
     if f.get("cobertura"):

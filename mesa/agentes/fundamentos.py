@@ -82,6 +82,13 @@ def base_sec(cik: str) -> dict | None:
             out["trampa"] = {k: tr.get(k) for k in ("al", "senales", "medidas", "veces", "ventas_pct")}
     except Exception as ex:
         print(f"[trampa] {ex}")
+    try:  # 24/12: crecimiento exigido por el precio (solo informa), con los mismos datos ya bajados
+        from . import exigido as _ex
+        cb = _ex.base(g, g12["al"])
+        out["caja_12m"] = cb.pop("caja_accion", None)
+        out["crec_base"] = cb
+    except Exception as ex:
+        print(f"[exigido] {ex}")
     return out
 
 
@@ -105,7 +112,7 @@ def ajustar_desdoblamiento(f: dict, splits: list[tuple[str, float]]) -> bool:
             f["split_al"] = d
     if k == 1.0:
         return False
-    for c in ("eps_12m", "fcf_accion"):
+    for c in ("eps_12m", "fcf_accion", "caja_12m"):
         if f.get(c) is not None:
             f[c] = round(f[c] / k, 4)
     return True
@@ -166,6 +173,11 @@ def actualizar(a, universo: list[str], hoy: date, maximo: int = 40) -> dict:
         f["pe"] = round(pr / f["eps_12m"], 1) if f["eps_12m"] > 0 else None
         f["peg"] = round(f["pe"] / (f["crec"] * 100), 2) if f.get("pe") and (f.get("crec") or 0) > 0 else None
         f["fcf_rinde"] = round(f["fcf_accion"] / pr * 100, 1) if f.get("fcf_accion") is not None and pr else None
+        try:
+            from .exigido import evaluar as _exi
+            f["exigido"] = _exi(f, pr)
+        except Exception as ex:
+            print(f"[exigido] {t}: {ex}")
         f["fecha"] = hoy.isoformat()
     a.put(CLAVE, tabla)
     print(f"[fundamentos] {len(pend)} refrescadas en la SEC, {len(precios)} con P/E de hoy")
