@@ -16,11 +16,12 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 from .ganancia12m import _acciones
-from .trampa import GANANCIA, VENTAS, _dias, _hace, _serie
+from .trampa import GANANCIA, VENTAS, _dias, _hace, _serie, doce_meses
 
 # fijados ANTES de mirar la historia
 TASA, LARGO, ANIOS = 0.10, 0.03, 5
 EXIGENTE = 0.15          # por debajo de esto el pedido es normal, aunque la empresa venga creciendo poco
+DUDOSA = 2.0             # caja de más del doble de la ganancia: hay plata que no es del negocio, o un gasto por única vez
 MIN, MAX = -0.50, 1.00   # fuera de esto no tiene sentido decir un número
 CAJA = ("NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations")
 EQUIPOS = ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets")
@@ -58,10 +59,15 @@ def _es_financiera(g: dict, fin: str, hasta: str) -> bool:
                for k in FINANCIERA for xs in ((g.get(k) or {}).get("units") or {}).values() for x in xs)
 
 
-def _por_anio(serie: dict[str, float], fin: str, dilucion: float) -> float | None:
-    """Crecimiento anual POR ACCIÓN de los últimos 3 años (el precio también es por acción)."""
-    a, b = _hace(serie, fin, 3), serie.get(fin)
-    return round((b / a * dilucion) ** (1 / 3) - 1, 4) if a and a > 0 and b and b > 0 else None
+def _por_anio(g: dict, claves: tuple, fin: str, dilucion: float, hasta: str) -> float | None:
+    """Crecimiento anual POR ACCIÓN de los últimos 3 años (el precio también es por acción). Usa la primera etiqueta
+    que tenga las dos puntas: las empresas cambian de etiqueta en el medio (GOOGL)."""
+    for k in claves:
+        serie = doce_meses(((g.get(k) or {}).get("units") or {}).get("USD") or [], hasta)
+        a, b = _hace(serie, fin, 3), serie.get(fin)
+        if a is not None and b is not None:
+            return round((b / a * dilucion) ** (1 / 3) - 1, 4) if a > 0 and b > 0 else None
+    return None
 
 
 def base(g: dict, fin: str, hasta: str = "9999") -> dict:
@@ -72,7 +78,7 @@ def base(g: dict, fin: str, hasta: str = "9999") -> dict:
     n3 = _acciones(g, (date.fromisoformat(fin) - timedelta(days=1096)).isoformat(), hasta)
     # recompras (o emisiones) de 3 años; si saltó mucho fue un desdoblamiento y no se ajusta
     dil = n3 / n if n and n3 and 0.8 < n3 / n < 1.25 else 1.0
-    out = {"ventas_3a": _por_anio(_serie(g, VENTAS, hasta), fin, dil), "ganancia_3a": _por_anio(_serie(g, GANANCIA, hasta), fin, dil)}
+    out = {"ventas_3a": _por_anio(g, VENTAS, fin, dil, hasta), "ganancia_3a": _por_anio(g, GANANCIA, fin, dil, hasta)}
     caja, eq = _serie(g, CAJA, hasta).get(fin), _serie(g, EQUIPOS, hasta).get(fin)
     if caja is not None and eq is not None and n and n >= 1e6:  # sin el dato de inversión no se supone cero
         out["caja_accion"] = round((caja - eq - (_serie(g, EN_ACCIONES, hasta).get(fin) or 0)) / n, 4)
@@ -91,11 +97,15 @@ def evaluar(f: dict, precio: float) -> dict | None:
     if not hay:
         return {"motivo": "sin_ganancia"}
     con = min(hay, key=hay.get)
-    log = [v for v in (b.get("ventas_3a"), b.get("ganancia_3a")) if v is not None]
+    log = b.get("ventas_3a") if b.get("ventas_3a") is not None else b.get("ganancia_3a")
+    eps, caja = f.get("eps_12m") or 0, f.get("caja_12m") or 0
+    if eps > 0 and caja > DUDOSA * eps:  # MELI: la caja incluye plata de los clientes. Ninguna de las dos alcanza sola
+        return {"motivo": "dudosa", "por_ganancia": x["ganancia"], "por_caja": x["caja"],
+                "ventas_3a": b.get("ventas_3a"), "ganancia_3a": b.get("ganancia_3a")}
     return {"exige": hay[con], "con": con, "por_ganancia": x["ganancia"], "por_caja": x["caja"],
             "ventas_3a": b.get("ventas_3a"), "ganancia_3a": b.get("ganancia_3a"),
-            # se compara contra lo MEJOR que hizo: para marcarla exigente no alcanza con que una de las dos venga floja
-            "exigente": (hay[con] >= EXIGENTE and hay[con] > max(log)) if log else None}
+            # contra las ventas: la ganancia que rebota de un año malo da porcentajes enormes que no se repiten (AMD, 230%)
+            "exigente": (hay[con] >= EXIGENTE and hay[con] > log) if log is not None else None}
 
 
 def _p(x: float) -> str:
@@ -113,6 +123,10 @@ def frase(e: dict | None, f: dict | None = None, motivos: bool = False) -> str:
     if e.get("motivo"):
         if not motivos:
             return ""
+        if e["motivo"] == "dudosa":
+            y = lambda v: "que no crezca" if v is None or v <= 0 else _pide(v)
+            return (f"🧮 Crecimiento exigido: sin un número confiable. Su caja es más del doble de su ganancia (puede tener plata de clientes o un"
+                    f" gasto por única vez): según la ganancia el precio pide {y(e['por_ganancia'])}; según la caja, {y(e['por_caja'])}.")
         return "🧮 Crecimiento exigido: no se mide, " + ("es un banco, broker o aseguradora y su caja se lee de otra forma."
                                                        if e["motivo"] == "financiera" else "hoy no gana plata ni le sobra caja.")
     de = "la ganancia" if e["con"] == "ganancia" else "la caja libre"
@@ -121,8 +135,8 @@ def frase(e: dict | None, f: dict | None = None, motivos: bool = False) -> str:
     else:
         t = f"para rendirte 10% por año, {de} por acción tiene que crecer {_pide(e['exige'])} durante 5 años"
     otra = e["por_caja"] if e["con"] == "ganancia" else e["por_ganancia"]
-    if otra is not None and otra - e["exige"] >= 0.05:
-        t += f" ({'por caja' if e['con'] == 'ganancia' else 'por ganancia'} pide {_pide(otra) if otra > 0 else 'nada'})"
+    if otra is not None and otra > 0 and otra - e["exige"] >= 0.05:
+        t += f" ({'por caja' if e['con'] == 'ganancia' else 'por ganancia'} pide {_pide(otra)})"
     h = [f"{n} {_p(v)}" for n, v in (("ventas", e.get("ventas_3a")), ("ganancia", e.get("ganancia_3a"))) if v is not None]
     if h:
         t += ". En los últimos 3 años creció por año: " + ", ".join(h)

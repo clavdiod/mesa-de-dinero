@@ -70,10 +70,13 @@ def test_muestra_la_medida_que_menos_exige():
     assert e["con"] == "caja" and abs(e["exige"] - .234) < .001 and e["exigente"] is True
     t = X.frase(e, f)
     assert "crecer 23% por año" in t and "por ganancia pide 35%" in t and "ventas 12%, ganancia 10%" in t and "⚠️" in t
-    assert X.evaluar({**f, "crec_base": {"ventas_3a": .30, "ganancia_3a": .1}}, 100)["exigente"] is False  # una alcanza
+    assert X.evaluar({**f, "crec_base": {"ventas_3a": .30, "ganancia_3a": .1}}, 100)["exigente"] is False
+    assert X.evaluar({**f, "crec_base": {"ventas_3a": .10, "ganancia_3a": 2.3}}, 100)["exigente"] is True  # rebote de un año malo
     assert X.evaluar(f, 60)["exigente"] is False       # pide poco: no se marca
     assert X.evaluar({**f, "crec_base": {}}, 100)["exigente"] is None
     assert "pico" in X.frase(e, {**f, "ciclica": True})
+    meli = X.evaluar({"eps_12m": 37.0, "caja_12m": 241.0, "crec_base": {"ventas_3a": .26}}, 1517)
+    assert meli["motivo"] == "dudosa" and "exige" not in meli and X.frase(meli) == "" and "29% por año" in X.frase(meli, motivos=True)
     assert "aunque la caja libre no crezca" in X.frase(X.evaluar(f, 20), f)
 
 
