@@ -9,7 +9,14 @@ con lo que la empresa viene creciendo.
 SOLO INFORMA: no vota, no frena, no propone, no entra al debate de la cartera. Sin consultas nuevas a la SEC y sin IOL.
 Caja libre = caja del negocio - inversión en equipos - pago en acciones a empleados (es un costo real: licúa al accionista).
 No se mide en bancos ni aseguradoras (su caja no se lee así), ni en las que pierden plata, ni en las de afuera de EE.UU. (sin
-ganancia por acción en dólares).
+ganancia por acción en dólares), ni cuando la caja es más del doble de la ganancia (MELI: incluye plata de clientes).
+
+Probado (24/12, scripts/probar_exigido.py): 7.632 balances de 171 empresas de EE.UU., 2009-2026. De las exigentes, la ganancia creció
+lo que el precio pedía en 30 de cada 100 (a 3 años), contra 41 de las demás. Pero como inversión NO rindieron menos: igual a 1 mes y
+algo más a 1 año (+4,6 puntos de promedio, por unas pocas que subieron muchísimo; le ganaron al S&P 49 de cada 100 contra 46).
+Por eso avisa y no decide: no sirve para vender ni para descartar una compra.
+Límites: la lista son empresas elegidas hoy (sesgo de supervivencia, que favorece a las caras que salieron bien). La comparación contra
+ventas y el corte de caja dudosa se corrigieron después de una primera corrida, al ver ejemplos (AMD, MELI); el resultado no cambió.
 """
 from __future__ import annotations
 
@@ -18,7 +25,7 @@ from datetime import date, timedelta
 from .ganancia12m import _acciones
 from .trampa import GANANCIA, VENTAS, _dias, _hace, _serie, doce_meses
 
-# fijados ANTES de mirar la historia
+# TASA, LARGO, ANIOS (los de la guía) y EXIGENTE se fijaron antes de mirar la historia
 TASA, LARGO, ANIOS = 0.10, 0.03, 5
 EXIGENTE = 0.15          # por debajo de esto el pedido es normal, aunque la empresa venga creciendo poco
 DUDOSA = 2.0             # caja de más del doble de la ganancia: hay plata que no es del negocio, o un gasto por única vez
@@ -141,7 +148,8 @@ def frase(e: dict | None, f: dict | None = None, motivos: bool = False) -> str:
     if h:
         t += ". En los últimos 3 años creció por año: " + ", ".join(h)
     if e.get("exigente"):
-        t += ". ⚠️ El precio pide más de lo que viene logrando"
+        t += (". ⚠️ El precio pide más de lo que crecen sus ventas. Probado: 30 de cada 100 así lo lograron a 3 años (las demás, 41), pero la"
+              " acción no rindió menos: no es motivo de venta")
     if f and (f.get("ciclica") or "salto" in ((f.get("trampa") or {}).get("senales") or [])):
         t += ". Ojo: su ganancia de hoy puede ser un pico y hacer que parezca más barata"
     return f"🧮 Crecimiento exigido (dato, sin voto): {t}. No dice cuándo entrar ni salir."

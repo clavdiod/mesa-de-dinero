@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-24'
+  caso: 'Cuánto crecimiento ya está pagado en el precio (CEDEARs)'
+  que_paso: 'A partir de una guía de valuación que trajo Clau se probó con 7.632 balances de 171 empresas de EE.UU. (2009-2026) si conviene evitar las que tienen un precio que exige crecer más de lo que vienen creciendo. Esas empresas cumplieron lo que pedía el precio en 30 de cada 100 casos a 3 años, contra 41 de las demás. Pero la acción no rindió menos: igual a 1 mes y algo más a 1 año (+4,6 puntos de promedio, por unas pocas que subieron muchísimo).'
+  leccion: 'Un precio exigente avisa que hay mucho optimismo adentro, no que la acción vaya a caer. Vender o descartar por eso habría dejado afuera a varias de las grandes ganadoras.'
+  cambio: 'La ficha en frío y la revisión de la mañana muestran 🧮 cuánto tendría que crecer la empresa por año para rendir 10%, al lado de lo que creció. Solo informa: no vota, no frena y no entra al debate de la cartera. No se mide en bancos, empresas de afuera de EE.UU. ni donde la caja no es confiable. Límite de la prueba: son empresas elegidas hoy, y eso favorece a las caras que salieron bien.'
 - fecha: '2026-12-23'
   caso: 'Cuánto comprar: tope por posición y exposición a Argentina'
   que_paso: 'A partir de una guía de tamaño de posiciones que trajo Clau se probaron sus reglas con 10 años de 63 acciones argentinas (en dólares) y 379 de EE.UU., con carteras al azar. Recortar al tope casi no cambió nada a 3 meses; a un año costó cerca de 0,8 puntos en EE.UU. y sumó 0,6 en Argentina (evidencia débil, 9 tramos). Vender lo que pasa el tope con una alarma pegada costó unos 3 puntos en EE.UU. Lo que más cambió el riesgo fue el país: en el peor 10% de los casos, 5 argentinas perdieron 32% o más en 3 meses; 3 argentinas y 2 de EE.UU., 21%; 2 y 3, 16%.'
