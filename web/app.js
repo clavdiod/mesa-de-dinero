@@ -1094,11 +1094,19 @@ function tablaCer(filas) {
     <p class="tenue">"Barato" = rinde al menos 0,3 puntos más que los bonos de plazo parecido. Ojo: si un vecino está muy caro, el de al lado parece barato. Sirve para elegir entre dos CER si ya ibas a comprar: en la prueba (junio a diciembre de 2026) la ventaja fue de 0,46% en un mes y no paga el costo de rotar.</p>`;
 }
 
+// 23/12: los 6 pasos de las tasas (Fed, curva, 10 años, prima, crédito, riesgo país). Solo información.
+function seisPasos(r) {
+  if (!(r?.pasos || []).length) return "";
+  return `<details class="card eco"><summary><div class="fila"><b>🪜 Los 6 pasos de las tasas</b><span class="tenue">${esc(fecha(r.fecha))}</span></div><span class="tenue">${esc(r.resumen)}</span></summary>
+    ${r.pasos.map((p) => `<p><b>${esc(p.n)}. ${esc(p.nombre)}</b> <span class="chip ${esc(p.color)}">${esc(p.titulo)}</span><br>${esc(p.texto)}${p.fecha ? ` <span class="tenue">(dato del ${esc(fecha(p.fecha))})</span>` : ""}</p>`).join("")}
+    <p class="tenue">Verde = ayuda a los bonos, rojo = en contra. Fuentes gratis: FRED y Tesoro de EE.UU., argentinadatos. Se actualiza al cierre. Solo información: no vota, y estas señales todavía no se probaron con la historia.</p></details>`;
+}
+
 // 12/11: dólar, tasas e inflación esperada (banda, dólar futuro, CER contra LECAP)
 function pintarCurvas() {
   const r = ESTADO.estado?.curvas, el = $("#curvas");
   if (!el) return;
-  if (!r || !(r.lineas || []).length) { el.innerHTML = ""; return; }
+  if (!r || !(r.lineas || []).length) { el.innerHTML = seisPasos(r?.seis_pasos); return; }
   const b = r.banda, ca = r.carry;
   const chip = ca ? `<span class="chip ${ca.diferencia > 0.3 ? "verde" : ca.diferencia < -0.3 ? "rojo" : "amar"}">Pesos ${ca.diferencia > 0.3 ? "rinden más" : ca.diferencia < -0.3 ? "pierden contra el dólar" : "≈ dólar"}</span>` : "";
   el.innerHTML = `<details class="card eco"><summary><div class="fila"><b>🧭 Dólar, tasas e inflación esperada</b>${chip}</div>
@@ -1109,7 +1117,7 @@ function pintarCurvas() {
     ${(r.breakeven || []).length ? `<p class="tenue" style="margin-top:8px"><b>Inflación que espera el mercado</b> (LECAP contra bono CER de plazo parecido)</p><div class="tabla-scroll"><table><tr><th>Vence</th><th>LECAP</th><th class="n">Tasa por mes</th><th>CER</th><th class="n">Tasa real por mes</th><th class="n">Inflación implícita</th></tr>
       ${r.breakeven.map((p) => `<tr><td>${esc(fecha(p.vence))}</td><td>${esc(p.lecap)}</td><td class="n">${num(p.tem_lecap, 2)}%</td><td>${esc(p.cer)}</td><td class="n">${num(p.tem_real_cer, 2)}%</td><td class="n"><b>${num(p.inflacion_implicita_mensual, 2)}%</b></td></tr>`).join("")}</table></div>` : ""}
     ${tablaCer(r.tabla_cer)}
-    <p class="tenue">Fuentes públicas y gratis: BCRA (dólar mayorista, CER, inflación, tasas), A3 Mercados (dólar futuro), BYMA y data912 (bonos). Se actualiza al cierre de cada día. Solo información: no vota.</p></details>`;
+    <p class="tenue">Fuentes públicas y gratis: BCRA (dólar mayorista, CER, inflación, tasas), A3 Mercados (dólar futuro), BYMA y data912 (bonos). Se actualiza al cierre de cada día. Solo información: no vota.</p></details>${seisPasos(r.seis_pasos)}`;
 }
 
 // 01/12: revisión de la mañana (8:15): qué conviene con cada papel, con el debate alcista/bajista y el último balance

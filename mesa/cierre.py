@@ -388,6 +388,11 @@ def diario(simular: bool = False) -> dict:
                         a.put("macro/cer_historia", _cur.sumar_historia(hist_cer, cur["cer"], hoy.isoformat()))
                 except Exception as ex4:
                     print(f"[cierre] tabla CER: {ex4}")
+                try:  # 23/12: los 6 pasos de las tasas (Fed, curva, 10 años, prima, crédito, riesgo país). Solo informa.
+                    from .agentes import seis_pasos as _sp
+                    cur["seis_pasos"] = _sp.correr(hoy)
+                except Exception as ex5:
+                    print(f"[cierre] 6 pasos: {ex5}")
                 a.put("macro/curvas", cur)
             except Exception as ex3:
                 print(f"[cierre] curvas: {ex3}")
