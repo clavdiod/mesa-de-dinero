@@ -499,7 +499,7 @@ def diario(simular: bool = False) -> dict:
         print(f"[cierre] foto cartera: {ex}")
     try:  # memoria por papel: cada idea cerrada deja su lección para el próximo debate de ese papel
         from .nucleo import protecciones as _prot
-        a.put("memoria/papeles", _prot.memoria(reg.propuestas, a.get("pronosticos/libreta") or []))
+        a.put("memoria/papeles", _prot.memoria(reg.propuestas, (a.get("pronosticos/libreta") or [])[:600]))
     except Exception as ex:
         print(f"[cierre] memoria: {ex}")
     fechas = sorted({v["fecha"] for tk in cache.indice for v in cache.velas(tk)})[-40:]

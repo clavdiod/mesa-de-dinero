@@ -14,7 +14,8 @@ from datetime import date, timedelta
 
 ORIGENES = {"anticipador": "Anticipador (días antes)", "anticipador_arg": "Anticipador ARG", "anticipador_mundo": "Anticipador Mundo", "anticipo": "Anticipo Nueva York (horas antes)",
             "mundo": "Corresponsal (noticias)", "ganadores": "Cazador de ganadores", "profesionales": "Herramientas de Wall Street", "jefe": "Comité", "oportunidad": "Oportunidad confirmada"}
-MAX = 600
+RECIENTES = 600          # lo que miran la cartera, la memoria y la revisión semanal (igual que antes)
+FECHAS_GUARDADAS = 15    # de cada analista, cuántas fechas de pronósticos ya vencidos se guardan
 
 
 def _vence(desde: date, dias_corridos: int) -> str:
@@ -28,8 +29,25 @@ def anotar(libreta: list[dict], p: dict) -> bool:
         return False
     libreta.insert(0, {"id": pid, "estado": "esperando" if not p.get("ref") else "en_curso", "mejor": 0.0, "peor": 0.0,
                        "ahora_pct": 0.0, **{k: v for k, v in p.items() if k != "clave"}})
-    del libreta[MAX:]
     return True
+
+
+def podar(libreta: list[dict], hoy: date) -> int:
+    """Borra solo pronósticos cerrados y con el plazo vencido, dejando de cada analista las últimas FECHAS_GUARDADAS fechas.
+    26/12/2026: antes se borraba todo lo que pasaba de 600 y el Anticipo NY (unos 60 por día) llenaba la libreta en ~10 días: los
+    pronósticos a 4 semanas se borraban abiertos y quedaban contados los que se cumplían rápido. Devuelve cuántos borró."""
+    h = hoy.isoformat()
+
+    def vencido(x: dict) -> bool:
+        return x["estado"] not in ("esperando", "en_curso") and x["vence"] < h
+    fechas: dict[str, set[str]] = {}
+    for x in libreta:
+        if vencido(x):
+            fechas.setdefault(x["origen"], set()).add(x["fecha"])
+    quedan = {o: set(sorted(f)[-FECHAS_GUARDADAS:]) for o, f in fechas.items()}
+    antes = len(libreta)
+    libreta[:] = [x for x in libreta if not vencido(x) or x["fecha"] in quedan[x["origen"]]]
+    return antes - len(libreta)
 
 
 def actualizar(libreta: list[dict], precios: dict[str, dict], hoy: date, byma_abierto: bool) -> bool:
