@@ -15,6 +15,10 @@ Definido ANTES de mirar resultados
   Medida principal: ganancia a 10 ruedas de las compras aprobadas menos el promedio de su grupo ese día. Un promedio por día.
   Diferencia plata - aciertos con bloques de 10 fechas al azar (2.000 veces). Se cambia solo si el rango del 90% queda arriba de 0
   y ninguna de las dos mitades del período da negativo.
+RESULTADO (26/12/2026, corrida 51971991238): NO pasa. Plata menos aciertos, contra el grupo, a 10 ruedas (rango del 90%):
+  vivo +0,05 (-0,11 a 0,19; 23 fechas) · base -0,15 (-0,87 a 0,77) · CEDEARs 5 años -1,47 (-2,45 a -0,45) · argentinas 10 años +0,75 (-0,45 a 2,20).
+  calib_sin dio igual que calib_hoy en los cuatro: ningún analista ganaba plata acertando 50% o menos.
+  Aciertos tampoco le gana a "iguales". No incluye la libreta de pronósticos ni los filtros que vienen después del Comité.
 Datos: (1) señales reales en vivo de todos los analistas; (2) base de la mesa y (3) CEDEARs 5 años en dólares y (4) acciones argentinas
   10 años en dólares CCL, donde solo se pueden rehacer Técnico, Historiador, Fuerza relativa y Economista (2 a 4).
 """
