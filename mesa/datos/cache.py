@@ -218,8 +218,8 @@ class CacheHistorico:
         # la vela: el 17/11 quedaron 100+ papeles con la vela del día anterior copiada (VXX entre ellos)
         # 26/12: el control de abajo no alcanzaba: del 24/11 al 01/12 el panel vino atrasado y el cierre o el mínimo diferían
         # apenas de la última vela (foto de las 17:10 contra el dato final), y quedaron ~700 ruedas con precios del día anterior.
-        # Una acción o un CEDEAR sin volumen no operó hoy (o el panel es viejo): no hay vela. La completa después completar_ruedas.
-        if titulo.get("grupo") in ("acciones", "cedears") and not titulo.get("volumen"):
+        # Una acción, un CEDEAR o un soberano (panel de IOL) sin volumen no operó hoy (o el panel es viejo): no hay vela. La completa después completar_ruedas.
+        if titulo.get("grupo") in ("acciones", "cedears", "soberanos") and not titulo.get("volumen"):
             return None
         prev = (self.velas(titulo.get("simbolo") or "") or [None])[-1] if titulo.get("simbolo") else None
         if prev and prev.get("fecha") != f and not titulo.get("volumen") and (
