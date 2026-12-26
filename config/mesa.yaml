@@ -87,6 +87,10 @@ exposicion:
   alerta_pct: 60                # desde acá la propuesta lleva el aviso con lo que pasó en la historia
   cedears_argentinos: [VIST]    # cotizan como CEDEAR pero su negocio está en Argentina
 
+# 26/12: beta de tus CEDEARs contra el S&P 500 y peor caída de cada uno (mesa/agentes/beta.py). Solo informa.
+beta:
+  modo: visible                 # visible | apagado
+
 ia:
   modelo_jefe: "claude-sonnet-5-5"
   modelo_rapido: "claude-haiku-5-5"
