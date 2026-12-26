@@ -112,7 +112,7 @@ def reunir(almacen, cache, panel: dict[str, list], hoy: date, dias: int = 7) -> 
             jefe.append({"ticker": p["ticker"], "fecha": p["fecha"], "entrada": pl["entrada"], "hoy": p1,
                          "ret": round((p1 / pl["entrada"] - 1) * 100, 2), "estado": (p.get("seguimiento") or {}).get("estado")})
     sim = almacen.get("sim/resumen") or {}
-    libreta = almacen.get("pronosticos/libreta") or []
+    libreta = (almacen.get("pronosticos/libreta") or [])[:600]  # lo reciente, como siempre
     pron: dict[str, dict] = {}
     for x in libreta:
         r = pron.setdefault(x["origen"], {"se_dio": 0, "fallo": 0, "no_se_dio": 0, "en_curso": 0, "esperando": 0, "va": []})

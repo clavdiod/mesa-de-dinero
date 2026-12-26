@@ -28,6 +28,7 @@ from .nucleo.config import RAIZ, config, sector
 from .nucleo.contexto import Contexto
 from .nucleo.ia import IA
 from .nucleo.modelos import Senal
+from .nucleo.pronosticos import RECIENTES
 from .nucleo.registro import Registro
 from .nucleo.simulacion import Simulador
 from .nucleo import combinador
@@ -949,7 +950,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     try:
         from .agentes import comite as _com
         pesos_v = _com.pesos_vivos([] if simular else (almacen.get("pronosticos/libreta") or []),
-                                   {} if simular else (almacen.get("ranking/stats") or {}))
+                                   {} if simular else (almacen.get("ranking/stats") or {}), hoy)
         # el gráfico de cada candidato (para el filtro de acciones argentinas que siguen cayendo)
         from .agentes.estructura import leer as _leer_est
         for e_ in debatidos:
@@ -1148,7 +1149,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         if minuto >= 17 * 60:
             hubo = pron.cerrar_dia(libreta, hoy) or hubo
             # 19/11 (idea de Clau): operaciones en papel del Anticipador con coberturas o con movimiento esperado de 3% o más.
-            # La libreta guarda 600 pronósticos (~2 semanas); esto se guarda aparte para medir 3-4 semanas antes de usarlo.
+            # La libreta guarda las últimas 15 fechas de cada analista; esto se guarda aparte para medir 3-4 semanas antes de usarlo.
             try:
                 from .agentes.ficha_frio import COBERTURAS
                 papel = almacen.get("papel/anticipo") or []
@@ -1161,6 +1162,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                     almacen.put("papel/anticipo", (papel + nuevos_pa)[-2000:])
             except Exception as ex_:
                 print(f"[papel anticipo] {ex_}")
+        pron.podar(libreta, hoy)
         if not simular and (hubo or cada30):
             almacen.put("pronosticos/libreta", libreta)
     except Exception as ex:
@@ -1239,7 +1241,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                                {str(x.get("ticker", "")).upper(): (x.get("alertas") or []) + next((c.get("alertas") or [] for c in cartera
                                                 if str(c.get("ticker", "")).upper() == str(x.get("ticker", "")).upper()), [])
                                                 for x in list(ctx.lista or []) + list(cartera)}, ctx.hora,
-                                               [] if simular else (almacen.get("pronosticos/libreta") or []))
+                                               [] if simular else (almacen.get("pronosticos/libreta") or [])[:RECIENTES])
     except Exception as ex:
         print(f"[proyeccion] {ex}")
 
@@ -1269,7 +1271,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         avis = {} if simular else (almacen.get("cartera/avisados") or {})
         antes_av = dict(avis)
         seg_cartera, avisos_cartera = segc.armar(cartera, proy_cartera, opinion_cartera, reg.propuestas,
-                                                 [] if simular else (almacen.get("pronosticos/libreta") or []),
+                                                 [] if simular else (almacen.get("pronosticos/libreta") or [])[:RECIENTES],
                                                  ayer_f.get("tks") or {}, avis, hoy, ctx.hora, ctx.eventos,
                                                  {tk: [{"dir": s_.direccion, "fuerza": s_.fuerza, "texto": s_.texto, "agente": s_.agente} for s_ in ss if s_.agente in ("mundo", "hechos_emisor", "noticias")]
                                                   for tk, ss in por_ticker.items()},

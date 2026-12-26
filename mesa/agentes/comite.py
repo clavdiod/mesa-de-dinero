@@ -2,7 +2,9 @@
 
 - Cada voto pesa según cuánto acertó DE VERDAD ese analista en vivo (no en la teoría):
   * los que anticipan (Anticipador, Anticipo NY, Corresponsal, Cazador, Herramientas de Wall Street) por su
-    libreta de pronósticos: de las ideas cerradas, cuántas se dieron;
+    libreta de pronósticos: de las ideas con el plazo ya vencido, cuántas se dieron. 26/12: no cuentan los pronósticos en observación
+    ni los que se cumplieron pero siguen en plazo (sus compañeros todavía pueden fallar), y hacen falta 10 fechas distintas: el 95% del
+    Anticipador Mundo eran 2 días de suba. Si no alcanza, se usa su estadística a 10 ruedas; sin ninguna de las dos, x1;
   * el resto por su estadística a 10 ruedas.
   Acertar 50% (una moneda) pesa x1; cada punto arriba o abajo suma o resta. Entre x0,4 y x2. Con pocos casos, x1.
 - Se aprueba una compra si: hay al menos 2 analistas distintos a favor, el peso a favor es al menos 1,6 veces el
@@ -25,17 +27,20 @@ SOLO_CONFIRMA = {"panico": 0.5, "mundo": 0.7, "anticipo": 0.7, "adr": 0.7, "anti
 
 ORIGENES = ("anticipador", "anticipador_arg", "anticipador_mundo", "anticipo", "mundo", "ganadores", "profesionales")
 MINIMO_FAVOR, RELACION, MIN_AGENTES = 1.0, 1.6, 2
+MIN_FECHAS = 10  # fechas distintas de pronósticos para que la libreta decida el peso
 
 
 def _peso(hit: float) -> float:
     return round(max(0.4, min(2.0, 1 + (hit - 0.5) * 4)), 2)
 
 
-def pesos_vivos(libreta: list[dict], stats: dict) -> dict[str, dict]:
+def pesos_vivos(libreta: list[dict], stats: dict, hoy: date | None = None) -> dict[str, dict]:
     out: dict[str, dict] = {}
+    h = (hoy or date.today()).isoformat()
     for o in ORIGENES:
-        xs = [x for x in libreta or [] if x.get("origen") == o and x.get("estado") in ("se_dio", "fallo", "no_se_dio")]
-        if len(xs) >= 10:
+        xs = [x for x in libreta or [] if x.get("origen") == o and x.get("estado") in ("se_dio", "fallo", "no_se_dio")
+              and not x.get("observacion") and x["vence"] < h]
+        if len(xs) >= 10 and len({x["fecha"] for x in xs}) >= MIN_FECHAS:
             hit = sum(1 for x in xs if x["estado"] == "se_dio") / len(xs)
             out[o] = {"peso": _peso(hit), "acierto": round(hit * 100), "casos": len(xs), "fuente": "pronósticos en vivo"}
             if hit < 0.35:  # Reglas de la mesa: dado de baja hasta que vuelva a aprobar
