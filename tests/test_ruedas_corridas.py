@@ -44,6 +44,12 @@ def test_sin_ruedas_para_comparar_no_se_mezcla():
     assert byma.en_escala([_v("2026-12-17", 100, 105, 95, 102)], [_v("2026-12-16", 200, 210, 190, 205)]) == {}
 
 
+def test_corte_de_dividendo_justo_ahi_no_se_adivina():
+    g = [_v(f"2026-11-{d}", 103, 103, 103, 103) for d in (17, 18, 19, 20)] + [_v(f"2026-12-0{d}", 100, 100, 100, 100) for d in (1, 2, 3, 4)]
+    b = [_v(v["fecha"], 100, 100, 100, 100) for v in g] + [_v("2026-11-25", 100, 100, 100, 100)]
+    assert "2026-11-25" not in byma.en_escala(b, g) and "2026-11-19" in byma.en_escala(b, g)
+
+
 def test_reparar_repetir_y_deshacer(tmp_path):
     a = AlmacenLocal(tmp_path)
     c = CacheHistorico(a)

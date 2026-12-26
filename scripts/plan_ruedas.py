@@ -33,6 +33,11 @@ for tk in sorted(a.get("cache/indice") or {}):
     for f in malas + faltan:
         x, viejo = buenas.get(f), por.get(f)
         base = {"t": tk, "g": g, "f": f, "de": [viejo.get(c) for c in CAMPOS] if viejo else None}
+        sig = next((h for h in habiles if h > f), None)
+        cruda = next((r for r in crudas if r["fecha"] == f and r.get("volumen")), None)
+        if not x and cruda and sig in malas and por[sig].get("apertura"):
+            x = {**{c: por[sig][c] for c in CAMPOS}, "volumen": cruda["volumen"]}  # la rueda corrida siguiente tiene justo este día
+            print("CADENA", tk, f)
         if x and x.get("volumen"):
             print("FIX|" + json.dumps({**base, "a": [x[c] for c in CAMPOS]}))
         elif viejo and len(buenas) >= 5 and not any(r["fecha"] == f and r.get("volumen") for r in crudas):

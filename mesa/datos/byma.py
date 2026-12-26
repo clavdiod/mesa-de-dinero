@@ -73,7 +73,8 @@ def historial(tk: str, desde: date, hasta: date) -> list[dict]:
 
 def en_escala(filas: list[dict], velas: list[dict], cercanas: int = 7) -> dict[str, dict]:
     """{fecha: vela} con las filas de BYMA llevadas a la escala de lo guardado (dividendos, cambios de ratio), comparando
-    apertura, máximo, mínimo y cierre de las ruedas sanas (con volumen) más cercanas (solo la apertura fallaba en COST). Si no hay 3 para comparar o no son parejas, esa fecha no va."""
+    apertura, máximo, mínimo y cierre de las ruedas sanas (con volumen) más cercanas (solo la apertura fallaba en COST). Si no hay 3 para comparar, no son parejas, o la
+    escala cambia justo ahí (corte de dividendo entre las de antes y las de después: COST 24/11), esa fecha no va."""
     import statistics as st
     campos = ("apertura", "maximo", "minimo", "cierre")
     sanas = {v["fecha"]: v for v in velas if v.get("volumen") and all(v.get(c) for c in campos)}
@@ -83,6 +84,10 @@ def en_escala(filas: list[dict], velas: list[dict], cercanas: int = 7) -> dict[s
         d = date.fromisoformat(f["fecha"])
         cerca = [rel[x] for x in sorted(rel, key=lambda x: abs((date.fromisoformat(x) - d).days))[:cercanas]]
         if len(cerca) < 3:
+            continue
+        antes = [y for x in sorted(x for x in rel if x < f["fecha"])[-4:] for y in rel[x]]
+        despues = [y for x in sorted(x for x in rel if x > f["fecha"])[:4] for y in rel[x]]
+        if f["fecha"] not in rel and len(antes) >= 12 and len(despues) >= 12 and abs(st.median(antes) / st.median(despues) - 1) > 0.005:
             continue
         cerca = [x for r in cerca for x in r]
         k = st.median(cerca)
