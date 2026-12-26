@@ -15,6 +15,26 @@ from ..nucleo.contexto import Contexto
 from ..nucleo.modelos import Plan, Senal
 from . import riesgo
 
+# 26/12/2026 (Clau): estas tres ideas quedan SOLO COMO INFORMACIÓN. Se rehicieron día por día con esta misma función, 4 años de CEDEARs
+# (4.867 compras) y 9 de acciones argentinas (6.912), con stop, objetivo y comisión: ninguna gana de forma sostenida, y el rebote perdió
+# todos los años en los dos mercados (scripts/probar_sin_tres_historia.py, rama claude/prueba-sin-tres-mejores). Se siguen midiendo en
+# papel, pero no votan, no salen como oportunidad aprobada y no pueden originar una propuesta.
+# setup -> promedio neto por operación (CEDEARs, acciones argentinas)
+SOLO_INFORMAN = {
+    "Rebote en soporte": (-1.2, -2.1),
+    "Quiebre con volumen": (-0.5, 0.1),
+    "Tendencia alcista, retroceso a la media": (-0.8, -2.6),
+}
+
+
+def nota_historia(setup: str | None) -> str:
+    """Por qué esa idea solo informa. Vacío si la idea sigue votando."""
+    x = SOLO_INFORMAN.get(setup or "")
+    if not x:
+        return ""
+    c, a = (f"{v:+.1f}%".replace(".", ",") for v in x)
+    return f"solo información: con la historia esta idea no paga la comisión ({c} por compra en CEDEARs, {a} en argentinas)"
+
 
 def _plan(ctx: Contexto, tk: str, precio: float, stop: float, objetivo: float, ruedas: int) -> Plan:
     vence = (ctx.fecha + timedelta(days=ruedas * 7 // 5)).isoformat()
@@ -137,6 +157,11 @@ def como_senales(ops: dict) -> list[Senal]:
     out = []
     for plazo, lista in ops.items():
         for o in lista:
+            nota = nota_historia(o["setup"])
+            if nota:  # sin dirección: se ve qué encontró, pero no suma votos ni puntaje
+                out.append(Senal(f"oportunidades_{plazo}", o["ticker"], 0, 0.0, f"{o['setup']}: {o['motivo']} ({nota})",
+                                 {"setup": o["setup"], "solo_informa": True}, evaluable=False))
+                continue
             if o["semaforo"] != "rojo":
                 out.append(Senal(f"oportunidades_{plazo}", o["ticker"], +1, min(1.0, max(0.1, o["puntaje"] / 2)),
                                  f"{o['setup']}: {o['motivo']}", {"setup": o["setup"]}))
@@ -169,7 +194,7 @@ def filtrar_por_mesa(ops: dict, por_ticker: dict, vetos: set[str], peso) -> dict
             favor = sorted({s.agente for s in otras if s.direccion > 0 and s.fuerza >= 0.2})
             contra = sorted({s.agente for s in otras if (s.direccion < 0 and s.fuerza >= c["contra_max"]) or s.veto})
             puntaje = sum(s.direccion * s.fuerza * peso(s.agente, s.fuerza) for s in otras if s.direccion)
-            motivos = []
+            motivos = [n] if (n := nota_historia(o.get("setup"))) else []
             if o["semaforo"] == "rojo":
                 motivos.append("no pasa Riesgo")
             if o["ticker"] in vetos:

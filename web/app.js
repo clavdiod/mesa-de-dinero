@@ -424,7 +424,7 @@ function pintarOportunidades() {
       <div class="met"><span>Gana/arriesga neto</span><b>${num(o.r_neto, 2)}R</b></div></div>
     <p class="tenue">${esc(o.historia)}. Vence ${esc(o.plan.vence)}.</p>
     ${[...(o.riesgo.motivos || []), ...(o.riesgo.avisos || [])].map((m) => `<p class="tenue">• ${esc(m)}</p>`).join("")}
-  </div>`).join("") : `<div class="vacio">Ninguna oportunidad confirmada por la mesa en este plazo.${ESTADO.estado?.oportunidades_observadas ? `<br>${ESTADO.estado.oportunidades_observadas} en observación: otros analistas no las confirman, no se muestran.` : ""}</div>`;
+  </div>`).join("") : `<div class="vacio">Ninguna oportunidad confirmada por la mesa en este plazo.${ESTADO.estado?.oportunidades_observadas ? `<br>${ESTADO.estado.oportunidades_observadas} en observación: otros analistas no las confirman o la historia dice que esa idea no paga la comisión. Se miden en papel, no se muestran.` : ""}</div>`;
 }
 document.querySelectorAll("#ops-plazo button").forEach((b) => b.addEventListener("click", () => {
   PLAZO = b.dataset.plazo; document.querySelectorAll("#ops-plazo button").forEach((x) => x.classList.toggle("prim", x === b)); pintarOportunidades();
