@@ -3,6 +3,9 @@
 Para cada pronóstico de la libreta de los tres anticipadores se rehace el resultado con las velas guardadas, contando TODOS los que ya
 vencieron (cerrados o no), y se compara con lo que hizo cualquier papel del mismo grupo en las mismas ruedas (la "base").
   toco = el máximo llegó al objetivo dentro del plazo · fin = ganancia al cierre de la última rueda del plazo.
+RESULTADO (26/12/2026, corrida 51976395103): el 95% está bien contado pero son 20 pronósticos de 2 días (15 y 16/12), en plena suba:
+  rehecho 90% contra 58% de cualquier CEDEAR. Está en observación (examen: 30 contra 21 al azar, y rinde 0,21% contra 0,28%) y no votó nunca.
+  Riesgo a futuro: pesos_vivos cuenta los de observación, y la libreta (600) guarda ~10 días: los de 20 ruedas no llegan a vencer.
 Entrada: el precio de referencia que anotó la libreta; para la base, el cierre de la primera rueda.
 """
 import json
