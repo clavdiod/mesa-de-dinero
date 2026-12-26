@@ -48,3 +48,51 @@ def letra(tk: str) -> dict | None:
     if tem:
         out["valor_final"] = round(100 * (1 + tem / 100) ** meses_30_360(em, vt), 6)
     return out
+
+
+def historial(tk: str, desde: date, hasta: date) -> list[dict]:
+    """26/12: velas diarias oficiales y gratis (open.bymadata, plazo 24 hs). Trae todos los CEDEARs, también los ~200 que data912
+    no tiene (IOL por API no da historia de CEDEARs). Vienen ajustadas por dividendos: usar en_escala() antes de mezclar."""
+    from datetime import datetime, time, timedelta, timezone
+    from .gratis import _S
+    ar = timezone(timedelta(hours=-3))
+    try:
+        r = _S.get(_B + "chart/historical-series/history", headers=_H, timeout=20, verify=False, params={
+            "symbol": f"{tk} 24HS", "resolution": "D", "from": int(datetime.combine(desde, time(0), ar).timestamp()),
+            "to": int(datetime.combine(hasta, time(23, 59), ar).timestamp())})
+        r.raise_for_status()
+        d = r.json()
+        out = [{"fecha": datetime.fromtimestamp(t, ar).date().isoformat(), "apertura": float(o), "maximo": float(h), "minimo": float(l),
+                "cierre": float(c), "volumen": float(v or 0)}
+               for t, o, h, l, c, v in zip(d["t"], d["o"], d["h"], d["l"], d["c"], d["v"]) if c]
+    except Exception as ex:
+        print(f"[byma] historial {tk}: {type(ex).__name__}")
+        return []
+    return [v for v in out if desde.isoformat() <= v["fecha"] <= hasta.isoformat()]
+
+
+def en_escala(filas: list[dict], velas: list[dict], cercanas: int = 7) -> dict[str, dict]:
+    """{fecha: vela} con las filas de BYMA llevadas a la escala de lo guardado (dividendos, cambios de ratio), comparando
+    apertura, máximo, mínimo y cierre de las ruedas sanas (con volumen) más cercanas (solo la apertura fallaba en COST). Si no hay 3 para comparar, no son parejas, o la
+    escala cambia justo ahí (corte de dividendo entre las de antes y las de después: COST 24/11), esa fecha no va."""
+    import statistics as st
+    campos = ("apertura", "maximo", "minimo", "cierre")
+    sanas = {v["fecha"]: v for v in velas if v.get("volumen") and all(v.get(c) for c in campos)}
+    rel = {f["fecha"]: [sanas[f["fecha"]][c] / f[c] for c in campos] for f in filas if f["fecha"] in sanas and all(f.get(c) for c in campos)}
+    out = {}
+    for f in filas:
+        d = date.fromisoformat(f["fecha"])
+        cerca = [rel[x] for x in sorted(rel, key=lambda x: abs((date.fromisoformat(x) - d).days))[:cercanas]]
+        if len(cerca) < 3:
+            continue
+        antes = [y for x in sorted(x for x in rel if x < f["fecha"])[-4:] for y in rel[x]]
+        despues = [y for x in sorted(x for x in rel if x > f["fecha"])[:4] for y in rel[x]]
+        if f["fecha"] not in rel and len(antes) >= 12 and len(despues) >= 12 and abs(st.median(antes) / st.median(despues) - 1) > 0.005:
+            continue
+        cerca = [x for r in cerca for x in r]
+        k = st.median(cerca)
+        if st.median(abs(x / k - 1) for x in cerca) > 0.01:
+            continue
+        k = 1.0 if abs(k - 1) < 0.0005 else k
+        out[f["fecha"]] = {**f, **{c: round(f[c] * k, 4) for c in campos}}
+    return out

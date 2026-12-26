@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import timedelta
+from datetime import date, timedelta
 
 from .agentes import con_ia
 from .datos import gratis
@@ -85,9 +85,11 @@ _TIPO_912 = {"acciones": "stocks", "cedears": "cedears", "soberanos": "bonds", "
 
 
 def completar_ruedas(cache, precios: dict, hoy, almacen=None, dias: int = 15, limite_seg: float = 180) -> dict:
-    """22/12: ruedas que faltan en los últimos `dias` corridos (cierres cortados), gratis con data912, sin IOL.
+    """22/12: ruedas que faltan en los últimos `dias` corridos (cierres cortados o panel atrasado), gratis, sin IOL.
+    26/12: data912 no tiene ~200 CEDEARs (ASML, ARM, GLD...) y les quedaban huecos para siempre: lo que falte sale de BYMA.
     Empieza por lo más operado y tiene tope de tiempo: lo que no entra hoy sigue mañana. No pisa ruedas guardadas."""
     import time
+    from .datos import byma
     fin, papeles, ruedas = time.monotonic() + limite_seg, 0, 0
     habiles = [d.isoformat() for d in (hoy - timedelta(days=i) for i in range(1, dias + 1)) if es_dia_habil(d, almacen)]
     for tk in sorted(cache.indice, key=lambda x: -((precios.get(x) or {}).get("monto") or 0)):
@@ -97,18 +99,26 @@ def completar_ruedas(cache, precios: dict, hoy, almacen=None, dias: int = 15, li
         tipo, velas = _TIPO_912.get(t.get("grupo")), cache.velas(tk)
         if not tipo or not velas:
             continue
-        hay = {v["fecha"] for v in velas}
-        faltan = {f for f in habiles if f not in hay and f > velas[0]["fecha"]}
-        if not faltan:
-            continue
-        nuevas = []
-        for v in gratis.data912_historial(tipo, tk, t.get("ultimo")):
-            if v["fecha"] not in faltan:
-                continue
-            ant = next((x["cierre"] for x in reversed(velas) if x["fecha"] < v["fecha"] and x.get("cierre")), None)
-            if ant and 0.6 <= v["cierre"] / ant <= 1.6:  # otra escala o split: no se mezcla
-                nuevas.append(v)
-        n = cache.agregar(tk, nuevas, fuente="data912") if nuevas else 0
+        n = 0
+        for fuente in ("data912", "byma"):
+            hay = {v["fecha"] for v in velas}
+            faltan = {f for f in habiles if f not in hay and f > velas[0]["fecha"]}
+            if not faltan:
+                break
+            if fuente == "data912":
+                filas = gratis.data912_historial(tipo, tk, t.get("ultimo"))
+            else:
+                filas = [v for v in byma.en_escala(byma.historial(tk, hoy - timedelta(days=dias + 20), hoy - timedelta(days=1)), velas).values()
+                         if v.get("volumen")]
+            nuevas = []
+            for v in filas:
+                if v["fecha"] not in faltan:
+                    continue
+                ant = next((x["cierre"] for x in reversed(velas) if x["fecha"] < v["fecha"] and x.get("cierre")), None)
+                if ant and 0.6 <= v["cierre"] / ant <= 1.6:  # otra escala o split: no se mezcla
+                    nuevas.append(v)
+            n += cache.agregar(tk, nuevas, fuente=fuente) if nuevas else 0
+            velas = cache.velas(tk)
         papeles, ruedas = papeles + (1 if n else 0), ruedas + n
     return {"papeles": papeles, "ruedas": ruedas}
 
@@ -144,7 +154,7 @@ def diario(simular: bool = False) -> dict:
         cache.guardar()
         print(f"[cierre] velas del día guardadas: {agregadas}")
         try:
-            print(f"[cierre] ruedas que faltaban (data912, gratis): {completar_ruedas(cache, precios, hoy, a)}")
+            print(f"[cierre] ruedas que faltaban (data912 o BYMA, gratis): {completar_ruedas(cache, precios, hoy, a)}")
             cache.guardar()
         except Exception as ex:
             print(f"[cierre] completar ruedas: {ex}")

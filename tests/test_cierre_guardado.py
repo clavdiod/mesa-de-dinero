@@ -5,7 +5,7 @@ import pytest
 import requests
 
 from mesa import cierre
-from mesa.datos import eventos, gratis
+from mesa.datos import byma, eventos, gratis
 from mesa.datos.cache import CacheHistorico
 from mesa.nucleo import http
 from mesa.nucleo.almacen import AlmacenLocal
@@ -13,6 +13,11 @@ from mesa.nucleo.almacen import AlmacenLocal
 
 def _v(f, c):
     return {"fecha": f, "apertura": c, "maximo": c, "minimo": c, "cierre": c, "volumen": 10}
+
+
+@pytest.fixture(autouse=True)
+def _sin_red_byma(monkeypatch):
+    monkeypatch.setattr(byma, "historial", lambda *_: [])
 
 
 def _cache(tmp_path, tks=("CGPA2",)):
