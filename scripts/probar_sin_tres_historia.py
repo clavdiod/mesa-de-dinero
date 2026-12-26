@@ -6,6 +6,10 @@ Usa la función real de la mesa (oportunidades.detectar) día por día, viendo s
 No se pueden rehacer: "CEDEAR barato por dólar implícito", "La historia acompaña", el filtro de Riesgo ni la aprobación del Comité.
 Medidas (definidas antes de mirar): sin las 3 mejores, sin el mejor 5%, sin los 3 mejores meses (con miles de casos, sacar 3 no dice nada),
 primer 70% contra último 30%, contra el promedio de su grupo en las mismas ruedas, rango del 90% sorteando meses enteros.
+RESULTADO (corridas 52011012753 en papel y 52011215424 historia), promedio neto por operación:
+  CEDEARs 5 años (4.867): quiebre -0,51, rebote en soporte -1,19, retroceso a la media -0,78. Argentinas 10 años (6.912): +0,06, -2,05 y -2,56.
+  Ninguna se sostiene; rebote en soporte pierde todos los años en los dos grupos.
+  En papel: 591 cerradas -1,92; aprobadas por la mesa 58, +1,93 (rango -0,44 a 5,17) y casi nada sin las 3 mejores (suma 111,9 -> 7,9).
 """
 import json, sys
 from collections import defaultdict
