@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-26'
+  caso: 'Cuánto dependen los CEDEARs del S&P 500 (beta)'
+  que_paso: 'A partir de una guía de métricas de riesgo que trajo Clau se probó con 98 papeles y 10 años si la beta anticipa cuánto cae una cartera. Cuando el S&P cayó 7% o más en un mes, las carteras de beta baja (0,71) perdieron 8,2% y las de beta alta (1,29) 14,4%. Pero cartera por cartera el error típico fue de 3 puntos, casi igual que suponer beta 1 para todas, y 1 de cada 10 cayó 5,6 puntos más de lo esperado.'
+  leccion: 'La beta ordena bien qué cartera es más sensible al mercado, pero no da un número exacto de cuánto va a caer.'
+  cambio: 'La revisión de la mañana muestra 📐 la beta de los CEDEARs juntos, cuánto de lo último se explica por el mercado, y la beta y la peor caída de cada uno. Solo informa: no vota, no frena, no cambia cantidades y no entra al debate. Límite de la prueba: solo 9 tramos de caída y empresas elegidas hoy.'
 - fecha: '2026-12-24'
   caso: 'Cuánto crecimiento ya está pagado en el precio (CEDEARs)'
   que_paso: 'A partir de una guía de valuación que trajo Clau se probó con 7.632 balances de 171 empresas de EE.UU. (2009-2026) si conviene evitar las que tienen un precio que exige crecer más de lo que vienen creciendo. Esas empresas cumplieron lo que pedía el precio en 30 de cada 100 casos a 3 años, contra 41 de las demás. Pero la acción no rindió menos: igual a 1 mes y algo más a 1 año (+4,6 puntos de promedio, por unas pocas que subieron muchísimo).'

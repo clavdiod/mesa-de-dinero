@@ -7,7 +7,13 @@
 
 SOLO INFORMA: no vota, no frena, no cambia cantidades ni alarmas, no entra al debate de la cartera ni al aviso del celular.
 Fuente: Yahoo (gratis). Cero consultas a IOL, cero tokens. En dólares: no incluye el movimiento del CCL.
-La historia de la cuenta: scripts/probar_beta.py. Los logs son públicos: acá no se imprime nada de la cartera.
+
+Probado (26/12, scripts/probar_beta.py): 98 papeles, 10 años, carteras al azar de 5. Cuando el S&P cayó 7% o más en 21 ruedas
+(19 fechas en 9 tramos), se esperaba -12,0% y fue -11,6%; el tercio de beta más baja (0,71) perdió 8,2% y el de más alta (1,29)
+14,4%. Pero cartera por cartera erró 3 puntos lo típico (suponer beta 1 para todas: 3,2) y 1 de cada 10 cayó 5,6 puntos más de
+lo esperado. Sirve para saber si tu cartera es más o menos sensible, no para poner un número exacto. La ventana (63 a 504 ruedas)
+casi no cambia el resultado: quedó la de un año. Límite: empresas elegidas hoy (sesgo de supervivencia).
+Los logs son públicos: acá no se imprime nada de la cartera.
 """
 from __future__ import annotations
 
@@ -128,7 +134,7 @@ def linea(r: dict) -> str:
         return ""
     b = r["beta"]
     mov = f"bajar cerca de {abs(b) * CAIDA_SP:.0f}%" if b > 0.05 else "casi no moverse" if b >= -0.05 else f"subir cerca de {-b * CAIDA_SP:.0f}%"
-    t = f"📐 Tus CEDEARs tienen beta {_b(b)}: si el S&P 500 cae {CAIDA_SP:.0f}%, tienden a {mov} en dólares (y al revés si sube)."
+    t = f"📐 Tus CEDEARs tienen beta {_b(b)}: si el S&P 500 cae {CAIDA_SP:.0f}%, tienden a {mov} en dólares (y al revés si sube). Es aproximado: en la historia, 1 de cada 10 carteras cayó unos 6 puntos más de lo esperado."
     q = r.get("reciente")
     if q:
         t += (f" Últimas {RECIENTE} ruedas: tus papeles de hoy {_s(q['tuyos'])}, S&P {_s(q['sp'])}. Por el mercado, {_s(q['mercado'])};"
