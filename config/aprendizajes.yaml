@@ -1,6 +1,11 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
 - fecha: '2026-12-26'
+  caso: 'Rebote en soporte, quiebre con volumen y retroceso a la media'
+  que_paso: 'Las compras en papel de la mesa venían perdiendo (591 cerradas, -1,9% promedio). Clau pidió mirarlo con la historia: se rehicieron 4.867 compras en CEDEARs (4 años) y 6.912 en acciones argentinas (9 años), con stop, objetivo y comisión. El rebote perdió -1,2% y -2,1% por compra, todos los años; el retroceso a la media -0,8% y -2,6%; el quiebre -0,5% y +0,1%.'
+  leccion: 'Una idea conocida del gráfico puede acertar seguido y no pagar ni la comisión. Hay que medirla con años de historia antes de dejarla votar.'
+  cambio: 'Las tres quedan solo como información: se siguen midiendo en papel, pero no votan, no salen como oportunidad aprobada y no pueden originar una propuesta. Límite de la prueba: mide la idea sola, sin la aprobación del Comité ni el filtro de Riesgo.'
+- fecha: '2026-12-26'
   caso: 'Cuánto dependen los CEDEARs del S&P 500 (beta)'
   que_paso: 'A partir de una guía de métricas de riesgo que trajo Clau se probó con 98 papeles y 10 años si la beta anticipa cuánto cae una cartera. Cuando el S&P cayó 7% o más en un mes, las carteras de beta baja (0,71) perdieron 8,2% y las de beta alta (1,29) 14,4%. Pero cartera por cartera el error típico fue de 3 puntos, casi igual que suponer beta 1 para todas, y 1 de cada 10 cayó 5,6 puntos más de lo esperado.'
   leccion: 'La beta ordena bien qué cartera es más sensible al mercado, pero no da un número exacto de cuánto va a caer.'
