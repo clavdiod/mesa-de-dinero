@@ -198,17 +198,6 @@ class CacheHistorico:
             self.indice[t] = {"desde": velas[0]["fecha"], "hasta": velas[-1]["fecha"], "ruedas": len(velas)}
         return agregadas
 
-    def corregir(self, ticker: str, vela: dict, fuente: str = "reparacion") -> bool:
-        """26/12: pisa UNA rueda ya guardada con el dato bueno (agregar() nunca pisa). Solo para reparaciones revisadas."""
-        t = ticker.upper()
-        velas = self.velas(t)
-        for i, v in enumerate(velas):
-            if v["fecha"] == vela["fecha"]:
-                velas[i] = {**vela, "fuente": fuente}
-                self._sucio.add(t)
-                return True
-        return False
-
     def vela_del_dia(self, titulo: dict, fecha: date | None = None) -> dict | None:
         """Arma la vela de hoy con el último panel (gratis)."""
         if not titulo.get("ultimo"):

@@ -71,21 +71,23 @@ def historial(tk: str, desde: date, hasta: date) -> list[dict]:
     return [v for v in out if desde.isoformat() <= v["fecha"] <= hasta.isoformat()]
 
 
-def en_escala(filas: list[dict], velas: list[dict], cercanas: int = 5) -> dict[str, dict]:
-    """{fecha: vela} con las filas de BYMA llevadas a la escala de lo guardado (dividendos, cambios de ratio), comparando las
-    aperturas de las ruedas sanas (con volumen) más cercanas. Si no hay 3 para comparar o no son parejas, esa fecha no va."""
+def en_escala(filas: list[dict], velas: list[dict], cercanas: int = 7) -> dict[str, dict]:
+    """{fecha: vela} con las filas de BYMA llevadas a la escala de lo guardado (dividendos, cambios de ratio), comparando
+    apertura, máximo, mínimo y cierre de las ruedas sanas (con volumen) más cercanas (solo la apertura fallaba en COST). Si no hay 3 para comparar o no son parejas, esa fecha no va."""
     import statistics as st
-    sanas = {v["fecha"]: v for v in velas if v.get("volumen") and v.get("apertura")}
-    rel = {f["fecha"]: sanas[f["fecha"]]["apertura"] / f["apertura"] for f in filas if f["fecha"] in sanas and f.get("apertura")}
+    campos = ("apertura", "maximo", "minimo", "cierre")
+    sanas = {v["fecha"]: v for v in velas if v.get("volumen") and all(v.get(c) for c in campos)}
+    rel = {f["fecha"]: [sanas[f["fecha"]][c] / f[c] for c in campos] for f in filas if f["fecha"] in sanas and all(f.get(c) for c in campos)}
     out = {}
     for f in filas:
         d = date.fromisoformat(f["fecha"])
         cerca = [rel[x] for x in sorted(rel, key=lambda x: abs((date.fromisoformat(x) - d).days))[:cercanas]]
         if len(cerca) < 3:
             continue
+        cerca = [x for r in cerca for x in r]
         k = st.median(cerca)
         if st.median(abs(x / k - 1) for x in cerca) > 0.01:
             continue
         k = 1.0 if abs(k - 1) < 0.0005 else k
-        out[f["fecha"]] = {**f, **{c: round(f[c] * k, 4) for c in ("apertura", "maximo", "minimo", "cierre")}}
+        out[f["fecha"]] = {**f, **{c: round(f[c] * k, 4) for c in campos}}
     return out
