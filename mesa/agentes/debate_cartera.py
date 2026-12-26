@@ -76,6 +76,13 @@ def expediente(tk: str, c: dict | None, estado: dict, balance: dict | None, fund
         alarmas = [float(a["nivel"]) for a in c.get("alertas") or [] if a.get("tipo") == "baja" and a.get("nivel")]
         exp["plan"] = {"compra": c.get("precio"), "alarma": max(alarmas) if alarmas else None,
                        "objetivo": c.get("objetivo_idea"), "vence": c.get("vence"), "largo_plazo": bool(c.get("largo_plazo"))}
+        try:  # 23/12: el plan medido desde el precio de hoy (lo mismo que ve Clau en el gráfico)
+            from . import recorrido
+            rec = recorrido.frase(recorrido.medir(c, exp["precio"], proy))
+            if rec:
+                exp["plan_desde_hoy"] = rec
+        except Exception as ex:
+            print(f"[debate] recorrido: {type(ex).__name__}")
     return exp
 
 
@@ -115,6 +122,8 @@ def con_ia(ia, exp: dict) -> dict | None:
                "'alcista', 'bajista' o 'parejo', y por qué en una oración. Si los fundamentos traen lo que diría Buffett "
                "(ventaja duradera, rendimiento para el dueño, valor), usalo como argumento de fondo, no de semanas. "
                "Si hay conducta_del_inversor, es sobre cómo opera él: no la uses como argumento de que el papel sube o baja. "
+               "Si hay plan_desde_hoy, compará lo que queda hasta el objetivo con lo que hay hasta la alarma. Que esté cerca de la "
+               "alarma, o que ya vaya ganando o perdiendo, no es por sí solo un motivo para que el papel suba o baje. "
                "Es una lectura, no una orden de venta. " + REGLAS_CLAU +
                ' Formato: {"alcista": "...", "bajista": "...", "pesa": "alcista|bajista|parejo", "por_que": "..."}')
     r = ia.json(sistema, json.dumps(exp, ensure_ascii=False, default=str)[:5000], rapido=True, max_tokens=500)

@@ -24,7 +24,30 @@ def _niveles(vals: list[float], precio: float, abajo: bool, tol: float = 0.025) 
     return out[:3]
 
 
-def armar(velas: list[dict], precio: float, pos: dict | None = None, seg: dict | None = None) -> dict | None:
+def operaciones_de(tk: str, pos: dict | None, ops, desde: str = "") -> list[dict]:
+    """Compras y ventas del papel para marcar en el gráfico: [{f, t: "c"|"v", q, p}] por fecha. Las compras de lo que ya se
+    vendió salen de cada venta (fecha y precio de compra)."""
+    compras, ventas = {}, {}
+
+    def sumar(d, f, q, p):
+        try:
+            f, q, p = str(f or "")[:10], float(q or 0), float(p or 0)
+        except (TypeError, ValueError):
+            return
+        if len(f) == 10 and f >= desde and q > 0 and p > 0:
+            d[(f, round(p, 2))] = d.get((f, round(p, 2)), 0) + q
+    if pos:
+        sumar(compras, pos.get("fecha"), pos.get("cantidad"), pos.get("precio"))
+    for o in ops if isinstance(ops, list) else []:
+        if isinstance(o, dict) and str(o.get("ticker") or "").upper() == tk:
+            sumar(ventas, o.get("fecha"), o.get("cantidad"), o.get("precio"))
+            sumar(compras, o.get("fecha_compra"), o.get("cantidad"), o.get("compra"))
+    out = [{"f": f, "t": t, "q": round(q, 4), "p": p} for t, d in (("c", compras), ("v", ventas)) for (f, p), q in d.items()]
+    return sorted(out, key=lambda x: (x["f"], x["t"]))
+
+
+def armar(velas: list[dict], precio: float, pos: dict | None = None, seg: dict | None = None, proy: dict | None = None,
+          ops=None) -> dict | None:
     v = [x for x in velas[-250:] if x.get("cierre")]
     if len(v) < 40:
         return None
@@ -48,5 +71,15 @@ def armar(velas: list[dict], precio: float, pos: dict | None = None, seg: dict |
         out["fecha_compra"] = pos.get("fecha")
     if seg:
         out["objetivo"] = seg.get("objetivo")
-        out["alarma"] = next((o.get("nivel") for o in seg.get("opciones") or [] if o.get("accion") == "subir_stop"), None) or seg.get("piso")
+        # 23/12: "alarma" es la que está vigente. Antes mostraba como alarma el nivel que la mesa SUGERÍA, aunque no estuviera cargado
+        out["alarma"] = seg.get("piso")
+        out["alarma_sugerida"] = next((o.get("nivel") for o in seg.get("opciones") or [] if o.get("accion") == "subir_stop"), None)
+    if pos:
+        from . import recorrido
+        plan = recorrido.medir(pos, precio, proy or seg)
+        if plan:
+            out["plan"] = plan
+            out["compra"], out["alarma"] = plan["compra"], plan["alarma"]
+            out["objetivo"] = plan["objetivo"] or out.get("objetivo")
+        out["ops"] = operaciones_de(str(pos.get("ticker") or "").upper(), pos, ops, v[0]["fecha"])
     return out

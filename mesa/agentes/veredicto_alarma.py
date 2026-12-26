@@ -164,6 +164,14 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
         detalle.append(f"Rango normal a un mes: {_p(r1[0])} a {_p(r1[1])}")
         if nivel and r1[1] < nivel:
             salir.append("ni el techo del rango a un mes vuelve a la alarma")
+    if not nivel:  # 23/12: el plan de la posición como DATO del análisis diario. No vota: el recorrido ya se contó arriba
+        try:
+            from . import recorrido
+            rec = recorrido.frase(recorrido.medir(c, precio, proy), con_objetivo=False)
+            if rec:
+                detalle.append("Tu plan: " + rec)
+        except Exception as ex:
+            print(f"[veredicto] recorrido: {type(ex).__name__}")
     # 05/12: la prueba histórica de las reglas de salida (reglas_historia) como dato para la situación del papel
     rh = estado.get("reglas_historia")
     if rh and precio and nivel:  # al sonar una alarma; el análisis diario usa el juicio de salida completo (diario)
