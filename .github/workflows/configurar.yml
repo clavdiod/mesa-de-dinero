@@ -1,5 +1,5 @@
 name: configurar
-# Rama claude/prueba-voto-por-plata (26/12, pedido de Clau): prueba de SOLO LECTURA. Reemplaza a configurar.yml solo en esta rama;
+# Rama claude/revision-anticipador-mundo (26/12, pedido de Clau): revision de SOLO LECTURA. Reemplaza a configurar.yml solo en esta rama;
 # main no cambia. No usa IOL ni sus claves. Los logs son publicos.
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,4 +20,4 @@ jobs:
       - env:
           MESA_WORKER_URL: ${{ secrets.MESA_WORKER_URL || 'https://mesa-de-dinero.clavdio81.workers.dev' }}
           MESA_INGESTA_TOKEN: ${{ secrets.MESA_INGESTA_TOKEN }}
-        run: PYTHONPATH=. python -u scripts/probar_voto_plata.py
+        run: PYTHONPATH=. python -u scripts/revisar_pronosticos.py
