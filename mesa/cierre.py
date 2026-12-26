@@ -899,6 +899,8 @@ def manana(simular: bool = False) -> dict:
     # 23/12: semáforo previo a la apertura (solo informa; en "sombra" se anota y no se muestra)
     from .agentes import semaforo
     inf = semaforo.correr(a, cartera, estado, t, inf, guardar=not simular)
+    from .agentes import beta  # 26/12: cuánto dependen tus CEDEARs del S&P y su peor caída (solo informa; no va al aviso)
+    inf = beta.agregar(inf, cartera, estado)
     if simular:
         from .agentes import auditor as _aud
         _aud._PENDIENTES.clear()
