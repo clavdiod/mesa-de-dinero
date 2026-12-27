@@ -24,6 +24,19 @@ PROPONEN = {"anticipador_arg", "anticipador_mundo", "ganadores", "profesionales"
             "oportunidades_mediano", "historiador"}
 HISTORIA = {"anticipador_arg", "anticipador_mundo", "ganadores", "profesionales", "wallstreet", "tecnico"}
 SOLO_CONFIRMA = {"panico": 0.5, "mundo": 0.7, "anticipo": 0.7, "adr": 0.7, "anticipador": 0.7}  # tope de su peso
+# 26/12 (Clau, cuatro controles con 10 años, rama claude/prueba-cuatro-controles): en CEDEARs, a 10 ruedas y con comisión, el Técnico pierde
+# en los dos tramos (quiebre -0,7% y -0,5% por compra; soporte -0,9% y -0,6%) y el Historiador no gana (-1,2% y +0,1%). Ahí solo confirman:
+# no originan una compra ni cuentan como el analista probado con la historia. Su voto pesa igual. En acciones argentinas no cambia.
+SOLO_CONFIRMA_CEDEARS = {"tecnico", "historiador"}
+
+
+def puede_proponer(agente: str, grupo: str | None) -> bool:
+    return agente in PROPONEN and not (grupo == "cedears" and agente in SOLO_CONFIRMA_CEDEARS)
+
+
+def probado(agente: str, grupo: str | None) -> bool:
+    return agente in HISTORIA and not (grupo == "cedears" and agente in SOLO_CONFIRMA_CEDEARS)
+
 
 ORIGENES = ("anticipador", "anticipador_arg", "anticipador_mundo", "anticipo", "mundo", "ganadores", "profesionales")
 MINIMO_FAVOR, RELACION, MIN_AGENTES = 1.0, 1.6, 2
@@ -89,14 +102,15 @@ def votar(e: dict, pesos: dict) -> dict:
     favor = round(sum(v["voto"] for v in cuentan if v["voto"] > 0), 2)
     contra = round(-sum(v["voto"] for v in cuentan if v["voto"] < 0), 2)
     n_favor = sum(1 for v in cuentan if v["voto"] > 0)
-    n_hist = sum(1 for v in votos if v["voto"] > 0 and v["agente"] in HISTORIA)
+    n_hist = sum(1 for v in votos if v["voto"] > 0 and probado(v["agente"], e.get("grupo")))
     eco_contra = any(v["agente"] == "economista" and v["voto"] < 0 for v in votos)
     est = e.get("estructura") or {}
     cayendo_arg = e.get("grupo") == "acciones" and (est.get("estado") == "cayendo" or est.get("minimo_anual") == "perforado")
     ok = (n_favor >= MIN_AGENTES + (1 if eco_contra else 0) and favor >= MINIMO_FAVOR and favor >= RELACION * contra
           and n_hist >= 1 and not cayendo_arg)
     if n_hist < 1:
-        motivo = "Ningún analista probado con la historia (Anticipador ARG o Mundo, Cazador, Wall Street, Técnico) la marca: no se propone."
+        quienes = "Anticipador Mundo, Cazador, Wall Street" if e.get("grupo") == "cedears" else "Anticipador ARG o Mundo, Cazador, Wall Street, Técnico"
+        motivo = f"Ningún analista probado con la historia ({quienes}) la marca: no se propone."
     elif cayendo_arg:
         motivo = "Acción argentina que sigue cayendo (o perforó su mínimo anual): la historia dice esperar a que deje de caer."
     elif eco_contra and n_favor < MIN_AGENTES + 1:

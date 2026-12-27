@@ -858,7 +858,9 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         # La idea la tiene que empujar un analista que trabaja a ese plazo; los de corto plazo solo confirman.
         # 02/11 (Clau): manda el análisis probado con la historia. El Comprador de pánico, el Economista y el Corresponsal
         # no pueden proponer una compra solos: solo confirman la idea de un analista que pasó el examen con la historia.
-        largos = [a_ for a_ in aportes if riesgo.plazo_de(a_[1]) >= riesgo.MIN_RUEDAS_PROPUESTA and a_[1] in _com_hist.PROPONEN]
+        # 26/12 (Clau): en CEDEARs el Técnico y el Historiador tampoco proponen solos (perdieron en la prueba con 10 años)
+        largos = [a_ for a_ in aportes if riesgo.plazo_de(a_[1]) >= riesgo.MIN_RUEDAS_PROPUESTA
+                  and _com_hist.puede_proponer(a_[1], (ctx.titulo(tk) or {}).get("grupo"))]
         if not largos:
             continue
         principal = max(largos)[1]
