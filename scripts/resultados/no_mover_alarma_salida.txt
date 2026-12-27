@@ -1,0 +1,72 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS_2002_2016 {"ruedas": 60, "n": 8379, "papeles": 276, "llegan_al_objetivo": 36.62, "desde": "2002-10-22", "hasta": "2016-06-30"}
+@@ CEDEARS_2002_2016 60 {"alarma": "MANTENER", "reinvierte": 3.4, "quieta": 3.4, "peor5": -27.06, "peor5_plata_quieta": -27.06, "terminan_ganando": 60.16, "saltan": 0.0, "contra_hoy": [1.09, [0.81, 1.38]], "contra_hoy_plata_quieta": [2.38, [1.41, 3.39]], "semestres_que_le_gana_a_hoy": 89.29}
+@@ CEDEARS_2002_2016 60 {"alarma": "HOY", "reinvierte": 2.3, "quieta": 1.02, "peor5": -18.66, "peor5_plata_quieta": -13.11, "terminan_ganando": 62.57, "saltan": 73.53, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ CEDEARS_2002_2016 60 {"alarma": "QUIETA", "reinvierte": 2.78, "quieta": 2.07, "peor5": -19.28, "peor5_plata_quieta": -14.08, "terminan_ganando": 50.44, "saltan": 40.71, "contra_hoy": [0.48, [0.28, 0.68]], "contra_hoy_plata_quieta": [1.05, [0.5, 1.6]], "semestres_que_le_gana_a_hoy": 85.71}
+@@ CEDEARS_2002_2016 60 {"alarma": "COMPRA_5", "reinvierte": 2.6, "quieta": 1.6, "peor5": -18.79, "peor5_plata_quieta": -13.19, "terminan_ganando": 41.81, "saltan": 55.82, "contra_hoy": [0.29, [0.15, 0.45]], "contra_hoy_plata_quieta": [0.59, [0.29, 0.9]], "semestres_que_le_gana_a_hoy": 78.57}
+@@ CEDEARS_2002_2016 60 {"alarma": "MITAD_8", "reinvierte": 2.45, "quieta": 1.45, "peor5": -18.92, "peor5_plata_quieta": -13.62, "terminan_ganando": 58.1, "saltan": 58.32, "contra_hoy": [0.14, [0.06, 0.22]], "contra_hoy_plata_quieta": [0.43, [0.18, 0.7]], "semestres_que_le_gana_a_hoy": 75.0}
+@@ CEDEARS_2002_2016 SEÑAL SIGUIENTE {"tras_perdida": [2537, -0.94], "tras_ganancia": [4908, -0.91], "diferencia": [-0.03, [-0.51, 0.43]]}
+@@ CEDEARS_2002_2016 {"ruedas": 120, "n": 8379, "papeles": 276, "llegan_al_objetivo": 54.86, "desde": "2002-10-22", "hasta": "2016-06-30"}
+@@ CEDEARS_2002_2016 120 {"alarma": "MANTENER", "reinvierte": 6.45, "quieta": 6.45, "peor5": -38.6, "peor5_plata_quieta": -38.6, "terminan_ganando": 62.12, "saltan": 0.0, "contra_hoy": [1.52, [1.0, 1.96]], "contra_hoy_plata_quieta": [5.23, [2.93, 7.3]], "semestres_que_le_gana_a_hoy": 75.0}
+@@ CEDEARS_2002_2016 120 {"alarma": "HOY", "reinvierte": 4.93, "quieta": 1.22, "peor5": -25.61, "peor5_plata_quieta": -13.25, "terminan_ganando": 63.72, "saltan": 87.68, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ CEDEARS_2002_2016 120 {"alarma": "QUIETA", "reinvierte": 5.46, "quieta": 3.41, "peor5": -26.37, "peor5_plata_quieta": -14.42, "terminan_ganando": 44.34, "saltan": 57.3, "contra_hoy": [0.52, [0.18, 0.87]], "contra_hoy_plata_quieta": [2.19, [1.06, 3.28]], "semestres_que_le_gana_a_hoy": 71.43}
+@@ CEDEARS_2002_2016 120 {"alarma": "COMPRA_5", "reinvierte": 5.26, "quieta": 2.4, "peor5": -25.93, "peor5_plata_quieta": -13.39, "terminan_ganando": 34.23, "saltan": 71.66, "contra_hoy": [0.32, [0.04, 0.6]], "contra_hoy_plata_quieta": [1.18, [0.53, 1.86]], "semestres_que_le_gana_a_hoy": 75.0}
+@@ CEDEARS_2002_2016 120 {"alarma": "MITAD_8", "reinvierte": 5.02, "quieta": 2.0, "peor5": -25.94, "peor5_plata_quieta": -13.87, "terminan_ganando": 58.46, "saltan": 77.4, "contra_hoy": [0.09, [-0.07, 0.26]], "contra_hoy_plata_quieta": [0.77, [0.35, 1.24]], "semestres_que_le_gana_a_hoy": 50.0}
+@@ EXAMEN_CEDEARS {"ruedas": 60, "n": 7713, "papeles": 349, "llegan_al_objetivo": 40.76, "desde": "2016-12-27", "hasta": "2026-07-02"}
+@@ EXAMEN_CEDEARS 60 {"alarma": "MANTENER", "reinvierte": 4.18, "quieta": 4.18, "peor5": -33.2, "peor5_plata_quieta": -33.2, "terminan_ganando": 58.3, "saltan": 0.0, "contra_hoy": [1.49, [1.14, 1.88]], "contra_hoy_plata_quieta": [3.17, [1.75, 4.77]], "semestres_que_le_gana_a_hoy": 95.24}
+@@ EXAMEN_CEDEARS 60 {"alarma": "HOY", "reinvierte": 2.69, "quieta": 1.02, "peor5": -20.9, "peor5_plata_quieta": -14.2, "terminan_ganando": 60.39, "saltan": 76.82, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ EXAMEN_CEDEARS 60 {"alarma": "QUIETA", "reinvierte": 2.92, "quieta": 1.95, "peor5": -21.43, "peor5_plata_quieta": -15.2, "terminan_ganando": 46.84, "saltan": 47.47, "contra_hoy": [0.23, [-0.01, 0.45]], "contra_hoy_plata_quieta": [0.93, [0.41, 1.45]], "semestres_que_le_gana_a_hoy": 66.67}
+@@ EXAMEN_CEDEARS 60 {"alarma": "COMPRA_5", "reinvierte": 2.79, "quieta": 1.47, "peor5": -21.01, "peor5_plata_quieta": -14.33, "terminan_ganando": 39.32, "saltan": 61.49, "contra_hoy": [0.1, [-0.08, 0.26]], "contra_hoy_plata_quieta": [0.45, [0.15, 0.77]], "semestres_que_le_gana_a_hoy": 57.14}
+@@ EXAMEN_CEDEARS 60 {"alarma": "MITAD_8", "reinvierte": 2.75, "quieta": 1.41, "peor5": -21.11, "peor5_plata_quieta": -14.64, "terminan_ganando": 55.81, "saltan": 64.01, "contra_hoy": [0.06, [-0.1, 0.2]], "contra_hoy_plata_quieta": [0.39, [0.13, 0.63]], "semestres_que_le_gana_a_hoy": 47.62}
+@@ EXAMEN_CEDEARS SEÑAL SIGUIENTE {"tras_perdida": [2421, -1.24], "tras_ganancia": [4285, -1.14], "diferencia": [-0.1, [-0.59, 0.4]]}
+@@ EXAMEN_CEDEARS {"ruedas": 120, "n": 7713, "papeles": 349, "llegan_al_objetivo": 60.27, "desde": "2016-12-27", "hasta": "2026-07-02"}
+@@ EXAMEN_CEDEARS 120 {"alarma": "MANTENER", "reinvierte": 8.74, "quieta": 8.74, "peor5": -41.16, "peor5_plata_quieta": -41.16, "terminan_ganando": 61.71, "saltan": 0.0, "contra_hoy": [2.13, [1.5, 2.79]], "contra_hoy_plata_quieta": [7.34, [4.21, 10.8]], "semestres_que_le_gana_a_hoy": 90.48}
+@@ EXAMEN_CEDEARS 120 {"alarma": "HOY", "reinvierte": 6.61, "quieta": 1.4, "peor5": -19.69, "peor5_plata_quieta": -14.32, "terminan_ganando": 60.78, "saltan": 89.15, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ EXAMEN_CEDEARS 120 {"alarma": "QUIETA", "reinvierte": 6.51, "quieta": 2.95, "peor5": -21.06, "peor5_plata_quieta": -15.42, "terminan_ganando": 40.5, "saltan": 65.19, "contra_hoy": [-0.1, [-0.66, 0.37]], "contra_hoy_plata_quieta": [1.55, [0.5, 2.61]], "semestres_que_le_gana_a_hoy": 57.14}
+@@ EXAMEN_CEDEARS 120 {"alarma": "COMPRA_5", "reinvierte": 6.51, "quieta": 2.16, "peor5": -20.31, "peor5_plata_quieta": -14.49, "terminan_ganando": 32.43, "saltan": 76.64, "contra_hoy": [-0.1, [-0.46, 0.22]], "contra_hoy_plata_quieta": [0.76, [0.12, 1.36]], "semestres_que_le_gana_a_hoy": 47.62}
+@@ EXAMEN_CEDEARS 120 {"alarma": "MITAD_8", "reinvierte": 6.46, "quieta": 1.9, "peor5": -20.36, "peor5_plata_quieta": -14.81, "terminan_ganando": 55.28, "saltan": 81.17, "contra_hoy": [-0.15, [-0.4, 0.06]], "contra_hoy_plata_quieta": [0.5, [0.11, 0.88]], "semestres_que_le_gana_a_hoy": 33.33}
+@@ EXAMEN_SP {"ruedas": 60, "n": 19494, "papeles": 342, "llegan_al_objetivo": 36.86, "desde": "2002-10-18", "hasta": "2026-07-02"}
+@@ EXAMEN_SP 60 {"alarma": "MANTENER", "reinvierte": 3.32, "quieta": 3.32, "peor5": -26.92, "peor5_plata_quieta": -26.92, "terminan_ganando": 60.95, "saltan": 0.0, "contra_hoy": [0.95, [0.76, 1.13]], "contra_hoy_plata_quieta": [2.24, [1.51, 2.93]], "semestres_que_le_gana_a_hoy": 91.84}
+@@ EXAMEN_SP 60 {"alarma": "HOY", "reinvierte": 2.37, "quieta": 1.07, "peor5": -19.46, "peor5_plata_quieta": -13.33, "terminan_ganando": 63.85, "saltan": 75.82, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ EXAMEN_SP 60 {"alarma": "QUIETA", "reinvierte": 2.72, "quieta": 2.13, "peor5": -20.38, "peor5_plata_quieta": -14.33, "terminan_ganando": 51.86, "saltan": 39.11, "contra_hoy": [0.35, [0.24, 0.47]], "contra_hoy_plata_quieta": [1.06, [0.69, 1.43]], "semestres_que_le_gana_a_hoy": 79.59}
+@@ EXAMEN_SP 60 {"alarma": "COMPRA_5", "reinvierte": 2.56, "quieta": 1.63, "peor5": -19.6, "peor5_plata_quieta": -13.51, "terminan_ganando": 41.73, "saltan": 56.04, "contra_hoy": [0.19, [0.1, 0.28]], "contra_hoy_plata_quieta": [0.55, [0.36, 0.76]], "semestres_que_le_gana_a_hoy": 75.51}
+@@ EXAMEN_SP 60 {"alarma": "MITAD_8", "reinvierte": 2.47, "quieta": 1.56, "peor5": -19.94, "peor5_plata_quieta": -13.83, "terminan_ganando": 59.02, "saltan": 59.36, "contra_hoy": [0.1, [0.02, 0.19]], "contra_hoy_plata_quieta": [0.49, [0.31, 0.66]], "semestres_que_le_gana_a_hoy": 65.31}
+@@ EXAMEN_SP SEÑAL SIGUIENTE {"tras_perdida": [5915, -1.14], "tras_ganancia": [11854, -1.26], "diferencia": [0.13, [-0.17, 0.43]]}
+@@ EXAMEN_SP {"ruedas": 120, "n": 19494, "papeles": 342, "llegan_al_objetivo": 58.01, "desde": "2002-10-18", "hasta": "2026-07-02"}
+@@ EXAMEN_SP 120 {"alarma": "MANTENER", "reinvierte": 6.95, "quieta": 6.95, "peor5": -34.03, "peor5_plata_quieta": -34.03, "terminan_ganando": 64.53, "saltan": 0.0, "contra_hoy": [1.12, [0.79, 1.46]], "contra_hoy_plata_quieta": [5.51, [3.91, 7.01]], "semestres_que_le_gana_a_hoy": 77.55}
+@@ EXAMEN_SP 120 {"alarma": "HOY", "reinvierte": 5.83, "quieta": 1.44, "peor5": -21.93, "peor5_plata_quieta": -13.48, "terminan_ganando": 64.93, "saltan": 88.51, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ EXAMEN_SP 120 {"alarma": "QUIETA", "reinvierte": 5.86, "quieta": 3.53, "peor5": -23.16, "peor5_plata_quieta": -14.85, "terminan_ganando": 44.63, "saltan": 56.25, "contra_hoy": [0.03, [-0.18, 0.22]], "contra_hoy_plata_quieta": [2.08, [1.28, 2.84]], "semestres_que_le_gana_a_hoy": 53.06}
+@@ EXAMEN_SP 120 {"alarma": "COMPRA_5", "reinvierte": 5.83, "quieta": 2.48, "peor5": -22.3, "peor5_plata_quieta": -13.76, "terminan_ganando": 33.15, "saltan": 71.64, "contra_hoy": [-0.01, [-0.15, 0.13]], "contra_hoy_plata_quieta": [1.04, [0.62, 1.47]], "semestres_que_le_gana_a_hoy": 51.02}
+@@ EXAMEN_SP 120 {"alarma": "MITAD_8", "reinvierte": 5.76, "quieta": 2.26, "peor5": -22.61, "peor5_plata_quieta": -14.15, "terminan_ganando": 59.46, "saltan": 78.22, "contra_hoy": [-0.07, [-0.2, 0.05]], "contra_hoy_plata_quieta": [0.82, [0.49, 1.13]], "semestres_que_le_gana_a_hoy": 51.02}
+@@ VARA {'QUIETA_60': [False, True], 'QUIETA_120': [False, False], 'SALTEAR': [False, False]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"ruedas": 60, "n": 398, "papeles": 37, "llegan_al_objetivo": 55.03, "desde": "2017-10-25", "hasta": "2026-06-29"}
+@@ ARGENTINAS 60 {"alarma": "MANTENER", "reinvierte": 0.93, "quieta": 0.93, "peor5": -45.95, "peor5_plata_quieta": -45.95, "terminan_ganando": 42.46, "saltan": 0.0, "contra_hoy": [2.93, [-0.54, 5.66]], "contra_hoy_plata_quieta": [1.92, [-5.73, 8.33]], "semestres_que_le_gana_a_hoy": 76.47}
+@@ ARGENTINAS 60 {"alarma": "HOY", "reinvierte": -1.99, "quieta": -0.99, "peor5": -43.35, "peor5_plata_quieta": -18.81, "terminan_ganando": 39.2, "saltan": 95.73, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ ARGENTINAS 60 {"alarma": "QUIETA", "reinvierte": -1.12, "quieta": 0.58, "peor5": -44.28, "peor5_plata_quieta": -20.38, "terminan_ganando": 27.14, "saltan": 82.16, "contra_hoy": [0.87, [-0.65, 2.41]], "contra_hoy_plata_quieta": [1.56, [-1.98, 5.56]], "semestres_que_le_gana_a_hoy": 52.94}
+@@ ARGENTINAS 60 {"alarma": "COMPRA_5", "reinvierte": -1.71, "quieta": -0.66, "peor5": -43.61, "peor5_plata_quieta": -19.09, "terminan_ganando": 25.88, "saltan": 90.2, "contra_hoy": [0.29, [-0.45, 1.17]], "contra_hoy_plata_quieta": [0.33, [-0.96, 1.92]], "semestres_que_le_gana_a_hoy": 47.06}
+@@ ARGENTINAS 60 {"alarma": "MITAD_8", "reinvierte": -1.75, "quieta": -0.81, "peor5": -43.68, "peor5_plata_quieta": -19.36, "terminan_ganando": 39.45, "saltan": 93.47, "contra_hoy": [0.24, [-0.34, 0.95]], "contra_hoy_plata_quieta": [0.17, [-1.02, 1.54]], "semestres_que_le_gana_a_hoy": 35.29}
+@@ ARGENTINAS SEÑAL SIGUIENTE {"tras_perdida": [169, -3.39], "tras_ganancia": [130, -0.85], "diferencia": [-2.55, [-4.41, -1.22]]}
+@@ ARGENTINAS {"ruedas": 120, "n": 398, "papeles": 37, "llegan_al_objetivo": 65.83, "desde": "2017-10-25", "hasta": "2026-06-29"}
+@@ ARGENTINAS 120 {"alarma": "MANTENER", "reinvierte": 0.84, "quieta": 0.84, "peor5": -62.03, "peor5_plata_quieta": -62.03, "terminan_ganando": 46.98, "saltan": 0.0, "contra_hoy": [1.47, [-5.01, 6.56]], "contra_hoy_plata_quieta": [1.92, [-10.82, 13.54]], "semestres_que_le_gana_a_hoy": 58.82}
+@@ ARGENTINAS 120 {"alarma": "HOY", "reinvierte": -0.64, "quieta": -1.08, "peor5": -53.02, "peor5_plata_quieta": -18.81, "terminan_ganando": 38.94, "saltan": 98.74, "contra_hoy": [0.0, [0.0, 0.0]], "contra_hoy_plata_quieta": [0.0, [0.0, 0.0]], "semestres_que_le_gana_a_hoy": 0.0}
+@@ ARGENTINAS 120 {"alarma": "QUIETA", "reinvierte": -0.52, "quieta": -0.33, "peor5": -53.73, "peor5_plata_quieta": -20.38, "terminan_ganando": 25.88, "saltan": 96.98, "contra_hoy": [0.12, [-1.31, 1.49]], "contra_hoy_plata_quieta": [0.75, [-2.74, 5.08]], "semestres_que_le_gana_a_hoy": 35.29}
+@@ ARGENTINAS 120 {"alarma": "COMPRA_5", "reinvierte": -0.83, "quieta": -1.35, "peor5": -53.57, "peor5_plata_quieta": -19.09, "terminan_ganando": 24.62, "saltan": 97.99, "contra_hoy": [-0.2, [-0.89, 0.53]], "contra_hoy_plata_quieta": [-0.26, [-1.45, 1.19]], "semestres_que_le_gana_a_hoy": 35.29}
+@@ ARGENTINAS 120 {"alarma": "MITAD_8", "reinvierte": -0.71, "quieta": -1.04, "peor5": -53.55, "peor5_plata_quieta": -19.36, "terminan_ganando": 38.94, "saltan": 98.24, "contra_hoy": [-0.08, [-0.6, 0.48]], "contra_hoy_plata_quieta": [0.05, [-1.24, 1.54]], "semestres_que_le_gana_a_hoy": 35.29}
+segundos 38
