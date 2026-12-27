@@ -151,6 +151,25 @@ def compras(cual, nombre, P, S, h, fechas, entrada, monto, lo, ideas):
     print("@@B", cual, json.dumps(out, ensure_ascii=False), flush=True)
 
 
+def despues(cual, nombre, P, S, h, fechas, entrada, monto, lo, ideas):
+    """Agregado DESPUÉS de la primera corrida: las compras que piden 55% o menos, contra TODOS los papeles que ese día también pedían 55% o menos.
+    Si la ventaja desaparece, no la pone la regla: es que los papeles movidos que hoy existen son los que sobrevivieron."""
+    T = len(fechas); corte = lo + int((T - lo) * .7); F = CC.futuro(P, h, entrada, monto); S = S.copy(); S[:lo] = False
+    mov = ideas(h)[3]
+    with np.errstate(all="ignore"):
+        F55 = np.where(50 + 60 / mov <= 55, F, np.nan); g_t = np.nanmean(F, axis=1); g_55 = np.nanmean(F55, axis=1)
+    d, j = unicas(S, F55, h); g = F[d, j] - 1.2; x = g - g_55[d]; mes = np.array([fechas[k][:7] for k in d]); rng = np.random.default_rng(2)
+    out = {"regla": nombre, "plazo": h}
+    for t, m, sl in (("primero", d + h < corte, slice(lo, corte - h)), ("final", d >= corte, slice(corte, T))):
+        if m.sum() < 20: out[t] = {"n": int(m.sum())}; continue
+        idx = [np.flatnonzero(m & (mes == u)) for u in np.unique(mes[m])]
+        b = [np.concatenate([idx[i] for i in rng.integers(0, len(idx), len(idx))]) for _ in range(1000)]
+        out[t] = {"n": int(m.sum()), "papeles": len(set(j[m])), "neto": r2(g[m].mean()), "mediana": r2(np.median(g[m])), "neto_sin_5_mejores": r2(np.sort(g[m])[:-5].mean()),
+                  "contra_movidos": r2(x[m].mean()), "rango90": [r2(v) for v in np.percentile([x[i].mean() for i in b], [5, 95])],
+                  "movidos_menos_grupo_cualquier_dia": r2(np.nanmean((g_55 - g_t)[sl]))}
+    print("@@D", cual, json.dumps(out, ensure_ascii=False), flush=True)
+
+
 def ideas_de(P):
     C, H, L = P["C"], P["H"], P["L"]; pc = atras(C, 1)
     with np.errstate(all="ignore"):
@@ -182,6 +201,7 @@ def analizar(cual, P, tks, fechas, reglas, entrada, monto, lo_regla=None):
     idf = ideas_de(P)
     for k, (S, h) in reglas.items():
         compras(cual, k, P, S, h, fechas, entrada, monto, (lo_regla or {}).get(k, 260), idf)
+        despues(cual, k, P, S, h, fechas, entrada, monto, (lo_regla or {}).get(k, 260), idf)
 
 
 def correr(cual):
