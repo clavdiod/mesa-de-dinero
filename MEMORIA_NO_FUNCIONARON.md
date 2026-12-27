@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-56 ideas: 53 no funcionaron y 3 no se pudieron probar.
+57 ideas: 54 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -324,12 +324,20 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 
 ## Cuánto comprar y cómo votar
 
+**Penitencia (dejar afuera 7 días un papel cuyas 2 últimas ideas perdieron)** (27/12/2026)
+
+- Dónde: CEDEARs 10 años (5.256 compras en penitencia), S&P 500 fuera de CEDEARs desde 2002 (10.335) y argentinas 10 años (531), a 20 ruedas
+- El número: Contra el resto de las compras: CEDEARs -0,19, S&P +0,15 y argentinas -0,48 puntos, con el cero adentro en los tres. Con 1 o 3 pérdidas, tampoco.
+- Qué quedó: Pasó a ser un aviso, no frena
+- Volver a probar si: hay suficientes propuestas reales del Comité para medirla con ellas
+- Fuente: rama claude/prueba-penitencia · scripts/resultados/penitencia.md
+
 **Saltear un papel porque la operación anterior en ese papel perdió** (27/12/2026)
 
 - Dónde: CEDEARs 10 años (6.706 casos), S&P 500 fuera de CEDEARs desde 2002 (17.769) y argentinas 10 años (299)
-- El número: Tras una pérdida contra tras una ganancia: CEDEARs -0,10 y S&P +0,13 puntos, con el cero adentro. Argentinas -2,55, con pocos casos: solo pista.
+- El número: Tras una pérdida contra tras una ganancia: CEDEARs -0,10 y S&P +0,13 puntos, con el cero adentro. Argentinas -2,55, con pocos casos; con más casos (1.015) no se repitió: -0,03.
 - Qué quedó: No se agregó
-- Volver a probar si: hay más casos de argentinas
+- Volver a probar si: datos nuevos o una regla distinta
 - Fuente: rama claude/prueba-no-mover-alarma · scripts/resultados/no_mover_alarma.md
 
 **Ajustar el monto según la volatilidad, papel por papel** (26/12/2026)

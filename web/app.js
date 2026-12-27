@@ -64,6 +64,7 @@ function tarjeta(p) {
     </div>
     <p class="tenue" style="margin:6px 0">${p.cantidad_sugerida ? `Cantidad sugerida: ${num(p.cantidad_sugerida, 0)} (≈ $${num(p.cantidad_sugerida * pl.entrada, 0)})${p.tamano_mitad ? ", la mitad de lo normal por la mala racha" : ""}. ` : ""}Arriesga ${num(pl.riesgo_pct, 1)}% para ganar ${num(pl.recompensa_pct, 1)}%. Vence ${esc(fecha(pl.vence))}.</p>
     ${p.tope_posicion ? `<p class="tenue" style="margin:6px 0">📏 ${esc(p.tope_posicion)}</p>` : ""}
+    ${p.aviso_racha ? `<p style="margin:6px 0">⚠️ ${esc(p.aviso_racha)}</p>` : ""}
     ${p.liquidez?.texto ? `<p class="${p.liquidez.alerta ? "" : "tenue"}" style="margin:6px 0">${p.liquidez.fuerte ? "🚨" : p.liquidez.alerta ? "⚠️" : "💧"} ${esc(p.liquidez.texto)}</p>` : ""}
     ${p.arbitraje?.texto ? `<p class="tenue" style="margin:6px 0">💵 ${esc(p.arbitraje.texto)}</p>` : ""}
     ${p.exposicion?.texto ? `<p class="${p.exposicion.alerta ? "" : "tenue"}" style="margin:6px 0">${p.exposicion.alerta ? "⚠️ " : ""}🇦🇷 ${esc(p.exposicion.texto)}</p>` : ""}
@@ -326,9 +327,9 @@ function pintarResumenHoy() {
   const ops = Object.values(est.oportunidades || {}).reduce((n, l) => n + l.length, 0);
   const clima = est.clima || "—", t = SIM_RES?.total || {};
   const pr = est.fecha === HOY() ? est.protecciones || {} : {}, pens = Object.entries(pr.penitencia || {});
-  const freno = pr.pausa || pr.mitad || pens.length ? `<div class="card" style="border-color:${pr.mitad ? "#d29922" : "var(--rojo)"}"><b>${pr.pausa ? "🛑 Protección activa: hoy el Comité no propone compras" : pr.mitad ? "⚠️ Mala racha: el Comité propone con la mitad del tamaño" : "🛑 Papeles en penitencia"}</b>
+  const freno = pr.pausa || pr.mitad || pens.length ? `<div class="card" style="border-color:${pr.pausa ? "var(--rojo)" : "#d29922"}"><b>${pr.pausa ? "🛑 Protección activa: hoy el Comité no propone compras" : pr.mitad ? "⚠️ Mala racha: el Comité propone con la mitad del tamaño" : "⚠️ Papeles que vienen de perder"}</b>
     ${(pr.motivos || []).map((m) => `<p class="tenue" style="margin:4px 0 0">${esc(m)}</p>`).join("")}
-    ${pens.length ? `<p class="tenue" style="margin:6px 0 0">${pens.map(([tk, x]) => `<b class="link" data-abrir-debate="${esc(tk)}">${esc(tk)}</b> hasta el ${esc(fecha(x.hasta))}`).join(" · ")} <span>(perdieron sus 2 últimas propuestas)</span></p>` : ""}</div>` : "";
+    ${pens.length ? `<p class="tenue" style="margin:6px 0 0">${pens.map(([tk, x]) => `<b class="link" data-abrir-debate="${esc(tk)}">${esc(tk)}</b>`).join(" · ")} <span>(perdieron sus 2 últimas propuestas: es un aviso, se pueden proponer igual)</span></p>` : ""}</div>` : "";
   // 17/11: el parte de cada ronda (lo más nuevo arriba): la mesa dice qué decidió, incluido "no invertir"
   const partes = (est.partes || []).filter((x) => x && x.fecha === est.fecha);
   const colP = (x) => x.nivel === "atencion" ? "var(--rojo)" : x.nivel === "novedad" ? "#d29922" : "var(--verde)";
@@ -1773,7 +1774,7 @@ async function verDebate(tk) {
       <div style="text-align:right"><b style="font-size:18px">${num(ult)}</b><br><span class="chip ${vari > 0 ? "verde" : vari < 0 ? "rojo" : ""}">${pct(vari)}</span></div></div></div>`;
     // memoria por papel: lo que pasó las veces anteriores que la mesa tuvo una idea con este papel
     const mem = (ESTADO.estado?.memoria || {})[tk] || [], pen = (ESTADO.estado?.protecciones?.penitencia || {})[tk];
-    if (pen) html += `<div class="card" style="border-color:var(--rojo)"><b>🛑 En penitencia</b><p class="tenue" style="margin:4px 0 0">${esc(pen.motivo)}</p></div>`;
+    if (pen) html += `<div class="card" style="border-color:#d29922"><b>⚠️ Viene de perder dos veces</b><p class="tenue" style="margin:4px 0 0">${esc(pen.motivo)}</p></div>`;
     if (mem.length) html += `<div class="card"><b>📓 La última vez con ${esc(tk)}</b>${mem.map((m) => `<div class="evento"><span class="ev-ic">${m.ok ? "✅" : "❌"}</span><span>${esc(m.texto)}</span></div>`).join("")}</div>`;
     if (e) {
       const [col, eti] = VEREDICTO[e.supervisor.veredicto] || VEREDICTO.neutral;

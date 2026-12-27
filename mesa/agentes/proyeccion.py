@@ -214,9 +214,7 @@ def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuesta
         pot = round((objetivo / precio - 1) * 100, 1) if objetivo else None
         a_piso = round((piso / precio - 1) * 100, 1) if piso else None
         mesa = op.get("veredicto")
-        if penitencia and tk in penitencia:
-            consejo, motivo = "Vigilar", "La mesa perdió sus 2 últimas ideas con este papel: está en penitencia."
-        elif piso and precio <= piso and (hora or "11:00") >= "11:00":  # 03/11: antes de las 11 no hay precio real
+        if piso and precio <= piso and (hora or "11:00") >= "11:00":  # 03/11: antes de las 11 no hay precio real
             consejo, motivo = "Vender", ("Tocó la alarma de dejar correr (20% debajo del máximo, nunca debajo de tu compra): salí." if toco and not mio else
                                          "Perforó el piso" + (" (stop del plan)" if p else "") + ": la idea no se está dando.")
         elif a_piso is not None and a_piso > -3:
@@ -240,6 +238,8 @@ def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuesta
         else:
             consejo, motivo = "Mantener", ("La mesa está a favor." if mesa == "a favor" else "Sin señales fuertes en ningún sentido.") + \
                 (f" Le queda {pot:.0f}% hasta el objetivo." if pot and pot > 0 else "")
+        if penitencia and tk in penitencia:  # 27/12: solo avisa. Antes iba primero y tapaba el «Vender» al tocar la alarma
+            motivo += " Ojo: la mesa perdió sus 2 últimas ideas con este papel."
         from ..nucleo.calc import spread_pct
         sp = spread_pct(t, hora)
         if sp and sp >= 2:
