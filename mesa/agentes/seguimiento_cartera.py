@@ -184,7 +184,10 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # "subir la alarma a 202,88, la mitad de lo mejor que llegó a ganar"; al día siguiente, con el ir y venir normal,
         # bajó a 202,25 y avisó "salir"): en una posición a meses no se asegura ganancia por regla (Clau). Mandan el stop y
         # el objetivo del plan; la alarma se sube solo al llegar al objetivo ("dejar correr") o si lo decide Clau.
-        if plan_largo:
+        # 27/12: CEDEAR que ya llegó al objetivo de su idea: manda la alarma de dejar correr (20% debajo del máximo, nunca debajo de la
+        # compra). Las reglas de "la mitad de lo ganado" no la acercan ni piden salir antes (ver proyeccion.alarma_correr).
+        corre20 = x.get("alarma_correr") if x.get("toco_objetivo") else None
+        if plan_largo or corre20:
             pass
         elif compra_p and riesgo_u and precio >= compra_p + 2 * riesgo_u:
             nuevo_stop = round(compra_p + riesgo_u, 2)
@@ -195,7 +198,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # 02/11 (Clau: "no quiero no perder, quiero ganar"): desde +5% la alarma asegura la MITAD de lo mejor que llegó
         # a ganar, no el precio de compra. Si sigue subiendo, la alarma sube con el máximo.
         mx_ = max(float(x.get("max_desde_compra") or precio), precio)
-        if compra_p and res is not None and res >= 5 and not plan_largo:
+        if compra_p and res is not None and res >= 5 and not plan_largo and not corre20:
             nuevo_stop = max(nuevo_stop or 0, round(compra_p + (mx_ - compra_p) / 2, 2))
         if nuevo_stop and piso and nuevo_stop <= piso:
             nuevo_stop = None  # el stop que tenés ya protege eso
@@ -221,7 +224,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
         # "devolviste la ganancia" no tiene sentido: ahí manda la alarma de venta.
         # 27/11 (EDN, posición a 3 meses: "VENDÉ TODO" al día siguiente de comprarla porque subió 6% y volvió a +1,4%): en una
         # idea larga el ida y vuelta de un día es ruido; ahí mandan la alarma y el objetivo del plan, no esta regla.
-        devolviendo = bool(abierto and not plan_largo and gan_max is not None and gan_max >= 5 and res is not None
+        devolviendo = bool(abierto and not plan_largo and not corre20 and gan_max is not None and gan_max >= 5 and res is not None
                            and 0 < res <= gan_max / 2 - 0.5 and (dias or 0) >= 1)
         if devolviendo:
             # 26/11 (Clau: "prefiero que analicen los analistas y si creen que va a seguir subiendo la mantengo, no quiero
@@ -249,6 +252,13 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
             else:  # sin el análisis de los agentes, el aviso de siempre
                 sug, por_que = "vender_mitad", (f"Llegó a ganar {_m(gan_max, 1)}% (máximo {_p(mx)}) y ya devolvió más de la mitad: hoy vas {_m(res, 1)}%. "
                                                 "Asegurá al menos la mitad.")
+        elif cons.startswith("Dejar correr") and corre20:
+            propia = piso if x.get("alarma_propia") else None
+            if corre20 < precio and not (propia and corre20 <= propia):
+                nuevo_stop = corre20
+                ops.insert(1, {"accion": "subir_stop", "nivel": corre20, "texto": f"Poner la alarma de venta en {_p(corre20)} y dejar correr hacia {_p(obj)}. "
+                               "Va 20% debajo del máximo y nunca debajo de tu compra; si sigue subiendo, sube con el máximo."})
+            sug, por_que = ("subir_stop" if nuevo_stop else "mantener"), x.get("motivo")
         elif cons.startswith("Dejar correr") and compra_p:
             # stop que sube solo: nunca debajo de tu compra ni del objetivo cumplido, y a ~6% del máximo alcanzado
             oi = x.get("objetivo_idea") or 0
@@ -384,6 +394,8 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
             if a_vender * 2 <= len(puntos) and not devolviendo and sug == "vender_mitad" and not (ou and precio >= ou):
                 # la mayoría de lo que mira la mesa sigue a favor: no hace falta vender; se protege lo ganado
                 lvl = round(max(compra_p or 0, (x.get("objetivo_idea") or 0) * 0.97, (mx or precio) * 0.94), 2) if compra_p else None
+                if corre20:  # 27/12: la misma alarma de dejar correr; si la tuya ya está más arriba, queda la tuya
+                    lvl = max(corre20, piso or 0)
                 if lvl and lvl < precio:
                     nuevo_stop = lvl
                     if not any(o["accion"] == "subir_stop" for o in ops):

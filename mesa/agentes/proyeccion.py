@@ -58,6 +58,11 @@ def _tecnico_cercano(velas: list[dict], precio: float) -> float | None:
     return max(v1) if v1 and max(v1) > precio * 1.03 else None
 
 
+def alarma_correr(compra: float, maximo: float) -> float:
+    """27/12: CEDEAR que ya llegó al objetivo de su idea. Alarma 20% debajo del máximo, nunca debajo de la compra."""
+    return round(max(compra, maximo * 0.80), 2)
+
+
 def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuestas: list[dict], consensos: dict,
                  precio_usa: dict, ministro: list[dict] | None, cobros: list[dict], penitencia: dict | None = None,
                  alertas: dict | None = None, hora: str | None = None, libreta: list[dict] | None = None) -> dict:
@@ -170,7 +175,26 @@ def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuesta
         # la idea ya llegó a su objetivo: no se vende por eso. Se busca el SIGUIENTE objetivo (lo que todavía puede subir)
         # y se deja correr con un stop que sube solo. Así no se vende a 3.600 algo que puede ir a 5.000.
         corre = False
-        if idea and objetivo and precio >= objetivo * 0.99:
+        # 27/12 (probado con la historia, rama claude/prueba-dejar-correr): en CEDEARs la alarma pegada (3% debajo del objetivo, 6% del
+        # máximo) vendía casi siempre a las 2 o 3 semanas. Desde que cierra en el objetivo la alarma va 20% debajo del máximo y nunca
+        # debajo de la compra, aunque después el precio vuelva a quedar debajo del objetivo. Una alarma que ya pusiste no se baja.
+        toco = bool(idea and objetivo and compra and objetivo > compra and grupo == "cedears" and pos.get("fecha") and
+                    (precio >= objetivo * 0.99 or any((v.get("cierre") or 0) >= objetivo * 0.99 for v in velas if v.get("fecha", "") > pos["fecha"])))
+        if toco:
+            from datetime import date as _dt
+            from .seguimiento_cartera import ruedas_entre
+            lvl_ = alarma_correr(compra, x.get("max_desde_compra") or precio)
+            ult3 = [v["cierre"] for v in velas if v.get("cierre") and v.get("fecha", "") > pos["fecha"]][-3:]
+            # posición a meses (40 ruedas o más): sigue con su plan, como siempre. Y si perforó la alarma hace 3 ruedas o más, ya pasó el
+            # momento que se probó: siguen las reglas de antes (si no, el primer día pediría vender papeles que cayeron hace semanas).
+            larga = bool(pos.get("vence") and ruedas_entre(_dt.fromisoformat(pos["fecha"]), _dt.fromisoformat(pos["vence"])) >= 40)
+            vieja = precio <= lvl_ and len(ult3) == 3 and max(ult3) <= lvl_
+            toco = not larga and not vieja
+        if toco:
+            x["toco_objetivo"], x["alarma_propia"], x["alarma_correr"] = True, bool(mio), lvl_
+            if not mio:
+                piso = x["alarma_correr"]  # el piso técnico de un mes queda pegado al precio: acá manda la alarma de dejar correr
+        if idea and objetivo and (precio >= objetivo * 0.99 or toco):
             x["objetivo_idea"] = _f(objetivo)
             co = consensos.get(tk) or {}
             us = precio_usa.get(tk)
@@ -182,6 +206,8 @@ def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuesta
                     sig, f_sig = oa, f"promedio de {n_an} analistas de Wall Street"
             if sig is None and rg and rg[1] > precio * 1.03:
                 sig, f_sig = rg[1], "techo normal a 1 mes según cómo se viene moviendo"
+            if not sig and toco and precio < objetivo * 0.99:
+                sig, f_sig = objetivo, "volver al objetivo de la idea"
             if sig:
                 fuente = (f"ya cumplió el objetivo de la idea ({_m(objetivo, 0)}); siguiente: {f_sig}")
                 objetivo, corre = sig, True
@@ -191,12 +217,14 @@ def para_cartera(cartera: list[dict], titulo, velas_de, opinion: dict, propuesta
         if penitencia and tk in penitencia:
             consejo, motivo = "Vigilar", "La mesa perdió sus 2 últimas ideas con este papel: está en penitencia."
         elif piso and precio <= piso and (hora or "11:00") >= "11:00":  # 03/11: antes de las 11 no hay precio real
-            consejo, motivo = "Vender", "Perforó el piso" + (" (stop del plan)" if p else "") + ": la idea no se está dando."
+            consejo, motivo = "Vender", ("Tocó la alarma de dejar correr (20% debajo del máximo, nunca debajo de tu compra): salí." if toco and not mio else
+                                         "Perforó el piso" + (" (stop del plan)" if p else "") + ": la idea no se está dando.")
         elif a_piso is not None and a_piso > -3:
             consejo, motivo = "Vigilar", f"Está a {_m(abs(a_piso), 1)}% del piso: si lo perfora, salir."
         elif corre and mesa != "en contra":
             consejo, motivo = "Dejar correr", (f"Llegó al objetivo de la idea ({_m(x['objetivo_idea'], 0)}) y todavía puede subir: próximo objetivo "
-                                               f"{_m(objetivo, 0)} (+{pot:.0f}%). No vender: subir el stop para no devolver lo ganado.")
+                                               f"{_m(objetivo, 0)} (+{pot:.0f}%). No vender: " + ("la alarma va 20% debajo del máximo y nunca debajo de tu compra." if toco else
+                                                                                       "subir el stop para no devolver lo ganado."))
         elif corre:
             consejo, motivo = "Tomar parte", "Llegó al objetivo de la idea y la mesa hoy está en contra: asegurar una parte."
         elif idea and objetivo and (precio >= objetivo or (idea.get("estado") == "se_dio" and pot is not None and pot <= 6)):

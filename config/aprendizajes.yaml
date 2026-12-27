@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-27'
+  caso: 'Dejar correr en CEDEARs: la alarma estaba demasiado cerca'
+  que_paso: 'Al llegar al objetivo la alarma quedaba 3% debajo del objetivo y 6% debajo del máximo. Con la historia (2.571 casos de CEDEARs desde 2017 y 5.914 de empresas de EE.UU. que no son CEDEAR) saltó en más de 90 de cada 100, a las 2 o 3 semanas. Con 20% debajo del máximo, nunca debajo de la compra, rindió entre 1,0 y 1,6 puntos más desde el objetivo. Contando todas las compras, también las que no llegan, la mejora es de 0,14 a 0,29 puntos por operación.'
+  leccion: 'Una regla se prueba dentro del sistema completo, desde la compra: medida sola parecía mucho más importante.'
+  cambio: 'En CEDEARs comprados por una idea corta, desde que cierran en el objetivo la alarma va 20% debajo del máximo y nunca debajo de la compra. No baja una alarma ya puesta. Las posiciones a meses y las acciones argentinas no cambian.'
 - fecha: '2026-12-26'
   caso: 'Técnico e Historiador en CEDEARs: solo confirman'
   que_paso: 'A partir de una guía que trajo Clau se pasaron las reglas que originan compras por cuatro controles con 10 años de precios (suerte, tramo final, costo doble y contra tener todo el grupo). En CEDEARs, el Técnico perdió plata por compra en el tramo inicial y en el final: quiebre -0,7% y -0,5%, soporte -0,9% y -0,6%. El Historiador, -1,2% y +0,1%. Los dos rindieron menos que comprar todo el grupo esos mismos días.'
