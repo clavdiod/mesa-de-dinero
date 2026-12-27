@@ -5,6 +5,15 @@
 - fecha: '2026-12-27'
   tema: Vender y alarmas
   estado: no funcionó
+  idea: Supertrend como alarma de dejar correr, en lugar de 20% debajo del máximo
+  donde: CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, a 60 ruedas; argentinas 10 años
+  numero: 'Contra la alarma de hoy: con 3 ATR +0,05 y -0,05 puntos; con 8 ATR +0,18 y +0,02, con el cero adentro. Sola desde la compra rinde más (+1,5 y +0,8), pero el peor 5% de los CEDEARs pasa de -21% a -30%.'
+  quedo: Sigue la alarma 20% debajo del máximo
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-tortugas-supertrend · scripts/resultados/tortugas_supertrend.md
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
   idea: Vender una ganadora por un clímax de volumen
   donde: CEDEARs y argentinas, 10 años
   numero: 'Después del clímax los CEDEARs subieron 4,2% en 20 ruedas (304 casos); contra ganadoras parecidas +0,8 (rango -1,7 a +3,4). Argentinas: solo 29 casos.'
@@ -254,6 +263,15 @@
   quedo: No se agregó
   volver_si: datos nuevos o una regla distinta
   fuente: rama claude/prueba-weinstein-pocket · scripts/resultados/weinstein_pocket.md
+- fecha: '2026-12-27'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Sistema de las Tortugas (comprar arriba del máximo de 55 ruedas, vender debajo del mínimo de 20) y sus variantes
+  donde: CEDEARs 10 años, S&P 500 fuera de CEDEARs desde 2002, argentinas 10 años
+  numero: 'Neto por compra: CEDEARs +2,2%, S&P +1,3%, argentinas -1,1%. Contra tener el grupo en las mismas ruedas: -0,4, -1,4 y -4,0 puntos. Cartera: +5,9% y +6,5% por año contra +16% del grupo.'
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-tortugas-supertrend · scripts/resultados/tortugas_supertrend.md
 - fecha: '2026-12-24'
   tema: Empresas y libros
   estado: no funcionó
