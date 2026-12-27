@@ -5,6 +5,15 @@
 - fecha: '2026-12-27'
   tema: Vender y alarmas
   estado: no funcionó
+  idea: No mover la alarma hasta el objetivo (tope 8% fijo), en lugar de asegurar la mitad de lo ganado desde +5%
+  donde: CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, a 60 ruedas; argentinas 10 años
+  numero: 'Reinvirtiendo: CEDEARs +0,23 (rango -0,01 a +0,45), S&P +0,35 (+0,24 a +0,47). No pasó por muy poco. Terminan ganando 47 de cada 100 en vez de 60 (CEDEARs). Con la plata quieta: +0,9 y +1,1.'
+  quedo: Sigue la sugerencia de asegurar la mitad
+  volver_si: hay datos nuevos de CEDEARs, porque quedó en el límite
+  fuente: rama claude/prueba-no-mover-alarma · scripts/resultados/no_mover_alarma.md
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
   idea: Supertrend como alarma de dejar correr, en lugar de 20% debajo del máximo
   donde: CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, a 60 ruedas; argentinas 10 años
   numero: 'Contra la alarma de hoy: con 3 ATR +0,05 y -0,05 puntos; con 8 ATR +0,18 y +0,02, con el cero adentro. Sola desde la compra rinde más (+1,5 y +0,8), pero el peor 5% de los CEDEARs pasa de -21% a -30%.'
@@ -344,6 +353,15 @@
   quedo: Solo información
   volver_si: datos nuevos o una regla distinta
   fuente: bitácora 23/10/2026
+- fecha: '2026-12-27'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Saltear un papel porque la operación anterior en ese papel perdió
+  donde: CEDEARs 10 años (6.706 casos), S&P 500 fuera de CEDEARs desde 2002 (17.769) y argentinas 10 años (299)
+  numero: 'Tras una pérdida contra tras una ganancia: CEDEARs -0,10 y S&P +0,13 puntos, con el cero adentro. Argentinas -2,55, con pocos casos: solo pista.'
+  quedo: No se agregó
+  volver_si: hay más casos de argentinas
+  fuente: rama claude/prueba-no-mover-alarma · scripts/resultados/no_mover_alarma.md
 - fecha: '2026-12-26'
   tema: Cuánto comprar y cómo votar
   estado: no funcionó
