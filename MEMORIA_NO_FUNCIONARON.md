@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-48 ideas: 43 no funcionaron, 3 no se pudieron probar y a 2 les falta el resultado escrito.
+48 ideas: 45 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -79,6 +79,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Ruptura falsa del mínimo de la vela anterior (CRT)** (27/12/2026)
+
+- Dónde: CEDEARs y argentinas
+- El número: Diaria: CEDEARs -1,1% por compra (azar -1,2%) y argentinas -1,8%. Semanal: -0,5% y -2,5%. No paga la comisión de 1,2%.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/completar-memoria · scripts/resultados/crt_y_divergencia.md
+
+**Divergencia alcista del RSI para comprar** (27/12/2026)
+
+- Dónde: CEDEARs, argentinas y ADRs
+- El número: A 20 ruedas parecía sumar (+0,7 en CEDEARs, +0,8 en argentinas), pero con datos que no había usado quedó en +0,1 y +0,2, con el cero adentro.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/completar-memoria · scripts/resultados/crt_y_divergencia.md
 
 **Rebote en soporte** (26/12/2026)
 
@@ -383,21 +399,3 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: Propone con la mitad del monto y aviso
 - Volver a probar si: hay más casos
 - Fuente: rama claude/prueba-permutacion
-
-## Probadas, pero falta anotar el resultado
-
-**Ruptura falsa del mínimo de la vela anterior (CRT)** (23/12/2026)
-
-- Dónde: CEDEARs y argentinas
-- El número: La prueba existe, pero no encontré el resultado escrito en el repo.
-- Qué quedó: No está en la mesa
-- Volver a probar si: se vuelve a correr la prueba y se anota
-- Fuente: rama claude/prueba-crt
-
-**Divergencia alcista del RSI para comprar** (22/12/2026)
-
-- Dónde: CEDEARs, argentinas y ADRs
-- El número: Hay tres pruebas, pero no encontré el resultado escrito en el repo.
-- Qué quedó: No está en la mesa como señal de compra
-- Volver a probar si: se vuelve a correr la prueba y se anota
-- Fuente: rama claude/probar-divergencia

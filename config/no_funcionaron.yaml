@@ -200,6 +200,24 @@
   quedo: No se agregó
   volver_si: datos nuevos o una regla distinta
   fuente: bitácora 30/10/2026
+- fecha: '2026-12-27'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Ruptura falsa del mínimo de la vela anterior (CRT)
+  donde: CEDEARs y argentinas
+  numero: 'Diaria: CEDEARs -1,1% por compra (azar -1,2%) y argentinas -1,8%. Semanal: -0,5% y -2,5%. No paga la comisión de 1,2%.'
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/completar-memoria · scripts/resultados/crt_y_divergencia.md
+- fecha: '2026-12-27'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Divergencia alcista del RSI para comprar
+  donde: CEDEARs, argentinas y ADRs
+  numero: A 20 ruedas parecía sumar (+0,7 en CEDEARs, +0,8 en argentinas), pero con datos que no había usado quedó en +0,1 y +0,2, con el cero adentro.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/completar-memoria · scripts/resultados/crt_y_divergencia.md
 - fecha: '2026-12-24'
   tema: Empresas y libros
   estado: no funcionó
@@ -416,21 +434,3 @@
   quedo: Propone con la mitad del monto y aviso
   volver_si: hay más casos
   fuente: rama claude/prueba-permutacion
-- fecha: '2026-12-23'
-  tema: Probadas, pero falta anotar el resultado
-  estado: falta el resultado
-  idea: Ruptura falsa del mínimo de la vela anterior (CRT)
-  donde: CEDEARs y argentinas
-  numero: La prueba existe, pero no encontré el resultado escrito en el repo.
-  quedo: No está en la mesa
-  volver_si: se vuelve a correr la prueba y se anota
-  fuente: rama claude/prueba-crt
-- fecha: '2026-12-22'
-  tema: Probadas, pero falta anotar el resultado
-  estado: falta el resultado
-  idea: Divergencia alcista del RSI para comprar
-  donde: CEDEARs, argentinas y ADRs
-  numero: Hay tres pruebas, pero no encontré el resultado escrito en el repo.
-  quedo: No está en la mesa como señal de compra
-  volver_si: se vuelve a correr la prueba y se anota
-  fuente: rama claude/probar-divergencia
