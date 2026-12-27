@@ -1,0 +1,27 @@
+name: prueba-correlacion
+# Solo en la rama claude/prueba-correlacion. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-correlacion]
+    paths: ["scripts/probar_correlacion.py", ".github/workflows/prueba-correlacion.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-correlacion, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          mkdir -p scripts/resultados
+          PYTHONPATH=. python -W ignore scripts/probar_correlacion.py > scripts/resultados/correlacion_salida.txt 2>&1 || true
+          cat scripts/resultados/correlacion_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados/correlacion_salida.txt
+          git commit -m "Salida de la prueba de la correlación"
+          git push origin HEAD:claude/prueba-correlacion
