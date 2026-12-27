@@ -218,6 +218,15 @@
   quedo: No se agregó
   volver_si: datos nuevos o una regla distinta
   fuente: rama claude/completar-memoria · scripts/resultados/crt_y_divergencia.md
+- fecha: '2026-12-27'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Sistema completo de Oliver Kell (base y quiebre, wedge pop, medias de 10 y 20, venta en el agotamiento)
+  donde: CEDEARs y S&P 500 desde 2002, argentinas 10 años
+  numero: CEDEARs -0,6% por operación y S&P -0,8%; gana 31 de cada 100. La cartera perdió 11% y 13% por año. Ni sin comisión le gana al grupo.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-kell · scripts/resultados/kell.md
 - fecha: '2026-12-24'
   tema: Empresas y libros
   estado: no funcionó
