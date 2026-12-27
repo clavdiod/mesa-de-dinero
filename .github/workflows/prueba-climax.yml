@@ -1,0 +1,27 @@
+name: prueba-climax
+# Solo en la rama claude/prueba-climax. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-climax]
+    paths: ["scripts/probar_climax.py", ".github/workflows/prueba-climax.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-climax, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          mkdir -p scripts/resultados
+          for g in arg cedears; do PYTHONPATH=. python -W ignore scripts/probar_climax.py $g; done > scripts/resultados/climax_salida.txt 2>&1 || true
+          cat scripts/resultados/climax_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados/climax_salida.txt
+          git commit -m "Salida de la prueba de climax de volumen"
+          git push origin HEAD:claude/prueba-climax
