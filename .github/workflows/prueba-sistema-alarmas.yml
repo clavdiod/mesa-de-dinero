@@ -1,0 +1,27 @@
+name: prueba-sistema-alarmas
+# Solo en la rama claude/prueba-dejar-correr. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-dejar-correr]
+    paths: ["scripts/probar_sistema_alarmas.py", ".github/workflows/prueba-sistema-alarmas.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-sistema-alarmas, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          mkdir -p scripts/resultados
+          PYTHONPATH=. python -W ignore scripts/probar_sistema_alarmas.py > scripts/resultados/sistema_alarmas_salida.txt 2>&1 || true
+          cat scripts/resultados/sistema_alarmas_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados/sistema_alarmas_salida.txt
+          git commit -m "Salida de la prueba del sistema de alarmas"
+          git push origin HEAD:claude/prueba-dejar-correr
