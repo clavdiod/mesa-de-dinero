@@ -24,7 +24,8 @@ def buscar(palabras: list[str], xs: list[dict] | None = None) -> list[dict]:
 def texto(xs: list[dict]) -> str:
     n = lambda e: sum(1 for x in xs if x["estado"] == e)
     out = ["# Memoria de cosas que no funcionaron", "",
-           f"{len(xs)} ideas: {n('no funcionó')} no funcionaron, {n('no se pudo probar')} no se pudieron probar y a {n('falta el resultado')} les falta el resultado escrito.", "",
+           f"{len(xs)} ideas: {n('no funcionó')} no funcionaron y {n('no se pudo probar')} no se pudieron probar"
+           + (f" (a {n('falta el resultado')} les falta el resultado escrito)" if n("falta el resultado") else "") + ".", "",
            "Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.", ""]
     for tema in dict.fromkeys(x["tema"] for x in xs):
         out += [f"## {tema}", ""]
