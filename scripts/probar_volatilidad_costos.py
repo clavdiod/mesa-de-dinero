@@ -106,7 +106,7 @@ def papel_por_papel(nombre, W, C, tks, lo, punta, anual=252, dem=2):
     md = lambda x: r2(np.median(x))
     out = {"idea": nombre, "papeles": len(tk), "mejora_sharpe_mediana": [md(d1), md(d2)], "mejoran_pct": [r2(100 * (d1 > 0).mean(), 0), r2(100 * (d2 > 0).mean(), 0)],
            "final_si_mejoro_antes_pct": con(d1 > 0), "final_si_no_mejoro_antes_pct": con(d1 <= 0),
-           "corr_tramos": r2(pd.Series(d1).corr(pd.Series(d2), method="spearman")) if len(tk) > 5 else None,
+           "corr_tramos": r2(pd.Series(d1).rank().corr(pd.Series(d2).rank())) if len(tk) > 5 else None,
            "dan": int(da.sum()), "dan_por_suerte": {"promedio": r2(naz.mean(), 1), "p95": r2(np.percentile(naz, 95), 0)}, "p_conteo": r2((1 + (naz >= da.sum()).sum()) / (1 + NC), 3),
            "p_mejora_mediana": r2((1 + (np.median(Z, 1) >= np.median(d)).sum()) / (1 + NC), 3),
            "exposicion_mediana": md(exp), "anual_mediana": {"idea": md(g), "misma_exposicion_fija": md(gf), "mantener": md(gm)},
@@ -144,7 +144,7 @@ def compras(cual, nombre, P, S, h, fechas, entrada, monto, lo, ideas):
     for k, w in pesos.items():
         out["monto"][k] = {t: dict(zip(("neto", "neto_sobre_desvio", "peor5"), map(r2, res(w, m)))) for t, m in (("primero", A), ("final", B))}
         if k != "igual": out["monto"][k]["dif_final_rango90_neto_y_ratio"] = rango(w, B)
-    out["parecido_mesa_guia"] = r2(pd.Series(1 / atr).corr(pd.Series(pesos["guia_vol"]), method="spearman"))
+    out["parecido_mesa_guia"] = r2(pd.Series(1 / atr).rank().corr(pd.Series(pesos["guia_vol"]).rank()))
     pide = 50 + 100 * 1.2 / (2 * mov); q = np.quantile(pide[A], [1 / 3, 2 / 3]); gr = np.digitize(pide, q)
     tab = lambda m: {"n": int(m.sum()), "pide": r2(np.median(pide[m]), 1), "acierta": r2(100 * (g[m] + 1.2 > 0).mean(), 1), "neto": r2(g[m].mean()), "contra_grupo": r2(x[m].mean()), "desvio": r2(g[m].std(), 1)} if m.sum() >= 10 else {"n": int(m.sum())}
     out["acierto_minimo"] = {n: {"primero": tab(A & s), "final": tab(B & s)} for n, s in (("pide_poco", gr == 0), ("medio", gr == 1), ("pide_mucho", gr == 2), ("guia_55_o_menos", pide <= 55))}
