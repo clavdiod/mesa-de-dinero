@@ -1,6 +1,11 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
 - fecha: '2026-12-26'
+  caso: 'Técnico e Historiador en CEDEARs: solo confirman'
+  que_paso: 'A partir de una guía que trajo Clau se pasaron las reglas que originan compras por cuatro controles con 10 años de precios (suerte, tramo final, costo doble y contra tener todo el grupo). En CEDEARs, el Técnico perdió plata por compra en el tramo inicial y en el final: quiebre -0,7% y -0,5%, soporte -0,9% y -0,6%. El Historiador, -1,2% y +0,1%. Los dos rindieron menos que comprar todo el grupo esos mismos días.'
+  leccion: 'Que un analista figure como probado con la historia no alcanza: hay que volver a medirlo por mercado, con comisión y contra tener todo el grupo.'
+  cambio: 'En CEDEARs ya no pueden originar una compra ni contar como el analista probado con la historia; siguen votando con el mismo peso. En acciones argentinas no cambia. Límite de la prueba: mide cada regla sola, con salida por plazo, sin alarma ni votos del Comité.'
+- fecha: '2026-12-26'
   caso: 'Rebote en soporte, quiebre con volumen y retroceso a la media'
   que_paso: 'Las compras en papel de la mesa venían perdiendo (591 cerradas, -1,9% promedio). Clau pidió mirarlo con la historia: se rehicieron 4.867 compras en CEDEARs (4 años) y 6.912 en acciones argentinas (9 años), con stop, objetivo y comisión. El rebote perdió -1,2% y -2,1% por compra, todos los años; el retroceso a la media -0,8% y -2,6%; el quiebre -0,5% y +0,1%.'
   leccion: 'Una idea conocida del gráfico puede acertar seguido y no pagar ni la comisión. Hay que medirla con años de historia antes de dejarla votar.'
