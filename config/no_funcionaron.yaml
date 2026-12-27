@@ -1,0 +1,436 @@
+# Memoria de cosas que no funcionaron (27/12/2026, idea de Clau). ANTES de probar algo nuevo, buscar acá.
+# estado: "no funcionó" (medido y descartado) · "no se pudo probar" (pocos casos: se usa con cuidado) · "falta el resultado".
+# "No funcionó" vale para lo que se midió, con esos papeles y esos años; volver_si dice cuándo tiene sentido probar de nuevo.
+# Después de editar: python scripts/armar_memoria.py  (arma MEMORIA_NO_FUNCIONARON.md)
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Vender una ganadora por un clímax de volumen
+  donde: CEDEARs y argentinas, 10 años
+  numero: 'Después del clímax los CEDEARs subieron 4,2% en 20 ruedas (304 casos); contra ganadoras parecidas +0,8 (rango -1,7 a +3,4). Argentinas: solo 29 casos.'
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-climax · scripts/resultados/climax.md
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Deducir de la historia el momento de vender y usarlo en otros activos
+  donde: Aprendido en 175 CEDEARs, examinado en otros 176 y en argentinas
+  numero: '2.520 reglas y un modelo: de 12 candidatos, ninguno pasó el examen.'
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-momento-venta · scripts/resultados/momento_venta.md
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Alarma 25% debajo del máximo para todas las ganadoras
+  donde: CEDEARs 2002-2016 y S&P 500 fuera de CEDEARs
+  numero: Le gana a la alarma corta (+1,2 y +0,6), pero cuesta 2,2 y 1,2 puntos contra mantener y no cuida lo suficiente.
+  quedo: Las alarmas quedaron como estaban
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-alarmas · scripts/resultados/alarmas.md
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Vender todo al llegar a +25%
+  donde: CEDEARs 2002-2016 y S&P 500 fuera de CEDEARs
+  numero: Rindió 7,5% en los dos grupos, contra 11,6% y 9,0% de seguir con el tope fijo.
+  quedo: No se vende por llegar al objetivo
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-alarmas · scripts/resultados/alarmas.md
+- fecha: '2026-12-27'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Alarma pegada al llegar al objetivo (3% debajo del objetivo, 6% del máximo)
+  donde: CEDEARs desde 2017 y S&P 500 fuera de CEDEARs
+  numero: Saltó en más de 90 de cada 100 casos, a las 2 o 3 semanas; con la plata quieta dejó cerca de 0%.
+  quedo: 'En CEDEARs de ideas cortas pasó a 20% debajo del máximo. La mejora en el sistema completo es chica: 0,14 a 0,29 puntos'
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-dejar-correr · scripts/resultados/sistema_alarmas.md
+- fecha: '2026-12-23'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: 'Avisos de venta clásicos: perder la media de 20 o 50, divergencia del RSI, rechazo en el máximo, caer 6% del máximo, RSI arriba de 75-80'
+  donde: 77 papeles, 8.667 días de papeles en suba
+  numero: No se distinguen del azar; con RSI arriba de 75-80 siguieron subiendo más que el resto.
+  quedo: El Entrenador no inventa señal de venta
+  volver_si: datos nuevos o una regla distinta
+  fuente: mesa/agentes/entrenador.py
+- fecha: '2026-12-23'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Recortar una ganadora que pasó el tope de la cartera
+  donde: 63 argentinas y 379 de EE.UU., 10 años
+  numero: A 3 meses casi no cambió nada; a un año costó cerca de 0,8 puntos en EE.UU. y sumó 0,6 en Argentina (evidencia débil).
+  quedo: El tope vale para compras nuevas, no para recortar
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 23/12/2026
+- fecha: '2026-12-05'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Alarma fija 8% abajo en rebotes
+  donde: Argentinas y CEDEARs, 10 años
+  numero: Corta el peor 10% a -10%, pero gana solo 1 de cada 4.
+  quedo: Alarma lejos en rebotes (-25%)
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 05/12/2026
+- fecha: '2026-11-20'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Alarma 13% abajo en rebotes en dólares
+  donde: 64 argentinas, 10 años
+  numero: Saltaba antes del rebote en 58 de cada 100 casos.
+  quedo: Alarma debajo del mínimo del año o a -25%
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 20/11/2026
+- fecha: '2026-12-26'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Rebote en soporte
+  donde: CEDEARs 5 años (4.867 compras en total) y argentinas 10 años (6.912)
+  numero: -1,2% y -2,1% por compra; perdió todos los años.
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-sin-tres-mejores
+- fecha: '2026-12-26'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Quiebre con volumen
+  donde: CEDEARs 5 años y argentinas 10 años
+  numero: -0,5% y +0,1% por compra.
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-sin-tres-mejores
+- fecha: '2026-12-26'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Retroceso a la media
+  donde: CEDEARs 5 años y argentinas 10 años
+  numero: -0,8% y -2,6% por compra.
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-sin-tres-mejores
+- fecha: '2026-12-26'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Que el Técnico y el Historiador originen compras en CEDEARs
+  donde: CEDEARs, 10 años
+  numero: 'Técnico: quiebre -0,7% y -0,5%, soporte -0,9% y -0,6%. Historiador: -1,2% y +0,1%. Menos que comprar todo el grupo.'
+  quedo: En CEDEARs solo confirman
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-cuatro-controles · scripts/resultados/cuatro_controles.md
+- fecha: '2026-11-20'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Cruce dorado (Murphy)
+  donde: Argentinas y CEDEARs, 10 años, 3 meses
+  numero: Argentinas -8,8% contra -5,5% de cualquier momento; CEDEARs +0,9% contra +1,2%.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 20/11/2026
+- fecha: '2026-11-20'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Quiebre del máximo del año con volumen, o estar arriba del promedio de 200
+  donde: Argentinas y CEDEARs, 10 años
+  numero: El volumen no sumó nada y estar arriba de la media dio casi igual.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 20/11/2026
+- fecha: '2026-11-20'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Plantilla de tendencia de Minervini
+  donde: CEDEARs, 3 meses
+  numero: +1,3% contra +1,2% de cualquier momento.
+  quedo: No vota
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 20/11 y 23/10/2026
+- fecha: '2026-10-23'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Máximo de 52 semanas con volumen y contracción de volatilidad
+  donde: 95 CEDEARs, 5 años
+  numero: -0,5 y -0,6 puntos contra el promedio.
+  quedo: Se muestran, no votan
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 23/10/2026
+- fecha: '2026-11-19'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Frenar compras porque «el gráfico sigue cayendo» o el precio está 6% arriba de su media
+  donde: Más de 150.000 casos, 10 años
+  numero: Lo frenado solo por eso rindió mejor que lo que se dejaba pasar.
+  quedo: Quedan como dato, no frenan
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 19/11/2026
+- fecha: '2026-11-05'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Aviso de «dejó de caer» (7 señales)
+  donde: 66 argentinas, 10 años, 70.376 casos
+  numero: La mejor subió 46 de cada 100 veces, con mediana -1,3%.
+  quedo: No se activó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 05/11/2026
+- fecha: '2026-10-30'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Leer la estructura del gráfico para decidir (máximos y mínimos descendentes)
+  donde: Argentinas y CEDEARs, 79.000 casos
+  numero: 'Los «cayendo» rindieron más que el promedio: +2,1% contra +1,2% y +3,1% contra +1,7%.'
+  quedo: Dato, sin voto
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 30/10/2026
+- fecha: '2026-10-30'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Buscar gráficos parecidos para predecir 4 semanas
+  donde: 51.000 gráficos
+  numero: La relación entre lo predicho y lo que pasó fue 0,00.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 30/10/2026
+- fecha: '2026-10-30'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Ruptura de una corrección en tendencia alcista
+  donde: CEDEARs, metales y argentinas, 10 años
+  numero: CEDEARs igual que cualquier día (+1,4%); metales -0,1% contra +1,2%; argentinas +1,1% contra +1,4%.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 30/10/2026
+- fecha: '2026-12-24'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Evitar empresas cuyo precio exige crecer más de lo que crecen
+  donde: 171 empresas de EE.UU., 7.632 balances
+  numero: 'La acción no rindió menos: igual a 1 mes y +4,6 puntos a 1 año.'
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 24/12/2026
+- fecha: '2026-12-23'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Fórmula mágica de Greenblatt para proponer compras
+  donde: 215 empresas, 3.093 balances, 2009-2025
+  numero: Le ganó al S&P 51 de cada 100 veces (+0,6%). La primera prueba daba +3,4% por un error con los desdoblamientos.
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-lynch-greenblatt
+- fecha: '2026-12-23'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Reglas de Lynch para proponer compras (caja neta; crece con PEG menor a 1 y poca deuda)
+  donde: EE.UU., 2009-2025
+  numero: 'Corregido: caja neta 49 de cada 100; crece con PEG menor a 1, 53 de cada 100 (+2,4%, puede ser azar).'
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-lynch-greenblatt
+- fecha: '2026-12-23'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: El foso de Buffett para decidir compras
+  donde: 197 empresas, 2.893 balances, 2009-2025
+  numero: Le ganaron al S&P 44 de cada 100 veces a un año. Entre 1963 y 2008 sí le había ganado.
+  quedo: Descripción de calidad, no decide
+  volver_si: cambia el ciclo y la calidad vuelve a rendir más que el mercado
+  fuente: rama claude/prueba-buffett
+- fecha: '2026-12-22'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Criterios de Graham para proponer compras
+  donde: CEDEARs
+  numero: Corregida, le ganó al S&P 49 de cada 100 veces. La primera prueba daba 60 de cada 100 por un error con los desdoblamientos.
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: mesa/agentes/posiciones.py
+- fecha: '2026-11-04'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: P/E, crecimiento y PEG como señal
+  donde: 53 empresas, 10 años
+  numero: 'PEG menor a 1: +3,8%; PEG de 2 o más: +3,5%; todas: +4,2%.'
+  quedo: No votan ni descartan
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 04/11/2026
+- fecha: '2026-11-20'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Comprar porque la empresa recompra acciones
+  donde: EE.UU., 2009-2025
+  numero: -2,7% contra el S&P a un año.
+  quedo: Dato, no voto
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 20/11/2026
+- fecha: '2026-10-23'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Mejora del consenso de analistas y compras de directivos
+  donde: CEDEARs, 207 y 198 casos
+  numero: 'Analistas: acertaron 46%. Directivos: +0,05% de mediana sobre el promedio.'
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 23/10/2026
+- fecha: '2026-12-26'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Ajustar el monto según la volatilidad, papel por papel
+  donde: 294 CEDEARs y 19 argentinas, 10 años
+  numero: Mejoró en 5 de 294 (por suerte se esperaban 8,7) y en 0 de 19.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-volatilidad-costos · scripts/resultados/volatilidad_costos.md
+- fecha: '2026-12-26'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Exigir un acierto mínimo que cubra los costos
+  donde: CEDEARs y argentinas, 10 años
+  numero: Contra papeles igual de movidos el mismo día, la ventaja no se distingue de cero.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-volatilidad-costos · scripts/resultados/volatilidad_costos.md
+- fecha: '2026-12-26'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Que el voto pese por la plata que deja cada analista y no por sus aciertos
+  donde: Señales en vivo, CEDEARs 5 años y argentinas 10
+  numero: CEDEARs -1,47 puntos (rango -2,45 a -0,45); en vivo +0,05. Tampoco votar por aciertos le gana a votar todos igual.
+  quedo: Sigue el voto por aciertos
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-voto-por-plata
+- fecha: '2026-12-26'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Rebalancear entre dos activos para ganar más
+  donde: 946 pares, 10 años
+  numero: A 1 y 2 años le ganó a no tocar 46 y 47 de cada 100 veces. A 5 años, 65, sin saber de antemano qué par servía.
+  quedo: Nota en la ficha de Bernstein
+  volver_si: datos nuevos o una regla distinta
+  fuente: config/biblioteca/el_inversor_que_reparte.yaml
+- fecha: '2026-12-26'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Usar la beta para saber cuánto va a caer la cartera
+  donde: 98 papeles, 10 años
+  numero: Error típico de 3 puntos, casi igual que suponer beta 1 para todos.
+  quedo: Solo información
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 26/12/2026
+- fecha: '2026-11-19'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Un analista de coberturas con VXX
+  donde: 2018-2026
+  numero: VXX pierde 4% cada 20 ruedas; con el miedo ya alto (VIX 25 o más), 8%.
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 19/11/2026
+- fecha: '2026-10-30'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Comprar al cierre y vender al día siguiente
+  donde: 30 argentinas y CEDEARs
+  numero: '+0,85% promedio: la comisión es 1,2%.'
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 30/10/2026
+- fecha: '2026-10-29'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Ideas de una semana en CEDEARs
+  donde: CEDEARs
+  numero: A 1 semana no pasan el examen.
+  quedo: Solo se proponen ideas de 2 semanas o más
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 29/10/2026
+- fecha: '2026-10-30'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Comprar líderes del Merval en pleno susto del riesgo país
+  donde: 35 sustos, 10 años
+  numero: +1,6% contra +4,3% de esperar a que dejen de caer.
+  quedo: Se espera a que cierre arriba de su media de 20
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 30/10/2026
+- fecha: '2026-10-21'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Comprar la acción local para alcanzar a su ADR (Noche de Nueva York)
+  donde: Argentinas
+  numero: '+0,5% desde la apertura: no paga la comisión de 1,2%.'
+  quedo: Información, voto mínimo
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 21/10/2026
+- fecha: '2026-10-21'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Decidir por el contexto macro (Economista)
+  donde: 56 papeles
+  numero: Acertó 41%; las señales a favor de su contexto rindieron -1,7%, contra +0,8% de las que iban en contra.
+  quedo: Explica, con voto mínimo
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 21/10/2026
+- fecha: '2026-10-28'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Entrenar al Anticipador ARG con 15, 20 o 26 años
+  donde: Argentinas, mismo examen
+  numero: '10 años +5,16%; 15 años +4,65%; 20 años +5,40%; 26 años +4,85%: sin mejora clara.'
+  quedo: Se quedan los 10 años
+  volver_si: datos nuevos o una regla distinta
+  fuente: bitácora 28/10/2026
+- fecha: '2026-12-26'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Creerle al 95% de aciertos del Anticipador Mundo
+  donde: 20 pronósticos de 2 días
+  numero: 'Eran de plena suba: 90% rehecho, contra 58% de cualquier CEDEAR esos días.'
+  quedo: Sigue en observación, sin votar
+  volver_si: junta pronósticos de muchas fechas distintas
+  fuente: rama claude/revision-anticipador-mundo
+- fecha: '2026-12-23'
+  tema: Ventaja no probada (se usan con cuidado)
+  estado: no se pudo probar
+  idea: Rebote en dólares en argentinas
+  donde: 428 casos con volumen real, 10 años
+  numero: 15 de cada 100 historias al azar dieron igual o mejor (para confiar, menos de 5).
+  quedo: Propone con la mitad del monto y aviso
+  volver_si: hay más episodios de caída y rebote
+  fuente: rama claude/prueba-permutacion
+- fecha: '2026-12-23'
+  tema: Ventaja no probada (se usan con cuidado)
+  estado: no se pudo probar
+  idea: Pánico en argentinas
+  donde: 233 casos con volumen real, 10 años
+  numero: 29 de cada 100 historias al azar dieron igual o mejor.
+  quedo: Propone con la mitad del monto y aviso
+  volver_si: hay más episodios de pánico
+  fuente: rama claude/prueba-permutacion
+- fecha: '2026-12-23'
+  tema: Ventaja no probada (se usan con cuidado)
+  estado: no se pudo probar
+  idea: Retroceso en tendencia alcista en argentinas
+  donde: 48 casos con volumen real, 10 años
+  numero: 38 de cada 100 historias al azar dieron igual o mejor.
+  quedo: Propone con la mitad del monto y aviso
+  volver_si: hay más casos
+  fuente: rama claude/prueba-permutacion
+- fecha: '2026-12-23'
+  tema: Probadas, pero falta anotar el resultado
+  estado: falta el resultado
+  idea: Ruptura falsa del mínimo de la vela anterior (CRT)
+  donde: CEDEARs y argentinas
+  numero: La prueba existe, pero no encontré el resultado escrito en el repo.
+  quedo: No está en la mesa
+  volver_si: se vuelve a correr la prueba y se anota
+  fuente: rama claude/prueba-crt
+- fecha: '2026-12-22'
+  tema: Probadas, pero falta anotar el resultado
+  estado: falta el resultado
+  idea: Divergencia alcista del RSI para comprar
+  donde: CEDEARs, argentinas y ADRs
+  numero: Hay tres pruebas, pero no encontré el resultado escrito en el repo.
+  quedo: No está en la mesa como señal de compra
+  volver_si: se vuelve a correr la prueba y se anota
+  fuente: rama claude/probar-divergencia
