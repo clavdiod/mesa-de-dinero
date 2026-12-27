@@ -227,6 +227,15 @@
   quedo: No se agregó
   volver_si: datos nuevos o una regla distinta
   fuente: rama claude/prueba-kell · scripts/resultados/kell.md
+- fecha: '2026-12-27'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Las 12 figuras de velas japonesas (martillo, doji, trompo, envolvente, harami, estrellas y sus contrarias)
+  donde: CEDEARs y S&P 500 desde 2002, argentinas 10 años, velas diarias
+  numero: 'Contra papeles que venían igual ese día: entre -0,2 y +0,3 puntos a 10 ruedas, con el cero adentro en todas. Esperar la confirmación no cambia nada.'
+  quedo: No se agregó
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-velas · scripts/resultados/velas.md
 - fecha: '2026-12-24'
   tema: Empresas y libros
   estado: no funcionó

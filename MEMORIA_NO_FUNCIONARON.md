@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-49 ideas: 46 no funcionaron y 3 no se pudieron probar.
+50 ideas: 47 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -103,6 +103,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó
 - Volver a probar si: datos nuevos o una regla distinta
 - Fuente: rama claude/prueba-kell · scripts/resultados/kell.md
+
+**Las 12 figuras de velas japonesas (martillo, doji, trompo, envolvente, harami, estrellas y sus contrarias)** (27/12/2026)
+
+- Dónde: CEDEARs y S&P 500 desde 2002, argentinas 10 años, velas diarias
+- El número: Contra papeles que venían igual ese día: entre -0,2 y +0,3 puntos a 10 ruedas, con el cero adentro en todas. Esperar la confirmación no cambia nada.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-velas · scripts/resultados/velas.md
 
 **Rebote en soporte** (26/12/2026)
 
