@@ -17,6 +17,9 @@ Controles:
   3 COSTO DOBLE: la ganancia promedio del tramo final sigue arriba de 0 pagando 2,4%.
   4 MANTENER: en el tramo final, la compra (con comisión) le gana al promedio de su grupo en las mismas ruedas (sin comisión).
 Testigos: "azar" (compras sorteadas) no tiene que pasar; "tramposa" (mira el futuro) sí.
+Agregado DESPUÉS de la primera corrida (para entender, no cambia el veredicto): "momento" = cuánto rindió el GRUPO entero en los días de señal contra
+  un día cualquiera (si la regla elige bien el día y no el papel, la ventaja está acá); y variantes del Anticipador ARG (apertura, sin filtro de
+  liquidez, umbral del 10% más alto del propio año como en el examen de la mesa) y del Cazador a 60 ruedas.
 Límites: el tramo final NO es virgen (la mesa ya eligió estas reglas mirando toda la historia); solo papeles que hoy existen; no incluye alarma,
   objetivo, filtros de Riesgo, noticias ni votos del Comité. No se pueden rehacer: Profesionales (consenso e insiders) y CEDEAR barato por dólar.
 """
@@ -105,7 +108,7 @@ def regla_wallstreet(P, spy, vix, tnx):
         return (C > rol(C, 200, "mean")) & (mom >= p70) & (clima > -.4)[:, None]
 
 
-def anticipador_arg(acc, merv, rp, ccl, fechas, tks, h=20, meta=.12):
+def anticipador_arg(acc, merv, rp, ccl, fechas, tks, h=20, meta=.12, propio=False):
     """El mismo modelo de la mesa (mismos rasgos y ajuste), reentrenado una vez por año SOLO con lo anterior. Umbral: 10% más alto de lo aprendido."""
     from mesa.agentes import anticipo as A
     m, r, c = (dict(sorted(x.items())) for x in (merv, rp, ccl))
@@ -131,7 +134,7 @@ def anticipador_arg(acc, merv, rp, ccl, fechas, tks, h=20, meta=.12):
         Xa, ya = arma(a), Y[a]; w = np.zeros(Xa.shape[1])
         for _ in range(500):
             p = 1 / (1 + np.exp(np.clip(-Xa @ w, -50, 50))); w -= .5 * (Xa.T @ (p - ya) / len(ya) + np.r_[0, w[1:]] / len(ya))
-        s = arma(b) @ w; k = s >= np.quantile(Xa @ w, .9)
+        s = arma(b) @ w; k = s >= np.quantile(s if propio else Xa @ w, .9)
         S[D[b][k], J[b][k]] = True
     return S
 
@@ -188,12 +191,13 @@ def medir(nombre, P, S, h, fechas, entrada, monto, lo):
         r[~np.isfinite(F[a:b])] = np.nan  # solo papeles que se podían operar
         z = np.nan_to_num(np.nanmean(np.clip(r, -.6, .6), axis=1)) if np.isfinite(r).any() else np.zeros(b - a)
         return sharpe(z[: len(z) - h])
+    gm = np.nanmean(grupo[lo:corte - h]), np.nanmean(grupo[corte:])
     ctl = {"1_suerte": sa is not None and sa > raya, "2_final": g[B].mean() > 0 and (sb or 0) > 0, "3_costo_doble": g[B].mean() - COSTO > 0, "4_mantener": x[B].mean() > 0}
     return {**out, "desde": fechas[lo], "corte": fechas[corte], "hasta": fechas[-1], "sharpe_primero": r2(sa), "raya_suerte": r2(raya),
             "aguanta": None if not sa or sa <= 0 else (">1e6" if sa * sa * an / 2 > 13.8 else round(math.exp(sa * sa * an / 2))), "sharpe_final": r2(sb),
             "neto_primero": r2(g[A].mean()), "neto_final": r2(g[B].mean()), "mediana_final": r2(np.median(g[B])), "neto_final_rango90": [r2(q[0][0]), r2(q[1][0])],
             "costo_doble_final": r2(g[B].mean() - COSTO), "contra_grupo_primero": r2(x[A].mean()), "contra_grupo_final": r2(x[B].mean()),
-            "contra_grupo_rango90": [r2(q[0][1]), r2(q[1][1])], "meses_final": len(ms), "mantener_sharpe": [r2(mant(lo, corte)), r2(mant(corte, T))],
+            "contra_grupo_rango90": [r2(q[0][1]), r2(q[1][1])], "momento": [r2(grupo[d[A]].mean() - gm[0]), r2(grupo[d[B]].mean() - gm[1])], "meses_final": len(ms), "mantener_sharpe": [r2(mant(lo, corte)), r2(mant(corte, T))],
             "invertido_final_pct": round(100 * float(np.minimum(nb / TOPE, 1).mean())), "controles": {k: bool(v) for k, v in ctl.items()}, "pasa": int(sum(ctl.values()))}
 
 
@@ -224,6 +228,14 @@ def correr(cual):
     print("@@", json.dumps({"grupo": cual, "papeles": len(tks), "ruedas": len(fechas), "desde": fechas[0], "hasta": fechas[-1]}), flush=True)
     for k, (S, h) in reg.items():
         print("@@", cual, json.dumps(medir(k, P, S, h, fechas, entrada, monto, lo.get(k, INI)), ensure_ascii=False), flush=True)
+    if cual == "arg":
+        a, b = reg["anticipador_arg"][0], anticipador_arg(acc, merv, rp, ccl, fechas, tks, propio=True)
+        extra = [("anticipador_arg apertura", a, 20, "O", 1e5), ("anticipador_arg sin filtro", a, 20, "C", 0), ("anticipador_arg 10% del año", b, 20, "C", 1e5),
+                 ("anticipador_arg 10% del año apertura sin filtro", b, 20, "O", 0)]
+    else:
+        extra = [(k + " a 60", reg[k][0], 60, "O", 0) for k in reg if k.startswith("cazador")]
+    for k, S, h, en, mo in extra:
+        print("@@ DESPUES", cual, json.dumps(medir(k, P, S, h, fechas, en, mo, 750 if cual == "arg" else INI), ensure_ascii=False), flush=True)
 
 
 def panico_gana(P, tks, fechas):
