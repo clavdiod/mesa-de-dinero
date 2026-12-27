@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-57 ideas: 54 no funcionaron y 3 no se pudieron probar.
+58 ideas: 55 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -323,6 +323,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**No comprar un papel que se mueve igual que los que ya hay en la cartera (correlación mayor a 0,6)** (27/12/2026)
+
+- Dónde: Carteras al azar de 8 papeles a 60 ruedas; CEDEARs 10 años (7.380) y S&P 500 fuera de CEDEARs desde 2002 (18.360)
+- El número: Contra papeles igual de volátiles, la peor caída mejora +0,02 y +0,08 puntos. Con 8 papeles variados la correlación ya es baja, y en una caída general caen todos.
+- Qué quedó: No se agregó
+- Volver a probar si: la cartera se concentra en pocos papeles del mismo tipo
+- Fuente: rama claude/prueba-correlacion · scripts/resultados/correlacion.md
 
 **Penitencia (dejar afuera 7 días un papel cuyas 2 últimas ideas perdieron)** (27/12/2026)
 
