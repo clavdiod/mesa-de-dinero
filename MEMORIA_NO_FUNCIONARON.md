@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-48 ideas: 45 no funcionaron y 3 no se pudieron probar.
+49 ideas: 46 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -95,6 +95,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó
 - Volver a probar si: datos nuevos o una regla distinta
 - Fuente: rama claude/completar-memoria · scripts/resultados/crt_y_divergencia.md
+
+**Sistema completo de Oliver Kell (base y quiebre, wedge pop, medias de 10 y 20, venta en el agotamiento)** (27/12/2026)
+
+- Dónde: CEDEARs y S&P 500 desde 2002, argentinas 10 años
+- El número: CEDEARs -0,6% por operación y S&P -0,8%; gana 31 de cada 100. La cartera perdió 11% y 13% por año. Ni sin comisión le gana al grupo.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-kell · scripts/resultados/kell.md
 
 **Rebote en soporte** (26/12/2026)
 
