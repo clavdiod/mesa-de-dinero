@@ -33,6 +33,10 @@ Este repo es público y tiene **solo el código**. Tu cartera, Mi lista, el regi
 
 Ver **[GUIA.md](GUIA.md)** (paso a paso desde el celular).
 
+## Memoria de cosas que no funcionaron
+
+Antes de probar una idea nueva, buscarla en **[MEMORIA_NO_FUNCIONARON.md](MEMORIA_NO_FUNCIONARON.md)** (`python scripts/armar_memoria.py volumen`). Al terminar una prueba que no sirvió, sumarla a `config/no_funcionaron.yaml` con su número y su fuente.
+
 ## Desarrollo
 
 ```bash
