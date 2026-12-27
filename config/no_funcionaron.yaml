@@ -356,6 +356,15 @@
 - fecha: '2026-12-27'
   tema: Cuánto comprar y cómo votar
   estado: no funcionó
+  idea: No comprar un papel que se mueve igual que los que ya hay en la cartera (correlación mayor a 0,6)
+  donde: Carteras al azar de 8 papeles a 60 ruedas; CEDEARs 10 años (7.380) y S&P 500 fuera de CEDEARs desde 2002 (18.360)
+  numero: 'Contra papeles igual de volátiles, la peor caída mejora +0,02 y +0,08 puntos. Con 8 papeles variados la correlación ya es baja, y en una caída general caen todos.'
+  quedo: No se agregó
+  volver_si: la cartera se concentra en pocos papeles del mismo tipo
+  fuente: rama claude/prueba-correlacion · scripts/resultados/correlacion.md
+- fecha: '2026-12-27'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
   idea: Penitencia (dejar afuera 7 días un papel cuyas 2 últimas ideas perdieron)
   donde: CEDEARs 10 años (5.256 compras en penitencia), S&P 500 fuera de CEDEARs desde 2002 (10.335) y argentinas 10 años (531), a 20 ruedas
   numero: 'Contra el resto de las compras: CEDEARs -0,19, S&P +0,15 y argentinas -0,48 puntos, con el cero adentro en los tres. Con 1 o 3 pérdidas, tampoco.'
