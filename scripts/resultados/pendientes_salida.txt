@@ -1,0 +1,159 @@
+papeles 371 72
+===== probar_crt
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+::notice::CEDEARs con historia: 239
+::notice::CEDEARs diaria, vela 1 x1.0: 28588 casos en 111 meses · gana 29% (azar 28%) · promedio -1.11% mediana -1.40% · ganadora +2.0% perdedora -2.4% · 2 ruedas · objetivo 47% stop 53% · azar -1.19% · VENTAJA +0.08 [-0.00 a +0.17]
+::notice::   CEDEARs diaria · 1ª mitad (hasta 2022-06-03): 14292 casos en 57 meses · gana 29% (azar 28%) · promedio -1.11% mediana -1.39% · ganadora +2.1% perdedora -2.4% · 2 ruedas · objetivo 47% stop 53% · azar -1.21% · VENTAJA +0.09 [-0.04 a +0.24]
+::notice::   CEDEARs diaria · 2ª mitad: 14296 casos en 55 meses · gana 30% (azar 28%) · promedio -1.12% mediana -1.42% · ganadora +2.0% perdedora -2.4% · 2 ruedas · objetivo 46% stop 54% · azar -1.18% · VENTAJA +0.07 [-0.03 a +0.16]
+::notice::   CEDEARs diaria · objetivo ≥2 veces el riesgo: 9704 casos en 111 meses · gana 20% (azar 20%) · promedio -1.12% mediana -1.73% · ganadora +3.0% perdedora -2.2% · 2 ruedas · objetivo 21% stop 79% · azar -1.16% · VENTAJA +0.04 [-0.04 a +0.13]
+::notice::   CEDEARs diaria · arriba del promedio de 200: 16893 casos en 111 meses · gana 28% (azar 28%) · promedio -1.14% mediana -1.36% · ganadora +1.8% perdedora -2.3% · 2 ruedas · objetivo 47% stop 52% · azar -1.13% · VENTAJA -0.02 [-0.10 a +0.06]
+::notice::   CEDEARs diaria · abajo del promedio de 200: 11695 casos en 111 meses · gana 32% (azar 29%) · promedio -1.07% mediana -1.48% · ganadora +2.3% perdedora -2.6% · 2 ruedas · objetivo 46% stop 54% · azar -1.29% · VENTAJA +0.22 [+0.10 a +0.35]
+::notice::CEDEARs diaria, vela 1 x1.5: 8227 casos en 111 meses · gana 34% (azar 34%) · promedio -1.02% mediana -1.61% · ganadora +2.8% perdedora -3.0% · 2 ruedas · objetivo 43% stop 56% · azar -1.05% · VENTAJA +0.03 [-0.11 a +0.19]
+::notice::CEDEARs semanal, vela 1 x1.0: 7519 casos en 111 meses · gana 44% (azar 41%) · promedio -0.50% mediana -1.59% · ganadora +5.1% perdedora -4.9% · 7 ruedas · objetivo 47% stop 51% · azar -1.00% · VENTAJA +0.50 [+0.05 a +1.00]
+::notice::   CEDEARs semanal · 1ª mitad (hasta 2022-08-01): 3757 casos en 58 meses · gana 44% (azar 41%) · promedio -0.38% mediana -1.60% · ganadora +5.1% perdedora -4.8% · 7 ruedas · objetivo 47% stop 51% · azar -1.13% · VENTAJA +0.75 [+0.15 a +1.46]
+::notice::   CEDEARs semanal · 2ª mitad: 3762 casos en 53 meses · gana 44% (azar 42%) · promedio -0.62% mediana -1.57% · ganadora +5.0% perdedora -5.1% · 7 ruedas · objetivo 47% stop 51% · azar -0.87% · VENTAJA +0.26 [-0.40 a +0.92]
+::notice::   CEDEARs semanal · objetivo ≥2 veces el riesgo: 2730 casos en 111 meses · gana 23% (azar 23%) · promedio -0.89% mediana -2.73% · ganadora +9.0% perdedora -3.9% · 7 ruedas · objetivo 22% stop 77% · azar -1.02% · VENTAJA +0.12 [-0.33 a +0.61]
+::notice::   CEDEARs semanal · arriba del promedio de 200: 4321 casos en 111 meses · gana 44% (azar 45%) · promedio -0.70% mediana -1.13% · ganadora +4.4% perdedora -4.8% · 7 ruedas · objetivo 49% stop 50% · azar -0.64% · VENTAJA -0.06 [-0.44 a +0.32]
+::notice::   CEDEARs semanal · abajo del promedio de 200: 3198 casos en 111 meses · gana 44% (azar 37%) · promedio -0.22% mediana -1.85% · ganadora +6.1% perdedora -5.1% · 8 ruedas · objetivo 45% stop 53% · azar -1.49% · VENTAJA +1.27 [+0.52 a +2.09]
+::notice::CEDEARs semanal, vela 1 x1.5: 2485 casos en 109 meses · gana 46% (azar 41%) · promedio +0.19% mediana -1.80% · ganadora +7.2% perdedora -5.7% · 10 ruedas · objetivo 45% stop 51% · azar -0.68% · VENTAJA +0.87 [-0.14 a +1.88]
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+::notice::acciones argentinas: 67, con apertura 67
+::notice::ARG en USD diaria, vela 1 x1.0: 8650 casos en 111 meses · gana 31% (azar 33%) · promedio -1.83% mediana -2.65% · ganadora +3.7% perdedora -4.3% · 2 ruedas · objetivo 36% stop 63% · azar -1.72% · VENTAJA -0.11 [-0.34 a +0.13]
+::notice::   ARG en USD diaria · 1ª mitad (hasta 2023-01-16): 4323 casos en 64 meses · gana 31% (azar 32%) · promedio -1.82% mediana -2.56% · ganadora +3.3% perdedora -4.1% · 2 ruedas · objetivo 37% stop 63% · azar -1.75% · VENTAJA -0.07 [-0.30 a +0.15]
+::notice::   ARG en USD diaria · 2ª mitad: 4327 casos en 48 meses · gana 32% (azar 34%) · promedio -1.85% mediana -2.77% · ganadora +4.0% perdedora -4.6% · 2 ruedas · objetivo 36% stop 64% · azar -1.70% · VENTAJA -0.15 [-0.56 a +0.29]
+::notice::   ARG en USD diaria · objetivo ≥2 veces el riesgo: 2981 casos en 111 meses · gana 18% (azar 16%) · promedio -1.33% mediana -2.43% · ganadora +6.2% perdedora -3.0% · 2 ruedas · objetivo 18% stop 82% · azar -1.52% · VENTAJA +0.18 [-0.03 a +0.43]
+::notice::   ARG en USD diaria · arriba del promedio de 200: 4027 casos en 104 meses · gana 33% (azar 36%) · promedio -1.85% mediana -2.57% · ganadora +3.4% perdedora -4.4% · 2 ruedas · objetivo 38% stop 61% · azar -1.53% · VENTAJA -0.32 [-0.60 a -0.05]
+::notice::   ARG en USD diaria · abajo del promedio de 200: 4623 casos en 110 meses · gana 30% (azar 31%) · promedio -1.82% mediana -2.74% · ganadora +4.0% perdedora -4.3% · 2 ruedas · objetivo 35% stop 65% · azar -1.89% · VENTAJA +0.07 [-0.23 a +0.42]
+::notice::ARG en USD diaria, vela 1 x1.5: 2531 casos en 111 meses · gana 32% (azar 34%) · promedio -1.81% mediana -3.05% · ganadora +5.0% perdedora -5.1% · 3 ruedas · objetivo 35% stop 64% · azar -1.74% · VENTAJA -0.07 [-0.60 a +0.52]
+::notice::ARG en USD semanal, vela 1 x1.0: 2132 casos en 110 meses · gana 34% (azar 36%) · promedio -2.54% mediana -4.41% · ganadora +8.2% perdedora -8.0% · 8 ruedas · objetivo 35% stop 64% · azar -2.17% · VENTAJA -0.37 [-1.26 a +0.55]
+::notice::   ARG en USD semanal · 1ª mitad (hasta 2022-12-12): 1063 casos en 61 meses · gana 32% (azar 34%) · promedio -3.12% mediana -4.49% · ganadora +7.0% perdedora -8.0% · 8 ruedas · objetivo 34% stop 65% · azar -2.64% · VENTAJA -0.48 [-1.49 a +0.65]
+::notice::   ARG en USD semanal · 2ª mitad: 1069 casos en 49 meses · gana 35% (azar 38%) · promedio -1.97% mediana -4.27% · ganadora +9.3% perdedora -8.1% · 7 ruedas · objetivo 36% stop 63% · azar -1.70% · VENTAJA -0.27 [-1.69 a +1.30]
+::notice::   ARG en USD semanal · objetivo ≥2 veces el riesgo: 791 casos en 103 meses · gana 16% (azar 17%) · promedio -2.17% mediana -4.27% · ganadora +14.6% perdedora -5.4% · 6 ruedas · objetivo 15% stop 84% · azar -1.96% · VENTAJA -0.21 [-0.97 a +0.62]
+::notice::   ARG en USD semanal · arriba del promedio de 200: 1126 casos en 93 meses · gana 34% (azar 41%) · promedio -2.97% mediana -4.30% · ganadora +6.7% perdedora -8.0% · 7 ruedas · objetivo 36% stop 63% · azar -1.29% · VENTAJA -1.68 [-2.55 a -0.80]
+::notice::   ARG en USD semanal · abajo del promedio de 200: 1006 casos en 105 meses · gana 33% (azar 30%) · promedio -2.07% mediana -4.54% · ganadora +9.9% perdedora -8.0% · 8 ruedas · objetivo 34% stop 64% · azar -3.15% · VENTAJA +1.09 [-0.28 a +2.60]
+::notice::ARG en USD semanal, vela 1 x1.5: 645 casos en 99 meses · gana 27% (azar 35%) · promedio -3.72% mediana -5.36% · ganadora +10.5% perdedora -9.1% · 10 ruedas · objetivo 28% stop 70% · azar -1.90% · VENTAJA -1.82 [-3.35 a -0.19]
+===== probar_divergencia
+::notice::ARG: pedidos 72, con historia 72, usados 62
+::notice::ARG: 62 papeles, 2017-03-22 a 2026-11-24
+::notice::ARG 20r cualquier momento: -0.66%
+::notice::ARG 20r alcista: 1196 casos · neto +1.57% (mediana -2.03%) · suben 44% · mejor cuarto +9.9% peor cuarto -10.0% · tocó -25% 9% · EXCESO +0.83% [+0.01, +1.70] mediana -0.61% · mitades +0.25/+1.41 · años a favor 6/10
+::notice::ARG 20r alcista_sobrevendida: 639 casos · neto +1.65% (mediana -2.07%) · suben 43% · mejor cuarto +10.4% peor cuarto -10.1% · tocó -25% 10% · EXCESO +0.22% [-0.82, +1.24] mediana -1.33% · mitades -0.13/+0.57 · años a favor 5/10
+::notice::ARG 20r min_sin_div: 3635 casos · neto -1.59% (mediana -3.33%) · suben 40% · mejor cuarto +6.7% peor cuarto -11.4% · tocó -25% 10% · EXCESO -0.04% [-0.32, +0.26] mediana -1.10% · mitades -0.12/+0.03 · años a favor 4/10
+::notice::ARG 20r bajista: 878 casos · neto -1.49% (mediana -3.59%) · suben 39% · mejor cuarto +6.2% peor cuarto -11.1% · tocó -25% 7% · EXCESO +0.04% [-0.84, +1.01] mediana -1.10% · mitades -0.11/+0.20 · años a favor 7/10
+::notice::ARG 20r max_sin_div: 3182 casos · neto -0.14% (mediana -1.95%) · suben 44% · mejor cuarto +7.9% peor cuarto -10.9% · tocó -25% 9% · EXCESO -0.10% [-0.44, +0.28] mediana -1.54% · mitades -0.23/+0.02 · años a favor 4/10
+::notice::ARG 63r cualquier momento: +0.21%
+::notice::ARG 63r alcista: 1163 casos · neto +5.61% (mediana -0.19%) · suben 50% · mejor cuarto +22.9% peor cuarto -17.7% · tocó -25% 32% · EXCESO +1.03% [-0.15, +2.24] mediana -1.65% · mitades +0.42/+1.64 · años a favor 7/10
+::notice::ARG 63r alcista_sobrevendida: 615 casos · neto +5.13% (mediana -0.72%) · suben 49% · mejor cuarto +23.4% peor cuarto -19.4% · tocó -25% 34% · EXCESO +0.75% [-1.07, +2.29] mediana -2.68% · mitades +1.32/+0.19 · años a favor 7/10
+::notice::ARG 63r min_sin_div: 3540 casos · neto +0.86% (mediana -4.31%) · suben 43% · mejor cuarto +16.5% peor cuarto -19.4% · tocó -25% 36% · EXCESO -0.25% [-0.74, +0.23] mediana -2.60% · mitades -0.58/+0.08 · años a favor 4/10
+::notice::ARG 63r bajista: 872 casos · neto -2.95% (mediana -7.17%) · suben 38% · mejor cuarto +10.6% peor cuarto -21.8% · tocó -25% 38% · EXCESO +0.59% [-0.59, +1.66] mediana -1.98% · mitades +0.83/+0.35 · años a favor 7/10
+::notice::ARG 63r max_sin_div: 3160 casos · neto -0.85% (mediana -5.78%) · suben 41% · mejor cuarto +13.6% peor cuarto -20.3% · tocó -25% 34% · EXCESO +0.10% [-0.39, +0.61] mediana -2.41% · mitades -0.31/+0.51 · años a favor 5/10
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+::notice::CEDEARs: pedidos 95, con historia 87, usados 85
+::notice::CEDEARs: 85 papeles, 2017-03-24 a 2026-11-24
+::notice::CEDEARs 20r cualquier momento: -0.00%
+::notice::CEDEARs 20r alcista: 1200 casos · neto +1.70% (mediana +0.88%) · suben 55% · mejor cuarto +7.4% peor cuarto -5.1% · tocó -25% 3% · EXCESO +0.73% [+0.07, +1.38] mediana +0.06% · mitades +0.92/+0.53 · años a favor 6/10
+::notice::CEDEARs 20r alcista_sobrevendida: 573 casos · neto +2.66% (mediana +1.74%) · suben 59% · mejor cuarto +8.7% peor cuarto -4.5% · tocó -25% 3% · EXCESO +0.78% [-0.10, +1.58] mediana +0.16% · mitades +0.97/+0.59 · años a favor 7/10
+::notice::CEDEARs 20r min_sin_div: 4664 casos · neto +0.04% (mediana -0.21%) · suben 49% · mejor cuarto +5.4% peor cuarto -6.0% · tocó -25% 4% · EXCESO -0.10% [-0.40, +0.19] mediana -0.40% · mitades -0.08/-0.12 · años a favor 5/10
+::notice::CEDEARs 20r bajista: 1846 casos · neto -0.50% (mediana -0.69%) · suben 46% · mejor cuarto +4.5% peor cuarto -5.6% · tocó -25% 3% · EXCESO +0.04% [-0.44, +0.50] mediana -0.03% · mitades +0.02/+0.07 · años a favor 5/10
+::notice::CEDEARs 20r max_sin_div: 5173 casos · neto -0.10% (mediana -0.55%) · suben 47% · mejor cuarto +4.8% peor cuarto -5.8% · tocó -25% 2% · EXCESO +0.18% [-0.10, +0.45] mediana -0.37% · mitades -0.03/+0.38 · años a favor 7/10
+::notice::CEDEARs 63r cualquier momento: +2.60%
+::notice::CEDEARs 63r alcista: 1173 casos · neto +4.15% (mediana +2.15%) · suben 56% · mejor cuarto +13.7% peor cuarto -7.9% · tocó -25% 10% · EXCESO +0.13% [-0.95, +1.22] mediana -1.77% · mitades +0.12/+0.15 · años a favor 4/10
+::notice::CEDEARs 63r alcista_sobrevendida: 560 casos · neto +6.12% (mediana +3.36%) · suben 60% · mejor cuarto +15.2% peor cuarto -6.5% · tocó -25% 9% · EXCESO +0.58% [-1.09, +2.23] mediana -1.86% · mitades -0.07/+1.20 · años a favor 5/10
+::notice::CEDEARs 63r min_sin_div: 4561 casos · neto +3.09% (mediana +1.49%) · suben 54% · mejor cuarto +12.8% peor cuarto -8.5% · tocó -25% 12% · EXCESO +0.03% [-0.39, +0.46] mediana -1.38% · mitades -0.12/+0.18 · años a favor 6/10
+::notice::CEDEARs 63r bajista: 1823 casos · neto +2.20% (mediana +1.28%) · suben 54% · mejor cuarto +10.5% peor cuarto -8.1% · tocó -25% 11% · EXCESO +0.46% [-0.63, +1.53] mediana -0.43% · mitades +1.05/-0.14 · años a favor 6/10
+::notice::CEDEARs 63r max_sin_div: 5086 casos · neto +2.14% (mediana +1.27%) · suben 53% · mejor cuarto +11.1% peor cuarto -8.7% · tocó -25% 11% · EXCESO -0.06% [-0.54, +0.43] mediana -0.93% · mitades -0.10/-0.01 · años a favor 4/10
+===== probar_divergencia2
+::notice::ARG 20r lado 3 alcista: 1331 casos, exceso +0.17% [-0.54, +0.86] mediana -1.10%
+::notice::ARG 20r lado 5 alcista: 1196 casos, exceso +0.83% [+0.01, +1.70] mediana -0.61%
+::notice::ARG 20r lado 5 alcista contra papeles con caida parecida: 1157 casos, exceso +0.65% [+0.02, +1.30] mediana -0.14%
+::notice::ARG 20r lado 5 SIN divergencia contra caida parecida: 3561 casos, exceso +0.05% [-0.25, +0.38] mediana -0.92%
+::notice::ARG 20r lado 5 alcista sin el 1% mejor ni el 1% peor: 1174 casos, exceso +0.64% [-0.04, +1.32] mediana -0.61%
+::notice::ARG 20r lado 5 alcista desde 2022: 591 casos, exceso +1.41% [+0.08, +2.69] mediana -0.18%
+::notice::ARG 20r lado 7 alcista: 1030 casos, exceso +0.76% [-0.16, +1.76] mediana -0.74%
+::notice::ARG 20r lado 10 alcista: 742 casos, exceso +0.76% [-0.11, +1.73] mediana -0.94%
+::notice::ARG 20r lado 5 alcista, mitad mas liquida: 572 casos, exceso +0.83% [-0.37, +2.25] mediana -0.80%
+::notice::ARG 63r lado 3 alcista: 1300 casos, exceso +0.60% [-0.82, +1.95] mediana -2.43%
+::notice::ARG 63r lado 5 alcista: 1163 casos, exceso +1.03% [-0.15, +2.24] mediana -1.65%
+::notice::ARG 63r lado 5 alcista contra papeles con caida parecida: 1124 casos, exceso +0.63% [-0.43, +1.54] mediana -1.19%
+::notice::ARG 63r lado 5 SIN divergencia contra caida parecida: 3467 casos, exceso -0.33% [-0.75, +0.10] mediana -2.27%
+::notice::ARG 63r lado 5 alcista sin el 1% mejor ni el 1% peor: 1141 casos, exceso +0.79% [-0.26, +2.01] mediana -1.65%
+::notice::ARG 63r lado 5 alcista desde 2022: 558 casos, exceso +1.82% [-0.27, +3.94] mediana -1.04%
+::notice::ARG 63r lado 7 alcista: 1000 casos, exceso +0.89% [-0.57, +2.39] mediana -3.05%
+::notice::ARG 63r lado 10 alcista: 719 casos, exceso -0.01% [-1.32, +1.27] mediana -2.77%
+::notice::ARG 63r lado 5 alcista, mitad mas liquida: 557 casos, exceso +1.30% [-0.41, +3.09] mediana -0.84%
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+::notice::CEDEARs 20r lado 3 alcista: 1371 casos, exceso +0.31% [-0.30, +0.93] mediana -0.39%
+::notice::CEDEARs 20r lado 5 alcista: 1200 casos, exceso +0.73% [+0.07, +1.38] mediana +0.06%
+::notice::CEDEARs 20r lado 5 alcista contra papeles con caida parecida: 1137 casos, exceso +0.38% [-0.13, +0.91] mediana -0.25%
+::notice::CEDEARs 20r lado 5 SIN divergencia contra caida parecida: 4547 casos, exceso -0.06% [-0.34, +0.23] mediana -0.43%
+::notice::CEDEARs 20r lado 5 alcista sin el 1% mejor ni el 1% peor: 1176 casos, exceso +0.55% [-0.01, +1.08] mediana +0.06%
+::notice::CEDEARs 20r lado 5 alcista desde 2022: 684 casos, exceso +0.59% [-0.39, +1.53] mediana -0.06%
+::notice::CEDEARs 20r lado 7 alcista: 986 casos, exceso +0.76% [+0.01, +1.48] mediana -0.28%
+::notice::CEDEARs 20r lado 10 alcista: 808 casos, exceso +1.34% [+0.46, +2.29] mediana -0.25%
+::notice::CEDEARs 20r lado 5 alcista, mitad mas liquida: 545 casos, exceso +0.92% [-0.04, +1.88] mediana +0.21%
+::notice::CEDEARs 63r lado 3 alcista: 1336 casos, exceso +0.40% [-0.61, +1.36] mediana -1.39%
+::notice::CEDEARs 63r lado 5 alcista: 1173 casos, exceso +0.13% [-0.95, +1.22] mediana -1.77%
+::notice::CEDEARs 63r lado 5 alcista contra papeles con caida parecida: 1112 casos, exceso -0.27% [-1.03, +0.48] mediana -1.79%
+::notice::CEDEARs 63r lado 5 SIN divergencia contra caida parecida: 4445 casos, exceso -0.09% [-0.48, +0.29] mediana -0.98%
+::notice::CEDEARs 63r lado 5 alcista sin el 1% mejor ni el 1% peor: 1151 casos, exceso -0.19% [-1.16, +0.79] mediana -1.77%
+::notice::CEDEARs 63r lado 5 alcista desde 2022: 657 casos, exceso +0.18% [-1.41, +1.63] mediana -1.73%
+::notice::CEDEARs 63r lado 7 alcista: 963 casos, exceso +0.28% [-0.77, +1.33] mediana -1.75%
+::notice::CEDEARs 63r lado 10 alcista: 797 casos, exceso +0.46% [-0.81, +1.79] mediana -1.45%
+::notice::CEDEARs 63r lado 5 alcista, mitad mas liquida: 530 casos, exceso +0.43% [-1.03, +1.96] mediana -1.69%
+===== probar_divergencia3
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+::notice::A 71 papeles, B 263 (de 276), C 10
+::notice::A mismos, antes 20r alcista: 1538 casos 2000-2017 · neto -0.48% · suben 49% · EXCESO +0.11% [-0.36, +0.61] mediana +0.01% · años a favor 8/17
+::notice::A mismos, antes 20r min_sin_div: 6166 casos 2000-2017 · neto -0.25% · suben 49% · EXCESO -0.12% [-0.32, +0.10] mediana -0.31% · años a favor 8/18
+::notice::A mismos, antes 63r alcista: 1529 casos 2000-2016 · neto +0.62% · suben 53% · EXCESO +0.40% [-0.33, +1.23] mediana -0.26% · años a favor 8/17
+::notice::A mismos, antes 63r min_sin_div: 6110 casos 2000-2016 · neto +1.59% · suben 54% · EXCESO -0.24% [-0.61, +0.12] mediana -0.80% · años a favor 6/17
+::notice::B otros CEDEARs 20r alcista: 8255 casos 2000-2026 · neto +0.28% · suben 50% · EXCESO +0.21% [-0.13, +0.54] mediana -0.25% · años a favor 15/27
+::notice::B otros CEDEARs 20r min_sin_div: 32794 casos 2000-2026 · neto -0.24% · suben 48% · EXCESO -0.12% [-0.24, +0.01] mediana -0.42% · años a favor 10/27
+::notice::B otros CEDEARs 63r alcista: 8165 casos 2000-2026 · neto +1.71% · suben 52% · EXCESO -0.10% [-0.81, +0.60] mediana -1.14% · años a favor 13/27
+::notice::B otros CEDEARs 63r min_sin_div: 32471 casos 2000-2026 · neto +2.06% · suben 54% · EXCESO -0.17% [-0.38, +0.05] mediana -1.16% · años a favor 11/27
+::notice::B otros, solo desde 2017 20r alcista: 3740 casos 2017-2026 · neto +1.07% · suben 51% · EXCESO +0.33% [-0.15, +0.83] mediana -0.33% · años a favor 6/10
+::notice::B otros, solo desde 2017 20r min_sin_div: 14658 casos 2017-2026 · neto -0.06% · suben 48% · EXCESO -0.17% [-0.37, +0.06] mediana -0.56% · años a favor 3/10
+::notice::B otros, solo desde 2017 63r alcista: 3650 casos 2017-2026 · neto +3.54% · suben 55% · EXCESO +0.20% [-1.12, +1.45] mediana -0.98% · años a favor 7/10
+::notice::B otros, solo desde 2017 63r min_sin_div: 14335 casos 2017-2026 · neto +2.71% · suben 54% · EXCESO -0.28% [-0.64, +0.10] mediana -1.37% · años a favor 3/10
+::notice::C ADRs argentinos, antes 20r alcista: 237 casos 2000-2016 · neto -2.31% · suben 43% · EXCESO +0.58% [-0.52, +1.70] mediana +0.84% · años a favor 9/16
+::notice::C ADRs argentinos, antes 20r min_sin_div: 846 casos 2000-2017 · neto -1.04% · suben 44% · EXCESO -0.14% [-0.70, +0.38] mediana -0.45% · años a favor 8/17
+::notice::C ADRs argentinos, antes 63r alcista: 235 casos 2000-2016 · neto -1.21% · suben 44% · EXCESO +1.02% [-1.25, +3.33] mediana +1.53% · años a favor 11/16
+::notice::C ADRs argentinos, antes 63r min_sin_div: 839 casos 2000-2016 · neto +1.52% · suben 47% · EXCESO -0.40% [-1.12, +0.29] mediana -1.52% · años a favor 7/17
