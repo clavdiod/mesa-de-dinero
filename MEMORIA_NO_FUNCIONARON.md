@@ -1,10 +1,18 @@
 # Memoria de cosas que no funcionaron
 
-54 ideas: 51 no funcionaron y 3 no se pudieron probar.
+56 ideas: 53 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
 ## Vender y alarmas
+
+**No mover la alarma hasta el objetivo (tope 8% fijo), en lugar de asegurar la mitad de lo ganado desde +5%** (27/12/2026)
+
+- Dónde: CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, a 60 ruedas; argentinas 10 años
+- El número: Reinvirtiendo: CEDEARs +0,23 (rango -0,01 a +0,45), S&P +0,35 (+0,24 a +0,47). No pasó por muy poco. Terminan ganando 47 de cada 100 en vez de 60 (CEDEARs). Con la plata quieta: +0,9 y +1,1.
+- Qué quedó: Sigue la sugerencia de asegurar la mitad
+- Volver a probar si: hay datos nuevos de CEDEARs, porque quedó en el límite
+- Fuente: rama claude/prueba-no-mover-alarma · scripts/resultados/no_mover_alarma.md
 
 **Supertrend como alarma de dejar correr, en lugar de 20% debajo del máximo** (27/12/2026)
 
@@ -315,6 +323,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**Saltear un papel porque la operación anterior en ese papel perdió** (27/12/2026)
+
+- Dónde: CEDEARs 10 años (6.706 casos), S&P 500 fuera de CEDEARs desde 2002 (17.769) y argentinas 10 años (299)
+- El número: Tras una pérdida contra tras una ganancia: CEDEARs -0,10 y S&P +0,13 puntos, con el cero adentro. Argentinas -2,55, con pocos casos: solo pista.
+- Qué quedó: No se agregó
+- Volver a probar si: hay más casos de argentinas
+- Fuente: rama claude/prueba-no-mover-alarma · scripts/resultados/no_mover_alarma.md
 
 **Ajustar el monto según la volatilidad, papel por papel** (26/12/2026)
 
