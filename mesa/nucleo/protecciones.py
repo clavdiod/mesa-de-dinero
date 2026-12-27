@@ -4,7 +4,8 @@ Protecciones: frenos fijos que el Jefe no puede discutir. Miran las propuestas d
 todas se siguen en papel).
 - Racha de stops: 3 o más stops en las últimas 2 ruedas → ese día no se proponen compras nuevas.
 - Mala semana: la suma de resultados (en R, con comisión) de los últimos 10 días corridos es -3R o peor → pausa.
-- Penitencia: un papel cuyas 2 últimas propuestas terminaron perdiendo queda fuera 7 días desde la última.
+- Penitencia: un papel cuyas 2 últimas propuestas terminaron perdiendo lleva un aviso 7 días desde la última. Desde el 27/12 solo avisa,
+  no lo deja afuera: en la historia comprar después de dos pérdidas rindió igual (rama claude/prueba-penitencia).
 
 Memoria por papel: cada idea cerrada sobre un papel (propuesta del Jefe o pronóstico) deja una línea con lo que pasó
 y una lección corta; el debate del papel la muestra arriba ("la última vez con este papel...").
@@ -58,7 +59,7 @@ def evaluar(props: list[dict], hoy: date) -> dict:
             hasta = date.fromisoformat(ult[-1]["seguimiento"]["fecha_cierre"]) + timedelta(days=DIAS_PENITENCIA)
             if hasta >= hoy:
                 pen[tk] = {"hasta": hasta.isoformat(), "motivo": f"Las 2 últimas propuestas de {tk} perdieron "
-                           f"({', '.join(fecha_corta(x['seguimiento']['fecha_cierre']) for x in ult)}). Fuera hasta el {fecha_corta(hasta.isoformat())}."}
+                           f"({', '.join(fecha_corta(x['seguimiento']['fecha_cierre']) for x in ult)}). Es un aviso, no frena: en la historia comprar después de dos pérdidas rindió igual."}
     return {"fecha": hoy.isoformat(), "pausa": bool(motivos), "motivos": motivos, "penitencia": pen, "suma_r_10d": suma}
 
 

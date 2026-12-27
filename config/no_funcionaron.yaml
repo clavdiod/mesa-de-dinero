@@ -356,11 +356,20 @@
 - fecha: '2026-12-27'
   tema: Cuánto comprar y cómo votar
   estado: no funcionó
+  idea: Penitencia (dejar afuera 7 días un papel cuyas 2 últimas ideas perdieron)
+  donde: CEDEARs 10 años (5.256 compras en penitencia), S&P 500 fuera de CEDEARs desde 2002 (10.335) y argentinas 10 años (531), a 20 ruedas
+  numero: 'Contra el resto de las compras: CEDEARs -0,19, S&P +0,15 y argentinas -0,48 puntos, con el cero adentro en los tres. Con 1 o 3 pérdidas, tampoco.'
+  quedo: Pasó a ser un aviso, no frena
+  volver_si: hay suficientes propuestas reales del Comité para medirla con ellas
+  fuente: rama claude/prueba-penitencia · scripts/resultados/penitencia.md
+- fecha: '2026-12-27'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
   idea: Saltear un papel porque la operación anterior en ese papel perdió
   donde: CEDEARs 10 años (6.706 casos), S&P 500 fuera de CEDEARs desde 2002 (17.769) y argentinas 10 años (299)
-  numero: 'Tras una pérdida contra tras una ganancia: CEDEARs -0,10 y S&P +0,13 puntos, con el cero adentro. Argentinas -2,55, con pocos casos: solo pista.'
+  numero: 'Tras una pérdida contra tras una ganancia: CEDEARs -0,10 y S&P +0,13 puntos, con el cero adentro. Argentinas -2,55, con pocos casos; con más casos (1.015) no se repitió: -0,03.'
   quedo: No se agregó
-  volver_si: hay más casos de argentinas
+  volver_si: datos nuevos o una regla distinta
   fuente: rama claude/prueba-no-mover-alarma · scripts/resultados/no_mover_alarma.md
 - fecha: '2026-12-26'
   tema: Cuánto comprar y cómo votar

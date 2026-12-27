@@ -926,19 +926,19 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                                   f"el {pm * 100:.0f}% de las veces ({'a favor' if a_fav else 'no alcanza'})."})
         except Exception as ex:
             print(f"[jefe-modelo] {ex}")
-    # protecciones automáticas: frenos fijos que el Jefe no puede discutir (racha de stops, mala semana, penitencia)
+    # protecciones automáticas: frenos fijos que el Jefe no puede discutir (racha de stops, mala semana); la penitencia solo avisa
     prot = {}
     try:
         from .nucleo import protecciones as _prot
         prot = _prot.evaluar(reg.propuestas, hoy)
-        castigados = [e["ticker"] for e in debatidos if e["ticker"] in prot["penitencia"]]
-        debatidos = [e for e in debatidos if e["ticker"] not in prot["penitencia"]]
+        for e in debatidos:  # 27/12: antes quedaba afuera 7 días; la historia no mostró que sirva, así que va como aviso en la propuesta
+            if e["ticker"] in prot["penitencia"]:
+                e["aviso_racha"] = prot["penitencia"][e["ticker"]]["motivo"]
         if prot["pausa"]:
             # 13/11: Clau no quiere que la mala racha frene las propuestas. Se propone igual, con la MITAD del tamaño.
             prot["mitad"] = True
             prot["pausa"] = False
             prot["motivos"] = [m + " Por decisión de Clau no se frena: se propone con la mitad del tamaño." for m in prot["motivos"]]
-        prot["frenados_hoy"] = castigados
     except Exception as ex:
         print(f"[protecciones] {ex}")
     # 21/12: ratios entre pares con bandas (ALUA/TXAR, GD30/AL30, AL30/AL30D...): dato para Comité, debate y dólar MEP
