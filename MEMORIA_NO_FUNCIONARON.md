@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-50 ideas: 47 no funcionaron y 3 no se pudieron probar.
+52 ideas: 49 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -111,6 +111,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó
 - Volver a probar si: datos nuevos o una regla distinta
 - Fuente: rama claude/prueba-velas · scripts/resultados/velas.md
+
+**Etapas de Weinstein (no comprar en etapa 4, vender al pasar a etapa 3 o 4, comprar el paso a etapa 2 con volumen)** (27/12/2026)
+
+- Dónde: CEDEARs 10 años, S&P 500 fuera de CEDEARs desde 2002, argentinas 10 años, a 40 ruedas
+- El número: Contra papeles del mismo día. No comprar en 4: CEDEARs -0,1 y S&P +1,4 (rindieron más). Vender en 3: -0,3 y -0,1. Vender en 4: -1,1 y +1,1. Comprar en 2: -1,0 y 0,0. Ninguna pasa; en argentinas tampoco, o hay pocos casos.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-weinstein-pocket · scripts/resultados/weinstein_pocket.md
+
+**Pocket pivot (suba con más volumen que cualquier día de baja de las 10 ruedas anteriores), solo o en etapa 2 cerca de la media de 50** (27/12/2026)
+
+- Dónde: CEDEARs 10 años, S&P 500 fuera de CEDEARs desde 2002, argentinas 10 años, a 20 ruedas
+- El número: Contra papeles que también subieron ese día: CEDEARs +0,05 (24.349 casos), S&P +0,02 (56.039), argentinas -0,28 (1.230), con el cero adentro. En etapa 2: +0,03 y +0,01.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-weinstein-pocket · scripts/resultados/weinstein_pocket.md
 
 **Rebote en soporte** (26/12/2026)
 
