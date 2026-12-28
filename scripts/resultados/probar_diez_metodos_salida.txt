@@ -1,0 +1,59 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS {"papeles": 351, "desde": "2016-12-27", "hasta": "2026-12-24"}
+@@ CEDEARS {"comprar": "christian", "plazo": 20, "casos": 7529, "papeles": 349, "semestres": 21, "rinde": 1.67, "mediana": 0.84, "suben": 53.46, "grupo": 1.35, "neto": -0.88, "rango99": [-1.42, -0.4], "bruto_rango99": [-0.22, 0.8], "peor5": -26.31, "pasa": false}
+@@ CEDEARS {"comprar": "williams", "plazo": 5, "casos": 18880, "papeles": 350, "semestres": 21, "rinde": 0.48, "mediana": 0.35, "suben": 53.93, "grupo": 0.4, "neto": -1.12, "rango99": [-1.25, -1.01], "bruto_rango99": [-0.05, 0.19], "peor5": -11.98, "pasa": false}
+@@ CEDEARS {"comprar": "estocasticos", "plazo": 10, "casos": 5205, "papeles": 349, "semestres": 21, "rinde": 0.93, "mediana": 0.91, "suben": 55.83, "grupo": 0.87, "neto": -1.14, "rango99": [-1.49, -0.77], "bruto_rango99": [-0.29, 0.43], "peor5": -22.67, "pasa": false}
+@@ CEDEARS {"comprar": "flight", "plazo": 5, "casos": 269, "papeles": 148, "semestres": 20, "rinde": -0.93, "mediana": -0.66, "suben": 45.72, "grupo": -0.49, "neto": -1.64, "rango99": [-4.08, 0.86], "bruto_rango99": [-2.88, 2.06], "peor5": -31.91, "pasa": false}
+@@ CEDEARS {"comprar": "williams", "plazo": 20, "informa": true, "casos": 13797, "papeles": 350, "semestres": 21, "rinde": 1.24, "mediana": 0.9, "suben": 55.04, "grupo": 1.28, "neto": -1.24, "rango99": [-1.46, -1.0], "bruto_rango99": [-0.26, 0.2], "peor5": -24.2, "pasa": false}
+@@ CEDEARS {"comprar": "estocasticos", "plazo": 20, "informa": true, "casos": 4354, "papeles": 349, "semestres": 21, "rinde": 1.94, "mediana": 1.59, "suben": 56.75, "grupo": 1.77, "neto": -1.03, "rango99": [-1.57, -0.41], "bruto_rango99": [-0.37, 0.79], "peor5": -29.01, "pasa": false}
+@@ CEDEARS {"comprar": "flight", "plazo": 20, "informa": true, "casos": 267, "papeles": 148, "semestres": 20, "rinde": 1.17, "mediana": -0.31, "suben": 49.44, "grupo": 0.92, "neto": -0.95, "rango99": [-3.5, 1.63], "bruto_rango99": [-2.3, 2.83], "peor5": -31.94, "pasa": false}
+@@ CEDEARS {"comprar": "christian_con_su_salida", "casos": 7254, "neto_contra_grupo": -1.17, "rango99": [-1.54, -0.76], "le_gana_al_grupo": 28.03, "dura": 12.33, "pasa": false}
+@@ CEDEARS {"vender": "macd3", "plazo": 20, "n": 383, "sin_comparable": 8, "papeles": 188, "semestres": 20, "aviso": 2.16, "comparables": 2.57, "diferencia": -0.41, "rango99": [-2.6, 1.67], "mediana_aviso": 1.04, "mediana_dif": -1.09, "cae15_pct": [14.62, 14.09], "cae15_dif_rango99": [-3.06, 4.94], "peor5": -25.0, "pasa": false}
+@@ CEDEARS {"vender": "primera_roja", "plazo": 5, "n": 364, "sin_comparable": 117, "papeles": 112, "semestres": 20, "aviso": -0.12, "comparables": -0.57, "diferencia": 0.45, "rango99": [-1.7, 2.59], "mediana_aviso": -0.63, "mediana_dif": -0.23, "cae15_pct": [11.26, 6.79], "cae15_dif_rango99": [1.45, 9.86], "peor5": -24.68, "pasa": false}
+@@ CEDEARS {"prueba": "testigo_azar", "casos": 7606, "papeles": 350, "semestres": 21, "rinde": 0.63, "mediana": 0.55, "suben": 53.94, "grupo": 0.55, "neto": -1.13, "rango99": [-1.28, -0.95], "bruto_rango99": [-0.08, 0.25], "peor5": -17.76, "pasa": false}
+@@ CEDEARS {"prueba": "testigo_tramposa", "casos": 4604, "papeles": 350, "semestres": 21, "rinde": 8.9, "mediana": 6.38, "suben": 100.0, "grupo": 2.46, "neto": 5.24, "rango99": [4.68, 5.83], "bruto_rango99": [5.88, 7.03], "peor5": 3.12, "pasa": true}
+@@ SP {"papeles": 342, "desde": "2003-01-14", "hasta": "2026-12-24"}
+@@ SP {"comprar": "christian", "plazo": 20, "casos": 14561, "papeles": 342, "semestres": 48, "rinde": 1.15, "mediana": 0.8, "suben": 54.3, "grupo": 1.15, "neto": -1.2, "rango99": [-1.51, -0.87], "bruto_rango99": [-0.31, 0.33], "peor5": -20.6, "pasa": false}
+@@ SP {"comprar": "williams", "plazo": 5, "casos": 43854, "papeles": 342, "semestres": 48, "rinde": 0.38, "mediana": 0.4, "suben": 55.0, "grupo": 0.38, "neto": -1.19, "rango99": [-1.26, -1.13], "bruto_rango99": [-0.06, 0.07], "peor5": -10.32, "pasa": false}
+@@ SP {"comprar": "estocasticos", "plazo": 10, "casos": 9262, "papeles": 342, "semestres": 48, "rinde": 1.15, "mediana": 1.17, "suben": 58.12, "grupo": 1.0, "neto": -1.05, "rango99": [-1.24, -0.84], "bruto_rango99": [-0.04, 0.36], "peor5": -19.86, "pasa": false}
+@@ SP {"comprar": "flight", "plazo": 5, "casos": 544, "papeles": 218, "semestres": 48, "rinde": 0.93, "mediana": 1.04, "suben": 56.62, "grupo": 0.44, "neto": -0.71, "rango99": [-1.66, 0.18], "bruto_rango99": [-0.46, 1.38], "peor5": -23.27, "pasa": false}
+@@ SP {"comprar": "williams", "plazo": 20, "informa": true, "casos": 32107, "papeles": 342, "semestres": 48, "rinde": 1.32, "mediana": 1.37, "suben": 57.64, "grupo": 1.31, "neto": -1.19, "rango99": [-1.33, -1.07], "bruto_rango99": [-0.13, 0.13], "peor5": -19.67, "pasa": false}
+@@ SP {"comprar": "estocasticos", "plazo": 20, "informa": true, "casos": 7859, "papeles": 342, "semestres": 48, "rinde": 2.13, "mediana": 1.95, "suben": 59.32, "grupo": 1.92, "neto": -0.99, "rango99": [-1.39, -0.56], "bruto_rango99": [-0.19, 0.64], "peor5": -25.46, "pasa": false}
+@@ SP {"comprar": "flight", "plazo": 20, "informa": true, "casos": 535, "papeles": 216, "semestres": 48, "rinde": 0.98, "mediana": 1.38, "suben": 54.95, "grupo": 0.6, "neto": -0.82, "rango99": [-2.54, 0.91], "bruto_rango99": [-1.34, 2.11], "peor5": -40.52, "pasa": false}
+@@ SP {"comprar": "christian_con_su_salida", "casos": 14292, "neto_contra_grupo": -1.45, "rango99": [-1.73, -1.18], "le_gana_al_grupo": 25.88, "dura": 12.98, "pasa": false}
+@@ SP {"vender": "macd3", "plazo": 20, "n": 694, "sin_comparable": 16, "papeles": 236, "semestres": 48, "aviso": 1.85, "comparables": 1.81, "diferencia": 0.04, "rango99": [-1.06, 1.18], "mediana_aviso": 1.68, "mediana_dif": -0.17, "cae15_pct": [6.2, 8.11], "cae15_dif_rango99": [-5.04, 0.79], "peor5": -16.38, "pasa": false}
+@@ SP {"vender": "primera_roja", "plazo": 5, "n": 207, "sin_comparable": 71, "papeles": 101, "semestres": 41, "aviso": 0.48, "comparables": 0.11, "diferencia": 0.37, "rango99": [-1.01, 1.64], "mediana_aviso": -0.21, "mediana_dif": -0.09, "cae15_pct": [7.25, 2.8], "cae15_dif_rango99": [0.02, 10.23], "peor5": -20.25, "pasa": false}
+@@ SP {"prueba": "testigo_azar", "casos": 16720, "papeles": 342, "semestres": 48, "rinde": 0.55, "mediana": 0.6, "suben": 55.32, "grupo": 0.61, "neto": -1.26, "rango99": [-1.34, -1.18], "bruto_rango99": [-0.14, 0.02], "peor5": -14.67, "pasa": false}
+@@ SP {"prueba": "testigo_tramposa", "casos": 9871, "papeles": 342, "semestres": 48, "rinde": 7.19, "mediana": 5.65, "suben": 100.0, "grupo": 2.47, "neto": 3.52, "rango99": [3.17, 3.94], "bruto_rango99": [4.37, 5.14], "peor5": 3.09, "pasa": true}
+@@ VARA {"christian": [false, false], "williams": [false, false], "estocasticos": [false, false], "flight": [false, false], "christian_salida": [false, false], "macd3": [false, false], "primera_roja": [false, false], "testigo_azar": [false, false], "testigo_tramposa": [true, true]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"papeles": 67, "desde": "2018-01-23", "hasta": "2026-12-24"}
+@@ ARGENTINAS {"comprar": "christian", "plazo": 20, "casos": 646, "papeles": 42, "semestres": 18, "rinde": 0.93, "mediana": -1.4, "suben": 46.13, "grupo": 1.0, "neto": -1.27, "rango99": [-2.24, -0.52], "bruto_rango99": [-1.04, 0.68], "peor5": -30.12, "pasa": false}
+@@ ARGENTINAS {"comprar": "williams", "plazo": 5, "casos": 1214, "papeles": 39, "semestres": 18, "rinde": 0.02, "mediana": -0.59, "suben": 46.95, "grupo": -0.01, "neto": -1.17, "rango99": [-1.45, -0.8], "bruto_rango99": [-0.25, 0.4], "peor5": -16.2, "pasa": false}
+@@ ARGENTINAS {"comprar": "estocasticos", "plazo": 10, "casos": 324, "papeles": 36, "semestres": 18, "rinde": -0.63, "mediana": -0.21, "suben": 49.07, "grupo": -0.46, "neto": -1.37, "rango99": [-2.54, 0.02], "bruto_rango99": [-1.34, 1.22], "peor5": -30.36, "pasa": false}
+@@ ARGENTINAS {"comprar": "flight", "plazo": 5, "casos": 35, "sin": "pocos"}
+@@ ARGENTINAS {"comprar": "williams", "plazo": 20, "informa": true, "casos": 871, "papeles": 39, "semestres": 18, "rinde": 1.12, "mediana": -1.01, "suben": 46.5, "grupo": 0.86, "neto": -0.94, "rango99": [-1.54, -0.46], "bruto_rango99": [-0.34, 0.74], "peor5": -32.62, "pasa": false}
+@@ ARGENTINAS {"comprar": "estocasticos", "plazo": 20, "informa": true, "casos": 281, "papeles": 36, "semestres": 18, "rinde": 1.02, "mediana": -2.29, "suben": 45.91, "grupo": 0.58, "neto": -0.76, "rango99": [-2.16, 1.03], "bruto_rango99": [-0.96, 2.23], "peor5": -31.82, "pasa": false}
+@@ ARGENTINAS {"comprar": "flight", "plazo": 20, "informa": true, "casos": 34, "sin": "pocos"}
+@@ ARGENTINAS {"comprar": "christian_con_su_salida", "casos": 642, "neto_contra_grupo": -2.46, "rango99": [-3.81, -1.29], "le_gana_al_grupo": 29.28, "dura": 11.8, "pasa": false}
+@@ ARGENTINAS {"vender": "macd3", "plazo": 20, "n": 24, "sin": "pocos"}
+@@ ARGENTINAS {"vender": "primera_roja", "plazo": 5, "n": 30, "sin": "pocos"}
+@@ ARGENTINAS {"prueba": "testigo_azar", "casos": 396, "papeles": 36, "semestres": 18, "rinde": 1.24, "mediana": -0.09, "suben": 49.49, "grupo": 0.62, "neto": -0.58, "rango99": [-1.55, 0.36], "bruto_rango99": [-0.35, 1.56], "peor5": -22.7, "pasa": false}
+@@ ARGENTINAS {"prueba": "testigo_tramposa", "casos": 301, "papeles": 34, "semestres": 18, "rinde": 11.55, "mediana": 9.35, "suben": 100.0, "grupo": 7.23, "neto": 3.12, "rango99": [2.08, 4.2], "bruto_rango99": [3.28, 5.4], "peor5": 3.31, "pasa": true}
+segundos 48
