@@ -614,3 +614,21 @@
   quedo: No se agrega
   volver_si: aparece evidencia nueva
   fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
+- fecha: '2026-12-28'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Retrocesos de Fibonacci (38,2, 50, 61,8 y 78,6%) como lugar de rebote o de compra
+  donde: 306 CEDEARs y 64 acciones argentinas, 10 años, a 20 y 60 ruedas; en bonos, muy pocos casos
+  numero: 'Rebotan 50 a 52 de cada 100 en CEDEARs y 48 a 52 en argentinas. Contra niveles comunes cercanos: +0,5 (rango -0,1 a +1,1) y +0,6 (-0,7 a +2,0). Como compra no pasó ninguna de las 12 pruebas.'
+  quedo: No se agrega; puede verse en el gráfico, sin voto ni alarma
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-flujos · scripts/resultados/fibonacci_salida.txt
+- fecha: '2026-12-28'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Entradas y salidas de plata estimadas con precio y volumen de 20 ruedas, para comprar o vender
+  donde: 306 CEDEARs y 67 acciones argentinas, 10 años, a 20 y 60 ruedas; mercado argentino en conjunto y 18 hechos con fecha
+  numero: 'Contra papeles parecidos del mismo día (primer 70% de los años): CEDEARs, entra -0,3 y -1,0, sale +0,1 y -0,4; argentinas, entra +2,2 y -0,3, sale -1,2 y +1,1, todo dentro del azar. Las «calladas» tampoco pasan (en argentinas, pocos casos). Copia al precio (relación 0,79) y no avisó antes de las noticias mejor que el azar.'
+  quedo: No se agrega
+  volver_si: hay flujos reales y no estimados (suscripciones y rescates de fondos de CAFCI, compras del BCRA)
+  fuente: rama claude/prueba-flujos · scripts/resultados/flujos_salida.txt

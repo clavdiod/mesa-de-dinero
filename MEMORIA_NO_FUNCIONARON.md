@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-68 ideas: 64 no funcionaron y 4 no se pudieron probar.
+70 ideas: 66 no funcionaron y 4 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -119,6 +119,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: aparece una versión con datos dentro del día
 - Fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
+
+**Retrocesos de Fibonacci (38,2, 50, 61,8 y 78,6%) como lugar de rebote o de compra** (28/12/2026)
+
+- Dónde: 306 CEDEARs y 64 acciones argentinas, 10 años, a 20 y 60 ruedas; en bonos, muy pocos casos
+- El número: Rebotan 50 a 52 de cada 100 en CEDEARs y 48 a 52 en argentinas. Contra niveles comunes cercanos: +0,5 (rango -0,1 a +1,1) y +0,6 (-0,7 a +2,0). Como compra no pasó ninguna de las 12 pruebas.
+- Qué quedó: No se agrega; puede verse en el gráfico, sin voto ni alarma
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-flujos · scripts/resultados/fibonacci_salida.txt
+
+**Entradas y salidas de plata estimadas con precio y volumen de 20 ruedas, para comprar o vender** (28/12/2026)
+
+- Dónde: 306 CEDEARs y 67 acciones argentinas, 10 años, a 20 y 60 ruedas; mercado argentino en conjunto y 18 hechos con fecha
+- El número: Contra papeles parecidos del mismo día (primer 70% de los años): CEDEARs, entra -0,3 y -1,0, sale +0,1 y -0,4; argentinas, entra +2,2 y -0,3, sale -1,2 y +1,1, todo dentro del azar. Las «calladas» tampoco pasan (en argentinas, pocos casos). Copia al precio (relación 0,79) y no avisó antes de las noticias mejor que el azar.
+- Qué quedó: No se agrega
+- Volver a probar si: hay flujos reales y no estimados (suscripciones y rescates de fondos de CAFCI, compras del BCRA)
+- Fuente: rama claude/prueba-flujos · scripts/resultados/flujos_salida.txt
 
 **Votar en contra porque el precio perforó el mínimo de 20 ruedas** (27/12/2026)
 
