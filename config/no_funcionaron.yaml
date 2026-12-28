@@ -632,3 +632,12 @@
   quedo: No se agrega
   volver_si: hay flujos reales y no estimados (suscripciones y rescates de fondos de CAFCI, compras del BCRA)
   fuente: rama claude/prueba-flujos · scripts/resultados/flujos_salida.txt
+- fecha: '2026-12-28'
+  tema: Corto plazo, miedo y contexto
+  estado: no se pudo probar
+  idea: Suscripciones y rescates reales de los fondos comunes argentinos para anticipar acciones y bonos
+  donde: Serie diaria gratis de ArgentinaDatos desde 01/2020, contra 65 acciones y 11 bonos soberanos en dólares (bonos desde 09/2021), a 20 y 60 ruedas
+  numero: 'Ninguno de los 4 cruces pasó: el más fuerte (fondos de acciones contra acciones a 60 ruedas) va al revés, relación -0,45 con 12% de chance de azar. Pista: tras salidas fuertes de fondos de acciones, 7 de 9 veces estaban más arriba a 60 ruedas (mediana +37%, contra 58 de cada 100 un día cualquiera). Con tan poca historia, una ventaja buena se detectaría 1 de cada 5 veces.'
+  quedo: No se agrega; el 30% final de los años quedó sin abrir
+  volver_si: pasa un año más de datos (la serie se guarda sola en ArgentinaDatos) o se consigue historia anterior a 2020
+  fuente: rama claude/prueba-flujo-fondos · scripts/resultados/flujo_fondos_salida.txt

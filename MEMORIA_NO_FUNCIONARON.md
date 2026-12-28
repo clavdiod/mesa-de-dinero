@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-70 ideas: 66 no funcionaron y 4 no se pudieron probar.
+71 ideas: 66 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -461,6 +461,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 26/12/2026
 
 ## Corto plazo, miedo y contexto
+
+**Suscripciones y rescates reales de los fondos comunes argentinos para anticipar acciones y bonos** (28/12/2026)
+
+- Dónde: Serie diaria gratis de ArgentinaDatos desde 01/2020, contra 65 acciones y 11 bonos soberanos en dólares (bonos desde 09/2021), a 20 y 60 ruedas
+- El número: Ninguno de los 4 cruces pasó: el más fuerte (fondos de acciones contra acciones a 60 ruedas) va al revés, relación -0,45 con 12% de chance de azar. Pista: tras salidas fuertes de fondos de acciones, 7 de 9 veces estaban más arriba a 60 ruedas (mediana +37%, contra 58 de cada 100 un día cualquiera). Con tan poca historia, una ventaja buena se detectaría 1 de cada 5 veces.
+- Qué quedó: No se agrega; el 30% final de los años quedó sin abrir
+- Volver a probar si: pasa un año más de datos (la serie se guarda sola en ArgentinaDatos) o se consigue historia anterior a 2020
+- Fuente: rama claude/prueba-flujo-fondos · scripts/resultados/flujo_fondos_salida.txt
 
 **Creerle al 95% de aciertos del Anticipador Mundo** (26/12/2026)
 
