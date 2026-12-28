@@ -1,0 +1,41 @@
+@@ pagos distintos de los guardados en la mesa []
+@@ rueda de pago con el pago sumado: mediana 0.118 n 121 (cerca de 0 = bien ajustado)
+@@ BONOS {"papeles": 11, "historia": "2021-09-23", "examen": "2024-01-02", "hasta": "2026-12-24", "con_dato_por_dia": 10.904}
+@@ BONOS {"modelo": "propio", "plazo": 60, "principal": true, "sin": "pocos semestres", "fechas": 85}
+@@ BONOS {"modelo": "testigo_azar", "plazo": 60, "sin": "pocos semestres", "fechas": 85}
+@@ BONOS {"modelo": "lineal", "plazo": 60, "sin": "pocos semestres", "fechas": 85}
+@@ BONOS {"modelo": "momento_simple", "plazo": 60, "fechas": 134, "semestres": 6, "a_favor": 1, "neto": -1.172, "rango99": [-3.598, 1.342], "primera_mitad": -0.877, "segunda_mitad": -1.467, "pasa": false}
+@@ BONOS {"modelo": "propio", "plazo": 20, "principal": false, "sin": "pocos semestres", "fechas": 93}
+@@ BONOS {"modelo": "lineal", "plazo": 20, "sin": "pocos semestres", "fechas": 93}
+@@ BONOS {"modelo": "momento_simple", "plazo": 20, "fechas": 142, "semestres": 6, "a_favor": 1, "neto": -0.596, "rango99": [-1.298, 0.603], "primera_mitad": -0.14, "segunda_mitad": -1.053, "pasa": false}
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ACCIONES {"papeles": 67, "historia": "2013-01-02", "examen": "2018-02-08", "hasta": "2026-12-24", "con_dato_por_dia": 19.866}
+@@ ACCIONES {"modelo": "propio", "plazo": 60, "principal": true, "fechas": 394, "semestres": 18, "a_favor": 7, "neto": -1.304, "rango99": [-3.64, 1.094], "primera_mitad": -1.758, "segunda_mitad": -0.85, "pasa": false}
+@@ ACCIONES {"modelo": "propio", "plazo": 60, "control": "misma_vol", "fechas": 394, "semestres": 18, "a_favor": 7, "neto": -1.88, "rango99": [-4.177, 0.555], "primera_mitad": -1.224, "segunda_mitad": -2.537, "pasa": false}
+@@ ACCIONES {"modelo": "propio", "plazo": 60, "control": "sin_caidos", "fechas": 189, "semestres": 13, "a_favor": 5, "neto": -2.728, "rango99": [-5.629, 0.092], "primera_mitad": -5.229, "segunda_mitad": -0.254, "pasa": false}
+@@ ACCIONES {"modelo": "testigo_azar", "plazo": 60, "fechas": 351, "semestres": 16, "a_favor": 5, "neto": -0.757, "rango99": [-2.257, 0.593], "primera_mitad": -1.977, "segunda_mitad": 0.457, "pasa": false}
+@@ ACCIONES {"modelo": "lineal", "plazo": 60, "fechas": 394, "semestres": 18, "a_favor": 7, "neto": -1.397, "rango99": [-3.947, 0.872], "primera_mitad": -0.633, "segunda_mitad": -2.162, "pasa": false}
+@@ ACCIONES {"modelo": "momento_simple", "plazo": 60, "fechas": 394, "semestres": 18, "a_favor": 7, "neto": -2.236, "rango99": [-5.731, 1.192], "primera_mitad": -0.201, "segunda_mitad": -4.271, "pasa": false}
+@@ ACCIONES {"modelo": "prestado", "plazo": 60, "fechas": 394, "semestres": 18, "a_favor": 5, "neto": -2.36, "rango99": [-5.199, 0.191], "primera_mitad": -1.86, "segunda_mitad": -2.859, "pasa": false}
+@@ ACCIONES {"modelo": "propio", "plazo": 20, "principal": false, "fechas": 402, "semestres": 18, "a_favor": 8, "neto": -0.442, "rango99": [-1.504, 0.753], "primera_mitad": -1.068, "segunda_mitad": 0.185, "pasa": false}
+@@ ACCIONES {"modelo": "lineal", "plazo": 20, "fechas": 402, "semestres": 18, "a_favor": 5, "neto": -1.012, "rango99": [-1.868, -0.198], "primera_mitad": -1.109, "segunda_mitad": -0.916, "pasa": false}
+@@ ACCIONES {"modelo": "momento_simple", "plazo": 20, "fechas": 402, "semestres": 18, "a_favor": 4, "neto": -1.637, "rango99": [-3.116, -0.327], "primera_mitad": -0.843, "segunda_mitad": -2.43, "pasa": false}
+@@ ACCIONES {"modelo": "prestado", "plazo": 20, "fechas": 402, "semestres": 18, "a_favor": 8, "neto": -0.396, "rango99": [-1.762, 1.112], "primera_mitad": -1.217, "segunda_mitad": 0.426, "pasa": false}
+segundos 67
