@@ -1,0 +1,58 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ EXAMEN_CEDEARS {"se\u00f1ales": 5170, "papeles": 343, "revision_a_su_plazo_deja_pasar_pct": 6.46}
+@@ EXAMEN_CEDEARS P1 posicion {"n": 5063, "neto": 1.62, "mediana": 2.72, "ganan": 56.55, "ruedas": 50.74, "contra_grupo": -1.38, "rango99_2": [-2.29, -0.56], "neto_por_mes": 0.67, "peor5": -27.44, "mitades": [-1.18, -1.59], "pasa": false}
+@@ EXAMEN_CEDEARS P1 posicionF {"n": 329, "neto": 1.62, "mediana": 9.39, "ganan": 58.05, "ruedas": 38.89, "contra_grupo": -1.59, "rango99_2": [-3.41, 0.71], "neto_por_mes": 0.88, "peor5": -29.75, "mitades": [0.14, -3.31], "pasa": false}
+@@ EXAMEN_CEDEARS P1 posicion azar {"n": 5063, "neto": 1.06, "mediana": 1.96, "ganan": 55.01, "ruedas": 52.34, "contra_grupo": -2.13, "rango99_2": [-2.78, -1.55], "neto_por_mes": 0.42, "peor5": -27.74, "mitades": [-1.97, -2.29], "pasa": false}
+@@ EXAMEN_CEDEARS P2 correr {"n": 4918, "neto": 3.61, "mediana": -1.83, "ganan": 46.26, "ruedas": 84.37, "contra_grupo": -1.28, "rango99_2": [-3.1, 0.44], "neto_por_mes": 0.9, "peor5": -21.94, "mitades": [-0.86, -1.69], "pasa": false}
+@@ EXAMEN_CEDEARS P2 correrF {"n": 304, "neto": 1.93, "mediana": -7.34, "ganan": 39.14, "ruedas": 52.25, "contra_grupo": -2.1, "rango99_2": [-5.18, 1.8], "neto_por_mes": 0.78, "peor5": -24.96, "mitades": [-0.92, -3.28], "pasa": false}
+@@ EXAMEN_CEDEARS P2 correr azar {"n": 4918, "neto": 3.0, "mediana": -0.83, "ganan": 48.56, "ruedas": 89.5, "contra_grupo": -2.36, "rango99_2": [-3.63, -1.03], "neto_por_mes": 0.7, "peor5": -22.04, "mitades": [-1.74, -2.98], "pasa": false}
+@@ EXAMEN_CEDEARS P3 plazo {"n": 5063, "neto": 4.18, "mediana": 1.61, "ganan": 54.34, "ruedas": 63.0, "contra_grupo": 0.03, "rango99_2": [-1.29, 1.35], "neto_por_mes": 1.39, "peor5": -36.81, "mitades": [0.2, -0.14], "pasa": false}
+@@ EXAMEN_CEDEARS P3 plazo azar {"n": 5063, "neto": 2.56, "mediana": 1.09, "ganan": 52.76, "ruedas": 63.0, "contra_grupo": -1.59, "rango99_2": [-2.58, -0.68], "neto_por_mes": 0.85, "peor5": -38.4, "mitades": [-1.57, -1.6], "pasa": false}
+@@ EXAMEN_CEDEARS P4 correr_largo {"n": 4647, "neto": 7.52, "mediana": -3.24, "ganan": 46.83, "ruedas": 157.76, "contra_grupo": -1.41, "rango99_2": [-4.28, 1.15], "neto_por_mes": 1.0, "peor5": -26.8, "mitades": [-1.11, -1.7], "pasa": false}
+@@ EXAMEN_CEDEARS P4 correr_largo azar {"n": 4647, "neto": 7.18, "mediana": -2.06, "ganan": 47.64, "ruedas": 167.64, "contra_grupo": -2.75, "rango99_2": [-5.16, -0.39], "neto_por_mes": 0.9, "peor5": -27.35, "mitades": [-1.8, -3.69], "pasa": false}
+@@ EXAMEN_SP {"se\u00f1ales": 12146, "papeles": 342, "revision_a_su_plazo_deja_pasar_pct": 2.71}
+@@ EXAMEN_SP P1 posicion {"n": 12018, "neto": 1.83, "mediana": 2.56, "ganan": 57.86, "ruedas": 56.15, "contra_grupo": -1.7, "rango99_2": [-2.32, -1.15], "neto_por_mes": 0.69, "peor5": -26.75, "mitades": [-1.7, -1.7], "pasa": false}
+@@ EXAMEN_SP P1 posicionF {"n": 320, "neto": 2.16, "mediana": 5.3, "ganan": 57.81, "ruedas": 43.45, "contra_grupo": -1.37, "rango99_2": [-3.67, 1.21], "neto_por_mes": 1.05, "peor5": -27.74, "mitades": [-1.99, -0.75], "pasa": false}
+@@ EXAMEN_SP P1 posicion azar {"n": 12018, "neto": 1.86, "mediana": 2.42, "ganan": 57.8, "ruedas": 56.42, "contra_grupo": -1.67, "rango99_2": [-1.99, -1.38], "neto_por_mes": 0.69, "peor5": -26.82, "mitades": [-1.76, -1.59], "pasa": false}
+@@ EXAMEN_SP P2 correr {"n": 11883, "neto": 4.05, "mediana": 1.77, "ganan": 53.47, "ruedas": 99.73, "contra_grupo": -2.08, "rango99_2": [-3.13, -1.19], "neto_por_mes": 0.85, "peor5": -21.35, "mitades": [-2.21, -1.94], "pasa": false}
+@@ EXAMEN_SP P2 correrF {"n": 306, "neto": 7.43, "mediana": -6.6, "ganan": 43.14, "ruedas": 69.98, "contra_grupo": 1.88, "rango99_2": [-2.96, 7.46], "neto_por_mes": 2.23, "peor5": -23.26, "mitades": [1.05, 2.71], "pasa": false}
+@@ EXAMEN_SP P2 correr azar {"n": 11883, "neto": 4.09, "mediana": 2.45, "ganan": 55.14, "ruedas": 101.77, "contra_grupo": -2.18, "rango99_2": [-2.73, -1.68], "neto_por_mes": 0.84, "peor5": -21.29, "mitades": [-2.25, -2.11], "pasa": false}
+@@ EXAMEN_SP P3 plazo {"n": 12018, "neto": 2.74, "mediana": 2.23, "ganan": 57.21, "ruedas": 63.0, "contra_grupo": -1.28, "rango99_2": [-2.0, -0.69], "neto_por_mes": 0.91, "peor5": -29.88, "mitades": [-1.32, -1.25], "pasa": false}
+@@ EXAMEN_SP P3 plazo azar {"n": 12018, "neto": 2.54, "mediana": 2.16, "ganan": 57.26, "ruedas": 63.0, "contra_grupo": -1.48, "rango99_2": [-1.86, -1.11], "neto_por_mes": 0.85, "peor5": -29.71, "mitades": [-1.44, -1.53], "pasa": false}
+@@ EXAMEN_SP P4 correr_largo {"n": 11611, "neto": 8.86, "mediana": 3.26, "ganan": 54.33, "ruedas": 187.94, "contra_grupo": -2.12, "rango99_2": [-3.8, -0.6], "neto_por_mes": 0.99, "peor5": -26.26, "mitades": [-2.01, -2.22], "pasa": false}
+@@ EXAMEN_SP P4 correr_largo azar {"n": 11611, "neto": 8.72, "mediana": 4.27, "ganan": 56.02, "ruedas": 194.22, "contra_grupo": -2.86, "rango99_2": [-3.77, -1.99], "neto_por_mes": 0.94, "peor5": -26.27, "mitades": [-2.81, -2.9], "pasa": false}
+@@ VARA {"P1 posicion": [false, false], "P1 posicionF": [false, false], "P1 posicion azar": [false, false], "P2 correr": [false, false], "P2 correrF": [false, false], "P2 correr azar": [false, false], "P3 plazo": [false, false], "P3 plazo azar": [false, false], "P4 correr_largo": [false, false], "P4 correr_largo azar": [false, false]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"se\u00f1ales": 307, "papeles": 34, "revision_a_su_plazo_deja_pasar_pct": 0.65}
+@@ ARGENTINAS P1 posicion {"n": 305, "neto": -4.68, "mediana": -7.78, "ganan": 43.28, "ruedas": 36.98, "contra_grupo": -2.39, "rango99_2": [-5.68, -0.07], "neto_por_mes": -2.66, "peor5": -31.61, "mitades": [-4.01, -0.78], "pasa": false}
+@@ ARGENTINAS P1 posicionF pocas 2
+@@ ARGENTINAS P1 posicion azar {"n": 305, "neto": -3.17, "mediana": -4.16, "ganan": 48.2, "ruedas": 35.82, "contra_grupo": -1.37, "rango99_2": [-3.88, 1.04], "neto_por_mes": -1.86, "peor5": -32.14, "mitades": [-1.23, -1.51], "pasa": false}
+@@ ARGENTINAS P2 correr {"n": 296, "neto": -3.86, "mediana": -12.05, "ganan": 26.35, "ruedas": 41.03, "contra_grupo": -2.45, "rango99_2": [-5.29, 1.5], "neto_por_mes": -1.97, "peor5": -26.61, "mitades": [-4.18, -0.73], "pasa": false}
+@@ ARGENTINAS P2 correrF pocas 2
+@@ ARGENTINAS P2 correr azar {"n": 296, "neto": -2.17, "mediana": -11.36, "ganan": 29.39, "ruedas": 38.66, "contra_grupo": -2.37, "rango99_2": [-4.83, 0.89], "neto_por_mes": -1.18, "peor5": -25.98, "mitades": [-1.4, -3.34], "pasa": false}
+@@ ARGENTINAS P3 plazo {"n": 305, "neto": -3.41, "mediana": -6.82, "ganan": 38.03, "ruedas": 63.0, "contra_grupo": -2.73, "rango99_2": [-7.37, 0.98], "neto_por_mes": -1.14, "peor5": -56.41, "mitades": [-5.73, 0.25], "pasa": false}
+@@ ARGENTINAS P3 plazo azar {"n": 305, "neto": -1.18, "mediana": -4.88, "ganan": 44.59, "ruedas": 63.0, "contra_grupo": -0.5, "rango99_2": [-3.99, 2.85], "neto_por_mes": -0.39, "peor5": -57.98, "mitades": [-0.57, -0.43], "pasa": false}
+@@ ARGENTINAS P4 correr_largo {"n": 263, "neto": -4.43, "mediana": -16.0, "ganan": 27.76, "ruedas": 58.93, "contra_grupo": -2.68, "rango99_2": [-6.02, 1.22], "neto_por_mes": -1.58, "peor5": -31.14, "mitades": [-4.18, -1.2], "pasa": false}
+@@ ARGENTINAS P4 correr_largo azar {"n": 263, "neto": -0.55, "mediana": -11.96, "ganan": 32.32, "ruedas": 64.49, "contra_grupo": -0.71, "rango99_2": [-3.67, 2.78], "neto_por_mes": -0.18, "peor5": -31.9, "mitades": [-0.06, -1.35], "pasa": false}
+@@ CAEN cayendo, sin perforar {"marcadas": 1114, "compradas": 914, "neto": -0.23, "neto_rango": [-3.43, 3.79], "mediana": -6.06, "ganan": 38.62, "contra_grupo": 1.24, "rango": [0.05, 2.69], "peor5": -18.91}
+@@ CAEN cayendo y perforado {"marcadas": 328, "compradas": 263, "neto": 3.79, "neto_rango": [-1.25, 10.46], "mediana": -2.5, "ganan": 46.39, "contra_grupo": 3.45, "rango": [1.23, 6.46], "peor5": -19.87}
+@@ CAEN perforado (todas) {"marcadas": 553, "compradas": 429, "neto": 2.51, "neto_rango": [-1.68, 7.82], "mediana": -3.24, "ganan": 45.45, "contra_grupo": 3.19, "rango": [1.44, 5.34], "peor5": -23.68}
+@@ CAEN cayendo (todas) {"marcadas": 1442, "compradas": 1177, "neto": 0.67, "neto_rango": [-2.34, 4.44], "mediana": -5.2, "ganan": 40.36, "contra_grupo": 1.74, "rango": [0.7, 3.01], "peor5": -19.17}
+@@ CAEN ni cayendo ni perforado {"marcadas": 6635, "compradas": 5397, "neto": -0.47, "neto_rango": [-2.69, 1.5], "mediana": -6.09, "ganan": 39.06, "contra_grupo": -0.09, "rango": [-0.61, 0.37], "peor5": -20.06}
+segundos 228
