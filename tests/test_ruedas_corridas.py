@@ -76,3 +76,25 @@ def test_plan_revisado_es_coherente():
         if r["a"]:
             o, h, l, c, v = r["a"]
             assert l > 0 and v > 0 and l <= h * 1.001
+
+
+def test_dividendo_de_dias_antes_no_impide_completar():
+    """28/12, ACWI: cortó el 15/12 y los huecos son del 17 al 21. Las ruedas vecinas (16 y 22) tienen la misma escala: va."""
+    g = [_v(f"2026-12-{d}", 100.72, 102, 99, 101) for d in (10, 11, 14)] + [_v(f"2026-12-{d}", 100, 102, 99, 101) for d in (15, 16, 22, 23)]
+    b = [_v(f"2026-12-{d}", 100, *(round(x / 1.0072, 6) for x in (102, 99, 101))) for d in (10, 11, 14)] \
+        + [_v(f"2026-12-{d}", 100, 102, 99, 101) for d in (15, 16, 17, 18, 21, 22, 23)]
+    r = byma.en_escala(b, g)
+    assert all(r[f"2026-12-{d}"]["cierre"] == 101 for d in (17, 18, 21))
+
+
+def test_falta_un_lado_no_se_completa():
+    g = [_v(f"2026-12-{d}", 100, 102, 99, 101) for d in (21, 22, 23, 24)]
+    assert "2026-12-28" not in byma.en_escala(g + [_v("2026-12-28", 100, 102, 99, 101)], g)
+
+
+def test_plan_28_12_solo_agrega():
+    p = json.loads((RAIZ / "config" / "reparacion_ruedas_2026-12-28.json").read_text(encoding="utf-8"))["ruedas"]
+    assert len(p) == len({(r["t"], r["f"]) for r in p}) == 104
+    for r in p:
+        o, h, l, c, v = r["a"]
+        assert r["de"] is None and 0 < l <= min(o, c) and max(o, c) <= h and v > 0
