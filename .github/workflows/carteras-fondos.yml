@@ -30,23 +30,6 @@ jobs:
           else exit 1; fi
       - run: PYTHONPATH=. python scripts/guardar_carteras.py /tmp/datos
       - run: cat /tmp/datos/INFORME.md
-      - name: Muestra (solo en el ensayo de la rama)
-        if: github.event_name == 'push'
-        run: |
-          PYTHONPATH=. python - <<'PY'
-          import collections, csv, glob, gzip, io
-          from mesa.datos import carteras_fondos as C, gratis
-          fs = C.de_bytes(open(glob.glob("/tmp/datos/carteras/*.gz")[-1], "rb").read()); u = {f["codigo_cnv"]: f for f in fs}
-          raw = gratis._S.get("https://raw.githubusercontent.com/mfriedB/cafci/datos/procesado/fondos_diario/2026-12.csv.gz", timeout=60).content; O = collections.defaultdict(dict)
-          for r in csv.DictReader(io.StringIO(gzip.decompress(raw).decode())): O[r["codigo_cnv"]][r["fecha"]] = float(r["patrimonio"])
-          x = [(f["patrimonio_pesos"] / 1e6 / O[k][f["fecha"]], k, f["fondo"]) for k, f in u.items() if O.get(k, {}).get(f["fecha"])]
-          print("comparados", len(x), "de", len(u), "| a menos de 2%:", sum(abs(r - 1) < .02 for r, _, _ in x), "| peores", [(round(r, 3), k, n) for r, k, n in sorted(x, key=lambda y: -abs(y[0] - 1))[:6]])
-          print("total aca", round(sum(f["patrimonio_pesos"] for f in u.values()) / 1e12, 2), "billones; alla (mismos fondos)", round(sum(O[k][f["fecha"]] for k, f in u.items() if O.get(k, {}).get(f["fecha"])) / 1e6, 2))
-          t, n = collections.defaultdict(float), collections.Counter()
-          for (c, a), v in C._tenencias(fs).items():
-              if u[c]["tipo"] == "Renta Variable": t[a] += v; n[a] += 1
-          print("RV fondos", sum(f["tipo"] == "Renta Variable" for f in u.values())); print(" ; ".join(f"{a}={round(v)}({n[a]})" for a, v in sorted(t.items(), key=lambda x: -x[1])[:75]))
-          PY
       - name: Guardar
         if: github.event_name != 'push'
         run: |

@@ -41,16 +41,16 @@ def test_una_suba_de_precio_no_es_una_compra_y_una_compra_si():
     antes = C.filas({"fondos": [clase(i, pat=1e9, cartera=(("YPF - D", 50.0), ("Caja", 50.0))) for i in range(9)]}, 1500)
     sube = [clase(i, pat=1.05e9, cartera=(("YPF - D", 55 / 1.05), ("Caja", 50 / 1.05))) for i in range(9)]  # YPF +10%, nadie opera
     r = {x["activo"]: x for x in C.comparar(antes, C.filas({"fondos": sube}, 1500))["activos"]}
-    assert abs(r["YPF - D"]["neto"]) < .1
+    assert abs(r["YPFD"]["neto"]) < .1
     sube[0] = clase(0, pat=1.05e9, cartera=(("YPF - D", 65 / 1.05), ("Caja", 40 / 1.05)))  # uno compra 100 millones
     r = {x["activo"]: x for x in C.comparar(antes, C.filas({"fondos": sube}, 1500))["activos"]}
-    assert r["YPF - D"]["neto"] == pytest.approx(100, abs=.1) and r["Caja"]["neto"] == pytest.approx(-100, abs=.1)
+    assert r["YPFD"]["neto"] == pytest.approx(100, abs=.1) and r["Caja"]["neto"] == pytest.approx(-100, abs=.1)
 
 
 def test_los_fondos_en_dolares_se_pasan_a_pesos():
     fs = C.filas({"fondos": [clase(i, pat=1e6, moneda="Dólar Estadounidense") for i in range(6)]}, 1500)
     x = C.comparar(fs, fs)
-    assert {a["activo"]: a["tenencia"] for a in x["activos"]}["YPF - D"] == pytest.approx(6 * 750) and x["sin_cambios"] == 6
+    assert {a["activo"]: a["tenencia"] for a in x["activos"]}["YPFD"] == pytest.approx(6 * 750) and x["sin_cambios"] == 6
 
 
 def test_clases_en_pesos_y_en_dolares_del_mismo_fondo():
@@ -73,7 +73,7 @@ def test_si_las_clases_traen_dos_carteras_va_la_que_mas_se_repite():
 def test_desaparecer_de_la_lista_no_cuenta_como_venta():
     antes = C.filas({"fondos": [clase(i) for i in range(9)]}, 1500)
     des = C.filas({"fondos": [clase(0, cartera=(("YPF - D", 50.0),))] + [clase(i) for i in range(1, 9)]}, 1500)
-    r = {x["activo"]: x for x in C.comparar(antes, des)["activos"]}["Pampa Energía"]
+    r = {x["activo"]: x for x in C.comparar(antes, des)["activos"]}["PAMP"]
     assert r["neto"] == 0 and r["desaparecen"] == 1
 
 
@@ -92,3 +92,10 @@ def test_guarda_una_foto_por_dia_y_nunca_la_pisa(tmp_path, monkeypatch):
 def test_si_falta_algo_no_deja_nada_guardado(tmp_path, monkeypatch):
     monkeypatch.setattr(G.gratis, "_json", lambda u: {"fondos": [clase(1)]})
     assert G.main(str(tmp_path)) == 1 and not list((tmp_path / "carteras").iterdir()) and not (tmp_path / "indice.json").exists()
+
+
+def test_un_papel_con_dos_nombres_se_junta():
+    antes = C.filas({"fondos": [clase(i) for i in range(6)]}, 1500)
+    des = C.filas({"fondos": [clase(i, cartera=(("YPF S.A.", 50.0), ("Pampa Energia S.A.", 30.0), ("Resto de Activos", 20.0))) for i in range(6)]}, 1500)
+    r = C.comparar(antes, des)["activos"]
+    assert {x["activo"] for x in r} == {"YPFD", "PAMP"} and all(x["neto"] == 0 for x in r)

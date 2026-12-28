@@ -22,7 +22,16 @@ URL = "https://api.argentinadatos.com/v1/finanzas/fci/fondos"
 CAMPOS = ["codigo_cnv", "fondo", "tipo", "fecha", "patrimonio_pesos", "pct_en_dolares", "activo", "porcentaje"]
 DIAS_VIEJO, SUMA_MAX = 30, 200.0  # días sin informar; suma de porcentajes a partir de la cual la cartera es un error
 MIN_FONDOS, MIN_CON_CARTERA, MAX_CAIDA = 800, 0.6, 0.15
-ALIAS: dict[str, str] = {}
+# los dos nombres con que la fuente trae la misma acción (vistos el 28/12) -> ticker
+ALIAS = {n: t for t, ns in {
+    "YPFD": ["YPF S.A.", "YPF - D"], "GGAL": ["Grupo Financiero Galicia S.A.", "Grupo Fciero Galicia - B", "Grupo Financiero Galicia - B"],
+    "PAMP": ["Pampa Energia S.A.", "Pampa Energia", "Pampa Energía"], "BMA": ["Banco Macro S.A.", "Banco Macro Bansud - B"],
+    "BBAR": ["BBVA Argentina S.A.", "BBVA Argentina"], "CEPU": ["Central Puerto S.A.", "Central Puerto"],
+    "TGSU2": ["Transportadora Gas del Sur S.A.", "Transp Gas del Sur - B", "Transportadora de Gas del Sur - B"],
+    "TGNO4": ["Transportadora de Gas del Norte S.A.", "Transp Gas del Norte C"], "TXAR": ["Ternium Argentina S.A.", "Ternium - A"],
+    "BYMA": ["Bolsas y Mercados Argentinos S.A.", "BYMA"], "TRAN": ["Transener S.A.", "Transener - B"],
+    "SUPV": ["Grupo Supervielle S.A.", "Grupo Supervielle CB"], "LOMA": ["Loma Negra S.A.", "Loma Negra"],
+    "TECO2": ["Telecom Argentina S.A.", "Telecom Argentina - B"]}.items() for n in ns}
 MIN_EN_COMUN = 5  # fondos que tienen el papel las dos veces, para estimar cuánto se movió su precio
 
 
