@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-60 ideas: 57 no funcionaron y 3 no se pudieron probar.
+61 ideas: 58 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -273,6 +273,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Empresas y libros
+
+**Elegir las empresas con más flujo de caja libre por precio, solas o lejos de su máximo de 12 meses** (27/12/2026)
+
+- Dónde: 169 CEDEARs y 253 empresas del S&P 500 fuera de CEDEARs, 2010-2026, a 12 meses; base de French desde 1951
+- El número: Contra las demás: CEDEARs -6,6 puntos (rango -11,9 a -1,5) y S&P +3,1 (-0,2 a +6,5). Lejos del máximo: -8,0 y +3,1. French, con otra medida de caja: +4,7 por año hasta 2003 y -0,3 desde 2004.
+- Qué quedó: Sigue como dato, no vota
+- Volver a probar si: vuelve un ciclo largo en el que lo barato le gane al mercado
+- Fuente: rama claude/prueba-flujo-caja · scripts/resultados/flujo_caja.md
 
 **Evitar empresas cuyo precio exige crecer más de lo que crecen** (24/12/2026)
 

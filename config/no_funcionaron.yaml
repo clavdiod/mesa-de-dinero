@@ -299,6 +299,15 @@
   quedo: No se agregó
   volver_si: datos nuevos o una regla distinta
   fuente: rama claude/prueba-tortugas-supertrend · scripts/resultados/tortugas_supertrend.md
+- fecha: '2026-12-27'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Elegir las empresas con más flujo de caja libre por precio, solas o lejos de su máximo de 12 meses
+  donde: 169 CEDEARs y 253 empresas del S&P 500 fuera de CEDEARs, 2010-2026, a 12 meses; base de French desde 1951
+  numero: 'Contra las demás: CEDEARs -6,6 puntos (rango -11,9 a -1,5) y S&P +3,1 (-0,2 a +6,5). Lejos del máximo: -8,0 y +3,1. French, con otra medida de caja: +4,7 por año hasta 2003 y -0,3 desde 2004.'
+  quedo: Sigue como dato, no vota
+  volver_si: vuelve un ciclo largo en el que lo barato le gane al mercado
+  fuente: rama claude/prueba-flujo-caja · scripts/resultados/flujo_caja.md
 - fecha: '2026-12-24'
   tema: Empresas y libros
   estado: no funcionó
