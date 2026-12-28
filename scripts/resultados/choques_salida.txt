@@ -1,0 +1,65 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ A CEDEARS momentum plan_mediana {"stop_pct": 10.17, "objetivo_pct": 30.51}
+@@ A CEDEARS momentum veredictos_hoy {"cara": 99.2, "en contra": 0.51, "acompañan": 0.0, "dudosos": 0.29}
+@@ A CEDEARS momentum motivos_hoy_pct {"objetivo fuera del rango de UN mes": 99.18, "objetivo arriba del máximo del año": 98.43, "sin lugar hasta el máximo del año": 94.57, "la suba típica no paga el stop": 89.26, "20% más caro del año": 73.23, "tocó más el stop": 70.68, "techo de 3 meses": 33.59, "caso típico negativo": 15.88, "RSI arriba de 70": 9.64}
+@@ A CEDEARS momentum frenada_solo_por_hoy_pct {"objetivo fuera del rango de UN mes": 0.28, "20% más caro del año": 0.01, "tocó más el stop": 0.0}
+@@ A CEDEARS momentum veredictos_suyo {"cara": 99.19, "dudosos": 0.39, "en contra": 0.41, "acompañan": 0.0}
+@@ A CEDEARS momentum motivos_suyo_pct {"objetivo fuera del rango de UN mes": 99.18, "objetivo arriba del máximo del año": 98.43, "sin lugar hasta el máximo (a su plazo)": 77.79, "20% más caro del año": 73.23, "tocó más el stop": 70.68, "techo de 3 meses": 33.59, "la suba típica no paga el stop": 21.24, "caso típico negativo": 15.88, "RSI arriba de 70": 9.64}
+@@ A CEDEARS momentum frenada_solo_por_suyo_pct {"objetivo fuera del rango de UN mes": 0.38, "20% más caro del año": 0.01, "tocó más el stop": 0.01}
+@@ A CEDEARS momentum TODAS {"marcadas": 20039, "compradas": 15765, "neto": 1.62, "neto_rango": [-0.17, 3.43], "mediana": -4.99, "ganan": 43.16, "contra_grupo": -0.66, "rango": [-1.5, 0.09], "peor5": -27.25}
+@@ A CEDEARS momentum pasan_hoy {"marcadas": 1, "compradas": 1, "sin": "pocas"}
+@@ A CEDEARS momentum frenadas_hoy {"marcadas": 20038, "compradas": 15764, "neto": 1.62, "neto_rango": [-0.17, 3.43], "mediana": -4.99, "ganan": 43.16, "contra_grupo": -0.66, "rango": [-1.5, 0.09], "peor5": -27.25}
+@@ A CEDEARS momentum pasan_suyo {"marcadas": 1, "compradas": 1, "sin": "pocas"}
+@@ A CEDEARS momentum frenadas_suyo {"marcadas": 20038, "compradas": 15764, "neto": 1.62, "neto_rango": [-0.17, 3.43], "mediana": -4.99, "ganan": 43.16, "contra_grupo": -0.66, "rango": [-1.5, 0.09], "peor5": -27.25}
+@@ A CEDEARS momentum pasan_suyo_y_hoy_no {"marcadas": 0, "compradas": 0, "sin": "pocas"}
+@@ A CEDEARS momentum suyo_no_cara {"marcadas": 163, "compradas": 119, "neto": 4.8, "neto_rango": [-3.54, 14.56], "mediana": -6.11, "ganan": 46.22, "contra_grupo": 2.02, "rango": [-5.28, 10.07], "peor5": -36.53}
+@@ A CEDEARS momentum sin_ese_unico_freno: objetivo fuera del rango de UN mes {"marcadas": 57, "compradas": 39, "neto": 15.83, "neto_rango": [0.46, 35.55], "mediana": 2.36, "ganan": 56.41, "contra_grupo": 11.47, "rango": [-3.37, 29.14], "peor5": -33.84}
+@@ A CEDEARS momentum sin_ese_unico_freno: pegada a un piso {"marcadas": 0, "compradas": 0, "sin": "pocas"}
+@@ A CEDEARS momentum sin_ese_unico_freno: 20% más caro del año {"marcadas": 2, "compradas": 1, "sin": "pocas"}
+@@ A CEDEARS momentum sin_ese_unico_freno: techo de 3 meses {"marcadas": 0, "compradas": 0, "sin": "pocas"}
+@@ A CEDEARS momentum siguen_cayendo {"marcadas": 1364, "compradas": 1013, "neto": 3.05, "neto_rango": [0.95, 5.28], "mediana": -2.65, "ganan": 46.59, "contra_grupo": 0.21, "rango": [-1.54, 2.04], "peor5": -27.1}
+@@ A CEDEARS momentum no_siguen_cayendo {"marcadas": 18675, "compradas": 14752, "neto": 1.53, "neto_rango": [-0.32, 3.36], "mediana": -5.08, "ganan": 42.92, "contra_grupo": -0.72, "rango": [-1.57, 0.06], "peor5": -27.26}
+@@ A CEDEARS momentum cayendo_que_pasa_la_ficha {"marcadas": 1, "compradas": 1, "sin": "pocas"}
+@@ C PANICO todos {"marcadas": 1980, "compradas": 1980, "neto": 1.22, "neto_rango": [-0.83, 3.6], "mediana": 4.64, "ganan": 56.87, "contra_grupo": -1.72, "rango": [-2.64, -0.68], "peor5": -29.38}
+@@ C PANICO Wall Street en contra {"marcadas": 786, "compradas": 786, "neto": 0.86, "neto_rango": [-1.78, 3.51], "mediana": 4.66, "ganan": 57.0, "contra_grupo": -1.86, "rango": [-3.02, -0.54], "peor5": -30.78}
+@@ C PANICO Wall Street a favor o neutral {"marcadas": 1334, "compradas": 1334, "neto": 1.88, "neto_rango": [-0.09, 4.35], "mediana": 5.26, "ganan": 58.17, "contra_grupo": -1.36, "rango": [-2.42, -0.13], "peor5": -29.05}
+@@ C PANICO Wall Street en contra, sin panico {"marcadas": 4194, "compradas": 4194, "neto": 0.56, "neto_rango": [-0.89, 1.97], "mediana": 1.56, "ganan": 52.93, "contra_grupo": -2.45, "rango": [-3.13, -1.74], "peor5": -28.25}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ B ARGENTINAS 20 ruedas plan_mediana {"stop_pct": 11.94, "objetivo_pct": 35.87}
+@@ B ARGENTINAS 20 ruedas veredictos_hoy {"cara": 83.85, "en contra": 10.56, "dudosos": 4.82, "acompañan": 0.77}
+@@ B ARGENTINAS 20 ruedas motivos_hoy_pct {"objetivo fuera del rango de UN mes": 91.56, "la suba típica no paga el stop": 70.8, "tocó más el stop": 62.62, "MACD negativo": 50.51, "objetivo arriba del máximo del año": 43.91, "caso típico negativo": 36.57, "sin lugar hasta el máximo del año": 33.85, "techo de 3 meses": 16.14, "pegada a un piso": 12.05, "MACD cruzó abajo": 4.04}
+@@ B ARGENTINAS 20 ruedas frenada_solo_por_hoy_pct {"objetivo fuera del rango de UN mes": 4.35, "MACD negativo": 0.24, "techo de 3 meses": 0.24, "la suba típica no paga el stop": 0.11, "tocó más el stop": 0.08, "pegada a un piso": 0.07, "objetivo arriba del máximo del año": 0.06, "caso típico negativo": 0.01}
+@@ B ARGENTINAS 20 ruedas veredictos_suyo {"cara": 83.85, "en contra": 10.56, "dudosos": 4.82, "acompañan": 0.77}
+@@ B ARGENTINAS 20 ruedas motivos_suyo_pct {"objetivo fuera del rango de UN mes": 91.56, "la suba típica no paga el stop": 70.8, "tocó más el stop": 62.62, "MACD negativo": 50.51, "objetivo arriba del máximo del año": 43.91, "caso típico negativo": 36.57, "sin lugar hasta el máximo del año": 33.85, "techo de 3 meses": 16.14, "pegada a un piso": 12.05, "MACD cruzó abajo": 4.04}
+@@ B ARGENTINAS 20 ruedas frenada_solo_por_suyo_pct {"objetivo fuera del rango de UN mes": 4.35, "MACD negativo": 0.24, "techo de 3 meses": 0.24, "la suba típica no paga el stop": 0.11, "tocó más el stop": 0.08, "pegada a un piso": 0.07, "objetivo arriba del máximo del año": 0.06, "caso típico negativo": 0.01}
+@@ B ARGENTINAS 20 ruedas TODAS {"marcadas": 8302, "compradas": 6740, "neto": -0.25, "neto_rango": [-2.38, 1.79], "mediana": -5.86, "ganan": 39.41, "contra_grupo": 0.3, "rango": [-0.19, 0.8], "peor5": -20.2}
+@@ B ARGENTINAS 20 ruedas pasan_hoy {"marcadas": 64, "compradas": 51, "neto": 0.9, "neto_rango": [-6.1, 13.95], "mediana": -7.35, "ganan": 43.14, "contra_grupo": 0.14, "rango": [-1.62, 0.9], "peor5": -18.38}
+@@ B ARGENTINAS 20 ruedas frenadas_hoy {"marcadas": 8238, "compradas": 6689, "neto": -0.26, "neto_rango": [-2.37, 1.74], "mediana": -5.86, "ganan": 39.38, "contra_grupo": 0.3, "rango": [-0.19, 0.8], "peor5": -20.22}
+@@ B ARGENTINAS 20 ruedas pasan_suyo {"marcadas": 64, "compradas": 51, "neto": 0.9, "neto_rango": [-6.1, 13.95], "mediana": -7.35, "ganan": 43.14, "contra_grupo": 0.14, "rango": [-1.62, 0.9], "peor5": -18.38}
+@@ B ARGENTINAS 20 ruedas frenadas_suyo {"marcadas": 8238, "compradas": 6689, "neto": -0.26, "neto_rango": [-2.37, 1.74], "mediana": -5.86, "ganan": 39.38, "contra_grupo": 0.3, "rango": [-0.19, 0.8], "peor5": -20.22}
+@@ B ARGENTINAS 20 ruedas pasan_suyo_y_hoy_no {"marcadas": 0, "compradas": 0, "sin": "pocas"}
+@@ B ARGENTINAS 20 ruedas suyo_no_cara {"marcadas": 1341, "compradas": 1031, "neto": 1.37, "neto_rango": [-2.51, 5.17], "mediana": -4.79, "ganan": 41.8, "contra_grupo": 1.48, "rango": [0.24, 2.52], "peor5": -23.21}
+@@ B ARGENTINAS 20 ruedas sin_ese_unico_freno: objetivo fuera del rango de UN mes {"marcadas": 361, "compradas": 259, "neto": 5.76, "neto_rango": [-4.49, 16.64], "mediana": -1.88, "ganan": 47.88, "contra_grupo": 2.35, "rango": [-0.99, 5.5], "peor5": -23.82}
+@@ B ARGENTINAS 20 ruedas sin_ese_unico_freno: pegada a un piso {"marcadas": 6, "compradas": 3, "sin": "pocas"}
+@@ B ARGENTINAS 20 ruedas sin_ese_unico_freno: 20% más caro del año {"marcadas": 0, "compradas": 0, "sin": "pocas"}
+@@ B ARGENTINAS 20 ruedas sin_ese_unico_freno: techo de 3 meses {"marcadas": 20, "compradas": 17, "sin": "pocas"}
+@@ B ARGENTINAS 20 ruedas siguen_cayendo {"marcadas": 1667, "compradas": 1343, "neto": 0.65, "neto_rango": [-2.38, 4.26], "mediana": -5.15, "ganan": 40.8, "contra_grupo": 1.87, "rango": [0.71, 3.2], "peor5": -20.77}
+@@ B ARGENTINAS 20 ruedas no_siguen_cayendo {"marcadas": 6635, "compradas": 5397, "neto": -0.47, "neto_rango": [-2.69, 1.5], "mediana": -6.09, "ganan": 39.06, "contra_grupo": -0.09, "rango": [-0.61, 0.37], "peor5": -20.06}
+@@ B ARGENTINAS 20 ruedas cayendo_que_pasa_la_ficha {"marcadas": 6, "compradas": 6, "sin": "pocas"}
+segundos 466
