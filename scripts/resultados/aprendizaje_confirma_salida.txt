@@ -1,0 +1,39 @@
+@@ medianas 386
+[yahoo ohlcv] GICS: 'NoneType' object is not subscriptable
+@@ NUEVO_MEDIANAS {"papeles": 384, "desde": "2008-01-02", "hasta": "2026-12-24", "caidos_pct_del_grupo": 18.502}
+@@ NUEVO_MEDIANAS {"control": "principal", "fechas": 944, "semestres": 38, "a_favor": 28, "neto": 1.31, "rango99": [-0.347, 2.824], "dif_medianas_bruta": 1.198, "primera_mitad": 0.081, "segunda_mitad": 2.539, "sin_mejor_semestre": 1.1, "pasa": false}
+@@ NUEVO_MEDIANAS {"control": "misma_vol", "fechas": 944, "semestres": 38, "a_favor": 17, "neto": 0.249, "rango99": [-0.849, 1.247], "dif_medianas_bruta": 1.198, "primera_mitad": -0.298, "segunda_mitad": 0.795, "sin_mejor_semestre": 0.112, "pasa": false}
+@@ NUEVO_MEDIANAS {"control": "sin_caidos", "fechas": 943, "semestres": 38, "a_favor": 25, "neto": 0.849, "rango99": [-0.29, 1.994], "dif_medianas_bruta": 1.074, "primera_mitad": -0.092, "segunda_mitad": 1.788, "sin_mejor_semestre": 0.663, "pasa": false}
+@@ NUEVO_MEDIANAS {"control": "cinco", "fechas": 944, "semestres": 38, "a_favor": 23, "neto": 2.589, "rango99": [-0.004, 5.344], "dif_medianas_bruta": 2.399, "primera_mitad": 0.889, "segunda_mitad": 4.288, "sin_mejor_semestre": 2.151, "pasa": false}
+@@ NUEVO_MEDIANAS qué elige (puesto medio, 0,5 = como el grupo) {"r1": 0.449, "r5": 0.48, "r20": 0.526, "r60": 0.611, "r120": 0.67, "r250_20": 0.617, "vol20": 0.744, "vol60": 0.789, "max250": 0.436, "min250": 0.804, "ma50": 0.555, "ma200": 0.671, "rsi": 0.514, "volumen": 0.481}
+@@ VARA {"principal": false, "misma_vol": false, "sin_caidos": false, "cinco": false} NO CONFIRMA
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS_visto {"papeles": 351, "desde": "2016-12-27", "hasta": "2026-12-24", "caidos_pct_del_grupo": 19.207}
+@@ CEDEARS_visto {"control": "principal", "fechas": 491, "semestres": 21, "a_favor": 14, "neto": 3.102, "rango99": [0.616, 5.738], "dif_medianas_bruta": 1.809, "primera_mitad": 3.769, "segunda_mitad": 2.438, "sin_mejor_semestre": 2.654, "pasa": true}
+@@ CEDEARS_visto {"control": "misma_vol", "fechas": 491, "semestres": 21, "a_favor": 16, "neto": 1.824, "rango99": [0.273, 3.322], "dif_medianas_bruta": 1.809, "primera_mitad": 1.497, "segunda_mitad": 2.149, "sin_mejor_semestre": 1.552, "pasa": true}
+@@ CEDEARS_visto {"control": "sin_caidos", "fechas": 491, "semestres": 21, "a_favor": 15, "neto": 3.335, "rango99": [0.836, 6.045], "dif_medianas_bruta": 2.335, "primera_mitad": 3.706, "segunda_mitad": 2.966, "sin_mejor_semestre": 2.771, "pasa": true}
+@@ CEDEARS_visto {"control": "cinco", "fechas": 491, "semestres": 21, "a_favor": 15, "neto": 4.243, "rango99": [0.446, 8.319], "dif_medianas_bruta": 3.186, "primera_mitad": 5.832, "segunda_mitad": 2.661, "sin_mejor_semestre": 3.305, "pasa": true}
+@@ CEDEARS_visto qué elige (puesto medio, 0,5 = como el grupo) {"r1": 0.521, "r5": 0.54, "r20": 0.584, "r60": 0.652, "r120": 0.722, "r250_20": 0.726, "vol20": 0.782, "vol60": 0.801, "max250": 0.496, "min250": 0.853, "ma50": 0.611, "ma200": 0.725, "rsi": 0.582, "volumen": 0.523}
+@@ SP_visto {"papeles": 342, "desde": "2008-01-02", "hasta": "2026-12-24", "caidos_pct_del_grupo": 12.711}
+@@ SP_visto {"control": "principal", "fechas": 944, "semestres": 38, "a_favor": 24, "neto": 1.834, "rango99": [0.091, 3.593], "dif_medianas_bruta": 1.285, "primera_mitad": 0.199, "segunda_mitad": 3.469, "sin_mejor_semestre": 1.569, "pasa": true}
+@@ SP_visto {"control": "misma_vol", "fechas": 944, "semestres": 38, "a_favor": 18, "neto": 0.522, "rango99": [-0.611, 1.884], "dif_medianas_bruta": 1.285, "primera_mitad": -0.138, "segunda_mitad": 1.182, "sin_mejor_semestre": 0.231, "pasa": false}
+@@ SP_visto {"control": "sin_caidos", "fechas": 944, "semestres": 38, "a_favor": 21, "neto": 1.088, "rango99": [-0.307, 2.575], "dif_medianas_bruta": 1.048, "primera_mitad": -0.397, "segunda_mitad": 2.573, "sin_mejor_semestre": 0.789, "pasa": false}
+@@ SP_visto {"control": "cinco", "fechas": 944, "semestres": 38, "a_favor": 25, "neto": 5.557, "rango99": [1.229, 10.23], "dif_medianas_bruta": 4.832, "primera_mitad": 1.515, "segunda_mitad": 9.599, "sin_mejor_semestre": 4.546, "pasa": true}
+@@ SP_visto qué elige (puesto medio, 0,5 = como el grupo) {"r1": 0.482, "r5": 0.471, "r20": 0.464, "r60": 0.462, "r120": 0.457, "r250_20": 0.487, "vol20": 0.78, "vol60": 0.835, "max250": 0.305, "min250": 0.635, "ma50": 0.454, "ma200": 0.456, "rsi": 0.437, "volumen": 0.5}
+segundos 73
