@@ -1,0 +1,99 @@
+{
+ "actualizado": "2026-12-28T07:16-03:00",
+ "version": "1",
+ "grupos": {
+  "cedears": {
+   "ultima": {
+    "fecha": "2026-12-24",
+    "elegidos": [
+     "DELL",
+     "MRNA",
+     "DOCU",
+     "SPCE",
+     "ASTS",
+     "LAC",
+     "MU",
+     "MRVL",
+     "OKLO",
+     "TEAM",
+     "TWLO",
+     "INTC",
+     "TMO",
+     "SATL",
+     "ALAB",
+     "IREN",
+     "RBLX",
+     "CRWD",
+     "MSTR",
+     "SHOP",
+     "NTRA",
+     "PLTR",
+     "BIIB",
+     "PANW",
+     "RGTI",
+     "ANF",
+     "ANET",
+     "KEEL",
+     "ARM",
+     "CSCO",
+     "BIOX",
+     "CIBR",
+     "MUX",
+     "BAK",
+     "BMNR"
+    ]
+   },
+   "nueva": true,
+   "anotaciones": 1,
+   "medidas": [],
+   "semanas": [],
+   "semaforo": {
+    "estado": "pronto",
+    "semanas": 0,
+    "texto": "muy pronto para opinar (0 de 8 semanas mínimas)"
+   },
+   "datos_hasta": "2026-12-24"
+  },
+  "acciones": {
+   "ultima": {
+    "fecha": "2026-12-24",
+    "elegidos": [
+     "CVH",
+     "TXAR",
+     "IRSA"
+    ]
+   },
+   "nueva": true,
+   "anotaciones": 1,
+   "medidas": [],
+   "semanas": [],
+   "semaforo": {
+    "estado": "pronto",
+    "semanas": 0,
+    "texto": "muy pronto para opinar (0 de 8 semanas mínimas)"
+   },
+   "datos_hasta": "2026-12-24"
+  },
+  "bonos": {
+   "ultima": {
+    "fecha": "2026-12-24",
+    "elegidos": [
+     "AL41",
+     "GD35",
+     "AE38"
+    ]
+   },
+   "nueva": true,
+   "anotaciones": 1,
+   "medidas": [],
+   "semanas": [],
+   "semaforo": {
+    "estado": "pronto",
+    "semanas": 0,
+    "texto": "muy pronto para opinar (0 de 8 semanas mínimas)"
+   },
+   "datos_hasta": "2026-12-24"
+  }
+ },
+ "errores": {}
+}
