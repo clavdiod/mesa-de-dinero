@@ -1,0 +1,236 @@
+panel 225 ['AE38', 'AE38C', 'AE38D', 'AL29', 'AL29C', 'AL29D', 'AL30', 'AL30C', 'AL30D', 'AL35', 'AL35C', 'AL35D', 'AL41', 'AL41C', 'AL41D', 'AN29', 'AN29C', 'AN29D', 'AO27', 'AO27C', 'AO27D', 'AO28', 'AO28C', 'AO28D', 'AO29', 'AO29C', 'AO29D', 'BA37D', 'BA7DC', 'BA7DD', 'BAF27', 'BAO27', 'BAS27', 'BB37D', 'BB7DC', 'BB7DD', 'BBA27', 'BC33C', 'BC33D', 'BC36C', 'BC36D', 'BC37D', 'BC7DD', 'BDC28', 'BDC33', 'BDC36', 'BGS27', 'BPA7C', 'BPA7D', 'BPA8C', 'BPA8D', 'BPB7C', 'BPB7D', 'BPB8C', 'BPB8D', 'BPC7C', 'BPC7D', 'BPD7C', 'BPD7D', 'BPOA7', 'BPOA8', 'BPOB7', 'BPOB8', 'BPOC7', 'BPOD7', 'BUE27', 'CARP', 'CO27D', 'CO28', 'CO2D7', 'CO32', 'CO32C', 'CO32D', 'CO35', 'CO35C', 'CO35D', 'COY27', 'CUAP', 'CUAPD', 'D10Y7', 'D12M7', 'D15E7', 'D29E7', 'D30N6', 'D30N7', 'D31M7', 'DE7D', 'DICP', 'DICPC', 'DICPD', 'DIP0', 'EF25D', 'EM33D', 'ERF25', 'ERM33', 'GD29', 'GD29C', 'GD29D', 'GD30', 'GD30C', 'GD30D', 'GD35', 'GD35C', 'GD35D', 'GD38', 'GD38C', 'GD38D', 'GD41', 'GD41C', 'GD41D', 'GD46', 'GD46C', 'GD46D', 'GUY28', 'LK01Q', 'LK1QD', 'M10Y7', 'M30A7', 'NDG34', 'NDG4C', 'NDG4D', 'NDT25', 'NDT5C', 'NDT5D', 'PAP0', 'PARP', 'PARPD', 'PAY0', 'PBA27', 'PBA28', 'PBM27', 'PM29C', 'PM29D', 'PMA28', 'PMM29', 'PR17', 'PUA36', 'PUA6C', 'PUA6D', 'S16A7', 'S16F7', 'S16L7', 'S24DC', 'S24DD', 'S26F7', 'S29E7', 'S31G7', 'SA24D', 'SE7C', 'SFD34', 'SFD4C', 'SFD4D', 'SJO35', 'SJO5C', 'SJO5D', 'SL7D', 'T15E7', 'T30A7', 'T30J7', 'T31Y7', 'TA7C', 'TA7D', 'TE7D', 'TJ7D', 'TMF27', 'TMF28', 'TMF7D', 'TMF8D', 'TMG27', 'TMG28', 'TML27', 'TML7D', 'TMVE8', 'TTD26', 'TTD6D', 'TVE8D', 'TVPA', 'TVPE', 'TVPP', 'TVPY', 'TVPYD', 'TX28', 'TX28D', 'TX31', 'TX31D', 'TXA7D', 'TXD6D', 'TXD7D', 'TXD8D', 'TXD9D', 'TXJ0C', 'TXJ0D', 'TXM7D', 'TXM8D', 'TXM9D', 'TXMD8', 'TXMD9', 'TXMJ0', 'TXMJ8', 'TXMJ9', 'TXS7D', 'TXS8D', 'TY30D', 'TY30P', 'TY7D', 'TZV27', 'TZV28', 'TZV7D', 'TZV8D', 'TZVD8', 'TZX27', 'TZX28', 'TZX7D', 'TZXA7', 'TZXD7', 'TZXD8', 'TZXM7', 'TZXM8', 'TZXM9', 'TZXO7', 'TZXS7', 'TZXS8', 'TZXY7', 'X29E7', 'XN6D']
+[data912] historial AE38C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AL29C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AL35C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AL41C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AN29: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AN29C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AN29D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO27C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO27D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO28C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO28D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO29: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO29C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AO29D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BA7DC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BAO27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BA7DD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BB7DD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BAF27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BBA27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BAS27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BB7DC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BC33C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BC33D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BC36C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BC36D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BC7DD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BDC36: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BDC33: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BGS27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPA7C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPA8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPA7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPA8C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPC7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPB7C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPB7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPB8C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPB8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPOA7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPC7C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPOA8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPD7C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPD7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BUE27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPOB7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO27D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPOB8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPOD7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BPOC7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO2D7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CARP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO35C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO35D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO32C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO32: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO35: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CO32D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D10Y7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D12M7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial COY27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D30N6: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D31M7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CUAPD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DE7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D15E7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D29E7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DICPD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EM33D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial D30N7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ERF25: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DICPC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EF25D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ERM33: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GD29C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GD35C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GD38C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GD41C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GD46C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GUY28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial LK01Q: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial M10Y7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial M30A7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NDG34: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial LK1QD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NDG4C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NDG4D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NDT5D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PARPD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PBA27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PBA28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NDT5C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PAY0: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PMM29: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PBM27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PM29C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PM29D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PUA6C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PUA36: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PUA6D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S16A7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PMA28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S16F7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S24DC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S26F7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PR17: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SA24D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SE7C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S16L7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SFD34: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SFD4C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S24DD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SFD4D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SJO35: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S29E7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SJO5D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial S31G7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SL7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial T15E7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial T30A7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial T31Y7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TA7C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TJ7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SJO5C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMF28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial T30J7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMF8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TE7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TA7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMG28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMF27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TTD26: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMF7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TTD6D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMG27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TML27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TML7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMVE8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TVE8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TX28D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TX31D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXA7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TVPYD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXD8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXD7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXD9D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXJ0D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXJ0C: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXM7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TX31: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXM9D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXMD8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXD6D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXMJ8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXMJ9: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXM8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXMD9: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXMJ0: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXS7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZV27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXS8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TY30D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZV28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZV7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZV8D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TY30P: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZX27: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TY7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXA7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXD7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXD8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXM7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXM8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZVD8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZX7D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZX28: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXS8: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial X29E7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXY7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXM9: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXO7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TZXS7: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XN6D: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+DICP 5008 2006-06-02 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-33.4, '2023-08-03'), (-26.3, '2019-08-12'), (-16.8, '2019-08-14'), (-10.4, '2020-03-18'), (-10.2, '2009-03-23')] subas [(52.4, '2023-08-04'), (100443.5, '2021-11-05')]
+PARP 4912 2006-06-02 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-41.7, '2023-08-03'), (-23.1, '2019-08-12'), (-15.8, '2008-10-24'), (-15.7, '2019-08-28'), (-14.4, '2019-08-15')] subas [(76.0, '2023-08-04'), (100809.1, '2021-11-05')]
+TVPP 4830 2006-11-27 2026-12-24 vol>0 1.0 bajas [(-59.7, '2012-12-12'), (-53.4, '2014-03-28'), (-41.4, '2009-12-10'), (-36.8, '2008-12-10'), (-35.7, '2011-12-12'), (-34.2, '2021-11-05')] subas [(58.8, '2024-03-15'), (82.0, '2024-03-06')]
+TVPA 4801 2006-12-01 2026-12-24 vol>0 1.0 bajas [(-86.8, '2023-08-03'), (-48.9, '2012-12-12'), (-32.6, '2008-12-10'), (-32.5, '2009-12-10'), (-29.1, '2014-03-28'), (-25.1, '2011-12-12')] subas [(33.3, '2023-12-18'), (558.4, '2023-08-04')]
+TVPY 4506 2006-12-14 2026-12-22 vol>0 0.91 bajas [(-95.5, '2022-03-09'), (-49.8, '2012-12-12'), (-41.4, '2008-12-10'), (-32.9, '2019-09-17'), (-31.6, '2009-12-10'), (-28.2, '2014-03-28')] subas [(119.4, '2021-12-02'), (1685.7, '2022-03-11')]
+CUAP 3098 2011-07-01 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-44.0, '2023-08-03'), (-12.8, '2019-08-14'), (-11.7, '2022-06-08'), (-11.6, '2020-03-17'), (-11.1, '2019-08-12')] subas [(80.6, '2023-08-04'), (99963.3, '2021-11-05')]
+AE38 1286 2021-09-16 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-39.1, '2023-08-03'), (-9.7, '2024-07-15'), (-9.2, '2023-07-06'), (-9.2, '2025-09-18'), (-8.2, '2023-10-23')] subas [(71.3, '2023-08-04'), (100904.3, '2021-11-05')]
+AL29 1286 2021-09-16 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-41.9, '2023-08-03'), (-16.2, '2026-07-08'), (-15.3, '2026-01-08'), (-14.6, '2025-07-08'), (-12.7, '2025-01-08')] subas [(76.9, '2023-08-04'), (101491.9, '2021-11-05')]
+AL30 1286 2021-09-16 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-38.6, '2023-08-03'), (-13.1, '2026-07-08'), (-13.0, '2025-07-08'), (-12.8, '2026-01-08'), (-10.9, '2025-01-08')] subas [(65.5, '2023-08-04'), (100644.2, '2021-11-05')]
+AL35 1286 2021-09-16 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-40.8, '2023-08-03'), (-11.2, '2024-07-15'), (-9.5, '2023-10-23'), (-8.8, '2025-09-18'), (-8.7, '2023-04-19')] subas [(71.0, '2023-08-04'), (100698.7, '2021-11-05')]
+AL41 1286 2021-09-16 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-38.5, '2023-08-03'), (-9.1, '2023-04-19'), (-9.0, '2023-07-06'), (-9.0, '2024-07-15'), (-8.3, '2025-09-18')] subas [(67.8, '2023-08-04'), (101381.5, '2021-11-05')]
+GD29 1285 2021-09-17 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-43.2, '2023-08-03'), (-16.5, '2026-07-08'), (-15.0, '2026-01-08'), (-13.2, '2025-07-08'), (-12.5, '2025-01-08')] subas [(75.2, '2023-08-04'), (100856.6, '2021-11-05')]
+GD30 1285 2021-09-17 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-40.6, '2023-08-03'), (-13.3, '2026-07-08'), (-13.3, '2023-10-23'), (-13.1, '2025-07-08'), (-12.3, '2026-01-08')] subas [(72.4, '2023-08-04'), (100793.1, '2021-11-05')]
+GD35 1285 2021-09-17 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-41.9, '2023-08-03'), (-12.5, '2023-10-23'), (-10.6, '2024-07-15'), (-7.0, '2025-09-08'), (-6.8, '2023-11-27')] subas [(75.8, '2023-08-04'), (99907.4, '2021-11-05')]
+GD41 1285 2021-09-17 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-37.3, '2023-08-03'), (-11.5, '2023-10-23'), (-10.2, '2024-07-15'), (-9.9, '2023-11-27'), (-8.2, '2023-07-06')] subas [(62.9, '2023-08-04'), (100293.7, '2021-11-05')]
+GD38 1284 2021-09-20 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-38.4, '2023-08-03'), (-10.8, '2024-07-15'), (-9.7, '2023-10-23'), (-8.6, '2023-07-06'), (-7.2, '2023-11-28')] subas [(64.1, '2023-08-04'), (100270.4, '2021-11-05')]
+GD46 1282 2021-09-22 2026-12-24 vol>0 1.0 bajas [(-99.9, '2021-11-04'), (-37.7, '2023-08-03'), (-12.8, '2023-10-23'), (-9.2, '2023-11-28'), (-8.5, '2024-10-23'), (-8.1, '2024-07-15')] subas [(66.1, '2023-08-04'), (99754.2, '2021-11-05')]
+AL29D 1281 2021-09-23 2026-12-24 vol>0 1.0 bajas [(-18.9, '2023-08-03'), (-16.7, '2026-07-08'), (-15.1, '2026-01-08'), (-13.3, '2025-07-08'), (-12.9, '2025-01-08'), (-12.0, '2023-08-14')] subas [(18.2, '2025-09-22'), (24.4, '2023-08-04')]
+AL30D 1281 2021-09-23 2026-12-24 vol>0 1.0 bajas [(-15.4, '2023-08-03'), (-13.9, '2023-10-23'), (-13.1, '2026-07-08'), (-12.8, '2026-01-08'), (-12.7, '2023-08-14'), (-11.9, '2025-07-08')] subas [(18.2, '2025-09-22'), (19.4, '2023-08-04')]
+AL35D 1281 2021-09-23 2026-12-24 vol>0 1.0 bajas [(-17.4, '2023-08-03'), (-11.2, '2025-09-18'), (-10.5, '2025-09-08'), (-8.3, '2023-08-14'), (-7.3, '2024-01-05'), (-7.2, '2025-10-14')] subas [(22.9, '2023-08-04'), (24.1, '2025-10-27')]
+AE38D 1280 2021-09-23 2026-12-24 vol>0 1.0 bajas [(-15.4, '2023-08-03'), (-13.4, '2025-09-18'), (-9.5, '2023-07-06'), (-9.3, '2023-08-14'), (-9.2, '2025-09-08'), (-7.8, '2024-01-05')] subas [(23.3, '2025-09-22'), (24.2, '2025-10-27')]
+AL41D 1280 2021-09-23 2026-12-24 vol>0 1.0 bajas [(-14.1, '2023-08-03'), (-12.0, '2025-09-18'), (-10.3, '2025-09-08'), (-9.2, '2023-07-06'), (-8.7, '2023-11-15'), (-7.9, '2023-08-14')] subas [(20.1, '2025-09-22'), (21.6, '2025-10-27')]
+GD30D 1280 2021-09-24 2026-12-24 vol>0 1.0 bajas [(-18.4, '2023-08-03'), (-15.9, '2023-10-23'), (-13.1, '2026-07-08'), (-12.5, '2023-11-22'), (-12.3, '2026-01-08'), (-12.3, '2023-04-19')] subas [(19.7, '2023-08-04'), (24.1, '2023-11-23')]
+GD35D 1279 2021-09-27 2026-12-24 vol>0 1.0 bajas [(-19.1, '2023-08-03'), (-10.0, '2025-09-08'), (-9.2, '2023-08-14'), (-8.8, '2025-09-18'), (-8.1, '2022-07-04'), (-8.1, '2023-10-23')] subas [(22.7, '2025-10-27'), (24.4, '2023-08-04')]
+GD29D 1276 2021-09-27 2026-12-24 vol>0 1.0 bajas [(-17.9, '2023-08-03'), (-16.3, '2026-07-08'), (-14.6, '2026-01-08'), (-11.8, '2025-07-08'), (-11.5, '2023-08-14'), (-9.5, '2023-04-19')] subas [(14.2, '2025-09-22'), (23.4, '2023-08-04')]
+TX28 1270 2021-09-17 2026-12-24 vol>0 1.0 bajas [(-33.5, '2023-08-03'), (-21.9, '2026-11-05'), (-18.1, '2025-11-07'), (-17.9, '2026-05-08'), (-13.7, '2025-05-08'), (-12.8, '2022-06-08')] subas [(15.9, '2023-12-13'), (53.4, '2023-08-04')]
+GD41D 1269 2021-09-30 2026-12-24 vol>0 1.0 bajas [(-14.3, '2023-08-14'), (-11.2, '2023-10-24'), (-10.1, '2025-09-08'), (-10.0, '2023-08-03'), (-7.7, '2023-10-31'), (-7.5, '2023-11-27')] subas [(17.0, '2023-08-04'), (18.7, '2025-10-27')]
+GD30C 1267 2021-10-04 2026-12-24 vol>0 1.0 bajas [(-15.8, '2023-08-03'), (-13.0, '2026-07-08'), (-12.5, '2026-01-08'), (-11.6, '2023-11-09'), (-11.3, '2025-01-08'), (-10.9, '2025-07-08')] subas [(15.5, '2025-09-22'), (17.0, '2023-08-04')]
+GD38D 1262 2021-09-30 2026-12-24 vol>0 1.0 bajas [(-11.3, '2022-07-11'), (-9.2, '2025-09-08'), (-9.1, '2023-10-24'), (-8.5, '2023-08-03'), (-7.6, '2023-07-06'), (-7.5, '2022-01-06')] subas [(18.6, '2025-09-22'), (19.2, '2025-10-27')]
+GD46D 1237 2021-11-10 2026-12-24 vol>0 1.0 bajas [(-13.3, '2023-10-24'), (-11.7, '2022-07-08'), (-10.1, '2022-07-21'), (-9.0, '2022-06-24'), (-8.9, '2025-09-18'), (-8.6, '2023-07-07')] subas [(16.4, '2025-09-22'), (18.9, '2025-10-27')]
+AL30C 1188 2021-09-29 2026-12-24 vol>0 1.0 bajas [(-16.2, '2023-10-23'), (-16.0, '2022-06-21'), (-14.7, '2023-03-27'), (-14.5, '2023-03-02'), (-13.1, '2026-07-08'), (-12.8, '2026-01-08')] subas [(19.1, '2025-09-22'), (26.3, '2023-01-23')]
+DIP0 1111 2022-04-05 2026-12-24 vol>0 1.0 bajas [(-9.8, '2026-06-29'), (-9.4, '2025-06-27'), (-9.1, '2024-06-28'), (-9.0, '2024-09-04'), (-8.5, '2024-02-15'), (-8.4, '2025-12-30')] subas [(12.5, '2023-12-13'), (23.3, '2023-10-23')]
+PAP0 1108 2022-04-13 2026-12-24 vol>0 0.99 bajas [(-15.6, '2023-12-18'), (-12.3, '2025-09-08'), (-11.8, '2023-09-12'), (-10.7, '2022-06-29'), (-9.3, '2024-04-30'), (-8.5, '2024-04-19')] subas [(18.8, '2023-10-23'), (46.3, '2023-12-15')]
+BA37D 1036 2022-09-26 2026-12-24 vol>0 1.0 bajas [(-38.4, '2023-08-03'), (-10.9, '2024-02-28'), (-10.1, '2023-10-23'), (-8.0, '2026-08-31'), (-7.9, '2025-02-28'), (-7.6, '2023-11-27')] subas [(13.4, '2023-11-21'), (68.2, '2023-08-04')]
+BB37D 1020 2022-10-03 2026-12-24 vol>0 1.0 bajas [(-10.3, '2024-02-28'), (-8.1, '2023-10-23'), (-7.1, '2024-08-30'), (-6.8, '2024-07-15'), (-6.5, '2023-11-28'), (-5.9, '2024-02-26')] subas [(9.9, '2022-10-06'), (12.8, '2023-10-10')]
+BC37D 947 2022-12-02 2026-12-23 vol>0 0.98 bajas [(-11.6, '2023-02-27'), (-10.4, '2025-02-28'), (-10.2, '2023-12-06'), (-8.2, '2025-09-18'), (-7.7, '2023-12-11'), (-7.6, '2023-12-14')] subas [(21.4, '2023-03-09'), (25.6, '2023-11-22')]
+TVPE 828 2023-02-16 2026-12-23 vol>0 0.48 bajas [(-14.4, '2024-09-25'), (-13.9, '2024-05-14'), (-7.5, '2024-11-21'), (-7.4, '2026-02-10'), (-7.3, '2024-07-25'), (-6.8, '2026-02-13')] subas [(50.0, '2023-06-06'), (56.2, '2023-04-05')]
+BDC28 271 2025-11-12 2026-12-24 vol>0 1.0 bajas [(-8.2, '2026-02-20'), (-7.7, '2025-11-21'), (-4.5, '2026-01-02'), (-4.4, '2026-02-18'), (-4.3, '2026-08-21'), (-3.7, '2025-12-19')] subas [(5.5, '2026-05-07'), (5.6, '2025-12-30')]
+NDT25 271 2025-11-12 2026-12-24 vol>0 1.0 bajas [(-15.0, '2026-10-26'), (-13.3, '2026-04-24'), (-2.5, '2026-11-24'), (-2.5, '2026-06-11'), (-2.3, '2025-12-29'), (-2.3, '2026-03-04')] subas [(3.0, '2026-11-20'), (3.0, '2026-06-23')]
+sin historia ['AE38C', 'AL29C', 'AL35C', 'AL41C', 'AN29', 'AN29C', 'AN29D', 'AO27', 'AO27C', 'AO27D', 'AO28', 'AO28C', 'AO28D', 'AO29', 'AO29C', 'AO29D', 'BA7DC', 'BA7DD', 'BAF27', 'BAO27', 'BAS27', 'BB7DC', 'BB7DD', 'BBA27', 'BC33C', 'BC33D', 'BC36C', 'BC36D', 'BC7DD', 'BDC33', 'BDC36', 'BGS27', 'BPA7C', 'BPA7D', 'BPA8C', 'BPA8D', 'BPB7C', 'BPB7D', 'BPB8C', 'BPB8D', 'BPC7C', 'BPC7D', 'BPD7C', 'BPD7D', 'BPOA7', 'BPOA8', 'BPOB7', 'BPOB8', 'BPOC7', 'BPOD7', 'BUE27', 'CARP', 'CO27D', 'CO28', 'CO2D7', 'CO32', 'CO32C', 'CO32D', 'CO35', 'CO35C', 'CO35D', 'COY27', 'CUAPD', 'D10Y7', 'D12M7', 'D15E7', 'D29E7', 'D30N6', 'D30N7', 'D31M7', 'DE7D', 'DICPC', 'DICPD', 'EF25D', 'EM33D', 'ERF25', 'ERM33', 'GD29C', 'GD35C', 'GD38C', 'GD41C', 'GD46C', 'GUY28', 'LK01Q', 'LK1QD', 'M10Y7', 'M30A7', 'NDG34', 'NDG4C', 'NDG4D', 'NDT5C', 'NDT5D', 'PARPD', 'PAY0', 'PBA27', 'PBA28', 'PBM27', 'PM29C', 'PM29D', 'PMA28', 'PMM29', 'PR17', 'PUA36', 'PUA6C', 'PUA6D', 'S16A7', 'S16F7', 'S16L7', 'S24DC', 'S24DD', 'S26F7', 'S29E7', 'S31G7', 'SA24D', 'SE7C', 'SFD34', 'SFD4C', 'SFD4D', 'SJO35', 'SJO5C', 'SJO5D', 'SL7D', 'T15E7', 'T30A7', 'T30J7', 'T31Y7', 'TA7C', 'TA7D', 'TE7D', 'TJ7D', 'TMF27', 'TMF28', 'TMF7D', 'TMF8D', 'TMG27', 'TMG28', 'TML27', 'TML7D', 'TMVE8', 'TTD26', 'TTD6D', 'TVE8D', 'TVPYD', 'TX28D', 'TX31', 'TX31D', 'TXA7D', 'TXD6D', 'TXD7D', 'TXD8D', 'TXD9D', 'TXJ0C', 'TXJ0D', 'TXM7D', 'TXM8D', 'TXM9D', 'TXMD8', 'TXMD9', 'TXMJ0', 'TXMJ8', 'TXMJ9', 'TXS7D', 'TXS8D', 'TY30D', 'TY30P', 'TY7D', 'TZV27', 'TZV28', 'TZV7D', 'TZV8D', 'TZVD8', 'TZX27', 'TZX28', 'TZX7D', 'TZXA7', 'TZXD7', 'TZXD8', 'TZXM7', 'TZXM8', 'TZXM9', 'TZXO7', 'TZXS7', 'TZXS8', 'TZXY7', 'X29E7', 'XN6D']
+GGAL 6350 2001-01-02 yahoo 6566 2000-07-26
+YPFD 6104 2001-01-02 yahoo 6713 2000-01-03
+PAMP 4854 2007-01-25 yahoo 5666 2004-01-07
+TXAR 6342 2001-01-02 yahoo 6713 2000-01-03
+ALUA 5892 2002-12-03 yahoo 6048 2002-07-22
+METR 5906 2001-01-04 yahoo 6713 2000-01-03
+CADO 5183 2003-04-30 yahoo 6712 2000-01-04
+BOLT 4354 2008-05-19 yahoo 6713 2000-01-03
+LEDE 6251 2001-01-03 yahoo 5919 2003-01-17
