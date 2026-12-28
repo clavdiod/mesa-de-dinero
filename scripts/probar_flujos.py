@@ -194,6 +194,16 @@ def actuales(grupo, tks, z, P):
     print("@@", json.dumps({"hoy": grupo, "papeles": {tks[k]: [r2(q[k]), r2(g[k]), r2(r[k])] for k in o}}, ensure_ascii=False))
 
 
+def bajar_ced():
+    """Yahoo a veces corta: se reintenta lo que falta y, si no llega a 200 papeles, se frena en vez de medir con pocos."""
+    falta, ser = PP.universo("cedears"), {}
+    for espera in (0, 60, 120, 240):
+        time.sleep(espera); ser.update(PP.bajar(falta)); falta = [t for t in falta if t not in ser]
+        if len(ser) >= 290: break
+    if len(ser) < 200: raise SystemExit(f"solo {len(ser)} CEDEARs: no se mide")
+    return ser
+
+
 def main():
     from mesa.agentes import anticipadores as AA
     from mesa.datos import gratis
@@ -206,7 +216,7 @@ def main():
     with ThreadPoolExecutor(4) as ex: B = {t: limpiar_bono(v) for t, v in zip(tb, ex.map(lambda t: gratis.data912_historial("bonds", t), tb)) if len(v) > 500}
     cu = pd.Series([x["fecha"] for f in B.values() for x in f]).value_counts(); fb = sorted(cu[cu >= len(B) * .5].index)
     Pb, tkb = PP.panel(B, fb); _, zb = senales(Pb); actuales("bonos", tkb, zb, Pb); eps += pais("bonos", Pb, fb, ctx)
-    ser = PP.bajar(PP.universo("cedears")); fc = [x["fecha"] for x in spy]; PP.OPC.update(entrada="O", monto=0.0); Pc, tkc = PP.panel(ser, fc)
+    ser = bajar_ced(); fc = [x["fecha"] for x in spy]; PP.OPC.update(entrada="O", monto=0.0); Pc, tkc = PP.panel(ser, fc)
     print("@@", json.dumps({"grupo": "cedears", "papeles": len(tkc), "desde": fc[0], "hasta": fc[-1]})); _, zc = examinar("cedears", Pc, fc); actuales("cedears", tkc, zc, Pc)
     titulares(eps)
 

@@ -75,7 +75,7 @@ def main():
     from mesa.datos import gratis
     acc = AA.datos_arg(PP.universo("acciones"), 10)[0]; cu = pd.Series([x["fecha"] for f in acc.values() for x in f]).value_counts(); fa = sorted(cu[cu >= len(acc) * .4].index)
     PP.OPC.update(entrada="C", monto=1e5); examen("acciones", PP.panel(acc, fa)[0], fa)
-    PP.OPC.update(entrada="O", monto=0.0); fc = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "10y")]; examen("cedears", PP.panel(PP.bajar(PP.universo("cedears")), fc)[0], fc)
+    PP.OPC.update(entrada="O", monto=0.0); fc = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "10y")]; examen("cedears", PP.panel(X.bajar_ced(), fc)[0], fc)
 
 
 def inventado(iman, semilla):
