@@ -64,6 +64,31 @@ def armar_plan(ctx: Contexto, ticker: str, ruedas: int | None = None) -> Plan | 
     return Plan(ticker, "compra", entrada, stop, round(objetivo, 4), 1.0, vence)
 
 
+DIAS_TOMADA = 20  # una propuesta aprobada o sin decidir cuenta como tomada estos días; después manda la cartera cargada
+
+
+def tomados(propuestas: list[dict], cartera: list[dict], hoy) -> list[str]:
+    """27/12 (Clau): lo que de verdad tenés (cartera) más lo aprobado o sin decidir de los últimos 20 días. Es la misma cuenta del auditor
+    y de la línea de posiciones. Antes el tope contaba también lo que rechazaste o dejaste vencer, y las propuestas de 3 meses."""
+    desde = (hoy - timedelta(days=DIAS_TOMADA)).isoformat()
+    return [str(c.get("ticker") or "").upper() for c in cartera or []] + [str(p.get("ticker") or "").upper() for p in propuestas or []
+            if str(p.get("fecha") or "") >= desde and p.get("decision") in ("aprobada", "pendiente")]
+
+
+def mismo_tema(ticker: str, estado: dict) -> tuple[str | None, list[str]]:
+    """(tema, papeles tomados de ese tema). 27/12: los CEDEARs caían casi todos en el sector "otros" y con dos operaciones quedaban todos
+    frenados. Ahora se agrupan por tema (chips/IA, cripto, energía...), como en posiciones; sin tema conocido, no frena."""
+    from .posiciones import tema
+    tm = tema(ticker)
+    if not tm:
+        return None, []
+    base = lambda t: t[:-1] if t[-1:] in ("D", "C") and len(t) > 3 else t
+    xs = estado.get("tomados")
+    if xs is None:
+        xs = [p["ticker"] for p in estado.get("abiertas", []) + estado.get("propuestas_hoy", []) if p.get("decision") in (None, "aprobada", "pendiente")]
+    return tm, sorted({base(x.upper()) for x in xs if x and base(x.upper()) != base(ticker.upper()) and tema(x) == tm})
+
+
 def evaluar(ctx: Contexto, plan: Plan, estado: dict, vetos: set[str]) -> dict:
     """Devuelve {'ok': bool, 'tamano_r': float, 'motivos': [...], 'avisos': [...]}"""
     c = config()["riesgo"]
@@ -99,9 +124,9 @@ def evaluar(ctx: Contexto, plan: Plan, estado: dict, vetos: set[str]) -> dict:
     if monto is not None and monto < c["monto_min_operado_ars"] and t.get("moneda") in (None, "peso_Argentino", "ARS"):
         avisos.append(f"Poco volumen operado hoy (${monto:,.0f}".replace(",", ".") + "): usar orden límite y montos chicos.")
     sec = sector(plan.ticker)
-    en_sector = sum(1 for p in estado.get("abiertas", []) + estado.get("propuestas_hoy", []) if sector(p["ticker"]) == sec)
-    if en_sector >= c["max_por_sector"]:
-        motivos.append(f"Ya hay {en_sector} operaciones en el sector {sec}.")
+    tm, mismos = mismo_tema(plan.ticker, estado)
+    if tm and len(mismos) >= c["max_por_sector"]:
+        motivos.append(f"Ya hay {len(mismos)} papeles de {tm.replace('_', '/')}: otro más es la misma apuesta.")
     rp = riesgo_pais_tope(ctx)
     if not rp and sec in ("bancos", "soberanos"):  # 22/12: sin el dato, el tope se apagaba solo y pasaban
         motivos.append(f"No hay dato de riesgo país (ni de hoy ni guardado): sin eso no se compran {sec}.")

@@ -1,6 +1,11 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
 - fecha: '2026-12-27'
+  caso: 'Reglas que se pisaban: el Comité no podía proponer'
+  que_paso: 'Clau pidió revisar que ninguna enseñanza se oponga a otra. El tope de 2 por sector contaba casi todos los CEDEARs como «otros» y sumaba propuestas rechazadas o vencidas: desde el 01/12 el Comité no votó ninguno. «Sigue cayendo» frenaba en el Comité y estaba apagada en la ficha en frío. Y con la alarma de venta tocada, la tarjeta quedaba en verde y decía MANTENER.'
+  leccion: 'Una regla nueva se prueba también junto a las que ya están: cada una por separado parecía razonable.'
+  cambio: 'El tope cuenta la cartera y lo aprobado o sin decidir de los últimos 20 días, agrupado por tema. «Sigue cayendo» es un dato; perforar el mínimo anual sigue frenando. La tarjeta avisa si el precio tocó la alarma y vuelve el aviso al celular, uno por alarma (estaba apagado desde el 03/12). El plan del Comité sigue sin pasar la revisión en frío: se probaron otros cuatro planes y ninguno le ganó al grupo, así que no se destraba.'
+- fecha: '2026-12-27'
   caso: 'Perforar el mínimo de 20 ruedas: el Técnico lo informa, no vota'
   que_paso: 'A partir de un tweet sobre quiebres falsos se probó el voto en contra (fuerza 0,7) del Técnico. A 10 ruedas, los papeles que perforaron el mínimo rindieron casi lo mismo que los demás del mismo día: CEDEARs -0,06 puntos (19.273 casos), empresas de EE.UU. que no son CEDEAR +0,18 (39.319) y argentinas +0,42 (973).'
   leccion: 'Perder un piso del gráfico asusta, pero no anticipó que el papel rindiera menos. Los votos en contra también se prueban con la historia.'
