@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-28'
+  caso: 'El Aprendiz: un modelo entrenado que por ahora solo anota'
+  que_paso: 'A partir de una guía para entrenar bots se probó con la historia un modelo que elige papeles. En CEDEARs parecía ganar a 3 meses, pero la ventaja casi desaparece con empresas nuevas y con CEDEARs que ya tenían historia en cada fecha. En acciones argentinas rindió menos que el grupo. En bonos no alcanzan los datos.'
+  leccion: 'Una lista armada hoy incluye a los que ya ganaron: hay que examinar cada idea con los papeles que existían en ese momento.'
+  cambio: 'Queda en sombra: cada sábado anota sus elegidos en CEDEARs, acciones y bonos, y el informe del viernes muestra cómo le va contra el grupo. No propone, no vota y ningún agente lo lee.'
 - fecha: '2026-12-27'
   caso: 'Reglas que se pisaban: el Comité no podía proponer'
   que_paso: 'Clau pidió revisar que ninguna enseñanza se oponga a otra. El tope de 2 por sector contaba casi todos los CEDEARs como «otros» y sumaba propuestas rechazadas o vencidas: desde el 01/12 el Comité no votó ninguno. «Sigue cayendo» frenaba en el Comité y estaba apagada en la ficha en frío. Y con la alarma de venta tocada, la tarjeta quedaba en verde y decía MANTENER.'

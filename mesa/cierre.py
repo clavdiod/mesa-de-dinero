@@ -799,6 +799,14 @@ def informe_semana(a=None, cache=None, macro=None) -> dict:
         a.put(_rh.CLAVE_EVAL, {"fecha": hoy.isoformat(), **_rh.evaluar(a.get(_rh.CLAVE_JUICIOS) or [], cache.velas)})
     except Exception as ex:
         print(f"[informe] juicios de salida: {ex}")
+    try:  # 28/12: lo que anotó el sábado el Aprendiz (en sombra; rama sombra-aprendiz, público y sin datos tuyos)
+        r_ap = gratis._S.get("https://raw.githubusercontent.com/clavdiod/mesa-de-dinero/sombra-aprendiz/informe.json", timeout=20)
+        r_ap.raise_for_status()
+        inf_ap = r_ap.json()
+        viejo = (hoy - date.fromisoformat(str(inf_ap.get("actualizado"))[:10])).days > 9
+        a.put("aprendiz/informe", None if viejo else inf_ap)
+    except Exception as ex:
+        print(f"[informe] aprendiz: {ex}")
     inf = _inf.armar(a, hoy, panel, cache.velas, _sector, flujos_bonos(a), macro, aps)
     a.put("informe/semanal", inf)
     al = a.get("ui/alertas") or []
