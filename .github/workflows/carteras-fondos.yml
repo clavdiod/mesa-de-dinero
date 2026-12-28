@@ -34,18 +34,37 @@ jobs:
         if: github.event_name == 'push'
         run: |
           PYTHONPATH=. python - <<'PY'
-          import collections, glob, json
-          from mesa.datos import carteras_fondos as C
-          fs = C.de_bytes(open(glob.glob("/tmp/datos/carteras/*.gz")[-1], "rb").read()); ccl = json.load(open("/tmp/datos/indice.json"))[-1]["ccl"]
-          u = {f["codigo_cnv"]: f for f in fs}
-          print("monedas", collections.Counter(f["moneda"] for f in u.values())); print("fechas", collections.Counter(f["fecha"][:7] for f in u.values()).most_common(8))
-          t = collections.defaultdict(float); n = collections.Counter()
-          for (c, a), v in C._tenencias(fs, ccl).items():
-              if u[c]["tipo"] == "Renta Variable": t[a] += v; n[a] += 1
-          for a, v in sorted(t.items(), key=lambda x: -x[1])[:15]: print(a, round(v), "millones de pesos en", n[a], "fondos")
-          s = collections.defaultdict(float)
-          for f in fs: s[f["codigo_cnv"]] += f["porcentaje"] or 0
-          print("suma de cartera fuera de 90-110:", sum(1 for v in s.values() if v and not 90 <= v <= 110), "de", sum(1 for v in s.values() if v))
+          import collections, gzip, io, csv, statistics as st
+          from mesa.datos import carteras_fondos as C, gratis
+          j = gratis._json(C.URL); F = j["fondos"]; print("clases", len(F), j.get("fechaActualizacion"))
+          raw = gratis._S.get("https://raw.githubusercontent.com/mfriedB/cafci/datos/procesado/fondos_diario/2026-12.csv.gz", timeout=60).content
+          O = {}
+          for r in csv.DictReader(io.StringIO(gzip.decompress(raw).decode())): O[r["codigo_cnv"]] = r
+          g = collections.defaultdict(list)
+          for c in F: g[str(c.get("codigoCNV"))].append(c)
+          print("en comun", len(set(g) & set(O)), "solo aca", len(set(g) - set(O)), "solo alla", len(set(O) - set(g)))
+          print("mezcla moneda", sum(len({c["moneda"] for c in v}) > 1 for v in g.values()), "mezcla monedaInversion", sum(len({c["monedaInversion"] for c in v}) > 1 for v in g.values()), collections.Counter((c["moneda"], c["monedaInversion"]) for c in F))
+          def razon(v, o): return sum(c["patrimonio"] or 0 for c in v) / 1e6 / float(o["patrimonio"]) if float(o["patrimonio"]) else None
+          h = collections.defaultdict(list)
+          for k in set(g) & set(O):
+              r = razon(g[k], O[k]); 
+              if r: h[(g[k][0]["moneda"], O[k]["moneda_fondo"])].append((r, k))
+          for q, v in h.items():
+              x = sorted(a for a, _ in v); print(q, len(x), "mediana", x[len(x)//2], "p10", x[len(x)//10], "p90", x[9*len(x)//10])
+          for k, v in g.items():
+              if any("Petroleo Brasilero" in a["nombre"] for c in v for a in c["composicionCartera"] or []) and v[0]["tipoRenta"] == "Renta Variable":
+                  print("PBR", k, O.get(k, {}).get("patrimonio"), O.get(k, {}).get("moneda_fondo"), [(c["nombre"][-30:], c["moneda"], c["monedaInversion"], c["fecha"], round((c["patrimonio"] or 0) / 1e6, 1)) for c in v][:8])
+          n = 0
+          for k, v in g.items():
+              L = [tuple((a["nombre"], a["porcentaje"]) for a in c["composicionCartera"] or []) for c in v]
+              if len(set(x for x in L if x)) > 1 and v[0]["tipoRenta"] == "Renta Variable" and n < 2:
+                  n += 1; print("CLASES DISTINTAS", k); [print("   ", c["nombre"][-25:], c["fecha"], x[:5]) for c, x in list(zip(v, L))[:5]]
+          print("fondos con clases de cartera distinta", sum(len(set(str(c["composicionCartera"]) for c in v if c["composicionCartera"])) > 1 for v in g.values()))
+          c = [c for c in F if any(a["nombre"] == "YPF S.A." for a in c["composicionCartera"] or []) and any(a["nombre"] == "YPF - D" for a in c["composicionCartera"] or [])]; print("YPF dos veces en la misma clase", len(c), "suma", [round(sum(a["porcentaje"] for a in x["composicionCartera"])) for x in c][:12])
+          for x in c[:1]: print(x["nombre"], x["composicionCartera"])
+          S = collections.Counter(round(sum(a["porcentaje"] or 0 for a in c["composicionCartera"]) / 10) * 10 for c in F if c["composicionCartera"]); print("sumas", sorted(S.items()))
+          A = collections.Counter(a["nombre"] for c in F for a in c["composicionCartera"] or []); print("activos unicos", len(A), [a for a, q in A.items() if q == 1][:12])
+          viejos = [k for k, v in g.items() if max(c["fecha"] or "" for c in v) < "2026-12-01"]; print("viejos", len(viejos), "de ellos en la otra base", sum(k in O for k in viejos))
           PY
       - name: Guardar
         if: github.event_name != 'push'
