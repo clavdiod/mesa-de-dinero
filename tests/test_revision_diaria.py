@@ -23,3 +23,36 @@ def test_avisa_solo_si_hay_algo():
     assert "precio de salida" in txt
     vacio = A({"usuario/cartera": [], "ui/estado": {}})
     assert rd.armar(vacio, date(2026, 11, 16), {}) == [] and rd.avisar(vacio, date(2026, 11, 16), []) is False
+
+
+PRON, SEN = "pronósticos en vivo", "señales en vivo a 10 ruedas"
+
+
+def _analistas(antes, ahora):
+    a = A({"ui/estado": {"comite": {"pesos": ahora}}, "revision/pesos": {"pesos": antes}})
+    return rd.armar(a, date(2026, 12, 28), {})
+
+
+def test_cambio_de_medida_no_es_una_falla():
+    """28/12/2026: los casos reales del Corresponsal y el Anticipador."""
+    pts = _analistas({"mundo": {"peso": 1.71, "acierto": 68, "casos": 59, "fuente": PRON}, "anticipador": {"peso": 2.0, "acierto": 100, "casos": 15, "fuente": PRON}},
+                     {"mundo": {"peso": 1.02, "acierto": 51, "casos": 682, "fuente": SEN}, "anticipador": {"peso": 0.0, "acierto": 17, "casos": 78, "fuente": SEN, "baja": True}})
+    assert len(pts) == 2 and all("cambió la forma de medirlo" in x for x in pts)
+    assert not any("empezó a fallar" in x or "bajó de" in x for x in pts)
+    assert "51% en 682 casos" in pts[0] and "Su voto pesa menos" in pts[0]
+    assert "17% en 78 casos" in pts[1] and "dado de baja" in pts[1]
+
+
+def test_vuelve_a_votar_por_cambio_de_medida():
+    pts = _analistas({"anticipador": {"peso": 0.0, "acierto": 17, "casos": 78, "fuente": SEN, "baja": True}},
+                     {"anticipador": {"peso": 1.4, "acierto": 60, "casos": 40, "fuente": PRON}})
+    assert len(pts) == 1 and "cambió la forma de medirlo" in pts[0] and "vuelve a votar" in pts[0]
+
+
+def test_con_la_misma_medida_avisa_igual_que_antes():
+    x = lambda ac, **k: {"mundo": {"peso": 1.0, "acierto": ac, "casos": 100, "fuente": SEN, **k}}
+    assert "empezó a fallar" in _analistas(x(60), x(45))[0]
+    assert "quedó dado de baja" in _analistas(x(40), x(30, baja=True))[0]
+    assert "volvió a votar" in _analistas(x(30, baja=True), x(40))[0]
+    # cambia la medida pero no pasa nada importante: no escribe
+    assert _analistas({"mundo": {"peso": 1.1, "acierto": 53, "casos": 60, "fuente": PRON}}, x(51)) == []
