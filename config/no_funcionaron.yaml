@@ -641,3 +641,12 @@
   quedo: No se agrega; el 30% final de los años quedó sin abrir. No usar el total por tipo de ArgentinaDatos
   volver_si: pasa un año más de datos, se consigue historia anterior a 2020 o hay historia de las carteras de cada fondo
   fuente: rama claude/prueba-flujo-fondos · scripts/resultados/flujo_fondos_completa_salida.txt
+- fecha: '2026-12-28'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: 'Squeeze (Bollinger dentro de Keltner, "Squeeze Pro" de John Carter): comprar cuando la compresión se suelta, o vender si se suelta para abajo'
+  donde: 353 CEDEARs desde 12/2016, 340 empresas del S&P 500 desde 2003 y 68 acciones argentinas desde 2018, a 20 ruedas
+  numero: 'Contra el grupo en los mismos días y con costos: se suelta -1,0, -1,4 y -1,5; tras compresión larga y fuerte -0,7, -1,4 y -1,4; con su salida -1,2, -1,4 y -2,3. Para vender no avisa. Después de soltarse el papel se mueve lo mismo que siempre.'
+  quedo: No se agrega
+  volver_si: aparece una versión con datos dentro del día o con opciones
+  fuente: rama claude/prueba-squeeze · scripts/resultados/squeeze.md

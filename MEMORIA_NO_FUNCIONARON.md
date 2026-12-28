@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-71 ideas: 66 no funcionaron y 5 no se pudieron probar.
+72 ideas: 67 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -135,6 +135,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay flujos reales y no estimados (suscripciones y rescates de fondos de CAFCI, compras del BCRA)
 - Fuente: rama claude/prueba-flujos · scripts/resultados/flujos_salida.txt
+
+**Squeeze (Bollinger dentro de Keltner, "Squeeze Pro" de John Carter): comprar cuando la compresión se suelta, o vender si se suelta para abajo** (28/12/2026)
+
+- Dónde: 353 CEDEARs desde 12/2016, 340 empresas del S&P 500 desde 2003 y 68 acciones argentinas desde 2018, a 20 ruedas
+- El número: Contra el grupo en los mismos días y con costos: se suelta -1,0, -1,4 y -1,5; tras compresión larga y fuerte -0,7, -1,4 y -1,4; con su salida -1,2, -1,4 y -2,3. Para vender no avisa. Después de soltarse el papel se mueve lo mismo que siempre.
+- Qué quedó: No se agrega
+- Volver a probar si: aparece una versión con datos dentro del día o con opciones
+- Fuente: rama claude/prueba-squeeze · scripts/resultados/squeeze.md
 
 **Votar en contra porque el precio perforó el mínimo de 20 ruedas** (27/12/2026)
 
