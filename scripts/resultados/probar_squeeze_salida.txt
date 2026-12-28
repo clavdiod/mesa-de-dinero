@@ -1,0 +1,71 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ADS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] AKOBD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS {"papeles": 353, "desde": "2016-12-27", "hasta": "2026-12-28"}
+@@ CEDEARS {"comprar": "suelta", "plazo": 20, "casos": 11076, "papeles": 352, "semestres": 21, "rinde": 1.23, "mediana": 0.84, "suben": 54.61, "suben_grupo": 53.77, "grupo": 1.02, "neto": -0.99, "rango99": [-1.3, -0.65], "bruto_rango99": [-0.1, 0.55], "peor5": -23.1, "mejor5": 34.04, "pasa": false}
+@@ CEDEARS {"comprar": "suelta", "plazo": 10, "informa": true, "casos": 12227, "papeles": 352, "semestres": 21, "rinde": 0.62, "mediana": 0.46, "suben": 54.4, "suben_grupo": 52.99, "grupo": 0.53, "neto": -1.1, "rango99": [-1.34, -0.87], "bruto_rango99": [-0.14, 0.33], "peor5": -16.0, "mejor5": 22.22, "pasa": false}
+@@ CEDEARS {"comprar": "suelta", "plazo": 60, "informa": true, "casos": 7043, "papeles": 352, "semestres": 21, "rinde": 3.06, "mediana": 1.99, "suben": 55.79, "suben_grupo": 56.07, "grupo": 3.3, "neto": -1.43, "rango99": [-2.0, -0.89], "bruto_rango99": [-0.8, 0.31], "peor5": -36.23, "mejor5": 62.02, "pasa": false}
+@@ CEDEARS {"comprar": "suelta_fuerte", "plazo": 20, "casos": 6785, "papeles": 352, "semestres": 21, "rinde": 1.45, "mediana": 0.9, "suben": 54.75, "suben_grupo": 53.58, "grupo": 0.98, "neto": -0.74, "rango99": [-1.19, -0.28], "bruto_rango99": [0.01, 0.92], "peor5": -23.39, "mejor5": 37.31, "pasa": false}
+@@ CEDEARS {"comprar": "suelta_fuerte", "plazo": 10, "informa": true, "casos": 6949, "papeles": 352, "semestres": 21, "rinde": 0.73, "mediana": 0.43, "suben": 54.3, "suben_grupo": 53.33, "grupo": 0.57, "neto": -1.04, "rango99": [-1.37, -0.74], "bruto_rango99": [-0.17, 0.46], "peor5": -15.89, "mejor5": 23.59, "pasa": false}
+@@ CEDEARS {"comprar": "suelta_fuerte", "plazo": 60, "informa": true, "casos": 5064, "papeles": 352, "semestres": 21, "rinde": 3.18, "mediana": 2.27, "suben": 56.54, "suben_grupo": 55.74, "grupo": 3.05, "neto": -1.07, "rango99": [-2.02, -0.19], "bruto_rango99": [-0.82, 1.01], "peor5": -35.67, "mejor5": 63.12, "pasa": false}
+@@ CEDEARS {"comprar": "lista", "plazo": 20, "casos": 286, "papeles": 190, "semestres": 21, "rinde": 0.49, "mediana": 0.73, "suben": 53.15, "suben_grupo": 53.34, "grupo": 0.97, "neto": -1.68, "rango99": [-2.77, -0.46], "bruto_rango99": [-1.57, 0.74], "peor5": -24.94, "mejor5": 25.1, "pasa": false}
+@@ CEDEARS {"comprar": "lista", "plazo": 10, "informa": true, "casos": 293, "papeles": 192, "semestres": 21, "rinde": -0.21, "mediana": -0.08, "suben": 49.49, "suben_grupo": 51.46, "grupo": 0.31, "neto": -1.71, "rango99": [-2.62, -0.78], "bruto_rango99": [-1.42, 0.42], "peor5": -16.26, "mejor5": 15.92, "pasa": false}
+@@ CEDEARS {"comprar": "lista", "plazo": 60, "informa": true, "casos": 278, "papeles": 188, "semestres": 21, "rinde": 2.28, "mediana": 1.66, "suben": 56.12, "suben_grupo": 56.46, "grupo": 3.32, "neto": -2.24, "rango99": [-4.36, -0.01], "bruto_rango99": [-3.16, 1.19], "peor5": -33.96, "mejor5": 52.83, "pasa": false}
+@@ CEDEARS {"comprar": "suelta_con_salida", "casos": 10189, "neto": -1.23, "rango99": [-1.42, -1.02], "bruto_rango99": [-0.22, 0.18], "le_gana_al_grupo": 36.48, "dura": 13.72, "pasa": false}
+@@ CEDEARS {"vender": "suelta_abajo", "plazo": 20, "casos": 8787, "papeles": 352, "semestres": 21, "rinde": 1.43, "mediana": 1.05, "suben": 55.17, "suben_grupo": 56.08, "grupo": 1.57, "neto": -0.14, "rango99": [-0.39, 0.12], "bruto_rango99": [-0.39, 0.12], "peor5": -25.83, "mejor5": 33.39, "pasa": false}
+@@ CEDEARS {"tamano": "suelta_cualquiera", "plazo": 10, "informa": true, "casos": 24811, "movimiento": 0.78, "grupo": 0.78, "dif": -0.0, "rango99": [-0.01, 0.01]}
+@@ CEDEARS {"tamano": "suelta_cualquiera", "plazo": 20, "informa": true, "casos": 20406, "movimiento": 0.81, "grupo": 0.81, "dif": -0.0, "rango99": [-0.01, 0.01]}
+@@ CEDEARS {"prueba": "testigo_azar", "casos": 6943, "papeles": 352, "semestres": 21, "rinde": 1.26, "mediana": 0.91, "suben": 54.86, "suben_grupo": 54.74, "grupo": 1.33, "neto": -1.27, "rango99": [-1.58, -0.95], "bruto_rango99": [-0.38, 0.25], "peor5": -23.38, "mejor5": 31.92, "pasa": false}
+@@ CEDEARS {"prueba": "testigo_tramposa", "casos": 5071, "papeles": 352, "semestres": 21, "rinde": 10.71, "mediana": 7.55, "suben": 100.0, "suben_grupo": 64.01, "grupo": 3.53, "neto": 5.98, "rango99": [5.12, 6.88], "bruto_rango99": [6.32, 8.08], "peor5": 3.16, "mejor5": 44.78, "pasa": true}
+@@ SP {"papeles": 340, "desde": "2003-01-14", "hasta": "2026-12-28"}
+@@ SP {"comprar": "suelta", "plazo": 20, "casos": 27284, "papeles": 340, "semestres": 48, "rinde": 0.95, "mediana": 1.06, "suben": 56.72, "suben_grupo": 56.66, "grupo": 1.1, "neto": -1.35, "rango99": [-1.5, -1.2], "bruto_rango99": [-0.3, 0.0], "peor5": -17.49, "mejor5": 20.02, "pasa": false}
+@@ SP {"comprar": "suelta", "plazo": 10, "informa": true, "casos": 30037, "papeles": 340, "semestres": 48, "rinde": 0.38, "mediana": 0.46, "suben": 54.51, "suben_grupo": 54.57, "grupo": 0.52, "neto": -1.34, "rango99": [-1.46, -1.22], "bruto_rango99": [-0.26, -0.02], "peor5": -12.43, "mejor5": 13.59, "pasa": false}
+@@ SP {"comprar": "suelta", "plazo": 60, "informa": true, "casos": 16764, "papeles": 340, "semestres": 48, "rinde": 3.09, "mediana": 3.06, "suben": 60.73, "suben_grupo": 60.69, "grupo": 3.36, "neto": -1.47, "rango99": [-1.79, -1.2], "bruto_rango99": [-0.59, 0.0], "peor5": -29.3, "mejor5": 39.1, "pasa": false}
+@@ SP {"comprar": "suelta_fuerte", "plazo": 20, "casos": 18786, "papeles": 340, "semestres": 48, "rinde": 0.86, "mediana": 1.02, "suben": 56.69, "suben_grupo": 56.46, "grupo": 1.03, "neto": -1.37, "rango99": [-1.54, -1.2], "bruto_rango99": [-0.34, 0.0], "peor5": -17.51, "mejor5": 19.38, "pasa": false}
+@@ SP {"comprar": "suelta_fuerte", "plazo": 10, "informa": true, "casos": 19276, "papeles": 340, "semestres": 48, "rinde": 0.35, "mediana": 0.46, "suben": 54.52, "suben_grupo": 54.5, "grupo": 0.49, "neto": -1.34, "rango99": [-1.48, -1.21], "bruto_rango99": [-0.28, -0.01], "peor5": -12.43, "mejor5": 13.15, "pasa": false}
+@@ SP {"comprar": "suelta_fuerte", "plazo": 60, "informa": true, "casos": 13259, "papeles": 340, "semestres": 48, "rinde": 2.92, "mediana": 2.91, "suben": 60.29, "suben_grupo": 60.4, "grupo": 3.22, "neto": -1.5, "rango99": [-1.83, -1.21], "bruto_rango99": [-0.63, -0.01], "peor5": -28.98, "mejor5": 38.3, "pasa": false}
+@@ SP {"comprar": "lista", "plazo": 20, "casos": 821, "papeles": 294, "semestres": 48, "rinde": 0.99, "mediana": 1.02, "suben": 56.88, "suben_grupo": 56.8, "grupo": 1.1, "neto": -1.3, "rango99": [-1.93, -0.72], "bruto_rango99": [-0.73, 0.48], "peor5": -17.88, "mejor5": 19.55, "pasa": false}
+@@ SP {"comprar": "lista", "plazo": 10, "informa": true, "casos": 823, "papeles": 294, "semestres": 48, "rinde": 0.33, "mediana": 0.55, "suben": 56.38, "suben_grupo": 54.97, "grupo": 0.52, "neto": -1.39, "rango99": [-1.76, -0.99], "bruto_rango99": [-0.56, 0.21], "peor5": -13.07, "mejor5": 12.99, "pasa": false}
+@@ SP {"comprar": "lista", "plazo": 60, "informa": true, "casos": 797, "papeles": 292, "semestres": 48, "rinde": 3.03, "mediana": 2.77, "suben": 61.61, "suben_grupo": 60.62, "grupo": 3.31, "neto": -1.48, "rango99": [-2.6, -0.36], "bruto_rango99": [-1.4, 0.84], "peor5": -24.88, "mejor5": 35.51, "pasa": false}
+@@ SP {"comprar": "suelta_con_salida", "casos": 24724, "neto": -1.37, "rango99": [-1.49, -1.26], "bruto_rango99": [-0.29, -0.06], "le_gana_al_grupo": 35.11, "dura": 15.99, "pasa": false}
+@@ SP {"vender": "suelta_abajo", "plazo": 20, "casos": 19271, "papeles": 340, "semestres": 48, "rinde": 1.75, "mediana": 1.49, "suben": 58.15, "suben_grupo": 58.58, "grupo": 1.57, "neto": 0.18, "rango99": [-0.01, 0.38], "bruto_rango99": [-0.01, 0.38], "peor5": -21.66, "mejor5": 26.86, "pasa": false}
+@@ SP {"tamano": "suelta_cualquiera", "plazo": 10, "informa": true, "casos": 55632, "movimiento": 0.76, "grupo": 0.77, "dif": -0.01, "rango99": [-0.01, -0.0]}
+@@ SP {"tamano": "suelta_cualquiera", "plazo": 20, "informa": true, "casos": 45858, "movimiento": 0.78, "grupo": 0.79, "dif": -0.01, "rango99": [-0.01, -0.0]}
+@@ SP {"prueba": "testigo_azar", "casos": 15208, "papeles": 340, "semestres": 48, "rinde": 1.28, "mediana": 1.2, "suben": 57.51, "suben_grupo": 57.41, "grupo": 1.28, "neto": -1.2, "rango99": [-1.34, -1.06], "bruto_rango99": [-0.14, 0.14], "peor5": -19.45, "mejor5": 23.47, "pasa": false}
+@@ SP {"prueba": "testigo_tramposa", "casos": 11433, "papeles": 340, "semestres": 48, "rinde": 8.94, "mediana": 6.95, "suben": 100.0, "suben_grupo": 67.7, "grupo": 3.4, "neto": 4.34, "rango99": [3.89, 4.86], "bruto_rango99": [5.09, 6.06], "peor5": 3.15, "mejor5": 30.45, "pasa": true}
+@@ VARA {"suelta": [false, false], "suelta_fuerte": [false, false], "lista": [false, false], "suelta_con_salida": [false, false], "suelta_abajo": [false, false], "testigo_azar": [false, false], "testigo_tramposa": [true, true]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"papeles": 68, "desde": "2018-01-23", "hasta": "2026-12-28"}
+@@ ARGENTINAS {"comprar": "suelta", "plazo": 20, "casos": 479, "papeles": 35, "semestres": 18, "rinde": 0.84, "mediana": 0.48, "suben": 51.57, "suben_grupo": 49.08, "grupo": 1.09, "neto": -1.45, "rango99": [-2.62, -0.31], "bruto_rango99": [-1.42, 0.89], "peor5": -30.45, "mejor5": 38.52, "pasa": false}
+@@ ARGENTINAS {"comprar": "suelta", "plazo": 10, "informa": true, "casos": 513, "papeles": 35, "semestres": 18, "rinde": 0.29, "mediana": -0.92, "suben": 46.78, "suben_grupo": 50.03, "grupo": 0.82, "neto": -1.73, "rango99": [-2.73, -1.01], "bruto_rango99": [-1.53, 0.19], "peor5": -19.26, "mejor5": 26.3, "pasa": false}
+@@ ARGENTINAS {"comprar": "suelta", "plazo": 60, "informa": true, "casos": 341, "papeles": 35, "semestres": 18, "rinde": -3.48, "mediana": -5.17, "suben": 42.82, "suben_grupo": 42.67, "grupo": -2.7, "neto": -1.98, "rango99": [-3.4, -0.32], "bruto_rango99": [-2.2, 0.88], "peor5": -56.55, "mejor5": 63.02, "pasa": false}
+@@ ARGENTINAS {"comprar": "suelta_fuerte", "plazo": 20, "casos": 346, "papeles": 34, "semestres": 18, "rinde": 1.45, "mediana": 1.29, "suben": 54.91, "suben_grupo": 50.94, "grupo": 1.62, "neto": -1.37, "rango99": [-2.52, -0.15], "bruto_rango99": [-1.32, 1.05], "peor5": -28.51, "mejor5": 39.29, "pasa": false}
+@@ ARGENTINAS {"comprar": "suelta_fuerte", "plazo": 10, "informa": true, "casos": 353, "papeles": 34, "semestres": 18, "rinde": 0.7, "mediana": -0.33, "suben": 48.44, "suben_grupo": 50.89, "grupo": 1.06, "neto": -1.56, "rango99": [-2.57, -0.59], "bruto_rango99": [-1.37, 0.61], "peor5": -19.33, "mejor5": 26.96, "pasa": false}
+@@ ARGENTINAS {"comprar": "suelta_fuerte", "plazo": 60, "informa": true, "casos": 278, "papeles": 34, "semestres": 18, "rinde": -3.05, "mediana": -3.65, "suben": 43.88, "suben_grupo": 42.1, "grupo": -2.9, "neto": -1.35, "rango99": [-3.25, 0.74], "bruto_rango99": [-2.05, 1.94], "peor5": -54.5, "mejor5": 60.69, "pasa": false}
+@@ ARGENTINAS {"comprar": "lista", "plazo": 20, "casos": 18, "sin": "pocos"}
+@@ ARGENTINAS {"comprar": "lista", "plazo": 10, "informa": true, "casos": 18, "sin": "pocos"}
+@@ ARGENTINAS {"comprar": "lista", "plazo": 60, "informa": true, "casos": 18, "sin": "pocos"}
+@@ ARGENTINAS {"comprar": "suelta_con_salida", "casos": 461, "neto": -2.3, "rango99": [-3.5, -1.16], "bruto_rango99": [-2.3, 0.04], "le_gana_al_grupo": 34.27, "dura": 13.28, "pasa": false}
+@@ ARGENTINAS {"vender": "suelta_abajo", "plazo": 20, "casos": 569, "papeles": 41, "semestres": 18, "rinde": -0.32, "mediana": -1.86, "suben": 44.46, "suben_grupo": 43.64, "grupo": -0.78, "neto": 0.46, "rango99": [-0.49, 2.15], "bruto_rango99": [-0.49, 2.15], "peor5": -36.66, "mejor5": 55.59, "pasa": false}
+@@ ARGENTINAS {"tamano": "suelta_cualquiera", "plazo": 10, "informa": true, "casos": 1253, "movimiento": 0.8, "grupo": 0.79, "dif": 0.02, "rango99": [-0.01, 0.05]}
+@@ ARGENTINAS {"tamano": "suelta_cualquiera", "plazo": 20, "informa": true, "casos": 1053, "movimiento": 0.81, "grupo": 0.83, "dif": -0.02, "rango99": [-0.05, 0.02]}
+@@ ARGENTINAS {"prueba": "testigo_azar", "casos": 345, "papeles": 38, "semestres": 18, "rinde": 0.41, "mediana": -1.69, "suben": 46.09, "suben_grupo": 45.77, "grupo": -0.03, "neto": -0.76, "rango99": [-2.79, 1.06], "bruto_rango99": [-1.59, 2.26], "peor5": -36.13, "mejor5": 53.18, "pasa": false}
+@@ ARGENTINAS {"prueba": "testigo_tramposa", "casos": 275, "papeles": 34, "semestres": 18, "rinde": 16.86, "mediana": 12.15, "suben": 100.0, "suben_grupo": 76.77, "grupo": 11.13, "neto": 4.54, "rango99": [3.01, 6.27], "bruto_rango99": [4.21, 7.47], "peor5": 3.23, "mejor5": 63.16, "pasa": true}
+segundos 31
