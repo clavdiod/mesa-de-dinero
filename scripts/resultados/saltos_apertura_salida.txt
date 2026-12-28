@@ -1,0 +1,42 @@
+@@ argentinas papeles 65 ruedas 5409 2005-01-03 2026-12-28 aperturas buenas % 82.5
+@@ argentinas peores aperturas [('TECO2', '2006-09-20', -65.08, 189.67), ('EDN', '2012-04-19', -63.95, -3.23), ('CAPX', '2008-04-09', -63.83, -0.59), ('RIGO', '2012-08-10', -58.81, 3.25), ('BOLT', '2007-03-21', -58.62, 1.52), ('CELU', '2012-04-23', -56.84, 2.86), ('BHIP', '2012-04-19', -54.44, -0.85), ('TRAN', '2012-04-19', -51.11, 1.52), ('REGE', '2023-10-25', -50.81, 0.07), ('LONG', '2024-05-24', -48.01, 7.67), ('GGAL', '2007-09-12', -47.52, -1.65), ('COME', '2009-10-22', -45.44, 48.04), ('ROSE', '2012-04-19', -43.72, -0.83), ('MORI', '2018-08-01', -43.6, 22.74), ('FIPL', '2022-11-18', -42.86, 1.56), ('GCLA', '2013-10-30', -42.75, 16.67), ('LONG', '2023-06-07', -42.35, 2.32), ('GGAL', '2019-08-12', -39.73, -12.17), ('PAMP', '2019-08-12', -38.58, -10.26), ('MORI', '2011-09-06', -36.37, 1.43), ('BMA', '2008-03-17', -34.98, 51.0), ('TECO2', '2006-07-28', -33.6, 54.0), ('IRSA', '2019-08-12', -33.55, 12.17), ('TECO2', '2006-07-27', -31.97, 50.6), ('BMA', '2008-10-22', -31.68, 36.36)]
+@@ argentinas {"alarma": 0.08, "casos": 5784, "saltan": 3895, "saltan_en_la_apertura_%": 10.32, "saltos_distintos": 346, "extra_mediana": 1.37, "extra_media": 3.8, "extra_p95": 17.16, "extra_peor": 41.67, "E_mediana": 7.92, "E_cubre_%": 86.82, "E_cubre_distintos_%": 92.77, "doble_cubre_%": 93.03, "extra_media_en_todas": 0.39}
+@@ argentinas {"alarma": 0.15, "casos": 5784, "saltan": 2776, "saltan_en_la_apertura_%": 12.39, "saltos_distintos": 255, "extra_mediana": 1.93, "extra_media": 4.56, "extra_p95": 16.34, "extra_peor": 41.84, "E_mediana": 8.64, "E_cubre_%": 81.98, "E_cubre_distintos_%": 91.37, "doble_cubre_%": 93.02, "extra_media_en_todas": 0.57}
+@@ argentinas distingue: correlación mediana 0.12 fechas 134 | peor apertura siguiente, tercio con E peor -6.39 tercio con E mejor -5.8
+@@ argentinas cartera 1680 {"suma": {"mediana": 9.11, "la_superan_%_ruedas": 0.04, "veces_lo_real": 1.85, "carteras_que_la_superan_%": 9.76, "cuando_la_superan_real_mediana": 19.28}, "conjunta": {"mediana": 5.88, "la_superan_%_ruedas": 0.183, "veces_lo_real": 1.29, "carteras_que_la_superan_%": 33.45, "cuando_la_superan_real_mediana": 5.97}} real mediana 4.5 real peor 26.48
+@@ VARA argentinas {'a_0.08': False, 'a_0.15': False, 'b': False, 'c_suma': True, 'c_conjunta': True}
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ADS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] AKOBD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ cedears papeles 346 ruedas 5531 2005-01-03 2026-12-28 aperturas buenas % 98.44
+@@ cedears peores aperturas [('NXE', '2016-05-10', -77.01, 309.3), ('NXE', '2016-05-09', -76.78, 318.34), ('NXE', '2016-05-11', -76.48, 305.31), ('NXE', '2016-04-18', -70.12, 200.81), ('NXE', '2016-05-12', -63.05, 169.03), ('AIG', '2008-09-16', -61.13, 102.7), ('JCI', '2007-07-02', -60.85, 0.83), ('NXE', '2016-05-13', -58.93, 140.88), ('LYG', '2009-01-20', -57.1, -1.88), ('UPST', '2022-05-10', -55.94, -1.09), ('XP', '2026-10-26', -52.17, 7.98), ('BIIB', '2005-02-28', -43.83, 2.28), ('FISV', '2025-10-29', -43.44, -1.07), ('OXY', '2020-03-09', -42.0, -19.7), ('AIG', '2008-09-15', -41.35, -33.15), ('BCS', '2009-01-20', -40.14, -4.15), ('AIG', '2008-09-17', -38.93, -10.48), ('LAR', '2013-09-16', -38.64, -25.92), ('STNE', '2026-10-26', -37.8, 16.67), ('NFLX', '2011-10-25', -36.97, 3.3), ('C', '2009-02-27', -36.59, -3.85), ('HUT', '2021-01-11', -36.2, 21.34), ('SDA', '2023-05-26', -35.99, 66.8), ('LAR', '2008-11-17', -35.7, 66.61), ('SNAP', '2022-05-24', -35.51, -11.73)]
+@@ cedears {"alarma": 0.08, "casos": 65766, "saltan": 39284, "saltan_en_la_apertura_%": 20.58, "saltos_distintos": 6613, "extra_mediana": 0.94, "extra_media": 1.9, "extra_p95": 6.65, "extra_peor": 57.44, "E_mediana": 7.33, "E_cubre_%": 94.1, "E_cubre_distintos_%": 96.63, "doble_cubre_%": 98.48, "extra_media_en_todas": 0.39}
+@@ cedears {"alarma": 0.15, "casos": 65766, "saltan": 25097, "saltan_en_la_apertura_%": 21.42, "saltos_distintos": 4012, "extra_mediana": 1.17, "extra_media": 2.39, "extra_p95": 8.84, "extra_peor": 53.94, "E_mediana": 7.56, "E_cubre_%": 92.09, "E_cubre_distintos_%": 95.59, "doble_cubre_%": 98.01, "extra_media_en_todas": 0.51}
+@@ cedears distingue: correlación mediana 0.46 fechas 234 | peor apertura siguiente, tercio con E peor -6.59 tercio con E mejor -3.74
+@@ cedears cartera 3000 {"suma": {"mediana": 7.78, "la_superan_%_ruedas": 0.1, "veces_lo_real": 2.81, "carteras_que_la_superan_%": 13.43, "cuando_la_superan_real_mediana": 8.67}, "conjunta": {"mediana": 4.03, "la_superan_%_ruedas": 0.599, "veces_lo_real": 1.42, "carteras_que_la_superan_%": 34.63, "cuando_la_superan_real_mediana": 5.5}} real mediana 3.18 real peor 14.71
+@@ VARA cedears {'a_0.08': False, 'a_0.15': False, 'b': True, 'c_suma': False, 'c_conjunta': False}
+@@ sp500_sin_cedear papeles 338 ruedas 5531 2005-01-03 2026-12-28 aperturas buenas % 99.11
+@@ sp500_sin_cedear peores aperturas [('WY', '2010-07-20', -62.32, 1.14), ('EXPE', '2011-12-21', -52.05, 1.86), ('PCG', '2019-01-14', -47.64, -9.01), ('TKO', '2014-05-16', -47.06, 6.82), ('FIS', '2008-07-03', -45.34, -1.08), ('STT', '2009-01-20', -45.28, -25.14), ('DPZ', '2007-05-07', -41.3, 3.32), ('GEN', '2020-02-03', -41.24, 2.69), ('FANG', '2020-03-09', -40.16, -7.5), ('DXCM', '2024-07-26', -38.8, -3.03), ('VRT', '2022-02-23', -38.07, 2.15), ('ILMN', '2011-10-07', -35.54, 5.59), ('APA', '2020-03-09', -35.17, -28.84), ('CNC', '2025-07-02', -34.09, -9.53), ('CVNA', '2022-12-07', -33.83, -13.74), ('INCY', '2005-09-28', -32.46, -12.68), ('DVN', '2020-03-09', -31.56, -8.52), ('PODD', '2009-03-06', -31.51, -4.0), ('GEN', '2018-05-11', -31.39, -2.5), ('TTWO', '2009-12-04', -31.32, 3.2), ('BBY', '2014-01-16', -31.04, 3.55), ('EOG', '2020-03-09', -30.89, -1.62), ('FLEX', '2018-10-26', -30.52, -6.46), ('ALGN', '2025-07-31', -30.0, -9.47), ('RF', '2023-03-13', -29.93, 32.65)]
+@@ sp500_sin_cedear {"alarma": 0.08, "casos": 71122, "saltan": 40249, "saltan_en_la_apertura_%": 15.69, "saltos_distintos": 4928, "extra_mediana": 0.99, "extra_media": 2.19, "extra_p95": 8.2, "extra_peor": 51.33, "E_mediana": 6.8, "E_cubre_%": 92.31, "E_cubre_distintos_%": 95.54, "doble_cubre_%": 98.23, "extra_media_en_todas": 0.34}
+@@ sp500_sin_cedear {"alarma": 0.15, "casos": 71122, "saltan": 23552, "saltan_en_la_apertura_%": 16.85, "saltos_distintos": 2873, "extra_mediana": 1.28, "extra_media": 2.76, "extra_p95": 10.46, "extra_peor": 47.33, "E_mediana": 6.86, "E_cubre_%": 89.47, "E_cubre_distintos_%": 94.12, "doble_cubre_%": 97.03, "extra_media_en_todas": 0.47}
+@@ sp500_sin_cedear distingue: correlación mediana 0.35 fechas 234 | peor apertura siguiente, tercio con E peor -5.56 tercio con E mejor -3.46
+@@ sp500_sin_cedear cartera 3000 {"suma": {"mediana": 7.18, "la_superan_%_ruedas": 0.085, "veces_lo_real": 3.1, "carteras_que_la_superan_%": 10.87, "cuando_la_superan_real_mediana": 8.67}, "conjunta": {"mediana": 3.31, "la_superan_%_ruedas": 0.673, "veces_lo_real": 1.4, "carteras_que_la_superan_%": 33.9, "cuando_la_superan_real_mediana": 4.52}} real mediana 2.52 real peor 14.8
+@@ VARA sp500_sin_cedear {'a_0.08': False, 'a_0.15': False, 'b': True, 'c_suma': False, 'c_conjunta': False}
+segundos 45
