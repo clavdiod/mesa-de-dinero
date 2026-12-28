@@ -816,8 +816,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     propuestas_hoy = reg.de_hoy(hoy)
     estado = {"abiertas": reg.abiertas(), "propuestas_hoy": propuestas_hoy,
               "perdida_dia_r": reg.resultado_periodo(hoy.isoformat()),
-              "perdida_semana_r": reg.resultado_periodo(date.fromordinal(hoy.toordinal() - hoy.weekday()).isoformat())}
-    ya_propuestos = {p["ticker"] for p in propuestas_hoy} | set(abiertas)
+              "perdida_semana_r": reg.resultado_periodo(date.fromordinal(hoy.toordinal() - hoy.weekday()).isoformat()),
+              "tomados": riesgo.tomados(reg.propuestas, cartera, hoy)}
+    # 27/12: lo rechazado o vencido hace más de 20 días se puede volver a mirar (antes quedaba afuera hasta que venciera el plan de 3 meses)
+    desde_ = date.fromordinal(hoy.toordinal() - riesgo.DIAS_TOMADA).isoformat()
+    ya_propuestos = {p["ticker"] for p in propuestas_hoy} | {p["ticker"] for p in reg.abiertas()
+                                                             if p.get("decision") in ("aprobada", "pendiente") or str(p.get("fecha") or "") >= desde_}
 
     # --- oportunidades de corto y mediano (ANTES del Jefe, para que sus señales cuenten en la decisión;
     #     lección del 20/10: TXAR apareció como oportunidad a 690,5 y el Jefe recién lo vio a 715) ---
@@ -2002,6 +2006,16 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
 CAIDA_FUERTE = -8.0  # % en el día: dispara el análisis en el momento (no vende solo)
 
 
+def _alarma_tocada(c: dict, t: dict, g: dict) -> float | None:
+    """La alarma vigente si el precio está en ella o debajo. Nada si decidiste no vender ese papel (largo plazo, recuperar o mantener)."""
+    from .agentes import veredicto_alarma as va
+    from .agentes.recorrido import medir
+    d = medir(c, t.get("ultimo"), {"piso": (g or {}).get("piso")})
+    if not d or not d["tocada"] or c.get("largo_plazo") or c.get("mantener_decidido") or va.esperando(c, d["precio"]):
+        return None
+    return d["alarma"]
+
+
 def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est, ia, simular, faltan: list[str] | None = None):
     """03/12 (Clau: "no me interesan mis alarmas, me interesa el análisis diario de todos los analistas más las noticias
     que pueden influir"). Para cada acción o CEDEAR que tenés:
@@ -2039,6 +2053,13 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
         elif g.get("sugerida") in ("vender_mitad", "vender_todo"):
             vender_ok.add(tk)
             g["por_que"] = (g.get("por_que") or "") + " " + v["texto"]
+        # 27/12 (Clau: "que ninguna enseñanza se oponga a otra"): con la alarma tocada la tarjeta quedaba en verde y decía MANTENER, sin
+        # nombrar la alarma. La decisión sigue siendo de la mesa y tuya; ahora se ve que tocó. No manda aviso (03/12: tus alarmas no avisan).
+        toco = _alarma_tocada(tks[tk][0], tks[tk][1], g)
+        if toco and tk not in vender_ok and hora >= "11:00":
+            g["alarma_tocada"], g["color"] = toco, "amar"
+            g["titular"] = f"TOCÓ TU ALARMA ({va._p(toco)}) · la mesa no confirma vender: decidís vos"
+            g["por_que"] = f"⚠️ El precio está en la alarma de venta ({va._p(toco)}) o debajo. " + (g.get("por_que") or v["texto"])
     base = lambda a: str(a.get("ticker", "")).split(" ")[0].upper()
     avisos_cartera = [a for a in avisos_cartera or [] if not ("(" in str(a.get("ticker", "")) and base(a) in rapido and base(a) not in vender_ok)]
     if simular or hora < "11:00":

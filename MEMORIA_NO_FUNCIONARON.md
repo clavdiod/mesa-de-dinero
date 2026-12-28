@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-62 ideas: 59 no funcionaron y 3 no se pudieron probar.
+63 ideas: 60 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -355,6 +355,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**Otro plan para las compras del Comité con la señal de Wall Street (alarma -25% y objetivo +20%; alarma 20% o 25% debajo del máximo; solo plazo)** (27/12/2026)
+
+- Dónde: CEDEARs 10 años (5.170 señales) y S&P 500 fuera de CEDEARs desde 2002 (12.146); argentinas 10 años (307)
+- El número: Neto contra el grupo: CEDEARs entre -1,4 y 0,0 puntos; S&P entre -2,1 y -1,3; argentinas entre -2,7 y -2,4. El mejor fue el de solo plazo (3 meses): 0,0 y -1,3. Con la revisión en frío a su plazo tampoco pasa.
+- Qué quedó: El Comité sigue sin pasar la revisión en frío
+- Volver a probar si: hay otra señal para originar la compra, no solo otro plan
+- Fuente: rama claude/prueba-plan-comite · scripts/resultados/plan_comite.md
 
 **No comprar un papel que se mueve igual que los que ya hay en la cartera (correlación mayor a 0,6)** (27/12/2026)
 

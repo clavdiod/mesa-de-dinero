@@ -105,14 +105,17 @@ def votar(e: dict, pesos: dict) -> dict:
     n_hist = sum(1 for v in votos if v["voto"] > 0 and probado(v["agente"], e.get("grupo")))
     eco_contra = any(v["agente"] == "economista" and v["voto"] < 0 for v in votos)
     est = e.get("estructura") or {}
-    cayendo_arg = e.get("grupo") == "acciones" and (est.get("estado") == "cayendo" or est.get("minimo_anual") == "perforado")
+    # 27/12 (Clau: "que ninguna enseñanza se oponga a otra"): «sigue cayendo» ya no frena, igual que en la ficha en frío desde el 19/11. En
+    # argentinas, con el plan del Comité, esos papeles le ganaron al grupo (+1,2 puntos, rango 0,05 a 2,7; 914 compras) y los demás no (-0,1).
+    # Perforar el mínimo anual sigue frenando: las dos pruebas que hay no coinciden.
+    cayendo_arg = e.get("grupo") == "acciones" and est.get("minimo_anual") == "perforado"
     ok = (n_favor >= MIN_AGENTES + (1 if eco_contra else 0) and favor >= MINIMO_FAVOR and favor >= RELACION * contra
           and n_hist >= 1 and not cayendo_arg)
     if n_hist < 1:
         quienes = "Anticipador Mundo, Cazador, Wall Street" if e.get("grupo") == "cedears" else "Anticipador ARG o Mundo, Cazador, Wall Street, Técnico"
         motivo = f"Ningún analista probado con la historia ({quienes}) la marca: no se propone."
     elif cayendo_arg:
-        motivo = "Acción argentina que sigue cayendo (o perforó su mínimo anual): la historia dice esperar a que deje de caer."
+        motivo = "Acción argentina que perforó su mínimo anual: esperar a que vuelva arriba de ese piso."
     elif eco_contra and n_favor < MIN_AGENTES + 1:
         motivo = "El Economista está en contra del sector: hace falta un analista más a favor."
     elif n_favor < MIN_AGENTES:
