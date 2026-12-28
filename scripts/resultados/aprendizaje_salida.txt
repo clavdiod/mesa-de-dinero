@@ -1,0 +1,50 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ EXAMEN_CEDEARS {"papeles": 351, "desde": "2016-12-27", "hasta": "2026-12-24", "examen_dias": 503, "entrenamientos": 11}
+@@ EXAMEN_CEDEARS {"modelo": "arboles", "plazo": 20, "principal": true, "fechas": 499, "semestres": 21, "papeles_por_vez": 31.611, "bruto": 1.303, "bruto_rango99": [0.389, 2.295], "cambia_pct": 54.883, "neto": 0.644, "neto_rango99": [-0.286, 1.688], "semestres_a_favor": 14, "primera_mitad": 0.836, "segunda_mitad": 0.453, "pasa": false}
+@@ EXAMEN_CEDEARS {"modelo": "lineal", "plazo": 20, "principal": false, "fechas": 499, "semestres": 21, "papeles_por_vez": 31.611, "bruto": 1.319, "bruto_rango99": [0.511, 2.302], "cambia_pct": 46.514, "neto": 0.761, "neto_rango99": [-0.06, 1.709], "semestres_a_favor": 13, "primera_mitad": 0.866, "segunda_mitad": 0.657, "pasa": false}
+@@ EXAMEN_CEDEARS {"modelo": "momento_simple", "plazo": 20, "fechas": 499, "semestres": 21, "papeles_por_vez": 31.611, "bruto": 1.498, "bruto_rango99": [0.564, 2.604], "cambia_pct": 24.725, "neto": 1.201, "neto_rango99": [0.252, 2.279], "semestres_a_favor": 14, "primera_mitad": 1.212, "segunda_mitad": 1.191, "pasa": true}
+@@ EXAMEN_CEDEARS {"modelo": "testigo_azar", "plazo": 20, "fechas": 499, "semestres": 21, "papeles_por_vez": 31.611, "bruto": 0.129, "bruto_rango99": [-0.213, 0.462], "cambia_pct": 82.959, "neto": -0.867, "neto_rango99": [-1.205, -0.548], "semestres_a_favor": 2, "primera_mitad": -0.655, "segunda_mitad": -1.078, "pasa": false}
+@@ EXAMEN_CEDEARS {"modelo": "testigo_tramposa", "plazo": 20, "fechas": 499, "semestres": 21, "papeles_por_vez": 31.611, "bruto": 5.54, "bruto_rango99": [4.751, 6.369], "cambia_pct": 84.124, "neto": 4.531, "neto_rango99": [3.738, 5.364], "semestres_a_favor": 21, "primera_mitad": 3.972, "segunda_mitad": 5.088, "pasa": true}
+@@ EXAMEN_CEDEARS {"modelo": "arboles", "plazo": 60, "principal": false, "fechas": 491, "semestres": 21, "papeles_por_vez": 31.556, "bruto": 3.806, "bruto_rango99": [1.288, 6.456], "cambia_pct": 58.581, "neto": 3.103, "neto_rango99": [0.564, 5.652], "semestres_a_favor": 14, "primera_mitad": 3.769, "segunda_mitad": 2.441, "pasa": true}
+@@ EXAMEN_CEDEARS {"modelo": "lineal", "plazo": 60, "principal": false, "fechas": 491, "semestres": 21, "papeles_por_vez": 31.556, "bruto": 2.855, "bruto_rango99": [0.359, 5.411], "cambia_pct": 68.488, "neto": 2.033, "neto_rango99": [-0.46, 4.485], "semestres_a_favor": 12, "primera_mitad": 2.647, "segunda_mitad": 1.421, "pasa": false}
+@@ EXAMEN_CEDEARS {"modelo": "momento_simple", "plazo": 60, "fechas": 491, "semestres": 21, "papeles_por_vez": 31.556, "bruto": 3.109, "bruto_rango99": [0.278, 6.316], "cambia_pct": 43.172, "neto": 2.591, "neto_rango99": [-0.222, 5.708], "semestres_a_favor": 13, "primera_mitad": 2.704, "segunda_mitad": 2.478, "pasa": false}
+@@ EXAMEN_CEDEARS {"volatilidad_casos": 160882, "error_medio_pp": {"arboles": 0.691, "ultimos_10_dias": 0.855, "ewma_mesa": 0.764, "ewma_corregida": 0.724}, "arboles_mejora_pct": {"ultimos_10_dias": 19.22, "ewma_mesa": 9.513, "ewma_corregida": 4.547}, "contra_corregida_rango99_pp": [0.023, 0.044], "pasa": false}
+@@ EXAMEN_SP {"papeles": 342, "desde": "2008-01-02", "hasta": "2026-12-24", "examen_dias": 956, "entrenamientos": 19}
+@@ EXAMEN_SP {"modelo": "arboles", "plazo": 20, "principal": true, "fechas": 952, "semestres": 38, "papeles_por_vez": 30.731, "bruto": 0.938, "bruto_rango99": [0.478, 1.439], "cambia_pct": 56.693, "neto": 0.258, "neto_rango99": [-0.206, 0.755], "semestres_a_favor": 21, "primera_mitad": -0.031, "segunda_mitad": 0.547, "pasa": false}
+@@ EXAMEN_SP {"modelo": "lineal", "plazo": 20, "principal": false, "fechas": 952, "semestres": 38, "papeles_por_vez": 30.731, "bruto": 0.849, "bruto_rango99": [0.346, 1.351], "cambia_pct": 50.264, "neto": 0.246, "neto_rango99": [-0.263, 0.743], "semestres_a_favor": 22, "primera_mitad": -0.004, "segunda_mitad": 0.496, "pasa": false}
+@@ EXAMEN_SP {"modelo": "momento_simple", "plazo": 20, "fechas": 952, "semestres": 38, "papeles_por_vez": 30.731, "bruto": 0.359, "bruto_rango99": [-0.3, 0.968], "cambia_pct": 28.392, "neto": 0.018, "neto_rango99": [-0.637, 0.63], "semestres_a_favor": 21, "primera_mitad": -0.499, "segunda_mitad": 0.536, "pasa": false}
+@@ EXAMEN_SP {"modelo": "testigo_azar", "plazo": 20, "fechas": 952, "semestres": 38, "papeles_por_vez": 30.731, "bruto": 0.062, "bruto_rango99": [-0.182, 0.335], "cambia_pct": 84.037, "neto": -0.947, "neto_rango99": [-1.191, -0.68], "semestres_a_favor": 4, "primera_mitad": -1.082, "segunda_mitad": -0.812, "pasa": false}
+@@ EXAMEN_SP {"modelo": "testigo_tramposa", "plazo": 20, "fechas": 952, "semestres": 38, "papeles_por_vez": 30.731, "bruto": 4.024, "bruto_rango99": [3.538, 4.61], "cambia_pct": 86.114, "neto": 2.991, "neto_rango99": [2.507, 3.593], "semestres_a_favor": 38, "primera_mitad": 2.743, "segunda_mitad": 3.238, "pasa": true}
+@@ EXAMEN_SP {"modelo": "arboles", "plazo": 60, "principal": false, "fechas": 944, "semestres": 38, "papeles_por_vez": 30.703, "bruto": 2.597, "bruto_rango99": [0.94, 4.346], "cambia_pct": 63.58, "neto": 1.834, "neto_rango99": [0.124, 3.533], "semestres_a_favor": 24, "primera_mitad": 0.199, "segunda_mitad": 3.469, "pasa": true}
+@@ EXAMEN_SP {"modelo": "lineal", "plazo": 60, "principal": false, "fechas": 944, "semestres": 38, "papeles_por_vez": 30.703, "bruto": 2.401, "bruto_rango99": [0.596, 4.224], "cambia_pct": 56.611, "neto": 1.722, "neto_rango99": [-0.031, 3.618], "semestres_a_favor": 25, "primera_mitad": 1.165, "segunda_mitad": 2.279, "pasa": false}
+@@ EXAMEN_SP {"modelo": "momento_simple", "plazo": 60, "fechas": 944, "semestres": 38, "papeles_por_vez": 30.703, "bruto": 1.08, "bruto_rango99": [-0.616, 2.726], "cambia_pct": 46.986, "neto": 0.516, "neto_rango99": [-1.146, 2.12], "semestres_a_favor": 21, "primera_mitad": -0.957, "segunda_mitad": 1.989, "pasa": false}
+@@ EXAMEN_SP {"volatilidad_casos": 297534, "error_medio_pp": {"arboles": 0.62, "ultimos_10_dias": 0.735, "ewma_mesa": 0.661, "ewma_corregida": 0.624}, "arboles_mejora_pct": {"ultimos_10_dias": 15.7, "ewma_mesa": 6.232, "ewma_corregida": 0.653}, "contra_corregida_rango99_pp": [-0.07, 0.046], "pasa": false}
+@@ VARA {"ELEGIR": [false, false], "testigo_azar": [false, false], "testigo_tramposa": [true, true], "VOLATILIDAD": [false, false]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"papeles": 67, "desde": "2021-02-09", "hasta": "2026-12-24", "examen_dias": 287, "entrenamientos": 6}
+@@ ARGENTINAS {"modelo": "arboles", "plazo": 20, "principal": true, "sin": "pocos semestres", "fechas": 92}
+@@ ARGENTINAS {"modelo": "lineal", "plazo": 20, "principal": false, "sin": "pocos semestres", "fechas": 92}
+@@ ARGENTINAS {"modelo": "momento_simple", "plazo": 20, "fechas": 222, "semestres": 11, "papeles_por_vez": 3.0, "bruto": -1.91, "bruto_rango99": [-3.768, -0.095], "cambia_pct": 39.79, "neto": -2.387, "neto_rango99": [-4.35, -0.499], "semestres_a_favor": 3, "primera_mitad": -2.264, "segunda_mitad": -2.51, "pasa": false}
+@@ ARGENTINAS {"modelo": "testigo_azar", "plazo": 20, "sin": "pocos semestres", "fechas": 0}
+@@ ARGENTINAS {"modelo": "testigo_tramposa", "plazo": 20, "sin": "pocos semestres", "fechas": 92}
+@@ ARGENTINAS {"modelo": "arboles", "plazo": 60, "principal": false, "sin": "pocos semestres", "fechas": 84}
+@@ ARGENTINAS {"modelo": "lineal", "plazo": 60, "principal": false, "sin": "pocos semestres", "fechas": 84}
+@@ ARGENTINAS {"modelo": "momento_simple", "plazo": 60, "fechas": 214, "semestres": 11, "papeles_por_vez": 3.0, "bruto": -4.281, "bruto_rango99": [-7.798, -1.179], "cambia_pct": 63.863, "neto": -5.047, "neto_rango99": [-8.639, -1.839], "semestres_a_favor": 1, "primera_mitad": -4.505, "segunda_mitad": -5.589, "pasa": false}
+@@ ARGENTINAS {"volatilidad_casos": 3593, "error_medio_pp": {"arboles": 1.033, "ultimos_10_dias": 1.247, "ewma_mesa": 1.137, "ewma_corregida": 1.083}, "arboles_mejora_pct": {"ultimos_10_dias": 17.146, "ewma_mesa": 9.174, "ewma_corregida": 4.608}, "contra_corregida_rango99_pp": [-0.028, 0.146], "pasa": false}
+segundos 155
