@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-73 ideas: 68 no funcionaron y 5 no se pudieron probar.
+74 ideas: 69 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -151,6 +151,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: aparece una versión con datos dentro del día o con opciones
 - Fuente: rama claude/prueba-squeeze · scripts/resultados/squeeze.md
+
+**Los indicadores gratis de alblanz para TradingView (SMC e ICT): order blocks, huecos de precio (FVG), zonas de oferta y demanda, quiebres de estructura (BOS y CHoCH), barridas de liquidez, CRT, figuras armónicas, divergencia SMT, Squeeze, rango diario (ADR), estacionalidad por mes y fuerza de monedas** (28/12/2026)
+
+- Dónde: 353 CEDEARs desde 12/2016, 340 empresas del S&P 500 desde 2003 y 68 acciones argentinas desde 2018; velas diarias a 20 ruedas, semanales a 60 y mensuales
+- El número: De 36 reglas para comprar y 35 para vender, ninguna pasó en CEDEARs y en el S&P. Contra el grupo en los mismos días y con costos: order block, primera vuelta -1,4 y -1,3; barrida -1,3 y -1,2; zona de demanda nueva -0,8 y -1,2; armónicas -0,6 y -0,7; tres señales juntas -1,2 y -1,2. Sin costos tampoco pasan las dos. Dos avisos semanales de venta pasaron solo en el S&P. El acierto de order blocks del autor (51 de cada 100 en CEDEARs, contra 52 de cualquier papel) no cuenta las zonas que se rompen en la primera vuelta; contándolas, 45.
+- Qué quedó: No se agrega
+- Volver a probar si: hay datos dentro del día (los horarios de Londres y Nueva York no se probaron) o una regla distinta
+- Fuente: rama claude/prueba-alblanz · scripts/resultados/alblanz.md
 
 **Votar en contra porque el precio perforó el mínimo de 20 ruedas** (27/12/2026)
 
