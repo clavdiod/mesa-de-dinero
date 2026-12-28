@@ -21,6 +21,9 @@ import numpy as np
 import pandas as pd
 
 ATRAS, SIGUE, PASO = 500, 120, 21
+# Control de datos, agregado DESPUÉS de ver la primera corrida (la vara no cambia): Yahoo trae aperturas falsas (19/04/2012 en 5 argentinas, NXE 2016).
+# "limpio" = desde 2013 y sin las aperturas de -20% o peor que el mismo día rebotan 15% o más, ni las de -40% o peor sin seguir cayendo en argentinas.
+LIMPIO = ARG = False
 r2 = lambda v: round(float(v), 2)
 
 
@@ -62,6 +65,8 @@ def limpiar(D):
             m = np.flatnonzero(roto[:, j])
             if len(m): O[: m[-1] + 1, j] = C[: m[-1] + 1, j] = L[: m[-1] + 1, j] = np.nan
         G = O / ant - 1
+        if LIMPIO:
+            dia = C / O - 1; mal = ((G <= -.20) & (dia >= .15)) | (ARG & (G <= -.40) & (dia > -.05)); O[mal] = np.nan; G[mal] = np.nan
     return {"O": O, "L": L, "C": C, "G": G}
 
 
@@ -85,6 +90,12 @@ def alarmas(P, dist):
 
 
 def medir(nom, ser):
+    global LIMPIO, ARG
+    ARG = nom == "argentinas"; LIMPIO = False; _medir(nom, ser)
+    LIMPIO = True; _medir(nom + "_limpio", {t: w for t, v in ser.items() if len(w := [x for x in v if x["fecha"] >= "2013"]) > ATRAS + 250})
+
+
+def _medir(nom, ser):
     fe, tks, P = panel(ser); G, C = P["G"], P["C"]; print("@@", nom, "papeles", len(tks), "ruedas", len(fe), fe[0], fe[-1], "aperturas buenas %", r2(np.isfinite(G).sum() / np.isfinite(C).sum() * 100), flush=True)
     ij = np.argsort(np.where(np.isfinite(G), G, 9), axis=None)[:25]
     print("@@", nom, "peores aperturas", [(tks[k % len(tks)], fe[k // len(tks)], r2(G.flat[k] * 100), r2((C.flat[k] / P["O"].flat[k] - 1) * 100)) for k in ij])
