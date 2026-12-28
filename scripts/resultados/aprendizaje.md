@@ -22,3 +22,10 @@ Volatilidad: mejora 19% y 16% contra "últimos 10 días" (el rival del tweet), p
 Argentinas: pocos datos para entrenar; sin resultado.
 Controles: el testigo al azar no pasa, el tramposo sí. Con 30 mercados inventados sin nada que aprender, la ventaja media fue -0,09 (no hay filtración).
 Límite: solo empresas que hoy existen, lo que favorece al modelo.
+
+## Agregado el mismo día: acciones, bonos y CEDEARs "de la época"
+
+- **Acciones argentinas** (67, en dólares, examen 2018-2026, 60 ruedas): -1,30 (-3,64 a +1,09). Entrenado con EE.UU.: -2,36 (-5,20 a +0,19). No pasa.
+- **Bonos soberanos en dólares** (11, desde 09/2021, con pagos sumados): no alcanzan los semestres para examinarlo. Bonos en pesos y letras: sin historia pública.
+- **CEDEARs con historia propia en cada fecha** (`probar_cedears_epoca.py`): +0,42 (-4,68 a +5,52). Los que todavía no tenían historia como CEDEAR: +3,35 (+0,82 a +6,00).
+  La ventaja estaba en los que se sumaron después. Límite: la primera fecha de data912 puede ser posterior al alta real, y el grupo queda chico (6 a 41 papeles hasta 2025).
