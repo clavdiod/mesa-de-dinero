@@ -4,18 +4,25 @@ compran y qué venden. SOLO GUARDA E INFORMA: no vota, no propone y ningún anal
 Fuente: ArgentinaDatos /v1/finanzas/fci/fondos (gratis, una sola consulta, datos de la CNV). Límites de la fuente:
 - Muestra las tenencias principales de cada fondo (unas 12) y agrupa lo demás en "resto": que un papel desaparezca de la lista no prueba que lo vendieron.
 - No dice la fecha de la cartera (la CNV la publica semanal); `fecha` es la del patrimonio.
-- El patrimonio viene en la moneda del fondo: los que son en dólares se pasan a pesos acá (sumarlos directo fue el error del 28/12).
+- El patrimonio viene en la moneda de cada CLASE (un mismo fondo puede tener clases en pesos y en dólares): se pasa a pesos clase por clase.
+- Trae fondos que ya no informan (algunos desde 2020) y alguna cartera con porcentajes absurdos: se descartan.
+- Un mismo papel puede llegar con dos nombres ("YPF - D" y "YPF S.A."), según el fondo. Se guarda como viene; para comparar se unen los de ALIAS.
+Controlado el 28/12 contra otra base de la CNV (cafci.vercel.app), fondo por fondo.
 """
 from __future__ import annotations
 
 import csv
+import collections
 import gzip
 import io
 import statistics as st
+from datetime import date
 
 URL = "https://api.argentinadatos.com/v1/finanzas/fci/fondos"
-CAMPOS = ["codigo_cnv", "fondo", "tipo", "moneda", "fecha", "patrimonio", "activo", "porcentaje"]
+CAMPOS = ["codigo_cnv", "fondo", "tipo", "fecha", "patrimonio_pesos", "pct_en_dolares", "activo", "porcentaje"]
+DIAS_VIEJO, SUMA_MAX = 30, 200.0  # días sin informar; suma de porcentajes a partir de la cual la cartera es un error
 MIN_FONDOS, MIN_CON_CARTERA, MAX_CAIDA = 800, 0.6, 0.15
+ALIAS: dict[str, str] = {}
 MIN_EN_COMUN = 5  # fondos que tienen el papel las dos veces, para estimar cuánto se movió su precio
 
 
@@ -36,33 +43,47 @@ def es_dolar(moneda) -> bool:
     return "dolar" in m.replace("ó", "o") or m.startswith("us")
 
 
-def filas(j: dict) -> list[dict]:
-    """Una fila por fondo y activo. Las clases (A, B, C) de un fondo comparten cartera: se suma su patrimonio y la cartera va una sola vez.
+def filas(j: dict, ccl: float) -> list[dict]:
+    """Una fila por fondo y activo. Las clases (A, B, C) de un fondo comparten cartera: se suma su patrimonio en pesos y la cartera va una vez.
     Un fondo sin cartera informada queda con una fila sin activo."""
-    fondos: dict[str, dict] = {}
-    for c in j.get("fondos") or []:
-        cod, pat = str(c.get("codigoCNV") or c.get("fondoId") or "").strip(), _num(c.get("patrimonio"))
-        if not cod or pat is None or pat < 0:
-            continue
-        f = fondos.setdefault(cod, {"codigo_cnv": cod, "fondo": str(c.get("nombre") or "").split(" - Clase")[0].strip(), "tipo": c.get("tipoRenta") or "",
-                                    "moneda": c.get("moneda") or "", "fecha": "", "patrimonio": 0.0, "cartera": {}, "_f": ""})
-        fe = str(c.get("fecha") or "")[:10]
-        f["patrimonio"] += pat
-        f["fecha"] = max(f["fecha"], fe)
+    clases = [c for c in j.get("fondos") or [] if str(c.get("codigoCNV") or "").strip() and _num(c.get("patrimonio")) is not None and _num(c.get("patrimonio")) >= 0]
+    if not clases:
+        return []
+    ultimo = max(str(c.get("fecha") or "")[:10] for c in clases)
+    fondos: dict[str, list[dict]] = {}
+    for c in clases:
+        try:
+            viejo = (date.fromisoformat(ultimo) - date.fromisoformat(str(c.get("fecha") or "")[:10])).days > DIAS_VIEJO
+        except ValueError:
+            viejo = True
+        if not viejo:
+            fondos.setdefault(str(c["codigoCNV"]).strip(), []).append(c)
+    out = []
+    for cod in sorted(fondos):
+        cs = fondos[cod]
+        usd = sum(_num(c["patrimonio"]) * ccl for c in cs if es_dolar(c.get("moneda")))
+        tot = usd + sum(_num(c["patrimonio"]) for c in cs if not es_dolar(c.get("moneda")))
+        base = {"codigo_cnv": cod, "fondo": str(cs[0].get("nombre") or "").split(" - Clase")[0].strip(), "tipo": cs[0].get("tipoRenta") or "",
+                "fecha": max(str(c["fecha"])[:10] for c in cs), "patrimonio_pesos": round(tot, 2), "pct_en_dolares": round(100 * usd / tot, 1) if tot else 0.0}
+        for a, p in sorted(_cartera(cs).items(), key=lambda x: (-x[1], x[0])) or [("", None)]:
+            out.append(base | {"activo": a, "porcentaje": None if p is None else round(p, 4)})
+    return out
+
+
+def _cartera(clases: list[dict]) -> dict[str, float]:
+    """La fuente no fecha la cartera y a veces las clases traen dos versiones: va la que más se repite (si empatan, la de las clases con más plata)."""
+    votos: dict[tuple, list[float]] = collections.defaultdict(lambda: [0, 0.0])
+    for c in clases:
         car: dict[str, float] = {}
         for a in c.get("composicionCartera") or []:
             n, p = " ".join(str(a.get("nombre") or "").split()), _num(a.get("porcentaje"))
             if n and p is not None:
                 car[n] = car.get(n, 0.0) + p
-        if car and fe >= f["_f"]:  # la de la clase con dato más nuevo
-            f["cartera"], f["_f"] = car, fe
-    out = []
-    for cod in sorted(fondos):
-        f = fondos[cod]
-        base = {k: f[k] for k in CAMPOS[:5]} | {"patrimonio": round(f["patrimonio"], 2)}
-        for a, p in sorted(f["cartera"].items(), key=lambda x: (-x[1], x[0])) or [("", None)]:
-            out.append(base | {"activo": a, "porcentaje": None if p is None else round(p, 4)})
-    return out
+        if car and sum(abs(p) for p in car.values()) <= SUMA_MAX:
+            v = votos[tuple(sorted(car.items()))]
+            v[0] += 1
+            v[1] += _num(c["patrimonio"])
+    return dict(max(votos.items(), key=lambda x: (x[1], x[0]))[0]) if votos else {}
 
 
 def cuenta(fs: list[dict]) -> dict:
@@ -96,20 +117,23 @@ def a_bytes(fs: list[dict]) -> bytes:
 def de_bytes(b: bytes) -> list[dict]:
     out = []
     for f in csv.DictReader(io.StringIO(gzip.decompress(b).decode("utf-8"))):
-        out.append(f | {"patrimonio": float(f["patrimonio"]), "porcentaje": _num(f["porcentaje"])})
+        out.append(f | {"patrimonio_pesos": float(f["patrimonio_pesos"]), "pct_en_dolares": float(f["pct_en_dolares"]), "porcentaje": _num(f["porcentaje"])})
     return out
 
 
-def _tenencias(fs: list[dict], ccl: float) -> dict[tuple[str, str], float]:
-    """(fondo, activo) -> millones de pesos."""
-    return {(f["codigo_cnv"], f["activo"]): f["patrimonio"] * (ccl if es_dolar(f["moneda"]) else 1) * f["porcentaje"] / 100 / 1e6
-            for f in fs if f["activo"] and f["porcentaje"]}
+def _tenencias(fs: list[dict]) -> dict[tuple[str, str], float]:
+    """(fondo, activo) -> millones de pesos. "Resto de Activos" no es un papel."""
+    out: dict[tuple[str, str], float] = collections.defaultdict(float)
+    for f in fs:
+        if f["activo"] and f["porcentaje"] and not f["activo"].lower().startswith("resto de"):
+            out[(f["codigo_cnv"], ALIAS.get(f["activo"], f["activo"]))] += f["patrimonio_pesos"] * f["porcentaje"] / 100 / 1e6
+    return dict(out)
 
 
-def comparar(antes: list[dict], despues: list[dict], ccl_antes: float, ccl_despues: float) -> dict:
+def comparar(antes: list[dict], despues: list[dict]) -> dict:
     """Compras y ventas ESTIMADAS por activo, en millones de pesos de hoy. El movimiento del precio sale de los propios fondos: es la variación
     mediana entre los que lo tienen las dos veces (la mayoría no opera en una semana). Los que recién aparecen o desaparecen se cuentan aparte."""
-    A, D = _tenencias(antes, ccl_antes), _tenencias(despues, ccl_despues)
+    A, D = _tenencias(antes), _tenencias(despues)
     siguen = {f["codigo_cnv"] for f in antes if f["activo"]} & {f["codigo_cnv"] for f in despues if f["activo"]}
     por: dict[str, dict] = {}
     for k in set(A) | set(D):

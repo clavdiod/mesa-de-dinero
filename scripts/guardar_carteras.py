@@ -36,19 +36,19 @@ def main(carpeta: str) -> int:
         return 0
     indice = json.loads(p_ind.read_text(encoding="utf-8")) if p_ind.exists() else []
     antes = C.de_bytes((dir_ / f"{indice[-1]['fecha']}.csv.gz").read_bytes()) if indice else None
-    fs = C.filas(gratis._json(C.URL))
+    serie = gratis.ccl_historico()
+    if not serie:
+        print("::error::Carteras de fondos: sin dólar CCL no se pueden sumar los fondos en dólares; no se guardó nada")
+        return 1
+    ccl = serie[max(serie)]
+    fs = C.filas(gratis._json(C.URL), ccl)
     try:
         cu = C.controlar(fs, antes)
     except C.DatosIncompletos as e:
         print(f"::error::Carteras de fondos: no se guardó nada: {e}")
         return 1
-    serie = gratis.ccl_historico()
-    if not serie:
-        print("::error::Carteras de fondos: sin dólar CCL no se pueden comparar los fondos en dólares; no se guardó nada")
-        return 1
-    ccl = serie[max(serie)]
     indice.append({"fecha": hoy, "ccl": ccl, **cu})
-    cmp = C.comparar(antes, fs, indice[-2]["ccl"], ccl) if antes else None
+    cmp = C.comparar(antes, fs) if antes else None
     destino.write_bytes(C.a_bytes(fs))
     p_ind.write_text(json.dumps(indice, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (base / "INFORME.md").write_text(informe(indice, cmp), encoding="utf-8")
