@@ -1,0 +1,51 @@
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ {"fib": "acciones", "toques": 60578, "papeles": 64, "perfil_rebota_pct": {"0.2": 46.85, "0.24": 49.68, "0.28": 53.63, "0.32": 51.0, "0.36": 50.94, "0.382": 50.35, "0.4": 49.95, "0.44": 50.81, "0.48": 50.77, "0.5": 51.36, "0.52": 50.96, "0.56": 51.3, "0.6": 52.46, "0.618": 52.44, "0.64": 51.69, "0.68": 51.66, "0.72": 50.93, "0.76": 49.34, "0.786": 48.09, "0.8": 47.0, "0.84": 44.37, "0.88": 42.31}}
+@@ {"fib": "acciones", "nivel": 0.382, "casos": 1009, "contra_vecinos_puntos": -0.19, "rango95": [-2.48, 1.96]}
+@@ {"fib": "acciones", "nivel": 0.5, "casos": 956, "contra_vecinos_puntos": 0.87, "rango95": [-1.73, 3.03]}
+@@ {"fib": "acciones", "nivel": 0.618, "casos": 841, "contra_vecinos_puntos": 1.27, "rango95": [-1.05, 3.87]}
+@@ {"fib": "acciones", "nivel": 0.786, "casos": 655, "contra_vecinos_puntos": 0.35, "rango95": [-2.95, 3.92]}
+@@ {"fib": "acciones", "nivel": "los cuatro", "casos": null, "contra_vecinos_puntos": 0.58, "rango95": [-0.74, 2.03]}
+@@ {"fib": "acciones", "compra_en": "FIB_38", "plazo": 20, "casos": 237, "despues": -0.52, "suben": 46.41, "cualquier_dia": 0.59, "comparables": 131, "aprende": 0.06, "t": 0.03, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "FIB_38", "plazo": 60, "casos": 237, "despues": -2.09, "suben": 42.19, "cualquier_dia": 1.52, "comparables": 131, "aprende": -1.45, "t": -0.6, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "FIB_50", "plazo": 20, "casos": 190, "despues": 0.78, "suben": 48.95, "cualquier_dia": 0.59, "comparables": 89, "aprende": 5.49, "t": 2.36, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "FIB_50", "plazo": 60, "casos": 188, "despues": 1.43, "suben": 52.13, "cualquier_dia": 1.52, "comparables": 87, "aprende": 5.42, "t": 1.28, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "FIB_62", "plazo": 20, "casos": 157, "despues": 0.39, "suben": 52.23, "cualquier_dia": 0.59, "comparables": 56, "aprende": -0.95, "t": -0.54, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "FIB_62", "plazo": 60, "casos": 154, "despues": 4.91, "suben": 52.6, "cualquier_dia": 1.52, "comparables": 53, "aprende": null, "t": null, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "COMUN_44", "plazo": 20, "casos": 211, "despues": 0.15, "suben": 48.82, "cualquier_dia": 0.59, "comparables": 110, "aprende": 2.56, "t": 1.25, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "COMUN_44", "plazo": 60, "casos": 210, "despues": 0.77, "suben": 45.71, "cualquier_dia": 1.52, "comparables": 110, "aprende": 5.04, "t": 1.07, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "COMUN_56", "plazo": 20, "casos": 176, "despues": 1.87, "suben": 52.84, "cualquier_dia": 0.59, "comparables": 73, "aprende": -0.18, "t": -0.11, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "COMUN_56", "plazo": 60, "casos": 173, "despues": 2.73, "suben": 53.76, "cualquier_dia": 1.52, "comparables": 71, "aprende": -2.46, "t": -1.26, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "COMUN_70", "plazo": 20, "casos": 110, "despues": -1.5, "suben": 41.82, "cualquier_dia": 0.59, "comparables": 48, "aprende": null, "t": null, "fallo": "RECHAZADA"}
+@@ {"fib": "acciones", "compra_en": "COMUN_70", "plazo": 60, "casos": 108, "despues": 3.14, "suben": 53.7, "cualquier_dia": 1.52, "comparables": 46, "aprende": null, "t": null, "fallo": "RECHAZADA"}
+[yahoo ohlcv] BAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ {"fib": "cedears", "toques": 255327, "papeles": 306, "perfil_rebota_pct": {"0.2": 51.9, "0.24": 51.79, "0.28": 52.81, "0.32": 51.65, "0.36": 51.83, "0.382": 51.91, "0.4": 51.45, "0.44": 51.95, "0.48": 50.96, "0.5": 51.31, "0.52": 49.86, "0.56": 49.7, "0.6": 49.84, "0.618": 50.65, "0.64": 50.34, "0.68": 51.85, "0.72": 51.99, "0.76": 51.27, "0.786": 51.03, "0.8": 50.94, "0.84": 48.65, "0.88": 49.49}}
+@@ {"fib": "cedears", "nivel": 0.382, "casos": 4506, "contra_vecinos_puntos": 0.34, "rango95": [-0.62, 1.3]}
+@@ {"fib": "cedears", "nivel": 0.5, "casos": 3633, "contra_vecinos_puntos": 0.75, "rango95": [-0.22, 1.74]}
+@@ {"fib": "cedears", "nivel": 0.618, "casos": 2942, "contra_vecinos_puntos": 0.42, "rango95": [-0.73, 1.61]}
+@@ {"fib": "cedears", "nivel": 0.786, "casos": 2185, "contra_vecinos_puntos": 0.47, "rango95": [-0.91, 1.95]}
+@@ {"fib": "cedears", "nivel": "los cuatro", "casos": null, "contra_vecinos_puntos": 0.5, "rango95": [-0.08, 1.09]}
+@@ {"fib": "cedears", "compra_en": "FIB_38", "plazo": 20, "casos": 2068, "despues": 1.05, "suben": 52.95, "cualquier_dia": 1.25, "comparables": 2014, "aprende": -0.49, "t": -1.36, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "FIB_38", "plazo": 60, "casos": 2012, "despues": 3.99, "suben": 53.63, "cualquier_dia": 3.83, "comparables": 1958, "aprende": -0.24, "t": -0.31, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "FIB_50", "plazo": 20, "casos": 1687, "despues": 0.7, "suben": 50.92, "cualquier_dia": 1.25, "comparables": 1631, "aprende": -0.17, "t": -0.4, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "FIB_50", "plazo": 60, "casos": 1639, "despues": 3.96, "suben": 53.39, "cualquier_dia": 3.83, "comparables": 1584, "aprende": -0.16, "t": -0.15, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "FIB_62", "plazo": 20, "casos": 1356, "despues": 0.28, "suben": 46.98, "cualquier_dia": 1.25, "comparables": 1290, "aprende": -0.44, "t": -0.88, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "FIB_62", "plazo": 60, "casos": 1318, "despues": 4.26, "suben": 52.81, "cualquier_dia": 3.83, "comparables": 1252, "aprende": -0.65, "t": -0.58, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "COMUN_44", "plazo": 20, "casos": 1902, "despues": 0.79, "suben": 51.05, "cualquier_dia": 1.25, "comparables": 1835, "aprende": -0.32, "t": -0.81, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "COMUN_44", "plazo": 60, "casos": 1854, "despues": 3.53, "suben": 54.1, "cualquier_dia": 3.83, "comparables": 1787, "aprende": -0.7, "t": -0.94, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "COMUN_56", "plazo": 20, "casos": 1563, "despues": 0.43, "suben": 49.52, "cualquier_dia": 1.25, "comparables": 1497, "aprende": -0.18, "t": -0.35, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "COMUN_56", "plazo": 60, "casos": 1519, "despues": 4.0, "suben": 53.59, "cualquier_dia": 3.83, "comparables": 1454, "aprende": -0.99, "t": -0.86, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "COMUN_70", "plazo": 20, "casos": 1259, "despues": 0.3, "suben": 49.56, "cualquier_dia": 1.25, "comparables": 1186, "aprende": -1.24, "t": -2.82, "fallo": "RECHAZADA"}
+@@ {"fib": "cedears", "compra_en": "COMUN_70", "plazo": 60, "casos": 1212, "despues": 4.57, "suben": 52.39, "cualquier_dia": 3.83, "comparables": 1139, "aprende": -0.27, "t": -0.26, "fallo": "RECHAZADA"}
+segundos 15
