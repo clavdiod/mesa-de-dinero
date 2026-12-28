@@ -2006,14 +2006,14 @@ def _alertas_niveles(ctx: Contexto, lista: list[dict], almacen, simular: bool, d
 CAIDA_FUERTE = -8.0  # % en el día: dispara el análisis en el momento (no vende solo)
 
 
-def _alarma_tocada(c: dict, t: dict, g: dict) -> float | None:
-    """La alarma vigente si el precio está en ella o debajo. Nada si decidiste no vender ese papel (largo plazo, recuperar o mantener)."""
+def _alarma_tocada(c: dict, t: dict, g: dict) -> tuple[float, bool] | None:
+    """(nivel, la cargaste vos) si el precio está en la alarma o debajo; sin alarma cargada, el piso que usa la mesa. Nada si decidiste no vender ese papel (largo plazo, recuperar o mantener)."""
     from .agentes import veredicto_alarma as va
     from .agentes.recorrido import medir
     d = medir(c, t.get("ultimo"), {"piso": (g or {}).get("piso")})
     if not d or not d["tocada"] or c.get("largo_plazo") or c.get("mantener_decidido") or va.esperando(c, d["precio"]):
         return None
-    return d["alarma"]
+    return d["alarma"], d["alarma_origen"] == "cargada"
 
 
 def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera, est, ia, simular, faltan: list[str] | None = None):
@@ -2057,9 +2057,10 @@ def _veredictos_cartera(ctx, almacen, cartera, hoy, seg_cartera, avisos_cartera,
         # nombrar la alarma. La decisión sigue siendo de la mesa y tuya; ahora se ve que tocó. No manda aviso (03/12: tus alarmas no avisan).
         toco = _alarma_tocada(tks[tk][0], tks[tk][1], g)
         if toco and tk not in vender_ok and hora >= "11:00":
-            g["alarma_tocada"], g["color"] = toco, "amar"
-            g["titular"] = f"TOCÓ TU ALARMA ({va._p(toco)}) · la mesa no confirma vender: decidís vos"
-            g["por_que"] = f"⚠️ El precio está en la alarma de venta ({va._p(toco)}) o debajo. " + (g.get("por_que") or v["texto"])
+            niv, tuya = toco
+            g["alarma_tocada"], g["color"] = niv, "amar"
+            g["titular"] = f"TOCÓ {'TU ALARMA' if tuya else 'EL PISO DE LA MESA'} ({va._p(niv)}) · la mesa no confirma vender: decidís vos"
+            g["por_que"] = f"⚠️ El precio está en {'la alarma de venta' if tuya else 'el piso que usa la mesa'} ({va._p(niv)}) o debajo. " + (g.get("por_que") or v["texto"])
     base = lambda a: str(a.get("ticker", "")).split(" ")[0].upper()
     avisos_cartera = [a for a in avisos_cartera or [] if not ("(" in str(a.get("ticker", "")) and base(a) in rapido and base(a) not in vender_ok)]
     if simular or hora < "11:00":

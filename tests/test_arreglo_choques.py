@@ -68,3 +68,7 @@ def test_argentina_que_cae_se_vota_y_la_que_perforo_el_minimo_no():
     assert v({"estado": "cayendo"})["aprobada"] and v(None)["aprobada"]
     x = v({"estado": "cayendo", "minimo_anual": "perforado"})
     assert not x["aprobada"] and "mínimo anual" in x["motivo"]
+
+
+def test_sin_alarma_cargada_dice_que_es_el_piso_de_la_mesa(monkeypatch):
+    assert _tarjeta(monkeypatch, 91.0, {"alertas": []})[0]["titular"].startswith("TOCÓ EL PISO DE LA MESA (92,00)")
