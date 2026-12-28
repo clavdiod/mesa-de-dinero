@@ -1,0 +1,56 @@
+name: carteras-fondos
+# Cada sábado guarda la cartera de los fondos comunes en la rama `datos-carteras`. No toca la mesa. Sin secretos, sin IOL y sin IA.
+# El horario empieza a correr recién cuando este archivo está en main. Un push a claude/carteras-fondos solo prueba: no guarda nada.
+on:
+  schedule:
+    - cron: "7 13 * * 6"
+  workflow_dispatch:
+  push:
+    branches: [claude/carteras-fondos]
+    paths: ["scripts/guardar_carteras.py", "mesa/datos/carteras_fondos.py", ".github/workflows/carteras-fondos.yml"]
+permissions:
+  contents: write  # solo para la rama datos-carteras
+concurrency: {group: carteras-fondos, cancel-in-progress: false}
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Traer lo guardado
+        env:
+          REMOTO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          # si la rama existe y no se puede bajar, se corta: empezar de cero taparía la historia
+          if git ls-remote --exit-code --heads "$REMOTO" datos-carteras > /dev/null; then git clone -q --depth 1 --branch datos-carteras "$REMOTO" /tmp/datos
+          elif [ $? -eq 2 ]; then git init -q -b datos-carteras /tmp/datos; git -C /tmp/datos remote add origin "$REMOTO"
+          else exit 1; fi
+      - run: PYTHONPATH=. python scripts/guardar_carteras.py /tmp/datos
+      - run: cat /tmp/datos/INFORME.md
+      - name: Muestra (solo en el ensayo de la rama)
+        if: github.event_name == 'push'
+        run: |
+          PYTHONPATH=. python - <<'PY'
+          import collections, glob, json
+          from mesa.datos import carteras_fondos as C
+          fs = C.de_bytes(open(glob.glob("/tmp/datos/carteras/*.gz")[-1], "rb").read()); ccl = json.load(open("/tmp/datos/indice.json"))[-1]["ccl"]
+          u = {f["codigo_cnv"]: f for f in fs}
+          print("monedas", collections.Counter(f["moneda"] for f in u.values())); print("fechas", collections.Counter(f["fecha"][:7] for f in u.values()).most_common(8))
+          t = collections.defaultdict(float); n = collections.Counter()
+          for (c, a), v in C._tenencias(fs, ccl).items():
+              if u[c]["tipo"] == "Renta Variable": t[a] += v; n[a] += 1
+          for a, v in sorted(t.items(), key=lambda x: -x[1])[:15]: print(a, round(v), "millones de pesos en", n[a], "fondos")
+          s = collections.defaultdict(float)
+          for f in fs: s[f["codigo_cnv"]] += f["porcentaje"] or 0
+          print("suma de cartera fuera de 90-110:", sum(1 for v in s.values() if v and not 90 <= v <= 110), "de", sum(1 for v in s.values() if v))
+          PY
+      - name: Guardar
+        if: github.event_name != 'push'
+        run: |
+          cd /tmp/datos
+          git config user.name "mesa-bot"; git config user.email "mesa-bot@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -q -m "Carteras de fondos: $(date -u +%Y-%m-%d)" && git push -q origin HEAD:datos-carteras
