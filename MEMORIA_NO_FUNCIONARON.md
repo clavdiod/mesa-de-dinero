@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-72 ideas: 67 no funcionaron y 5 no se pudieron probar.
+73 ideas: 68 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -13,6 +13,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: aparece evidencia nueva
 - Fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
+
+**Calcular para cada papel cuánto peor se vendería si abre con un salto debajo de la alarma, con su peor apertura de 500 ruedas (o el doble)** (28/12/2026)
+
+- Dónde: 65 acciones argentinas en pesos, 346 CEDEARs y 338 empresas del S&P 500 en dólares, desde 2013, alarmas a 8% y 15%
+- El número: Cubre 82 a 86 de cada 100 saltos en argentinas, 91 a 94 en CEDEARs y 90 a 92 en el S&P (se pedían 95). El doble alcanza en CEDEARs, pero en argentinas llega a 92 o 93. En argentinas no distingue papeles (relación 0,13): saltan todas juntas (12/08/2019). Sumar el peor salto de cada CEDEAR exagera 2,8 veces.
+- Qué quedó: Una frase fija en «si saltaran todas las alarmas» con lo que pasó en la historia; solo informa. Limitar el monto según el salto no se probó aparte
+- Volver a probar si: hay aperturas propias de los CEDEARs en pesos o una medida que junte a todas las argentinas
+- Fuente: rama claude/prueba-saltos-apertura · scripts/resultados/saltos_apertura.md
 
 **Vender una ganadora porque el detector de burbujas (LPPLS) avisa** (27/12/2026)
 

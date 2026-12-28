@@ -650,3 +650,12 @@
   quedo: No se agrega
   volver_si: aparece una versión con datos dentro del día o con opciones
   fuente: rama claude/prueba-squeeze · scripts/resultados/squeeze.md
+- fecha: '2026-12-28'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Calcular para cada papel cuánto peor se vendería si abre con un salto debajo de la alarma, con su peor apertura de 500 ruedas (o el doble)
+  donde: 65 acciones argentinas en pesos, 346 CEDEARs y 338 empresas del S&P 500 en dólares, desde 2013, alarmas a 8% y 15%
+  numero: 'Cubre 82 a 86 de cada 100 saltos en argentinas, 91 a 94 en CEDEARs y 90 a 92 en el S&P (se pedían 95). El doble alcanza en CEDEARs, pero en argentinas llega a 92 o 93. En argentinas no distingue papeles (relación 0,13): saltan todas juntas (12/08/2019). Sumar el peor salto de cada CEDEAR exagera 2,8 veces.'
+  quedo: Una frase fija en «si saltaran todas las alarmas» con lo que pasó en la historia; solo informa. Limitar el monto según el salto no se probó aparte
+  volver_si: hay aperturas propias de los CEDEARs en pesos o una medida que junte a todas las argentinas
+  fuente: rama claude/prueba-saltos-apertura · scripts/resultados/saltos_apertura.md

@@ -43,3 +43,12 @@ def test_no_toca_nada_y_no_imprime(monkeypatch, capsys):
     assert "AAA" not in capsys.readouterr().out
     monkeypatch.setattr(R, "config", lambda: {})
     assert R.agregar(inf, [_p("AAA", 10, 80, 90)], e) is inf
+
+
+def test_aclara_que_puede_abrir_mas_abajo():
+    """28/12: la cuenta supone vender justo en la alarma; se aclara solo para lo que tiene y sin cambiar ningún número."""
+    ced = R.lineas(R.calcular([_p("BBB", 5, 210, 180)], PRE))[0]
+    assert "supone vender justo en la alarma" in ced and "en CEDEARs, 22 de cada 100" in ced and "argentinas" not in ced
+    arg = R.lineas(R.calcular([_p("AAA", 10, 80, 90)], PRE))[0]
+    assert "en argentinas, 9 a 12 de cada 100" in arg and "CEDEARs" not in arg
+    assert "supone" not in R.lineas(R.calcular([_p("AAA", 10, 120, 110)], PRE))[0]  # ya tocada: va al precio de hoy
