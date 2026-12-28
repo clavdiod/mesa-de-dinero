@@ -152,6 +152,12 @@ def pesos_tasas(ctx: Contexto) -> list[Senal]:
 
 
 # 6. Técnico ------------------------------------------------------------------------------------
+# 27/12/2026 (Clau): en acciones y CEDEARs, perforar el mínimo queda SOLO COMO INFORMACIÓN. Con la historia, a 10 ruedas, esos papeles no
+# rindieron menos que los demás del mismo día: CEDEARs -0,06 puntos (19.273 casos), S&P 500 +0,18 (39.319), argentinas +0,42 (973).
+# Rama claude/prueba-quiebres-falsos. Bonos y el resto no se probaron: siguen igual.
+PISO_SOLO_INFORMA = {"acciones", "cedears"}
+
+
 def tecnico(ctx: Contexto, tickers: list[str]) -> list[Senal]:
     prm = {"rsi_bajo": 32, "rsi_alto": 72, "ventana_quiebre": 20, **ctx.params.get("tecnico", {})}
     out = []
@@ -172,7 +178,12 @@ def tecnico(ctx: Contexto, tickers: list[str]) -> list[Senal]:
         if ult > max_w and m20 and m50 and m20 > m50:
             out.append(Senal("tecnico", s, +1, 0.7, f"Quiebra el máximo de {w} ruedas ({_ar(max_w, 2)}) con tendencia alcista.", datos))
         elif ult < min_w:
-            out.append(Senal("tecnico", s, -1, 0.7, f"Perfora el mínimo de {w} ruedas ({_ar(min_w, 2)}).", datos))
+            txt = f"Perfora el mínimo de {w} ruedas ({_ar(min_w, 2)})."
+            if t.get("grupo") in PISO_SOLO_INFORMA:
+                out.append(Senal("tecnico", s, 0, 0.0, f"{txt} Solo información: con la historia no anticipa que rinda menos.",
+                                 {**datos, "solo_informa": True}, evaluable=False))
+            else:
+                out.append(Senal("tecnico", s, -1, 0.7, txt, datos))
         elif r is not None and r <= prm["rsi_bajo"] and sop and ult <= sop["nivel"] * 1.03:
             out.append(Senal("tecnico", s, +1, 0.5,
                              f"Sobrevendido (RSI {r:.0f}) y a {(ult / sop['nivel'] - 1) * 100:.1f}% de un soporte que tocó {sop['toques']} veces.", datos))

@@ -26,7 +26,7 @@ def _senales_tecnico(velas: list[dict], prm: dict, h: int = 10) -> list[float]:
         if ult > mx and m20 and m50 and m20 > m50:
             d = 1
         elif ult < mn:
-            d = -1
+            d = 0  # 27/12: perforar el mínimo ya no vota (analistas.PISO_SOLO_INFORMA); no se entrena con eso
         elif r is not None and r <= prm["rsi_bajo"]:
             d = 1
         elif r is not None and r >= prm["rsi_alto"]:
