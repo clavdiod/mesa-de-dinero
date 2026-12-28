@@ -71,3 +71,6 @@ for i in range(12):
     f = (hoy - timedelta(days=i)).isoformat(); x = a.get(f"jefe/descartes/{f}")
     if x: des[f] = len(x)
 dice("descartes_por_dia", des)
+# 7) cómo van las posiciones abiertas (en R), para no mirar solo las cerradas
+va = [p["seguimiento"]["r_actual"] for p in ab if p["seguimiento"].get("r_actual") is not None]
+dice("abiertas_van", {"n": len(va), "r_prom": round(sum(va) / len(va), 2) if va else None, "ganando": sum(x > 0 for x in va)})
