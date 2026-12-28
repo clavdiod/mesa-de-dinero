@@ -31,6 +31,3 @@ from mesa.agentes.fundamentos import de
 for t in ("IBIT", "MSTR", "AI"):
     f = de(a, t) or {}; p("fundamentos", {"t": t, **{k: f.get(k) for k in ("eps_12m", "nombre", "fecha", "per", "actualizado")}})
     r = PH.rasgos_hoy(t, "panico", "cedears", hoy, a); p("rasgos", {"t": t, "r": r})
-d = a.get("ui/debates") or {}
-for t in ("TRAN", "CGPA2", "AUSO", "SAMI"):
-    v = d.get(t) or {}; p("debate", {"t": t, "hora": v.get("hora"), "puntaje": v.get("puntaje"), "sup": (v.get("supervisor") or {}).get("titulo"), "plan": v.get("plan"), "riesgo": v.get("riesgo"), "favor": [(x["agente"], x["fuerza"]) for x in v.get("favor") or []], "contra": [(x["agente"], x["fuerza"]) for x in v.get("contra") or []]})
