@@ -1,10 +1,18 @@
 # Memoria de cosas que no funcionaron
 
-66 ideas: 62 no funcionaron y 4 no se pudieron probar.
+68 ideas: 64 no funcionaron y 4 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
 ## Vender y alarmas
+
+**Vender una ganadora por triple divergencia del MACD o por la primera baja después de una racha** (28/12/2026)
+
+- Dónde: 351 CEDEARs desde 12/2016 y 342 empresas del S&P 500 desde 2003
+- El número: Contra ganadoras parecidas del mismo día: MACD -0,4 y 0,0; primera baja +0,5 y +0,4, con el cero adentro.
+- Qué quedó: No se agrega
+- Volver a probar si: aparece evidencia nueva
+- Fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
 
 **Vender una ganadora porque el detector de burbujas (LPPLS) avisa** (27/12/2026)
 
@@ -103,6 +111,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Cuatro métodos de compra de traders conocidos: quiebre de base de Christian (con y sin su salida), vela envolvente de Larry Williams, cuatro estocásticos y comprar una caída brusca con volumen enorme** (28/12/2026)
+
+- Dónde: 351 CEDEARs desde 12/2016 y 342 empresas del S&P 500 desde 2003
+- El número: Contra el grupo en los mismos días y con costos: Christian -0,9 y -1,2; con su salida -1,2 y -1,5; Williams -1,1 y -1,2; estocásticos -1,1 y -1,1; caída brusca -1,6 y -0,7. Sin costos, casi cero.
+- Qué quedó: No se agrega
+- Volver a probar si: aparece una versión con datos dentro del día
+- Fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
 
 **Votar en contra porque el precio perforó el mínimo de 20 ruedas** (27/12/2026)
 

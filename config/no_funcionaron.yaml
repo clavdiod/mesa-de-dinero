@@ -596,3 +596,21 @@
   quedo: Anota en sombra cada semana; no propone ni vota
   volver_si: hay más años de historia
   fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md
+- fecha: '2026-12-28'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: 'Cuatro métodos de compra de traders conocidos: quiebre de base de Christian (con y sin su salida), vela envolvente de Larry Williams, cuatro estocásticos y comprar una caída brusca con volumen enorme'
+  donde: 351 CEDEARs desde 12/2016 y 342 empresas del S&P 500 desde 2003
+  numero: 'Contra el grupo en los mismos días y con costos: Christian -0,9 y -1,2; con su salida -1,2 y -1,5; Williams -1,1 y -1,2; estocásticos -1,1 y -1,1; caída brusca -1,6 y -0,7. Sin costos, casi cero.'
+  quedo: No se agrega
+  volver_si: aparece una versión con datos dentro del día
+  fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
+- fecha: '2026-12-28'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Vender una ganadora por triple divergencia del MACD o por la primera baja después de una racha
+  donde: 351 CEDEARs desde 12/2016 y 342 empresas del S&P 500 desde 2003
+  numero: 'Contra ganadoras parecidas del mismo día: MACD -0,4 y 0,0; primera baja +0,5 y +0,4, con el cero adentro.'
+  quedo: No se agrega
+  volver_si: aparece evidencia nueva
+  fuente: rama claude/prueba-diez-metodos · scripts/resultados/diez_metodos.md
