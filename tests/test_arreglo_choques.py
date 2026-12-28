@@ -50,7 +50,7 @@ def _tarjeta(monkeypatch, precio, extra=None, con=(), hora="12:00"):
 @pytest.mark.parametrize("con", [(), ("Fuerza relativa",)])
 def test_con_la_alarma_tocada_no_queda_en_verde(monkeypatch, con):
     g, av = _tarjeta(monkeypatch, 91.0, con=con)
-    assert g["color"] == "amar" and g["titular"].startswith("TOCÓ TU ALARMA (92)") and g["sugerida"] == "mantener" and "alarma de venta (92)" in g["por_que"]
+    assert g["color"] == "amar" and g["titular"].startswith("TOCÓ TU ALARMA (92,00)") and g["sugerida"] == "mantener" and "alarma de venta (92,00)" in g["por_que"]
     assert av == ([], [])  # no agrega avisos
 
 
