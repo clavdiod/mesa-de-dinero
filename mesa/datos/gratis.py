@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote_plus
 
@@ -17,6 +18,12 @@ from ..nucleo.http import sesion as _sesion
 
 # Fuentes externas: si una no contesta a tiempo se saltea por el resto de la ronda (21/12, Nasdaq colgado).
 _S = _sesion(cortar_caidos=True)
+# 28/12/2026: la ronda de las 12:30 se cortó leyendo noticias (41 pedidos; cada uno tardaba sin llegar al límite de 20 s, así que
+# el corte por "no contesta" nunca saltaba). Las noticias se piden con un solo reintento y con un tope de tiempo para toda la lectura.
+_SN = _sesion(1, cortar_caidos=True)
+for _ad in _SN.adapters.values():
+    _ad.max_retries = _ad.max_retries.new(respect_retry_after_header=False)
+TOPE_NOTICIAS, TOPE_POR_SITIO = 120, 60  # segundos por lectura: en total y por sitio
 
 
 def _json(url: str):
@@ -67,12 +74,21 @@ def noticias(urls: list[str] | None = None, horas: int = 24, max_items: int = 60
     urls = urls or config()["fuentes"]["rss_noticias"]
     limite = datetime.now(timezone.utc) - timedelta(hours=horas)
     items = []
+    gastado: dict[str, float] = {}
+    salteadas = 0
     for url in urls:
+        sitio = url.split("/")[2]
+        if sum(gastado.values()) >= TOPE_NOTICIAS or gastado.get(sitio, 0) >= TOPE_POR_SITIO:
+            salteadas += 1
+            continue
+        t0 = time.monotonic()
         try:
-            r = _S.get(url, timeout=20, headers=_UA)
+            r = _SN.get(url, timeout=(5, 15), headers=_UA)
             feed = feedparser.parse(r.content)
         except Exception:
             continue
+        finally:
+            gastado[sitio] = gastado.get(sitio, 0) + time.monotonic() - t0
         for e in feed.entries:
             fecha = None
             if getattr(e, "published_parsed", None):
@@ -82,6 +98,9 @@ def noticias(urls: list[str] | None = None, horas: int = 24, max_items: int = 60
             items.append({"titulo": _limpiar(e.get("title", "")), "resumen": _limpiar(e.get("summary", ""))[:400],
                           "link": e.get("link"), "fecha": fecha.isoformat() if fecha else None,
                           "fuente": url.split("/")[2]})
+    if salteadas:
+        lentos = ", ".join(f"{k} {v:.0f} s" for k, v in sorted(gastado.items(), key=lambda x: -x[1])[:2])
+        print(f"[noticias] lectura lenta: {salteadas} de {len(urls)} fuentes sin leer para no frenar la ronda ({lentos})")
     # sin duplicados por título
     vistos, unicos = set(), []
     for it in items:

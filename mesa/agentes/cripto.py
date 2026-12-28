@@ -54,7 +54,7 @@ def brecha_cripto(cripto: dict[str, float], ccl: dict[str, float], fecha: str) -
 def clase(btc: dict | None, brecha: float | None, mejor: str | None, ens: dict) -> dict:
     lineas, ensena = [], []
     if btc:
-        lineas.append(f"Bitcoin en US$ {btc['precio']:,.0f}: tendencia {btc['estado']} ({btc['r20']:+.1f}% en un mes; promedio de 200 días "
+        lineas.append(f"Bitcoin en US$ {btc['precio']:,.0f}: tendencia {btc['estado']} ({btc['r20']:+.1f}% en 20 días; promedio de 200 días "
                       f"US$ {btc['ma200']:,.0f}). ".replace(",", ".")
                       + ("El apetito por riesgo está prendido." if btc["estado"] == "alcista" else
                          "El apetito por riesgo está apagado." if btc["estado"] == "bajista" else "Sin dirección clara."))
@@ -84,7 +84,7 @@ def senales_en(btc: dict | None, brecha: float | None, ctx, tickers: list[str], 
         if btc and tk in CEDEARS_CRIPTO and btc["estado"] != "indefinido":
             d = 1 if btc["estado"] == "alcista" else -1
             f = 0.5
-            txt = f"Bitcoin en tendencia {btc['estado']} ({btc['r20']:+.1f}% en un mes): {tk} sigue a BTC."
+            txt = f"Bitcoin en tendencia {btc['estado']} ({btc['r20']:+.1f}% en 20 días): {tk} sigue a BTC."
         elif usar_brecha and brecha is not None and grupo == "cedears" and abs(brecha) >= 1.5:
             d = 1 if brecha > 0 else -1
             f = 0.3
