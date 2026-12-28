@@ -210,6 +210,14 @@ def armar(a, hoy: date, panel: dict, velas, sector, flujos: dict, macro: dict, a
     except Exception as ex:
         print(f"[informe] aprendizaje: {ex}")
 
+    try:  # 28/12: el Aprendiz, en sombra (solo se muestra; ningún agente lo lee)
+        from . import aprendiz as _apz
+        la = _apz.lineas(a.get("aprendiz/informe"))
+        if la:
+            secciones.append({"titulo": "🤖 El Aprendiz (en sombra)", "lineas": la})
+    except Exception as ex:
+        print(f"[informe] aprendiz: {ex}")
+
     # 5. bonos, dólar y tasas
     try:
         lin = []

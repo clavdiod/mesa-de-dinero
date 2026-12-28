@@ -569,3 +569,30 @@
   quedo: Propone con la mitad del monto y aviso
   volver_si: hay más casos
   fuente: rama claude/prueba-permutacion
+- fecha: '2026-12-28'
+  tema: Modelos matemáticos y machine learning
+  estado: no funcionó
+  idea: Entrenar un modelo para que elija papeles (CEDEARs y EE.UU.)
+  donde: 351 CEDEARs desde 2016, 342 empresas del S&P 500 desde 2008 y 384 medianas nunca usadas
+  numero: A 1 mes no pasó. A 3 meses ganaba 3,1 puntos en CEDEARs, pero en las medianas no se confirmó y contra papeles igual de movidos la ventaja fue 0,2. Contando solo CEDEARs con historia propia en cada fecha, bajó a 0,4.
+  quedo: Anota en sombra cada semana; no propone ni vota
+  volver_si: la sombra muestra una ventaja de 3 veces su error, con 8 semanas o más
+  fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md
+- fecha: '2026-12-28'
+  tema: Modelos matemáticos y machine learning
+  estado: no funcionó
+  idea: El mismo modelo en acciones argentinas
+  donde: 67 acciones en dólares, aprende desde 2013 y se examina desde 2018
+  numero: Rindió 1,3 puntos menos que el grupo a 3 meses, con costos. Entrenado con empresas de EE.UU., 2,4 menos.
+  quedo: Anota en sombra cada semana; no propone ni vota
+  volver_si: la sombra muestra una ventaja de 3 veces su error, con 8 semanas o más
+  fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md
+- fecha: '2026-12-28'
+  tema: Modelos matemáticos y machine learning
+  estado: no se pudo probar
+  idea: El mismo modelo en bonos soberanos en dólares
+  donde: 11 Bonares y Globales desde 2021
+  numero: Los datos no alcanzan para examinarlo. Los bonos en pesos y las letras no tienen historia pública.
+  quedo: Anota en sombra cada semana; no propone ni vota
+  volver_si: hay más años de historia
+  fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md

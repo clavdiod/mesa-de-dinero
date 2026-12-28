@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-63 ideas: 60 no funcionaron y 3 no se pudieron probar.
+66 ideas: 62 no funcionaron y 4 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -519,3 +519,29 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: Propone con la mitad del monto y aviso
 - Volver a probar si: hay más casos
 - Fuente: rama claude/prueba-permutacion
+
+## Modelos matemáticos y machine learning
+
+**Entrenar un modelo para que elija papeles (CEDEARs y EE.UU.)** (28/12/2026)
+
+- Dónde: 351 CEDEARs desde 2016, 342 empresas del S&P 500 desde 2008 y 384 medianas nunca usadas
+- El número: A 1 mes no pasó. A 3 meses ganaba 3,1 puntos en CEDEARs, pero en las medianas no se confirmó y contra papeles igual de movidos la ventaja fue 0,2. Contando solo CEDEARs con historia propia en cada fecha, bajó a 0,4.
+- Qué quedó: Anota en sombra cada semana; no propone ni vota
+- Volver a probar si: la sombra muestra una ventaja de 3 veces su error, con 8 semanas o más
+- Fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md
+
+**El mismo modelo en acciones argentinas** (28/12/2026)
+
+- Dónde: 67 acciones en dólares, aprende desde 2013 y se examina desde 2018
+- El número: Rindió 1,3 puntos menos que el grupo a 3 meses, con costos. Entrenado con empresas de EE.UU., 2,4 menos.
+- Qué quedó: Anota en sombra cada semana; no propone ni vota
+- Volver a probar si: la sombra muestra una ventaja de 3 veces su error, con 8 semanas o más
+- Fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md
+
+**El mismo modelo en bonos soberanos en dólares** (28/12/2026)
+
+- Dónde: 11 Bonares y Globales desde 2021
+- El número: Los datos no alcanzan para examinarlo. Los bonos en pesos y las letras no tienen historia pública.
+- Qué quedó: Anota en sombra cada semana; no propone ni vota
+- Volver a probar si: hay más años de historia
+- Fuente: rama claude/prueba-aprendizaje · scripts/resultados/aprendizaje.md
