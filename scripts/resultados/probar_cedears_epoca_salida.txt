@@ -1,0 +1,259 @@
+[data912] historial AAL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AAP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ACN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ACWI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ALAC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ALAD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AEG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial AI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ALAB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ANT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ARM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ANET: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ASML: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ASR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ASTS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BAK: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial B: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BBCA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BAYN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BBAX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BKR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BNY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BKNG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BMNR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial BX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CCJ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CIBR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CCL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CEG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CORN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial COPX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CQQQ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CLS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial COP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CRWV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CRWD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DBA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DBB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial CVS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DEO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DHR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DAL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DELL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial DECK: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EFA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ECL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EQNR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ESGU: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ELPC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EMBJ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EWY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial EWJ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial FISV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial FXI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial FMX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GDX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GEV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GLW: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GOGLC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GLNG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GSG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial GOGLD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial HIMS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial HOOD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IBN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial HSBC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IEMG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IBKR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IGPT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IJH: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ILIT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial INDA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ICLN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IEUR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ISRG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ILF: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IREN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ITA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial JMOM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial JOYY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IVE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IVV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial IVW: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial KB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial KEEL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial LAR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial KLAC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial LAC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial LIN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial LND: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MDLZ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MFG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MRSH: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MRNA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MRVL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MUFG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial MUX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NBIS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NEE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NGG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NMR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NOW: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NXE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial OKLO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NTRA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NU: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ORLY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial NVO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial O: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PAGS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PANW: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ONDS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ORCL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial OXY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PAAS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PAC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PDD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PEP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PETRD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PBI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PATH: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PCAR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PHG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PSX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PINS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PKS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PLD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PLTR: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial REMX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial PM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RACE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RIO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RBLX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RGTI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RIOT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SAN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SATL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RKLB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ROST: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RSP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SDA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial RTX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SHOP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SAP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SBS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SBUX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SCCO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SKHY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SHEL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SHW: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SNOW: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SLB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SOYB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SID: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SPCX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SNAP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SNA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SNDK: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SONY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SPCE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SUZ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SPGI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SPOT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SPHQ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TCOM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial STLA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial STNE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TEM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SWKS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial SYY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TJX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TEAM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMUS: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TGT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TIMB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TLN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TMO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TWLO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TRVV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TTE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TSM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UNH: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UNP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial TXN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial URBN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UAL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UGP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UBER: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VEA: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VIG: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VIST: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial UPST: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial USB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VOD: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial USO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VIV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VRSN: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial WEAT: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VRTX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial WDC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VST: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLB: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLC: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLI: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial WELL: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLK: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLRE: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLY: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XME: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial VZ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial WBO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XSMO: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XYZ: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XPEV: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial ZM: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XLU: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial XROX: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[data912] historial YELP: respuesta inesperada: {'Error': 'Nahh no tengo ese ticker loko'}
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ primera rueda como CEDEAR {"2009": 1, "2011": 1, "2012": 2, "2013": 2, "2018": 1, "2020": 19, "2021": 7, "2023": 3, "2025": 97, "2026": 1} sin dato 217
+@@ papeles por día {'2016': 6, '2017': 6, '2018': 6, '2019': 7, '2020': 14, '2021': 30, '2022': 33, '2023': 35, '2024': 36, '2025': 41, '2026': 131}
+@@ de_la_epoca {"control": "principal", "fechas": 312, "semestres": 13, "a_favor": 6, "neto": 0.422, "rango99": [-4.684, 5.52], "dif_medianas_bruta": 2.053, "primera_mitad": 0.891, "segunda_mitad": -0.048, "sin_mejor_semestre": -0.55, "pasa": false}
+@@ de_la_epoca {"control": "misma_vol", "fechas": 312, "semestres": 13, "a_favor": 5, "neto": 0.744, "rango99": [-4.51, 6.029], "dif_medianas_bruta": 2.053, "primera_mitad": 0.566, "segunda_mitad": 0.922, "sin_mejor_semestre": -0.304, "pasa": false}
+@@ de_la_epoca {"control": "sin_caidos", "fechas": 309, "semestres": 13, "a_favor": 6, "neto": -0.078, "rango99": [-4.689, 5.108], "dif_medianas_bruta": 1.941, "primera_mitad": 0.249, "segunda_mitad": -0.404, "sin_mejor_semestre": -1.234, "pasa": false}
+@@ de_la_epoca {"control": "cinco", "fechas": 312, "semestres": 13, "a_favor": 7, "neto": 0.434, "rango99": [-3.774, 4.747], "dif_medianas_bruta": 2.032, "primera_mitad": 0.958, "segunda_mitad": -0.09, "sin_mejor_semestre": -0.529, "pasa": false}
+@@ todavia_no {"control": "principal", "fechas": 491, "semestres": 21, "a_favor": 14, "neto": 3.351, "rango99": [0.819, 6.003], "dif_medianas_bruta": 1.852, "primera_mitad": 3.966, "segunda_mitad": 2.739, "sin_mejor_semestre": 2.905, "pasa": true}
+@@ todavia_no {"control": "misma_vol", "fechas": 491, "semestres": 21, "a_favor": 16, "neto": 2.331, "rango99": [0.638, 4.021], "dif_medianas_bruta": 1.852, "primera_mitad": 1.9, "segunda_mitad": 2.76, "sin_mejor_semestre": 1.984, "pasa": true}
+@@ todavia_no {"control": "sin_caidos", "fechas": 491, "semestres": 21, "a_favor": 15, "neto": 3.563, "rango99": [1.095, 6.426], "dif_medianas_bruta": 2.492, "primera_mitad": 4.021, "segunda_mitad": 3.107, "sin_mejor_semestre": 2.972, "pasa": true}
+@@ todavia_no {"control": "cinco", "fechas": 491, "semestres": 21, "a_favor": 15, "neto": 4.471, "rango99": [0.792, 8.209], "dif_medianas_bruta": 3.047, "primera_mitad": 5.598, "segunda_mitad": 3.348, "sin_mejor_semestre": 3.625, "pasa": true}
+@@ VARA NO PASA
+segundos 62
