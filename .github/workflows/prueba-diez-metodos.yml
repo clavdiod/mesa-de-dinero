@@ -1,0 +1,27 @@
+name: prueba-diez-metodos
+# Solo en la rama claude/prueba-diez-metodos. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-diez-metodos]
+    paths: ["scripts/ahora.txt"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-diez-metodos, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          mkdir -p scripts/resultados
+          S=$(cat scripts/ahora.txt); PYTHONPATH=. python -W ignore scripts/$S.py > scripts/resultados/${S}_salida.txt 2>&1 || true
+          cat scripts/resultados/${S}_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados
+          git commit -m "Salida de la prueba de los diez métodos"
+          git push origin HEAD:claude/prueba-diez-metodos
