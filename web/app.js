@@ -1145,6 +1145,7 @@ function pintarManana() {
   const car = r.papeles.filter((p) => p.de === "cartera"), lis = r.papeles.filter((p) => p.de === "lista");
   el.innerHTML = `<details class="card eco"><summary><div class="fila"><b>🌅 Revisión de la mañana</b><span class="tenue">${esc(r.hora || "")}</span></div><span class="tenue">${esc(r.corto)}</span></summary>
     ${r.beta?.linea ? `<p style="margin:4px 0 8px">${esc(r.beta.linea)} <span class="tenue">Cierres al ${esc(fecha(r.beta.al))}. Es una tendencia, no un pronóstico; no incluye el dólar CCL. Solo informa.</span></p>` : ""}
+    ${(r.riesgo_abierto?.lineas || []).length ? `<div style="margin:4px 0 8px">${r.riesgo_abierto.lineas.map((l) => `<p style="margin:2px 0">${esc(l)}</p>`).join("")}<p class="tenue" style="margin:2px 0">Con los últimos precios, descontando la comisión de vender. Si el mercado abre con un salto, se puede vender por debajo de la alarma y perder más. Solo informa.</p></div>` : ""}
     ${car.map(papel).join("")}
     ${lis.length ? `<p style="margin:10px 0 4px"><b>Tu lista para entrar</b></p>${lis.map(papel).join("")}` : ""}
     <p class="tenue" style="margin-top:8px">Tocá cada papel para ver el debate (🐂 alcista contra 🐻 bajista), su último balance (ganancia contra lo que esperaban los analistas, ventas y márgenes) y lo que diría 🎩 Buffett (ventaja duradera y precio, en CEDEARs). Es lectura: las posiciones a meses se venden solo por alarma, objetivo, plazo o un hecho relevante.</p></details>`;
