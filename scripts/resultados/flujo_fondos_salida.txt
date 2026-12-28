@@ -1,0 +1,58 @@
+@@ {"fuente": "https://api.argentinadatos.com/v1/finanzas/fci/mercado/historico", "actualizado": "2026-12-24T19:30:08.000Z", "puntos": 1687, "desde": "2020-01-02", "hasta": "2026-12-24"}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ {"acciones": 65, "bonos": 11, "bonos_desde": "2021-09-23", "ruedas": 1702, "hasta": "2026-12-24"}
+@@ {"tipo": "rentaVariable", "dias": 1621, "recortados_pct": 0.71, "z_desde": "2021-02-26", "hoy": "2026-12-24", "hoy_z": 0.15, "hoy_flujo20_pct": -0.22, "sigue_al_precio_acciones": 0.35, "sigue_al_precio_bonos": 0.26}
+@@ {"tipo": "rentaFija", "dias": 1621, "recortados_pct": 0.77, "z_desde": "2021-02-26", "hoy": "2026-12-24", "hoy_z": -2.04, "hoy_flujo20_pct": -4.15, "sigue_al_precio_acciones": 0.24, "sigue_al_precio_bonos": 0.21}
+@@ {"tipo": "rentaMixta", "dias": 1621, "recortados_pct": 0.42, "z_desde": "2021-02-26", "hoy": "2026-12-24", "hoy_z": -0.16, "hoy_flujo20_pct": 1.13, "sigue_al_precio_acciones": 0.03, "sigue_al_precio_bonos": 0.02}
+@@ {"tipo": "mercadoDinero", "dias": 1602, "recortados_pct": 0.36, "z_desde": "2021-02-25", "hoy": "2026-12-24", "hoy_z": 0.44, "hoy_flujo20_pct": 2.55, "sigue_al_precio_acciones": -0.04, "sigue_al_precio_bonos": -0.13}
+@@ {"par": "renta variable -> acciones", "plazo": 20, "ruedas": 974, "desde": "2021-02-26", "corte": "2025-03-26", "relacion_sola": -0.21, "relacion_descontando_precio": -0.14, "azar_pct": 34.97, "fallo": "RECHAZADA: el 30% final sigue cerrado"}
+@@ {"par": "renta variable -> acciones", "plazo": 60, "ruedas": 934, "desde": "2021-02-26", "corte": "2025-03-26", "relacion_sola": -0.51, "relacion_descontando_precio": -0.45, "azar_pct": 11.85, "fallo": "RECHAZADA: el 30% final sigue cerrado"}
+@@ {"par": "renta fija -> bonos", "plazo": 20, "ruedas": 816, "desde": "2021-09-23", "corte": "2025-06-02", "relacion_sola": -0.11, "relacion_descontando_precio": -0.16, "azar_pct": 34.34, "fallo": "RECHAZADA: el 30% final sigue cerrado"}
+@@ {"par": "renta fija -> bonos", "plazo": 60, "ruedas": 776, "desde": "2021-09-23", "corte": "2025-06-02", "relacion_sola": -0.1, "relacion_descontando_precio": -0.07, "azar_pct": 82.94, "fallo": "RECHAZADA: el 30% final sigue cerrado"}
+@@ {"par": "INFORMA rentaFija -> acciones", "plazo": 20, "ruedas": 974, "desde": "2021-02-26", "corte": "2025-03-26", "relacion_sola": -0.2, "relacion_descontando_precio": -0.16, "azar_pct": 28.2}
+@@ {"par": "INFORMA rentaFija -> acciones", "plazo": 60, "ruedas": 934, "desde": "2021-02-26", "corte": "2025-03-26", "relacion_sola": -0.36, "relacion_descontando_precio": -0.3, "azar_pct": 29.94}
+@@ {"par": "INFORMA mercadoDinero -> acciones", "plazo": 20, "ruedas": 956, "desde": "2021-02-25", "corte": "2025-03-26", "relacion_sola": -0.03, "relacion_descontando_precio": 0.03, "azar_pct": 82.13}
+@@ {"par": "INFORMA mercadoDinero -> acciones", "plazo": 60, "ruedas": 916, "desde": "2021-02-25", "corte": "2025-03-26", "relacion_sola": -0.08, "relacion_descontando_precio": -0.14, "azar_pct": 60.35}
+@@ {"par": "INFORMA mercadoDinero -> bonos", "plazo": 20, "ruedas": 820, "desde": "2021-10-18", "corte": "2025-06-06", "relacion_sola": -0.05, "relacion_descontando_precio": 0.04, "azar_pct": 78.55}
+@@ {"par": "INFORMA mercadoDinero -> bonos", "plazo": 60, "ruedas": 780, "desde": "2021-10-18", "corte": "2025-06-06", "relacion_sola": 0.09, "relacion_descontando_precio": 0.03, "azar_pct": 93.42}
+@@ {"par": "INFORMA rentaVariable -> bonos", "plazo": 20, "ruedas": 816, "desde": "2021-09-23", "corte": "2025-06-02", "relacion_sola": -0.11, "relacion_descontando_precio": -0.16, "azar_pct": 32.77}
+@@ {"par": "INFORMA rentaVariable -> bonos", "plazo": 60, "ruedas": 776, "desde": "2021-09-23", "corte": "2025-06-02", "relacion_sola": -0.19, "relacion_descontando_precio": -0.2, "azar_pct": 44.47}
+@@ {"par": "INFORMA rentaMixta -> acciones", "plazo": 20, "ruedas": 974, "desde": "2021-02-26", "corte": "2025-03-26", "relacion_sola": -0.13, "relacion_descontando_precio": -0.09, "azar_pct": 55.57}
+@@ {"par": "INFORMA rentaMixta -> acciones", "plazo": 60, "ruedas": 934, "desde": "2021-02-26", "corte": "2025-03-26", "relacion_sola": -0.15, "relacion_descontando_precio": -0.11, "azar_pct": 70.12}
+@@ {"episodios": "renta variable -> acciones", "lado": "ENTRA", "plazo": 20, "casos": 8, "despues": 5.03, "mediana": 4.89, "suben": 62.5, "cualquier_dia": 2.37, "cualquier_dia_suben": 53.99, "fechas": ["2021-09-03", "2022-07-29", "2023-01-13", "2023-05-19", "2024-05-28", "2024-12-02", "2026-03-05", "2026-06-19"]}
+@@ {"episodios": "renta variable -> acciones", "lado": "ENTRA", "plazo": 60, "casos": 8, "despues": -2.38, "mediana": -6.83, "suben": 37.5, "cualquier_dia": 7.59, "cualquier_dia_suben": 57.74, "fechas": null}
+@@ {"episodios": "renta variable -> acciones", "lado": "SALE", "plazo": 20, "casos": 10, "despues": 4.99, "mediana": 3.19, "suben": 60.0, "cualquier_dia": 2.37, "cualquier_dia_suben": 53.99, "fechas": ["2021-03-16", "2022-07-05", "2022-10-21", "2023-03-13", "2023-09-25", "2024-03-01", "2025-02-12", "2025-07-08", "2025-09-01", "2026-11-02"]}
+@@ {"episodios": "renta variable -> acciones", "lado": "SALE", "plazo": 60, "casos": 9, "despues": 26.52, "mediana": 36.68, "suben": 77.78, "cualquier_dia": 7.59, "cualquier_dia_suben": 57.74, "fechas": null}
+@@ {"episodios": "renta fija -> bonos", "lado": "ENTRA", "plazo": 20, "casos": 7, "despues": 4.42, "mediana": 3.59, "suben": 71.43, "cualquier_dia": 2.34, "cualquier_dia_suben": 56.22, "fechas": ["2021-09-24", "2022-01-19", "2023-09-07", "2023-10-30", "2024-05-22", "2025-11-14", "2026-03-18"]}
+@@ {"episodios": "renta fija -> bonos", "lado": "ENTRA", "plazo": 60, "casos": 7, "despues": 11.7, "mediana": 7.62, "suben": 71.43, "cualquier_dia": 7.92, "cualquier_dia_suben": 59.2, "fechas": null}
+@@ {"episodios": "renta fija -> bonos", "lado": "SALE", "plazo": 20, "casos": 5, "despues": -5.25, "mediana": -10.36, "suben": 40.0, "cualquier_dia": 2.34, "cualquier_dia_suben": 56.22, "fechas": ["2022-06-01", "2023-09-27", "2024-01-29", "2025-03-19", "2025-08-08"]}
+@@ {"episodios": "renta fija -> bonos", "lado": "SALE", "plazo": 60, "casos": 5, "despues": 14.91, "mediana": 8.85, "suben": 80.0, "cualquier_dia": 7.92, "cualquier_dia_suben": 59.2, "fechas": null}
+@@ {"hecho": "acuerdo con los bonistas", "fondos": "rentaVariable", "fecha": "2020-08-04", "signo": 1, "previo_percentil": 22.86}
+@@ {"hecho": "MSCI baja a Argentina a standalone", "fondos": "rentaVariable", "fecha": "2021-06-25", "signo": -1, "previo_percentil": 56.18}
+@@ {"hecho": "renuncia Guzmán", "fondos": "rentaVariable", "fecha": "2022-07-04", "signo": -1, "previo_percentil": 89.64}
+@@ {"hecho": "PASO: gana Milei, devaluación", "fondos": "rentaVariable", "fecha": "2023-08-14", "signo": -1, "previo_percentil": 95.62}
+@@ {"hecho": "primera vuelta: Massa adelante", "fondos": "rentaVariable", "fecha": "2023-10-23", "signo": -1, "previo_percentil": 1.2}
+@@ {"hecho": "Milei presidente", "fondos": "rentaVariable", "fecha": "2023-11-21", "signo": 1, "previo_percentil": 27.09}
+@@ {"hecho": "salida del cepo y FMI", "fondos": "rentaVariable", "fecha": "2025-04-14", "signo": 1, "previo_percentil": 5.58}
+@@ {"hecho": "derrota oficialista en Buenos Aires", "fondos": "rentaVariable", "fecha": "2025-09-08", "signo": -1, "previo_percentil": 98.8}
+@@ {"hecho": "apoyo del Tesoro de EE.UU.", "fondos": "rentaVariable", "fecha": "2025-09-22", "signo": 1, "previo_percentil": 3.19}
+@@ {"hecho": "gana el oficialismo la legislativa", "fondos": "rentaVariable", "fecha": "2025-10-27", "signo": 1, "previo_percentil": 41.83}
+@@ {"hecho": "susto global por el yen", "fondos": "rentaVariable", "fecha": "2024-08-05", "signo": -1, "previo_percentil": 77.29}
+@@ {"hecho": "Fitch sube la nota", "fondos": "rentaVariable", "fecha": "2026-05-06", "signo": 1, "previo_percentil": 61.75}
+@@ {"hecho": "S&P sube la nota", "fondos": "rentaVariable", "fecha": "2026-06-11", "signo": 1, "previo_percentil": 93.23}
+@@ {"hechos": 13, "fondos": "rentaVariable", "percentil_previo_promedio": 51.87, "azar_es": 50, "error": 8.02}
+@@ {"hecho": "acuerdo con los bonistas", "fondos": "rentaFija", "fecha": "2020-08-04", "signo": 1, "previo_percentil": 65.71}
+@@ {"hecho": "MSCI baja a Argentina a standalone", "fondos": "rentaFija", "fecha": "2021-06-25", "signo": -1, "previo_percentil": 65.34}
+@@ {"hecho": "renuncia Guzmán", "fondos": "rentaFija", "fecha": "2022-07-04", "signo": -1, "previo_percentil": 95.22}
+@@ {"hecho": "PASO: gana Milei, devaluación", "fondos": "rentaFija", "fecha": "2023-08-14", "signo": -1, "previo_percentil": 69.32}
+@@ {"hecho": "primera vuelta: Massa adelante", "fondos": "rentaFija", "fecha": "2023-10-23", "signo": -1, "previo_percentil": 0.4}
+@@ {"hecho": "Milei presidente", "fondos": "rentaFija", "fecha": "2023-11-21", "signo": 1, "previo_percentil": 94.42}
+@@ {"hecho": "salida del cepo y FMI", "fondos": "rentaFija", "fecha": "2025-04-14", "signo": 1, "previo_percentil": 11.16}
+@@ {"hecho": "derrota oficialista en Buenos Aires", "fondos": "rentaFija", "fecha": "2025-09-08", "signo": -1, "previo_percentil": 94.82}
+@@ {"hecho": "apoyo del Tesoro de EE.UU.", "fondos": "rentaFija", "fecha": "2025-09-22", "signo": 1, "previo_percentil": 32.67}
+@@ {"hecho": "gana el oficialismo la legislativa", "fondos": "rentaFija", "fecha": "2025-10-27", "signo": 1, "previo_percentil": 50.2}
+@@ {"hecho": "susto global por el yen", "fondos": "rentaFija", "fecha": "2024-08-05", "signo": -1, "previo_percentil": 25.5}
+@@ {"hecho": "Fitch sube la nota", "fondos": "rentaFija", "fecha": "2026-05-06", "signo": 1, "previo_percentil": 38.25}
+@@ {"hecho": "S&P sube la nota", "fondos": "rentaFija", "fecha": "2026-06-11", "signo": 1, "previo_percentil": 66.93}
+@@ {"hechos": 13, "fondos": "rentaFija", "percentil_previo_promedio": 54.61, "azar_es": 50, "error": 8.02}
+segundos 7
