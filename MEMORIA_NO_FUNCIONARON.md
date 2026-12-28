@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-58 ideas: 55 no funcionaron y 3 no se pudieron probar.
+60 ideas: 57 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -95,6 +95,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Votar en contra porque el precio perforó el mínimo de 20 ruedas** (27/12/2026)
+
+- Dónde: CEDEARs 10 años, S&P 500 fuera de CEDEARs desde 2002, argentinas 10 años, a 10 ruedas
+- El número: Contra papeles del mismo día: CEDEARs -0,06 (19.273 casos, rango -0,29 a +0,16), S&P +0,18 (39.319, +0,03 a +0,36), argentinas +0,42 (973, -0,26 a +1,23). Tampoco sirve para comprar: no paga la comisión.
+- Qué quedó: En acciones y CEDEARs el Técnico lo informa, no vota
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-quiebres-falsos · scripts/resultados/quiebres_falsos.md
+
+**Quiebre del máximo de 20 ruedas con volumen y venta al cerrar de nuevo debajo del nivel (o a las 10 ruedas)** (27/12/2026)
+
+- Dónde: CEDEARs 10 años, S&P 500 fuera de CEDEARs desde 2002, argentinas 10 años
+- El número: Neto por compra: CEDEARs -0,63% (9.250), S&P -1,01% (20.443), argentinas -0,35% (566). Contra la salida de la mesa: -0,05 y +0,03 puntos, con el cero adentro. Con volumen de 1,3 o sin filtro tampoco paga.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-quiebres-falsos · scripts/resultados/quiebres_falsos.md
 
 **Ruptura falsa del mínimo de la vela anterior (CRT)** (27/12/2026)
 

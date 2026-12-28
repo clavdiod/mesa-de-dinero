@@ -1,6 +1,11 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
 - fecha: '2026-12-27'
+  caso: 'Perforar el mínimo de 20 ruedas: el Técnico lo informa, no vota'
+  que_paso: 'A partir de un tweet sobre quiebres falsos se probó el voto en contra (fuerza 0,7) del Técnico. A 10 ruedas, los papeles que perforaron el mínimo rindieron casi lo mismo que los demás del mismo día: CEDEARs -0,06 puntos (19.273 casos), empresas de EE.UU. que no son CEDEAR +0,18 (39.319) y argentinas +0,42 (973).'
+  leccion: 'Perder un piso del gráfico asusta, pero no anticipó que el papel rindiera menos. Los votos en contra también se prueban con la historia.'
+  cambio: 'En acciones y CEDEARs queda como información y no frena compras ni suma para vender. Tampoco es señal de compra. Bonos y demás no se probaron y siguen igual. Las alarmas de venta de la cartera no cambian.'
+- fecha: '2026-12-27'
   caso: 'Dejar correr en CEDEARs: la alarma estaba demasiado cerca'
   que_paso: 'Al llegar al objetivo la alarma quedaba 3% debajo del objetivo y 6% debajo del máximo. Con la historia (2.571 casos de CEDEARs desde 2017 y 5.914 de empresas de EE.UU. que no son CEDEAR) saltó en más de 90 de cada 100, a las 2 o 3 semanas. Con 20% debajo del máximo, nunca debajo de la compra, rindió entre 1,0 y 1,6 puntos más desde el objetivo. Contando todas las compras, también las que no llegan, la mejora es de 0,14 a 0,29 puntos por operación.'
   leccion: 'Una regla se prueba dentro del sistema completo, desde la compra: medida sola parecía mucho más importante.'
