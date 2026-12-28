@@ -1,10 +1,18 @@
 # Memoria de cosas que no funcionaron
 
-61 ideas: 58 no funcionaron y 3 no se pudieron probar.
+62 ideas: 59 no funcionaron y 3 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
 ## Vender y alarmas
+
+**Vender una ganadora porque el detector de burbujas (LPPLS) avisa** (27/12/2026)
+
+- Dónde: CEDEARs y S&P 500 fuera de CEDEARs desde 2002, a 40 ruedas; argentinas 10 años (solo 18 casos)
+- El número: Contra ganadoras parecidas del mismo día: CEDEARs -1,5 puntos (256 casos, rango -4,7 a +2,1) y S&P -0,2 (547, -1,6 a +1,2). Cayeron 15% o más 27 de cada 100 con aviso y 30 sin aviso (CEDEARs). Avisa casi lo mismo que con precios al azar.
+- Qué quedó: No se agregó
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-burbujas · scripts/resultados/burbujas.md
 
 **No mover la alarma hasta el objetivo (tope 8% fijo), en lugar de asegurar la mitad de lo ganado desde +5%** (27/12/2026)
 
