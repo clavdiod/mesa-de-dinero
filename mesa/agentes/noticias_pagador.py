@@ -1,8 +1,8 @@
 """29/12 (Clau): noticias de quien te tiene que pagar. La lista "Para cobrar" puso primera a Pecom sin avisar del incendio de su planta.
 
-Mira los últimos 45 días (un juicio o una mala noticia pesa semanas) y solo lo que toca la capacidad de pago: no pagar,
+Mira los últimos 100 días (así entra siempre el último balance trimestral) y solo lo que toca la capacidad de pago: no pagar,
 reestructurar, pérdidas, baja de nota, accidentes graves y problemas con la Justicia. Informa: no saca a nadie de la lista.
-Con 2 titulares serios o más, la manda al final de su grupo. Gratis (Google Noticias), una búsqueda por emisor en el cierre.
+Con 2 titulares serios o más, la manda al final de su grupo. Gratis (Google Noticias), dos búsquedas por emisor en el cierre: la general y una dirigida a problemas.
 No encontrar nada no prueba que no haya nada: se dice "no encontré", nunca "está todo bien".
 """
 from __future__ import annotations
@@ -11,13 +11,15 @@ import re
 import time
 import unicodedata
 
-DIAS = 45
+DIAS = 100
+PROBLEMAS = "(pérdidas OR deuda OR default OR concurso OR calificación OR incendio OR Justicia OR endeudarse)"
 TOPE_SEG = 90  # toda la lectura junta
 MOTIVOS = [  # (motivo, patrón) en orden de gravedad; sobre el titular sin tildes y en minúsculas
     ("no pagó o puede no pagar", r"\bdefault\b|\bimpag|cesacion de pagos|no (?:pago|pagara|pudo pagar)\b|incumpl\w* (?:de |del |el |un |los )?(?:pago|vencimiento)|"
                                  r"cheques? rechazados?|concurso (?:preventivo|de acreedores)|\bquiebra\b|convocatoria de acreedores"),
     ("quiere cambiar su deuda", r"(?:reestructur|renegoci|reperfil)\w* (?:\w+ ){0,3}(?:deuda|vencimiento|pasivo|bono|letra)|canje (?:forzoso|obligatorio)"),
     ("le bajaron la nota", r"(?:baj|rebaj|recort|degrad)\w* (?:\w+ ){0,3}(?:calificacion|nota)\b|perspectiva negativa|downgrade"),
+    ("le cuesta más caro endeudarse", r"(?:margen|tasa|interes)\w* (?:\w+ ){0,2}(?:\d+ ?% )?mas (?:alt|car)\w*.{0,40}(?:endeud|deuda)|mercado (?:le )?paso factura"),
     ("accidente grave", r"\bincendi|\bexplosi|\bexplot[oa]\b (?!el|la|un|yac)|\bderrame|contaminaci"),
     ("problema con la Justicia", r"allana|\bfraude|\bestafa|lavado de|\bembarg|amparo ambiental|(?:justicia|juez|jueza|fallo)\b.{0,40}\b(?:orden|oblig|intim|conden|proces|imput)|querell"),
     ("perdió plata o ventas", r"perdi\w* (?:\w+ ){0,3}(?:\$|u\$s|us\$|usd|millon)|perdidas? (?:\w+ ){0,3}(?:\$|u\$s|us\$|usd|millon|record|operativ|net)|"
@@ -26,7 +28,7 @@ MOTIVOS = [  # (motivo, patrón) en orden de gravedad; sobre el titular sin tild
 _MOTIVOS = [(m, re.compile(p)) for m, p in MOTIVOS]
 # lo mismo dicho al revés no es una mala noticia
 _BUENO = re.compile(r"evit\w* (?:el |la |un |una )?(?:default|quiebra|concurso)|sal(?:e|io|ir) del? (?:default|concurso)|levant\w* (?:el |la )?(?:embargo|concurso)|"
-                    r"simulacro|redu(?:ce|jo) (?:\w+ ){0,2}perdidas|sin perdidas|apag\w* (?:el |un )?incendio|donaci|absuel|sobrese")
+                    r"simulacro|le vaciaron|\bclientes?\b|\busuari[oa]s?\b|redu(?:ce|jo) (?:\w+ ){0,2}perdidas|sin perdidas|apag\w* (?:el |un )?incendio|donaci|absuel|sobrese")
 
 
 def _plano(t: str) -> str:
@@ -85,7 +87,9 @@ def agregar(prop: dict, buscar=None, tope: float = TOPE_SEG) -> dict:
     noticias = {revisado, n, serias: [...], grave}. revisado False = no se pudo leer (se dice, no se calla)."""
     if buscar is None:
         from ..datos.gratis import buscar_noticias
-        buscar = lambda q: buscar_noticias(f"{q} when:{DIAS}d", horas=DIAS * 24, max_items=60)  # noqa: E731
+
+        def buscar(q: str) -> list[dict]:
+            return [n for c in (q, f"{q} {PROBLEMAS}") for n in buscar_noticias(f"{c} when:{DIAS}d", horas=DIAS * 24, max_items=100)]
     conf, cache, t0 = _config(), {}, time.monotonic()
     for g in ("ons", "pesos"):
         for x in prop.get(g) or []:

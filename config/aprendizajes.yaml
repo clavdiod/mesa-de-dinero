@@ -4,7 +4,7 @@
   caso: 'Para cobrar no miraba las noticias de quien paga'
   que_paso: 'La lista puso primera a Pecom, que rinde más, sin avisar del incendio de su planta del 2/12 ni de la orden judicial de remediar el daño.'
   leccion: 'En una ON lo que importa es que la empresa pueda pagar: la TIR y la nota pueden tardar en reflejar una mala noticia.'
-  cambio: 'En cada cierre se buscan las noticias de 45 días de cada emisor. Con una noticia seria avisa; con dos o más va al final. No saca a nadie de la lista.'
+  cambio: 'En cada cierre se buscan las noticias de 100 días de cada emisor. Con una noticia seria avisa; con dos o más va al final. No saca a nadie de la lista.'
 - fecha: '2026-12-29'
   caso: 'ONs para cobrar: comparar con parecidas y calcular por monto'
   que_paso: 'La lista ordenaba por TIR sin comparar con ONs parecidas, el ejemplo podía dar menos nominales que el mínimo de compra y no mostraba la ley.'

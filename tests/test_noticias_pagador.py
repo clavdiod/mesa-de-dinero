@@ -11,6 +11,8 @@ from mesa.agentes import renta_fija as rf
     ("Ledesma perdió más de $22.800 millones y disparó sus pérdidas", "perdió plata o ventas"),
     ("Celulosa entró en default y pidió el concurso preventivo", "no pagó o puede no pagar"),
     ("La Municipalidad de Córdoba reperfila vencimientos y busca crédito", "quiere cambiar su deuda"),
+    ("La Municipalidad de Córdoba pagó un margen 74% más alto para endeudarse", "le cuesta más caro endeudarse"),
+    ("Passerini recaudó $80 mil millones a 15 meses pero el mercado pasó factura", "le cuesta más caro endeudarse"),
     ("FIX rebajó la calificación de Genneia", "le bajaron la nota"),
 ])
 def test_noticia_seria(t, m):
@@ -20,6 +22,7 @@ def test_noticia_seria(t, m):
 @pytest.mark.parametrize("t", [
     "River perdió con Boca y quedó afuera", "PCR colocó un bono de US$ 400 millones", "La empresa evitó el default",
     "Vista explota el yacimiento con nuevos pozos", "Pecom hizo un simulacro de incendio", "Moody's mejoró la nota de Central Puerto",
+    "Le vaciaron la cuenta con una estafa y la Justicia condenó a Banco Supervielle y Telecom",
     "Havanna prepara su desembarco en China", "El juez del partido de River",
 ])
 def test_no_es_seria(t):

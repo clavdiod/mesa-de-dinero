@@ -999,13 +999,13 @@ function pintarAnticipos() {
   $("#anticipos").innerHTML = `<h2>⏩ Anticipos <span class="hora">· ${esc(e.hora || "")}</span></h2><div class="card eco">${volTxt}${extras || '<p class="tenue">Hoy los anticipadores de 2 a 4 semanas no marcan nada nuevo.</p>'}${tablaLi}${tablaAt ? `<details class="corto-plazo"><summary><b>🌙 Anticipo NY · en el día</b> <span class="tenue">· CEDEARs que todavía no copiaron a Nueva York</span></summary>${tablaAt}</details>` : ""}${est}</div>`;
 }
 
-// 29/12: noticias de los últimos 45 días sobre quien tiene que pagar (mesa/agentes/noticias_pagador.py)
+// 29/12: noticias de los últimos 100 días sobre quien tiene que pagar (mesa/agentes/noticias_pagador.py)
 function noticiasPagador(x, corto) {
   const n = x.noticias; if (!n) return "";
   if (n.serias?.length) return `<div class="aviso-vol">⚠️ <b>Noticias serias:</b> ${n.serias.slice(0, corto ? 1 : 4).map((t) => { const u = /^https?:/.test(t.link || "") ? t.link : "";
     const txt = `«${esc(t.titulo)}»`; return `${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>` : txt} <span class="tenue">(${esc(t.motivo)}${t.fecha ? ", " + esc(fecha(t.fecha)) : ""})</span>`; }).join("<br>")}</div>`;
   if (corto) return "";
-  return `<p class="tenue">${n.revisado && n.n ? "Noticias de 45 días: no encontré nada serio sobre su capacidad de pago." : "Noticias: no encontré titulares o no se pudieron leer. Buscalas antes de comprar."}</p>`;
+  return `<p class="tenue">${n.revisado && n.n ? "Noticias de 100 días: no encontré nada serio sobre su capacidad de pago." : "Noticias: no encontré titulares o no se pudieron leer. Buscalas antes de comprar."}</p>`;
 }
 // 29/12 (Clau): poner un monto y ver qué ONs hay, cuándo pagan y cuánto. Las cuentas están en ons.js
 const CALC_ON = { monto: "2000", tengo: "USD", paga: "USD", elegidas: null };
