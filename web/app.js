@@ -999,6 +999,14 @@ function pintarAnticipos() {
   $("#anticipos").innerHTML = `<h2>⏩ Anticipos <span class="hora">· ${esc(e.hora || "")}</span></h2><div class="card eco">${volTxt}${extras || '<p class="tenue">Hoy los anticipadores de 2 a 4 semanas no marcan nada nuevo.</p>'}${tablaLi}${tablaAt ? `<details class="corto-plazo"><summary><b>🌙 Anticipo NY · en el día</b> <span class="tenue">· CEDEARs que todavía no copiaron a Nueva York</span></summary>${tablaAt}</details>` : ""}${est}</div>`;
 }
 
+// 29/12: noticias de los últimos 45 días sobre quien tiene que pagar (mesa/agentes/noticias_pagador.py)
+function noticiasPagador(x, corto) {
+  const n = x.noticias; if (!n) return "";
+  if (n.serias?.length) return `<div class="aviso-vol">⚠️ <b>Noticias serias:</b> ${n.serias.slice(0, corto ? 1 : 4).map((t) => { const u = /^https?:/.test(t.link || "") ? t.link : "";
+    const txt = `«${esc(t.titulo)}»`; return `${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>` : txt} <span class="tenue">(${esc(t.motivo)}${t.fecha ? ", " + esc(fecha(t.fecha)) : ""})</span>`; }).join("<br>")}</div>`;
+  if (corto) return "";
+  return `<p class="tenue">${n.revisado && n.n ? "Noticias de 45 días: no encontré nada serio sobre su capacidad de pago." : "Noticias: no encontré titulares o no se pudieron leer. Buscalas antes de comprar."}</p>`;
+}
 // 29/12 (Clau): poner un monto y ver qué ONs hay, cuándo pagan y cuánto. Las cuentas están en ons.js
 const CALC_ON = { monto: "2000", tengo: "USD", paga: "USD", elegidas: null };
 function pintarCalcON() {
@@ -1010,14 +1018,14 @@ function pintarCalcON() {
   if (!(ingresado > 0)) { box.innerHTML = '<p class="tenue">Poné un monto.</p>'; return; }
   if (CALC_ON.tengo !== CALC_ON.paga && !mep) { box.innerHTML = '<p class="tenue">Falta el dólar MEP de hoy para convertir. Poné el monto en la misma moneda en que paga.</p>'; return; }
   const monto = CALC_ON.tengo === CALC_ON.paga ? ingresado : ars ? ingresado * mep : ingresado / mep, desde = r.liquida || r.fecha;
-  const eleg = CALC_ON.elegidas || lista.filter((x) => !x.parecidas?.demasiado).slice(0, 3).map((x) => x.ticker);
+  const eleg = CALC_ON.elegidas || lista.filter((x) => !x.parecidas?.demasiado && !x.noticias?.grave).slice(0, 3).map((x) => x.ticker);
   const fila = (x) => { const c = calcularON(x, monto), p12 = cobros12m(c.pagos, desde);
     const cuando = p12.map((p) => `${esc(fecha(p.fecha))}/${esc(p.fecha.slice(2, 4))}: ${p.a_definir ? "según la tasa" : `<b>${(x.tasa_txt ? "≈ " : "") + usd(p.total)}</b>${p.amortizacion ? " (incluye capital)" : ""}`}`).join(" · ");
     const q = x.parecidas;
     return `<div class="on-op"><label class="check"><input type="checkbox" data-on="${esc(x.ticker)}" ${eleg.includes(x.ticker) ? "checked" : ""}> <b>${esc(x.ticker)}</b> <span class="tenue">· ${esc(x.descripcion || x.emisor)}</span></label>
       <p><span class="chip ${q?.demasiado ? "amar" : "verde"}">TIR ${num(x.tir, 1)}%</span> <span class="tenue">vence ${esc(fecha(x.vence))}/${esc(x.vence.slice(0, 4))}</span></p>
       ${c.alcanza ? `<p>Comprás <b>${num(c.nominales, 0)} nominales</b> por ${usd(c.costo)}. En 12 meses: ${cuando || "sin pagos"}</p>${x.grupo === "ons" && !x.lamina_minima ? `<p class="tenue">Mínimo sin confirmar (suele ser 1.000 nominales o más): miralo en tu bróker.</p>` : ""}` : `<p class="tenue">No alcanza: el mínimo sale ${usd(c.minimo)}.</p>`}
-      ${q?.demasiado ? `<p class="aviso-vol">⚠️ Rinde ${num(q.diferencia, 1)} puntos más que ${q.n} parecidas (${num(q.mediana, 1)}%): el mercado le ve más riesgo.</p>` : ""}</div>`; };
+      ${q?.demasiado ? `<p class="aviso-vol">⚠️ Rinde ${num(q.diferencia, 1)} puntos más que ${q.n} parecidas (${num(q.mediana, 1)}%): el mercado le ve más riesgo.</p>` : ""}${noticiasPagador(x, true)}</div>`; };
   const cal = calendarioON(lista.filter((x) => eleg.includes(x.ticker)), monto, desde), no = cal.det.filter((d) => !d.alcanza).map((d) => d.ticker);
   const tot = cal.meses.reduce((a, m) => a + m.total, 0);
   box.innerHTML = `<h3>Si ponés todo en una</h3>${lista.map(fila).join("")}
@@ -1050,6 +1058,7 @@ function pintarRentaFija() {
       <p class="tenue">Precio de venta hoy <b>${ars ? "$ " + num(x.precio, 2) : "US$ " + num(x.precio, 2)}</b> cada 100 nominales${ars ? " (en pesos)" : " (MEP, línea D)"}. Riesgo ${esc(x.riesgo)}. ${x.tasa_txt ? esc(x.tasa_txt) + "." : ""} ${x.ya_tenes ? "<b>Ya lo tenés.</b>" : ""}
       ${x.grupo === "ons" ? `${x.ley ? `Ley: ${esc(x.ley)}. ` : ""}${x.lamina_minima ? `Mínimo ${num(x.lamina_minima, 0)} nominales. ` : "Mínimo sin confirmar: miralo en tu bróker. "}${x.parecidas ? `Contra ${x.parecidas.n} parecidas (rinden ${num(x.parecidas.mediana, 1)}%): ${num(Math.abs(x.parecidas.diferencia), 1)} puntos ${x.parecidas.diferencia >= 0 ? "más" : "menos"}${x.parecidas.demasiado ? ". <b>⚠️ Rinde demasiado: preguntate por qué</b>" : ""}.` : ""}` : ""}
       ${x.tasa_txt ? "" : `Rinde ${num(x.renta_actual_pct, 1)}% por año solo en cupones; la TIR suma además la diferencia hasta cobrar los 100 al final.`}</p>
+      ${noticiasPagador(x)}
       <p><b>Con ${usd(e.monto)}</b> comprás unos <b>${num(e.nominales, 0)} nominales</b> (${usd(e.costo)}, más ~0,6% de comisión). En los próximos 12 meses cobrás <b>${usd(e.cobras_12m)}</b>; hasta el final, <b>${usd(e.cobras_total)}</b>.</p>
       <div class="tabla-scroll"><table><tr><th>Fecha</th><th class="n">Renta</th><th class="n">Amortización</th><th class="n">Cobrás</th></tr>${filas}</table></div></details>`; };
   $("#renta-fija").innerHTML = `<h2>💵 Para cobrar · ONs y bonos <span class="hora">· ${esc(fecha(r.fecha))}</span></h2><div class="card eco">

@@ -376,6 +376,11 @@ def diario(simular: bool = False) -> dict:
                 prop_rf["lecaps_sin_tasa"] = sin_tasa_l
             except Exception as ex2:
                 print(f"[cierre] lecaps: {ex2}")
+            try:  # 29/12: noticias de quien tiene que pagar (informa y manda al final; no saca a nadie)
+                from .agentes import noticias_pagador as _np
+                _np.agregar(prop_rf)
+            except Exception as ex3:
+                print(f"[cierre] noticias de los que pagan: {ex3}")
             a.put("renta_fija/propuestas", prop_rf)
             try:  # 12/11: dólar, tasas e inflación esperada (banda, dólar futuro, CER contra LECAP)
                 from datetime import date as _d
