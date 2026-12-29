@@ -27,6 +27,13 @@ NOMBRE_SECTOR = {"XLK": "Tecnología", "XLV": "Salud", "XLF": "Financiero", "XLE
                  "XLB": "Materiales", "XLC": "Comunicaciones"}
 HERRAMIENTAS = {"analistas": "Mejora el consenso de analistas", "insiders": "Compras de directivos (insiders)",
                 "sector": "Sector líder (rotación sectorial)"}
+# 29/12 (Clau): con 20 años, las compras de directivos no pagan la comisión (rama claude/prueba-directivos). Se miden y se ven, nunca votan.
+SOLO_INFORMAN = {"insiders"}
+
+
+def vota(her: dict, k: str) -> bool:
+    """¿Esta herramienta puede votar? Aunque haya quedado guardada como activa, las de SOLO_INFORMAN no."""
+    return k not in SOLO_INFORMAN and bool((her.get(k) or {}).get("activa"))
 
 
 def _get(url: str, **kw):
@@ -183,7 +190,7 @@ def entrenar(precios: dict[str, list[list]], etfs: dict[str, list[list]], sector
         plazo = max(validos or d, key=lambda hz: d[hz].get("exceso", -99)) if d else None
         out["herramientas"][k] = {"nombre": HERRAMIENTAS[k], "horizontes": d, "plazo": plazo,
                                   # además del promedio, la mediana tiene que ganar: que no dependa de 2 o 3 casos espectaculares
-                                  "activa": bool(plazo in validos and d[plazo]["exceso"] >= 1.0 and d[plazo].get("exceso_mediana", 0) >= 0.25)}
+                                  "activa": bool(k not in SOLO_INFORMAN and plazo in validos and d[plazo]["exceso"] >= 1.0 and d[plazo].get("exceso_mediana", 0) >= 0.25)}
     return out
 
 
@@ -216,7 +223,7 @@ def senales(lista: dict[str, dict], prueba: dict, existe) -> list[Senal]:
     her = (prueba or {}).get("herramientas") or {}
     out = []
     for tk, ev in lista.items():
-        act = [k for k in ev if (her.get(k) or {}).get("activa")]
+        act = [k for k in ev if vota(her, k)]
         if not act or not existe(tk):
             continue
         hz = lambda k: her[k]["horizontes"].get(str(her[k]["plazo"])) or her[k]["horizontes"].get(her[k]["plazo"]) or {}

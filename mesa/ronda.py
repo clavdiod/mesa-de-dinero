@@ -691,7 +691,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
             pp = almacen.get("profesionales/prueba") or {}
             ctx.extra["profesionales"] = {"fecha": lp.get("fecha"), "lista": lp.get("lista") or {}, "lideres": lp.get("lideres") or [],
                                           "sectores_3m": lp.get("sectores_3m") or {}, "nombres": lp.get("nombres") or {},
-                                          "prueba": {k: {"nombre": v["nombre"], "activa": v["activa"], "plazo": v["plazo"],
+                                          "prueba": {k: {"nombre": v["nombre"], "activa": _pro.vota(pp["herramientas"], k), "plazo": v["plazo"],
                                                          **((v.get("horizontes") or {}).get(str(v["plazo"])) or {})}
                                                      for k, v in (pp.get("herramientas") or {}).items()}}
             senales += _pro.senales(lp.get("lista") or {}, pp, lambda tk: ctx.titulo(tk) is not None)

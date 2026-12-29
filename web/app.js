@@ -1267,7 +1267,7 @@ function pintarProfesionales() {
   const lista = filas.map(([tk, ev]) => `<div class="agente"><b>${estrella(tk, "Wall Street")}<span class="link" data-abrir-debate="${esc(tk)}">${esc(tk)}</span></b>
     <span>${Object.entries(ev).map(([k, t]) => `<span class="chip ${act.has(k) ? "verde" : ""}">${esc(NOM[k] || k)}</span> ${esc(t)}`).join("<br>")}</span></div>`).join("");
   box.innerHTML = `<div class="card eco"><div class="fila"><b>🏛️ Herramientas de Wall Street</b><span class="tenue">lista del ${esc(fecha(r.fecha || ""))}</span></div>
-    <p class="tenue">Lo que miran los fondos grandes: si los analistas de los bancos mejoran su opinión, si los directivos compran acciones con su plata y qué sectores lideran. Cada una probada contra el promedio de los CEDEARs; en verde las que ganaron (solo esas votan).</p>
+    <p class="tenue">Lo que miran los fondos grandes: si los analistas de los bancos mejoran su opinión, si los directivos compran acciones con su plata y qué sectores lideran. Cada una probada contra el promedio de los CEDEARs; en verde las que ganaron (solo esas votan). Las compras de directivos se muestran, pero nunca votan: con 20 años de historia no pagan la comisión.</p>
     ${tabla}${sectores}${lista ? `<p style="margin-top:10px"><b>Hoy marcan</b></p>${lista}` : ""}</div>`;
 }
 
@@ -2287,7 +2287,7 @@ const OF_CUANDO = {
   anticipador_mundo: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
   anticipador: "Habla solo cuando su modelo ve un papel con chances altas de subir.",
   ganadores: "Habla cuando encuentra papeles que vienen ganando fuerte.",
-  profesionales: "Habla solo cuando directivos de una empresa compran acciones propias (la herramienta que pasó la prueba con historia).",
+  profesionales: "Habla solo cuando una herramienta que pasó la prueba con historia marca un papel. Las compras de directivos se muestran, pero no votan.",
 };
 let OF_SEL = null;
 const ofHora = (u) => !u ? "" : u.slice(0, 10) === HOY() ? `hoy ${u.slice(11)}` : `el ${fecha(u.slice(0, 10))} ${u.slice(11)}`;
