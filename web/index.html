@@ -248,6 +248,13 @@
       <button>Guardar</button>
     </form>
     <p id="capital-info" class="tenue"></p>
+    <h2>Tu plata total</h2>
+    <form id="form-total" class="fila-form">
+      <input name="monto" placeholder="Toda, también la no invertida" inputmode="decimal">
+      <select name="moneda"><option value="ARS">Pesos</option><option value="USD">Dólares</option></select>
+      <button>Guardar</button>
+    </form>
+    <p id="total-info" class="tenue"></p>
     <h2>🔒 Huella o cara al abrir</h2>
     <div id="passkey-estado" class="tenue"></div>
     <div class="tiras"><button id="btn-passkey">Activar en este celular</button><button id="btn-passkey-borrar" class="chico" style="display:none">Desactivar</button></div>
@@ -276,6 +283,6 @@
 
 <div id="toast" role="status"></div>
 <script src="sello.js?v=20261223a"></script>
-<script src="app.js?v=20261229a"></script>
+<script src="app.js?v=20261229b"></script>
 </body>
 </html>

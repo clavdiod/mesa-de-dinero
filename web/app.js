@@ -778,6 +778,8 @@ function pintarUsuario() {
       ${o.compra ? `<span class="tenue">(compra ${num(o.compra)}: ${pct(o.resultado_pct, 1)}, ${plata(o.ganancia)})</span>` : ""}</span></div>`).join("")}</details>` : "";
   const cap = USUARIO.capital || {};
   $("#capital-info").textContent = cap.monto_ars ? `1R = ${num(cap.monto_ars * (cap.riesgo_pct || 1) / 100, 0)} pesos de pérdida máxima por operación.` : "Si no lo cargás, se usa el de la configuración.";
+  const tot = cap.total;
+  $("#total-info").textContent = (tot?.monto ? `Cargaste ${tot.moneda === "USD" ? "US$" : "$"} ${num(tot.monto, 0)} el ${fecha(tot.fecha)}. ` : "") + "Sirve para ver cuánto llevás en el año y cuánto falta para tu tope (en la Revisión de la mañana). No cambia los montos de las propuestas. Volvé a cargarla solo si agregás o sacás plata.";
   document.querySelectorAll("[data-quitar-alerta]").forEach((b) => b.onclick = async () => {
     const [i, j] = b.dataset.quitarAlerta.split(",").map(Number); USUARIO.lista[i].alertas.splice(j, 1);
     await put("usuario/lista", USUARIO.lista); pintarUsuario(); toast("Alerta borrada"); });
@@ -811,6 +813,13 @@ $("#form-cartera").addEventListener("submit", async (ev) => {
 $("#form-capital").addEventListener("submit", async (ev) => {
   ev.preventDefault(); const d = leerForm(ev.target);
   USUARIO.capital = { ...(USUARIO.capital || {}), monto_ars: aNum(d.monto_ars), riesgo_pct: aNum(d.riesgo_pct) || 1 }; await put("usuario/capital", USUARIO.capital); pintarUsuario(); toast("Guardado");
+});
+
+$("#form-total").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); const d = leerForm(ev.target), monto = aNum(d.monto);
+  if (!(monto > 0)) return toast("Poné tu plata total");
+  USUARIO.capital = { ...(USUARIO.capital || {}), total: { monto, moneda: d.moneda === "USD" ? "USD" : "ARS", fecha: HOY() } };
+  await put("usuario/capital", USUARIO.capital); ev.target.reset(); pintarUsuario(); toast("Guardado: lo ves en la próxima revisión de la mañana");
 });
 
 // ---------- ONs: calendario y simulador ----------
@@ -1145,6 +1154,7 @@ function pintarManana() {
   const car = r.papeles.filter((p) => p.de === "cartera"), lis = r.papeles.filter((p) => p.de === "lista");
   el.innerHTML = `<details class="card eco"><summary><div class="fila"><b>🌅 Revisión de la mañana</b><span class="tenue">${esc(r.hora || "")}</span></div><span class="tenue">${esc(r.corto)}</span></summary>
     ${r.beta?.linea ? `<p style="margin:4px 0 8px">${esc(r.beta.linea)} <span class="tenue">Cierres al ${esc(fecha(r.beta.al))}. Es una tendencia, no un pronóstico; no incluye el dólar CCL. Solo informa.</span></p>` : ""}
+    ${(r.tope_anual?.lineas || []).length ? `<div style="margin:4px 0 8px">${r.tope_anual.lineas.map((l) => `<p style="margin:2px 0">${esc(l)}</p>`).join("")}<p class="tenue" style="margin:2px 0">Sale de tu cartera y tus ventas anotadas, con comisión. No cuenta dividendos, rentas ni lo que gana o pierde la plata sin invertir. Solo informa.</p></div>` : ""}
     ${(r.riesgo_abierto?.lineas || []).length ? `<div style="margin:4px 0 8px">${r.riesgo_abierto.lineas.map((l) => `<p style="margin:2px 0">${esc(l)}</p>`).join("")}<p class="tenue" style="margin:2px 0">Con los últimos precios, descontando la comisión de vender. Si el mercado abre con un salto, se puede vender por debajo de la alarma y perder más. Solo informa.</p></div>` : ""}
     ${car.map(papel).join("")}
     ${lis.length ? `<p style="margin:10px 0 4px"><b>Tu lista para entrar</b></p>${lis.map(papel).join("")}` : ""}

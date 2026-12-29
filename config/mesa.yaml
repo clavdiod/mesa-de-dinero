@@ -91,6 +91,12 @@ exposicion:
 riesgo_abierto:
   modo: visible                 # visible | apagado
 
+# 29/12: cuánto llevás en el año sobre toda tu plata, en dólares, y cuánto falta para tu tope (mesa/agentes/tope_anual.py). Solo informa.
+tope_anual:
+  modo: visible                 # visible | apagado
+  aviso_pct: 5.0
+  tope_pct: 8.0
+
 # 26/12: beta de tus CEDEARs contra el S&P 500 y peor caída de cada uno (mesa/agentes/beta.py). Solo informa.
 beta:
   modo: visible                 # visible | apagado

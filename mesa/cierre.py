@@ -911,6 +911,8 @@ def manana(simular: bool = False) -> dict:
     inf = beta.agregar(inf, cartera, estado)
     from .agentes import riesgo_abierto  # 27/12: total si saltan todas las alarmas y si todo llega al objetivo (solo informa; no va al aviso)
     inf = riesgo_abierto.agregar(inf, cartera, estado)
+    from .agentes import tope_anual  # 29/12: cuánto llevás en el año sobre toda tu plata y cuánto falta para tu tope (solo informa; no va al aviso)
+    inf = tope_anual.agregar(a, inf, cartera, estado, hoy.isoformat(), guardar=not simular)
     if simular:
         from .agentes import auditor as _aud
         _aud._PENDIENTES.clear()
