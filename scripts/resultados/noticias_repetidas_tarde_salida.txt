@@ -1,0 +1,80 @@
+índice del grupo: 2437 ruedas, 2016-12-30 a 2026-12-29
+precios: 22 de 22 papeles; faltan []
+días sorteados 1980: vacio 1371, sin signo 358, con señal 94, falla 157
+respuestas de Google: {200: 1823, 429: 25, 'bloqueo': 25} | 1603 s | por año: {'2019': 3, '2020': 6, '2021': 7, '2022': 4, '2023': 15, '2024': 11, '2025': 15, '2026': 33}
+CEDEARs de la primera corrida: 478
+
+== 0 ¿LA NOTICIA SIRVE? % contra el índice, con el signo de la señal [95%]
+TODO buenas n=367: 5 ruedas +0.36 [-0.09;+0.85] | 20 ruedas +0.61 [-0.44;+1.77]
+TODO malas n=205: 5 ruedas -0.20 [-0.90;+0.51] | 20 ruedas +0.23 [-1.28;+1.91]
+CEDEARs buenas n=305: 5 ruedas +0.44 [-0.04;+0.94] | 20 ruedas +0.89 [-0.30;+2.09]
+CEDEARs malas n=173: 5 ruedas -0.07 [-0.81;+0.69] | 20 ruedas +0.35 [-1.31;+2.12]
+Argentinas buenas n=62: 5 ruedas -0.05 [-1.57;+2.00] | 20 ruedas -0.76 [-2.71;+1.32]
+Argentinas malas n=32: 5 ruedas -0.88 [-2.69;+0.67] | 20 ruedas -0.41 [-4.84;+3.30]
+
+== 1 REPETIDAS
+TODO n=572: con titulares repetidos 13% | fuerza media vieja 0.273 nueva 0.254
+   1 titular n=447: 5: +0.31 [-0.12;+0.76] | 20: +0.80 [-0.24;+1.83]
+   varios titulares, 1 solo hecho n=61: 5: -0.19 [-1.28;+1.22] | 20: +0.23 [-2.57;+3.16]
+   2 hechos o más n=64: 5: -0.53 [-2.01;+0.81] | 20: -1.55 [-4.01;+0.76]
+   DECIDE 2 hechos o más menos 1 hecho repetido, 5 ruedas: -0.33 [-2.34;+1.42]
+   fuerza nueva menos vieja, 5 ruedas: +0.04 [-0.02;+0.12]
+   DECIDE 2 hechos o más menos 1 hecho repetido, 20 ruedas: -1.79 [-5.25;+1.75]
+   fuerza nueva menos vieja, 20 ruedas: +0.07 [-0.11;+0.28]
+CEDEARs n=478: con titulares repetidos 14% | fuerza media vieja 0.273 nueva 0.254
+   1 titular n=371: 5: +0.38 [-0.04;+0.83] | 20: +0.89 [-0.17;+1.97]
+   varios titulares, 1 solo hecho n=57: 5: -0.04 [-1.16;+1.37] | 20: +0.32 [-2.80;+3.42]
+   2 hechos o más n=50: 5: -0.32 [-2.09;+1.22] | 20: -0.34 [-2.98;+2.04]
+   DECIDE 2 hechos o más menos 1 hecho repetido, 5 ruedas: -0.29 [-2.41;+1.68]
+   fuerza nueva menos vieja, 5 ruedas: +0.04 [-0.04;+0.12]
+   DECIDE 2 hechos o más menos 1 hecho repetido, 20 ruedas: -0.67 [-4.45;+3.09]
+   fuerza nueva menos vieja, 20 ruedas: +0.09 [-0.13;+0.33]
+Argentinas n=94: con titulares repetidos 10% | fuerza media vieja 0.270 nueva 0.256
+   1 titular n=76: 5: -0.05 [-1.35;+1.78] | 20: +0.35 [-1.43;+2.21]
+   DECIDE 2 hechos o más menos 1 hecho repetido, 5 ruedas: pocos
+   fuerza nueva menos vieja, 5 ruedas: +0.08 [-0.05;+0.23]
+   DECIDE 2 hechos o más menos 1 hecho repetido, 20 ruedas: pocos
+   fuerza nueva menos vieja, 20 ruedas: +0.02 [-0.23;+0.23]
+
+== 2 TARDE (buenas noticias decide; malas informa). Diferencia = tarde menos fresca [97,5%]
+buenas A antes de la noticia TODO: tarde 59 de 367 | 5 ruedas tarde +2.47, dif +2.51 [+0.21;+5.35] | 20 ruedas tarde +3.04, dif +2.89 [-1.15;+8.03]
+buenas A antes de la noticia CEDEARs: tarde 42 de 305 | 5 ruedas tarde +2.32, dif +2.18 [+0.09;+4.50] | 20 ruedas tarde +4.30, dif +3.96 [-1.63;+10.71]
+buenas A antes de la noticia Argentinas: tarde 17 de 62 | 5 ruedas tarde +2.82, dif +3.96 [-1.59;+11.57] | 20 ruedas tarde -0.10, dif +0.91 [-4.18;+6.74]
+buenas B ya corrió TODO: tarde 30 de 367 | 5 ruedas tarde +0.75, dif +0.42 [-2.19;+3.36] | 20 ruedas tarde +2.45, dif +2.00 [-2.23;+7.50]
+buenas B ya corrió CEDEARs: tarde 23 de 305 | 5 ruedas tarde +0.42, dif -0.02 [-2.28;+2.31] | 20 ruedas tarde +3.66, dif +3.00 [-2.11;+9.63]
+buenas B ya corrió Argentinas: tarde 7 de 62 | 5 ruedas tarde +1.83, dif +2.11 [-4.63;+10.60] | 20 ruedas tarde -1.55, dif -0.89 [-8.11;+7.52]
+malas A antes de la noticia TODO: tarde 22 de 205 | 5 ruedas tarde +0.31, dif +0.57 [-1.25;+2.31] | 20 ruedas tarde +2.40, dif +2.43 [-3.96;+7.55]
+malas A antes de la noticia CEDEARs: tarde 18 de 173 | 5 ruedas tarde -0.51, dif -0.49 [-2.33;+1.38] | 20 ruedas tarde +1.60, dif +1.40 [-5.70;+7.54]
+malas A antes de la noticia Argentinas: tarde 4 de 32 | 5 ruedas tarde +4.03, dif pocos | 20 ruedas tarde +5.98, dif pocos
+malas B ya corrió TODO: tarde 18 de 205 | 5 ruedas tarde +1.92, dif +2.33 [-2.10;+7.65] | 20 ruedas tarde +0.67, dif +0.49 [-6.28;+6.74]
+malas B ya corrió CEDEARs: tarde 15 de 173 | 5 ruedas tarde +2.38, dif +2.68 [-2.00;+8.87] | 20 ruedas tarde +1.60, dif +1.37 [-3.34;+7.72]
+malas B ya corrió Argentinas: tarde 3 de 32 | 5 ruedas tarde -0.35, dif pocos | 20 ruedas tarde -3.95, dif pocos
+
+== VARA
+1 REPETIDAS: NO PASA
+2 TARDE A: NO PASA
+2 TARDE B: NO PASA
+
+== MUESTRA de titulares juntados como un mismo hecho (para revisar a ojo)
+- MOLI 2025-12-05: Suspenden de forma provisional construcción de viviendas en Valle de los Molinos // Suspenden construcción de casas en Valle de los Molinos // Suspenden construcción de 17 mil viviendas en Valle de los Molinos
+- TRAN 2026-08-31: Con reparto de dividendos, los Neuss recuperaron dos tercios de lo pagado por Transener // Escándalo por la privatización de Transener: con un reparto de dividendos, los Neuss recup
+- YPFD 2025-04-09: YPF inauguró un centro de monitoreo de datos en la Refinería La Plata // YPF apuesta a la eficiencia con tecnología de punta: inauguró un ventro de inteligencia en // YPF inauguró el Real Time de la Refinería La Plata y busca mejorar un 20% la rentabilidad  // YPF inauguró un Real Intelligence Center en la refinería de La Plata: ahorro de u$s300 mil
+- YPFD 2025-07-17: La Cámara de Apelaciones de Estados Unidos suspende temporalmente la orden de entregar las // YPF: Argentina obtuvo fallo favorable de la Cámara de Nueva York y suspenden entrega del 5
+- BMA 2023-11-02: Banco Macro anuncia que el BCRA aprobó la compra de Banco Itaú Argentina // El Central le autorizó al Banco Macro la compra de Itaú Argentina
+- MOLI 2025-06-19: Inaugura Zapopan, la Colmena Valle de los Molinos // Zapopan inaugura en Valle de los Molinos la Colmena más grande de la red // Zapopan inaugura en Valle de los Molinos la Colmena más grande de la red
+- YPFD 2024-02-22: YPF lanzará oficialmente en marzo un proceso destinado a buscar nuevos operadores para 60  // Lanzan auditoría a YPF: qué deudas y gastos revisa el Gobierno
+- YPFD 2026-11-19: YPF lanzará en diciembre un esquema de financiamiento con tasas preferenciales para pymes  // YPF lanza un plan de financiamiento para pymes con órdenes de compra
+- YPFD 2023-10-12: YPF inauguró una nueva estación de servicios en SAO // YPF inauguró una nueva estación de servicio en San Antonio Oeste
+== MUESTRA de hechos contados por separado
+- TXAR 2025-09-04: Marcha masiva en San Nicolás por los despidos en Ternium // Ternium paralizó el alto horno y hay 220 despidos
+- METR 2026-09-30: Gobierno extendió licencia a Metrogas hasta 2047 y exige inversión de u$s187 millones // Tras acercarse a Kicillof, le dan a Manzano 20 años más en la compra de Metrogas
+- YPFD 2026-10-21: Asesoramos a YPF en la adquisición de la participación de BNR Power Investments en YPF Luz // De la hamburguesa al surtidor: YPF inaugura su primer McDonald’s en Argentina
+- TRAN 2026-08-31: Con reparto de dividendos, los Neuss recuperaron dos tercios de lo pagado por Transener // Los Neuss, en la mira: la polémica maniobra para financiar la compra de Transener con rese
+- MOLI 2025-12-05: Tribunal concede amparo y frena 17 mil casas en Valle de los Molinos // Suspenden de forma provisional construcción de viviendas en Valle de los Molinos
+- YPFD 2026-08-13: Con una inversión de USD 51.000 millones, YPF presenta al RIGI el mayor proyecto de su his // YPF reportó ganancias récord y bajó su deuda al menor nivel en 11 años
+- YPFD 2026-03-17: La inversión récord que hará Adecoagro para relanzar planta comprada a YPF // El presidente de YPF inauguró el Instituto de Formación Técnica Vaca Muerta en Neuquén
+- YPFD 2026-06-05: YPF, Petrobras y Dow realizaron una inversión de USD 260 millones para potenciar el crecim // YPF anuncia recompra de acciones para planes de compensación de empleados
+- MOLI 2026-07-17: Molinos inaugura la exposición de arte sacro '500 años de Encuentro' en la iglesia parroqu // Un paseo entre las ruinas de antiguos molinos de agua y en un espacio protegido: descubre 
+- YPFD 2025-06-12: YPF inauguró dos nuevas estaciones en Ciudad // YPF lanza una apuesta innovadora para potenciar las ventas en las playas de las Estaciones
+- YPFD 2025-07-17: Filtración de YPF: cómo es la investigación interna que inició el Gobierno y los 3 cambios // La Cámara de Apelaciones de Estados Unidos suspende temporalmente la orden de entregar las // Filtraciones en el juicio por YPF: la Procuración del Tesoro confirmó que despidió a más d
+- YPFD 2023-10-12: YPF adquiere un nuevo equipo para Aguada de la Arena // YPF inauguró una nueva estación de servicios en SAO
