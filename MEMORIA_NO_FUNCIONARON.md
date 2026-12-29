@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-82 ideas: 77 no funcionaron y 5 no se pudieron probar.
+83 ideas: 78 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -451,6 +451,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. Para medir caídas, sortear meses enteros y no operaciones sueltas
 - Volver a probar si: hay suficientes operaciones reales de la mesa
 - Fuente: rama claude/prueba-guia-tres · scripts/resultados/guia_tres.md
+
+**Frenar las compras (a -5% o a -8% en el año, sobre toda la plata), comprar la mitad desde -5% o vender todo a -8%** (29/12/2026)
+
+- Dónde: Cartera simulada con las reglas de la mesa y hasta 40% invertido, en dólares; CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, años que arrancan en cualquier mes
+- El número: Años que cierran 8% abajo, de cada 100 (CEDEARs y S&P): sin freno 11,2 y 5,0; sin compras desde -8%, 16,7 y 8,5; desde -5%, 8,9 y 5,9; la mitad desde -5%, 11,2 y 4,8; vender todo, 27,5 y 19,3. Ganancia por año contra no frenar: -0,6 y -0,4; -0,8 y -0,8; +0,1 y +0,1; -1,1 y -0,8, casi todas con el cero adentro. Los frenos achican el peor año (-16 y -25% sin freno; -11 y -15% sin compras desde -8%).
+- Qué quedó: A -5% y a -8% solo un aviso para revisar. El tope se cuida con cuánto se invierte
+- Volver a probar si: se busca achicar el peor año aunque cueste ganancia
+- Fuente: rama claude/prueba-guia-tres · scripts/resultados/frenos_anuales.md
 
 **Momentum como cartera completa (tener los 20 papeles que más subieron en 12 meses, sin contar el último, y rotar cada mes)** (28/12/2026)
 

@@ -741,3 +741,12 @@
   quedo: No se agrega. Para medir caídas, sortear meses enteros y no operaciones sueltas
   volver_si: hay suficientes operaciones reales de la mesa
   fuente: rama claude/prueba-guia-tres · scripts/resultados/guia_tres.md
+- fecha: '2026-12-29'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Frenar las compras (a -5% o a -8% en el año, sobre toda la plata), comprar la mitad desde -5% o vender todo a -8%
+  donde: Cartera simulada con las reglas de la mesa y hasta 40% invertido, en dólares; CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, años que arrancan en cualquier mes
+  numero: 'Años que cierran 8% abajo, de cada 100 (CEDEARs y S&P): sin freno 11,2 y 5,0; sin compras desde -8%, 16,7 y 8,5; desde -5%, 8,9 y 5,9; la mitad desde -5%, 11,2 y 4,8; vender todo, 27,5 y 19,3. Ganancia por año contra no frenar: -0,6 y -0,4; -0,8 y -0,8; +0,1 y +0,1; -1,1 y -0,8, casi todas con el cero adentro. Los frenos achican el peor año (-16 y -25% sin freno; -11 y -15% sin compras desde -8%).'
+  quedo: A -5% y a -8% solo un aviso para revisar. El tope se cuida con cuánto se invierte
+  volver_si: se busca achicar el peor año aunque cueste ganancia
+  fuente: rama claude/prueba-guia-tres · scripts/resultados/frenos_anuales.md
