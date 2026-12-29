@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-79 ideas: 74 no funcionaron y 5 no se pudieron probar.
+80 ideas: 75 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -345,6 +345,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Empresas y libros
+
+**Frenar compras o avisar por cuatro alertas del balance (caja libre menor al 70% de la ganancia, inversión en equipos de 25% o más de las ventas, más acciones, margen operativo en baja)** (29/12/2026)
+
+- Dónde: 179 CEDEARs y 261 empresas del S&P 500 fuera de CEDEARs, 2010-2026, a 12 meses
+- El número: Precio, con alerta contra sin alerta: poca caja, CEDEARs -0,2 puntos (rango -5,9 a +7,9) y S&P -1,5 (-4,8 a +2,4); equipos +42,0 (pocos casos, -8,8 a +111,4) y -6,3 (-12,3 a -0,2); más acciones +7,9 y -2,7; margen +6,7 y +4,3. Como aviso, con poca caja la ganancia cayó a la mitad o peor al año siguiente 25 de cada 100 veces contra 10 (CEDEARs) y 15 contra 7 (S&P); donde el chequeo de trampa no avisa, 19 contra 8 y 7,5 contra 4,7 (se pedían 5 puntos en los dos).
+- Qué quedó: No se agregan. Sigue el chequeo de trampa como está
+- Volver a probar si: hay datos nuevos para la alerta de poca caja como aviso de caída de la ganancia, porque quedó cerca
+- Fuente: rama claude/prueba-banderas-10k · scripts/resultados/banderas_10k.md
 
 **Comprar porque compran los directivos, con reglas más exigentes (3 o más en 30 días; CEO o jefe de finanzas con US$ 250.000 o más; compra con el papel 20% o más abajo del máximo)** (28/12/2026)
 

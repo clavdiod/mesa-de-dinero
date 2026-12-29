@@ -714,3 +714,12 @@
   quedo: No se agregan. La regla simple se sigue midiendo los viernes y se muestra, pero ya no vota aunque pase ese examen
   volver_si: hay datos con las empresas que desaparecieron o con las extranjeras, que no presentaban ese formulario
   fuente: rama claude/prueba-directivos · scripts/resultados/directivos.md
+- fecha: '2026-12-29'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Frenar compras o avisar por cuatro alertas del balance (caja libre menor al 70% de la ganancia, inversión en equipos de 25% o más de las ventas, más acciones, margen operativo en baja)
+  donde: 179 CEDEARs y 261 empresas del S&P 500 fuera de CEDEARs, 2010-2026, a 12 meses
+  numero: 'Precio, con alerta contra sin alerta: poca caja, CEDEARs -0,2 puntos (rango -5,9 a +7,9) y S&P -1,5 (-4,8 a +2,4); equipos +42,0 (pocos casos, -8,8 a +111,4) y -6,3 (-12,3 a -0,2); más acciones +7,9 y -2,7; margen +6,7 y +4,3. Como aviso, con poca caja la ganancia cayó a la mitad o peor al año siguiente 25 de cada 100 veces contra 10 (CEDEARs) y 15 contra 7 (S&P); donde el chequeo de trampa no avisa, 19 contra 8 y 7,5 contra 4,7 (se pedían 5 puntos en los dos).'
+  quedo: No se agregan. Sigue el chequeo de trampa como está
+  volver_si: hay datos nuevos para la alerta de poca caja como aviso de caída de la ganancia, porque quedó cerca
+  fuente: rama claude/prueba-banderas-10k · scripts/resultados/banderas_10k.md
