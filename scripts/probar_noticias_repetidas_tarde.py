@@ -26,6 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote_plus
 import feedparser, numpy as np, requests
 from mesa.agentes import mundo as M
+from mesa.datos import gratis
 from mesa.datos.gratis import _limpiar
 
 ARG = {"METR": "Metrogas", "YPFD": "YPF", "PAMP": "Pampa Energía", "GGAL": "Banco Galicia", "BMA": "Banco Macro", "BBAR": "BBVA Argentina",
@@ -34,24 +35,16 @@ ARG = {"METR": "Metrogas", "YPFD": "YPF", "PAMP": "Pampa Energía", "GGAL": "Ban
        "CRES": "Cresud", "IRSA": "IRSA", "MIRG": "Mirgor", "SUPV": "Supervielle", "MOLI": "Molinos", "LEDE": "Ledesma",
        "COME": "Comercial del Plata"}
 EN = {k: v[0] for k, v in M.EMPRESAS_CEDEAR.items() if k not in ("DESP", "HMY", "V", "GOLD", "C", "VALE")}  # GOLD cambió de dueño
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
-DESDE, POR_PAPEL, TOPE_SEG = date(2019, 1, 2), 110, 45 * 60
+UA = gratis._UA  # el mismo que usa la mesa
+DESDE, POR_PAPEL, TOPE_SEG = date(2019, 1, 2), 90, 45 * 60
 VACIAS = set("the a an of to in on for and or as at by is its with from after over says said will be are new stock stocks shares share inc "
              "de la el los las un una en por para con del al que se su sus y o es lo mas como tras sobre ante".split())
 estado = collections.Counter()
 
 
 def precio(s):
-    for _ in range(3):
-        try:
-            x = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1=1514764800&period2={int(time.time())}&interval=1d",
-                             headers=UA, timeout=30).json()["chart"]["result"][0]
-            q = x["indicators"]["quote"][0]
-            v = [(datetime.fromtimestamp(t, timezone.utc).date().isoformat(), o, c) for t, o, c in zip(x["timestamp"], q["open"], q["close"]) if o and c]
-            return tuple(map(list, zip(*v)))
-        except Exception:
-            time.sleep(3)
-    return [], [], []
+    v = [x for x in gratis.yahoo_ohlcv(s, "10y") if x.get("o") and x.get("c")]
+    return ([x["fecha"] for x in v], [x["o"] for x in v], [x["c"] for x in v]) if v else ([], [], [])
 
 
 def titulares(tk, nombre, dia, ing):
@@ -60,6 +53,7 @@ def titulares(tk, nombre, dia, ing):
     q = f'"{nombre}" OR "{tk} stock"' if ing else f'"{nombre}"'
     loc = "&hl=en-US&gl=US&ceid=US:en" if ing else "&hl=es-419&gl=AR&ceid=AR:es-419"
     url = "https://news.google.com/rss/search?q=" + quote_plus(f"{q} after:{d - timedelta(4)} before:{d + timedelta(1)}") + loc
+    if estado["bloqueo"] >= 25: return None  # Google pidió parar: no se insiste
     for i in range(3):
         try:
             r = requests.get(url, headers=UA, timeout=25)
@@ -68,7 +62,7 @@ def titulares(tk, nombre, dia, ing):
         estado[r.status_code] += 1
         if r.status_code == 200:
             break
-        time.sleep(20 * (i + 1))
+        estado["bloqueo"] += 1; time.sleep(20 * (i + 1))
     else:
         return None
     fin = datetime(d.year, d.month, d.day, 18, tzinfo=timezone.utc)
@@ -210,12 +204,13 @@ def informe(S):
 
 def main():
     t0 = time.time(); P = {}
-    IX = {"C": precio("SPY"), "A": precio("%5EMERV")}
+    IX = {"C": precio("SPY"), "A": precio("^MERV")}
     with ThreadPoolExecutor(4) as ex:
         for (m, tk), p in zip([("A", k) for k in ARG] + [("C", k) for k in EN], ex.map(precio, [k + ".BA" for k in ARG] + list(EN))):
             a = alinear(p, IX[m]) if p[0] else None
             if a: P[m, tk] = a
     print(f"precios: {len(P)} de {len(ARG) + len(EN)} papeles; faltan {[k for k in list(ARG) + list(EN) if k not in {t for _, t in P}]}")
+    if len(P) < 40: raise SystemExit("Yahoo no dio precios suficientes: la prueba no vale")
     R = random.Random(29); tareas = []
     for (m, tk), p in sorted(P.items()):
         dias = [f for f in p[0][71:-22] if f >= DESDE.isoformat()]
@@ -231,7 +226,7 @@ def main():
         if not a: return "sin signo"
         r = medir(P[m, tk], None, dia, a)
         return {"m": m, "tk": tk, "dia": dia, **a, **r} if r else "sin precio"
-    with ThreadPoolExecutor(5) as ex: out = list(ex.map(uno, tareas))
+    with ThreadPoolExecutor(4) as ex: out = list(ex.map(uno, tareas))
     S = [x for x in out if isinstance(x, dict)]
     print(f"días sorteados {len(tareas)}: " + ", ".join(f"{k} {n}" for k, n in collections.Counter(x if isinstance(x, str) else "con señal" for x in out).items()))
     print("respuestas de Google:", dict(estado), f"| {time.time() - t0:.0f} s | por año:", dict(sorted(collections.Counter(x["dia"][:4] for x in S).items())))
