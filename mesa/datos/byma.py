@@ -71,28 +71,33 @@ def historial(tk: str, desde: date, hasta: date) -> list[dict]:
     return [v for v in out if desde.isoformat() <= v["fecha"] <= hasta.isoformat()]
 
 
-def en_escala(filas: list[dict], velas: list[dict], cercanas: int = 7) -> dict[str, dict]:
-    """{fecha: vela} con las filas de BYMA llevadas a la escala de lo guardado (dividendos, cambios de ratio), comparando
-    apertura, máximo, mínimo y cierre de las ruedas sanas (con volumen) más cercanas (solo la apertura fallaba en COST). Si no hay 3 para comparar, no son parejas, o la
-    escala cambia justo ahí (corte de dividendo entre las de antes y las de después: COST 24/11), esa fecha no va."""
-    import statistics as st
-    campos = ("apertura", "maximo", "minimo", "cierre")
-    sanas = {v["fecha"]: v for v in velas if v.get("volumen") and all(v.get(c) for c in campos)}
-    rel = {f["fecha"]: [sanas[f["fecha"]][c] / f[c] for c in campos] for f in filas if f["fecha"] in sanas and all(f.get(c) for c in campos)}
+def _factor(guardada: dict, fila: dict) -> float | None:
+    """guardado / BYMA de una rueda. El ajuste por dividendo es el mismo número en las cuatro puntas de la vela; la foto de las
+    17:10 puede diferir en alguna, así que vale el que se repite en dos o más. Si ninguno se repite, None."""
+    r = [guardada[c] / fila[c] for c in ("apertura", "maximo", "minimo", "cierre") if guardada.get(c) and fila.get(c)]
+    iguales = max(([y for y in r if abs(y / x - 1) <= 0.0003] for x in r), key=len, default=[])
+    return sum(iguales) / len(iguales) if len(iguales) >= 2 else None
+
+
+def en_escala(filas: list[dict], velas: list[dict]) -> dict[str, dict]:
+    """{fecha: vela} con las filas de BYMA llevadas a la escala de lo guardado (dividendos, cambios de ratio).
+    28/12: el factor sale de la rueda sana más cercana de cada lado. Si las dos coinciden, no hay nada que adivinar (así se
+    completan los ETFs que cortaron dividendo días antes: ACWI, FXI, EWY). Si difieren más de 0,5%, el corte cae justo en el hueco
+    (COST 24/11, GDX 21/12) y esa fecha no va. Tampoco va si falta un lado o hay menos de 3 ruedas para comparar."""
+    sanas = {v["fecha"]: v for v in velas if v.get("volumen")}
+    k = {f["fecha"]: x for f in filas if f["fecha"] in sanas and (x := _factor(sanas[f["fecha"]], f))}
+    if len(k) < 3:
+        return {}
     out = {}
     for f in filas:
-        d = date.fromisoformat(f["fecha"])
-        cerca = [rel[x] for x in sorted(rel, key=lambda x: abs((date.fromisoformat(x) - d).days))[:cercanas]]
-        if len(cerca) < 3:
+        d = f["fecha"]
+        antes, despues = max((x for x in k if x < d), default=None), min((x for x in k if x > d), default=None)
+        if d in k:
+            m = k[d]
+        elif antes and despues and abs(k[antes] / k[despues] - 1) <= 0.005:
+            m = k[antes]
+        else:
             continue
-        antes = [y for x in sorted(x for x in rel if x < f["fecha"])[-4:] for y in rel[x]]
-        despues = [y for x in sorted(x for x in rel if x > f["fecha"])[:4] for y in rel[x]]
-        if f["fecha"] not in rel and len(antes) >= 12 and len(despues) >= 12 and abs(st.median(antes) / st.median(despues) - 1) > 0.005:
-            continue
-        cerca = [x for r in cerca for x in r]
-        k = st.median(cerca)
-        if st.median(abs(x / k - 1) for x in cerca) > 0.01:
-            continue
-        k = 1.0 if abs(k - 1) < 0.0005 else k
-        out[f["fecha"]] = {**f, **{c: round(f[c] * k, 4) for c in campos}}
+        m = 1.0 if abs(m - 1) < 0.0005 else m
+        out[d] = {**f, **{c: round(f[c] * m, 4) for c in ("apertura", "maximo", "minimo", "cierre")}}
     return out

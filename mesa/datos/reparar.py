@@ -32,7 +32,7 @@ def aplicar(cache, plan: dict, nombre: str) -> dict:
             salteadas += 1
             continue
         respaldo[f"{t}|{f}"] = {"era": actual, "quedo": r["a"]}
-        cambios.append((t, f, {"fecha": f, **dict(zip(CAMPOS, r["a"])), "fuente": "byma"} if r["a"] else None))
+        cambios.append((t, f, {"fecha": f, **dict(zip(CAMPOS, r["a"])), "fuente": r.get("fuente", "byma")} if r["a"] else None))
     if cambios:
         cache.almacen.put(clave, respaldo)  # primero el respaldo: si algo falla después, se puede volver
         for t, f, vela in cambios:
