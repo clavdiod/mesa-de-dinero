@@ -1,4 +1,4 @@
-"""29/12/2026: qué titulares reales cambian con el arreglo de los leídos al revés. Google Noticias, sin IOL; no toca la mesa."""
+"""29/12/2026 (segunda vuelta): qué titulares reales cambian con el arreglo de los leídos al revés. Google Noticias, sin IOL; no toca la mesa."""
 import random, re, time, collections
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote_plus
