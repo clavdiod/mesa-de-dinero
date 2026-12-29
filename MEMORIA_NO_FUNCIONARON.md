@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-83 ideas: 78 no funcionaron y 5 no se pudieron probar.
+85 ideas: 80 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -13,6 +13,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: Sigue el tope de hoy
 - Volver a probar si: datos nuevos o una regla distinta
 - Fuente: rama claude/prueba-guia-tres · scripts/resultados/guia_tres.md
+
+**Vender un tercio al llegar a +15% y dejar correr el resto con la alarma de hoy (y el plan completo de un tweet, que vende el resto al perder la media de 10)** (29/12/2026)
+
+- Dónde: CEDEARs 10 años (15.624 compras) y S&P 500 fuera de CEDEARs desde 2002 (38.615), a 60 ruedas; argentinas, solo 97 casos
+- El número: Contra las alarmas de hoy, donde actúa: CEDEARs -0,74 (rango -1,12 a -0,40) y S&P -0,47 (-0,65 a -0,30). El peor 5% mejora (de -7,4% a -3,2% y de -5,1% a -1,5%), pero cuesta más de los 0,25 puntos aceptados. El plan completo del tweet: -2,07 y -1,46. Argentinas +0,55 (-0,90 a +2,84): no alcanza para decidir.
+- Qué quedó: No se agrega. Las ganadoras siguen con la alarma de hoy
+- Volver a probar si: hay más casos de acciones argentinas o una regla distinta
+- Fuente: rama claude/prueba-plan-swing · scripts/resultados/plan_swing.md
+
+**Vender todo o la mitad el día antes del balance** (29/12/2026)
+
+- Dónde: 207 CEDEARs con fechas en la SEC, 10 años, y 340 empresas del S&P 500 fuera de CEDEARs desde 2004, a 60 ruedas
+- El número: Contra las alarmas de hoy, donde actúa: vender todo, CEDEARs -0,97 (rango -1,42 a -0,46) y S&P -0,39 (-0,58 a -0,19); la mitad, -0,48 y -0,19. Buena parte es la comisión. Con fechas falsas el peor 5% mejora parecido: cuida por estar menos tiempo comprado, no por el balance. Ganando 15% o más, vender antes costó 4,2 puntos (298 casos) y 2,7 (763); este corte no era la pregunta principal.
+- Qué quedó: No se agrega como regla de venta
+- Volver a probar si: hay fechas de balance de las empresas extranjeras o una regla distinta
+- Fuente: rama claude/prueba-plan-swing · scripts/resultados/plan_swing.md
 
 **Vender una ganadora por triple divergencia del MACD o por la primera baja después de una racha** (28/12/2026)
 
