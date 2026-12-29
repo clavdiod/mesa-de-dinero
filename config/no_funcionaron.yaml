@@ -768,3 +768,12 @@
   quedo: No se agrega como regla de venta
   volver_si: hay fechas de balance de las empresas extranjeras o una regla distinta
   fuente: rama claude/prueba-plan-swing · scripts/resultados/plan_swing.md
+- fecha: '2026-12-29'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: Confiar en la mejor regla de compra porque fue la mejor en el pasado (prueba PBO, de un tweet que nombraba pypbo)
+  donde: CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, 10 opciones (Cazador y Wall Street a 20 y 60 ruedas); argentinas 10 años, solo informa
+  numero: 'La elección es estable (gap con volumen a 60 ruedas; queda en la mitad de abajo 1 y 0 de cada 100 veces, por azar 50), pero con costos pierde contra el grupo en 10 y 39 de cada 100 (se aceptaban 20). Lo que activa el Cazador, hacia adelante y con costos: +0,51 por compra (rango -2,11 a +2,82) y 0,00 (-1,70 a +1,53); lo apagado, -0,73 y -1,29. Argentinas: 53 de cada 100, como una moneda.'
+  quedo: El Cazador sigue igual; su mensaje aclara que lo que promete es sin comisión y que hacia adelante rindió cerca de la mitad
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-pbo · scripts/resultados/pbo.md

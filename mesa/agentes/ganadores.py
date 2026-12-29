@@ -27,6 +27,11 @@ ESTRATEGIAS = {
 }
 
 
+# 29/12 (rama claude/prueba-pbo): repetida la elección solo con datos de cada momento, lo activado rindió cerca de la mitad de lo que prometía
+# y, con comisión, no se distingue de cero (CEDEARs +0,5, rango -2,1 a +2,8; S&P 0,0, -1,7 a +1,5). Solo cambia el texto: ni voto ni fuerza.
+HACIA_ADELANTE = "sin comisión; hacia adelante rindió cerca de la mitad y, con comisión, la ventaja no está probada."  # corto: la libreta corta a 240 letras
+
+
 def _ma(c: list[float], n: int) -> float:
     return sum(c[-n:]) / n
 
@@ -156,6 +161,7 @@ def senales(lista: list[dict], prueba: dict, existe) -> list[Senal]:
         txt = "; ".join(f"{ESTRATEGIAS[e]}: {x['estrategias'][e]}" for e in act)
         plazo = max(est[e]["plazo"] for e in act)
         out.append(Senal("ganadores", x["ticker"], 1, fuerza,
-                         f"Cazador de ganadores — {txt}. En 5 años, esta configuración le ganó {exc:+.1f}% al promedio a {plazo} ruedas.",
+                         f"Cazador de ganadores — {txt}. En 5 años le ganó {exc:+.1f}% al promedio a {plazo} ruedas, "
+                         + HACIA_ADELANTE,
                          {"estrategias": act, "plazo": plazo}))
     return out

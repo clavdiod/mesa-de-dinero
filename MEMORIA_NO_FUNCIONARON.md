@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-85 ideas: 80 no funcionaron y 5 no se pudieron probar.
+86 ideas: 81 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -475,6 +475,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: A -5% y a -8% solo un aviso para revisar. El tope se cuida con cuánto se invierte
 - Volver a probar si: se busca achicar el peor año aunque cueste ganancia
 - Fuente: rama claude/prueba-guia-tres · scripts/resultados/frenos_anuales.md
+
+**Confiar en la mejor regla de compra porque fue la mejor en el pasado (prueba PBO, de un tweet que nombraba pypbo)** (29/12/2026)
+
+- Dónde: CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, 10 opciones (Cazador y Wall Street a 20 y 60 ruedas); argentinas 10 años, solo informa
+- El número: La elección es estable (gap con volumen a 60 ruedas; queda en la mitad de abajo 1 y 0 de cada 100 veces, por azar 50), pero con costos pierde contra el grupo en 10 y 39 de cada 100 (se aceptaban 20). Lo que activa el Cazador, hacia adelante y con costos: +0,51 por compra (rango -2,11 a +2,82) y 0,00 (-1,70 a +1,53); lo apagado, -0,73 y -1,29. Argentinas: 53 de cada 100, como una moneda.
+- Qué quedó: El Cazador sigue igual; su mensaje aclara que lo que promete es sin comisión y que hacia adelante rindió cerca de la mitad
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-pbo · scripts/resultados/pbo.md
 
 **Momentum como cartera completa (tener los 20 papeles que más subieron en 12 meses, sin contar el último, y rotar cada mes)** (28/12/2026)
 
