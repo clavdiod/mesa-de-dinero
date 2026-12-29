@@ -153,14 +153,50 @@ FRENO = _r(r"\b(?:fren(?:a|an|[oó]|aron|ada|ado)|suspend(?:e|en|i[oó]|ieron|id
 RUMOR = _r(r"rumor|versiones|trascendi[oó]|seg[uú]n fuentes|analiza|evaluar[ií]a|podr[ií]a|reportedly|sources say|people familiar|considering|in talks")
 
 
+# 29/12 (Clau): titulares que la mesa leía al revés: "Adobe pledges no companywide layoffs" o "se cae la demanda contra X" contaban como malas.
+# Lo malo que se niega o se termina deja de contar. SOLO pasa de mala a neutra, nunca a buena; y ante la duda sigue siendo mala
+# ("no descarta despidos", "para evitar la quiebra", "seeks to dismiss lawsuit", "appeals dismissed lawsuit").
+_MALO_EN = r"(?:layoffs?|job cuts|bankruptcy|default|recalls?|plant closures?)"
+_REL_EN = r"(?:(?:company-?\s?wide|mass|more|further|new|additional|major|planned|immediate|any|plans? for|plans? of|reports? of|rumou?rs? of|talk of)\s+){0,3}"
+_MALO_ES = r"(?:despidos?|cesant[ií]as?|quiebra|default|cierre de (?:la |su )?planta|huelga|paro|concurso preventivo|incumplimientos?)\b"
+_REL_ES = (r"(?:(?:el|la|los|las|un|una|m[aá]s|nuevos|nuevas|masivos|posibles|eventuales|por ahora|haber|que haya|realizar|hacer|efectuar|"
+           r"entrar en|caer en|ir a|riesgo de|versiones de|rumores de)\s+){0,4}")
+NEGADO = _r(r"\b(?:no|without|zero|avoids?|avoided|averts?|averted|rules? out|ruled out|denies|denied)\s+" + _REL_EN + _MALO_EN + r"\b|"
+            r"(?<!\bno )(?<!\bno se )\b(?:no (?:habr[aá]n?|hay|hubo|prev[eé]n?|planean?|contemplan?)|sin|descarta(?:n|ron)?|descart[oó]|niegan?|neg[oó]|desmienten?|desminti[oó]|"
+            r"evita(?:n|ron)?|evit[oó]|suspenden?|suspendi[oó]|frenan?|fren[oó]|levantan?|levant[oó]|levantaron)\s+" + _REL_ES + _MALO_ES + r"|"
+            # demanda de clientes, no de la Justicia
+            r"\b(?:alta|fuerte|mayor|creciente|gran|s[oó]lida|r[eé]cord de|(?:sube|crece|aumenta|creci[oó]|aument[oó])(?: la)?)\s+demanda\b(?!\s+(?:contra|judicial|colectiva|penal|millonaria|por))|"
+            r"\bdemanda de (?:energ[ií]a|gas|electricidad|petr[oó]leo|combustibles?|cr[eé]ditos?|chips|acero|aluminio|cemento|autos|viajes|d[oó]lares)\b")
+_JUICIO = r"(?:lawsuits?|probes?|investigations?)"
+_SALTO = r"(?:(?!(?:bids?|motions?|appeals?|efforts?|attempts?|requests?|parts?|some|most|one|after|on|as|amid|following|in|by|not|never|to|if|could|should|may|might|must|that|over|alleg\w*|claim\w*|says?|stocks?|shares?)\b)[\w$.,'’&-]+\s+)"
+JUICIO_CERRADO = _r(r"(?<!\bto )\b(?:drops?|dropped|withdraws?|withdrew|dismiss(?:es|ed)|toss(?:es|ed)|throws? out|threw out|beats?|defeats?|defeated|wins? dismissal of|won dismissal of)\s+" + _SALTO + r"{0,5}?" + _JUICIO + r"\b|"
+                    r"\b" + _JUICIO + r"\s+" + _SALTO + r"{0,6}?(?:dismissed|dropped|tossed|thrown out|withdrawn)\b|"
+                    r"(?<!\bno )\b(?:rechazan?|rechaz[oó]|rechazaron|desestiman?|desestim[oó]|desestimaron|archivan?|archiv[oó]|retiran?|retir[oó]|anulan?|anul[oó])\s+(?:(?:la|las|una|el)\s+)?(?:demandas?|investigaci[oó]n)\b|"
+                    r"\b(?:demanda|investigaci[oó]n)\s+(?:[\w.,'-]+\s+){0,5}?(?:desestimada|rechazada|archivada)\b")
+# el juicio sigue vivo o alguien solo pide que se termine
+_JUICIO_VIVO = _r(r"\b(?:reviv\w*|reinstat\w*|appeal\w*|refil\w*|overturn\w*|revers\w*|wants?|seeks?|asks?|urges?|hopes?|fails?|failed|refus\w*|los(?:es?|t)|bids?|motion|effort|"
+                  r"den(?:y|ies|ied)|not|won't|apel\w*|reabr\w*|reabier\w*|revoc\w*|pide\w*|pidi[oó]|busca\w*)\b")
+
+
+def _sin_negados(t: str) -> str:
+    """El titular sin lo malo que se niega o ya se terminó."""
+    t = NEGADO.sub(" ", t)
+    return t if _JUICIO_VIVO.search(t) else JUICIO_CERRADO.sub(" ", t)
+
+
 def signo(t: str) -> tuple[int, str | None]:
-    """(-1, 0, +1) de un titular y la palabra que lo decidió. Si trae algo bueno y algo malo, 0; un negocio frenado, -1."""
+    """(-1, 0, +1) de un titular y la palabra que lo decidió. Si trae algo bueno y algo malo, 0; un negocio frenado, -1;
+    algo malo que se niega o ya se terminó, 0."""
     fr = FRENO.search(t)
     if fr:
         return -1, fr.group(0)
     neg, pos = NEGATIVO.search(t), POSITIVO.search(t)
     if not (neg or pos) or (neg and pos):
         return 0, None
+    if neg:
+        neg = NEGATIVO.search(_sin_negados(t))
+        if not neg:
+            return 0, None
     return (-1 if neg else 1), (neg or pos).group(0)
 
 
