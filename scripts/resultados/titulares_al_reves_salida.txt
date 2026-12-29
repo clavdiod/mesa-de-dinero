@@ -1,7 +1,6 @@
-respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472 | cambian 301 {(-1, 0): 301}
+respuestas {'200': 228, '429': 3} | titulares distintos 11809 | malos antes 3420 | cambian 299 {(-1, 0): 299}
 
 == CAMBIAN (todos)
-- [lawsuit] $50M lawsuit from Chesapeake Walmart mass shooting dismissed 'with prejudice'
 - [Lawsuit] 7-Eleven Dismissed Its Lawsuit Against Nike Over the Convenience Store Air Max 95 Pack
 - [Lawsuit] 7-Eleven Dismisses Lawsuit Against Nike Over Air Max 95 Release
 - [Lawsuit] 7-Eleven Drops Lawsuit Against Nike; Air Max 95 Will Release
@@ -20,7 +19,6 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [lawsuit] Amazon.com defeats lawsuit by Prime Video subscribers over commercials
 - [lawsuit] Amazon.com wins dismissal of NY attorney general lawsuit over worker safety
 - [Lawsuit] Amazon’s Retail Followers Lean Bearish Even As Tech Giant Gets Third-Party Private Label Lawsuit Dismissed
-- [lawsuit] An Uber executive was dropped from a lawsuit involving a woman who was raped by a driver
 - [lawsuit] Anti-trust lawsuit against Tesla dismissed
 - [Lawsuit] App Addiction Plaintiff Drops Meta, Google, Snap Lawsuit (1)
 - [lawsuit] Apple & Amazon iPhone & Mac price fixing lawsuit dismissed
@@ -41,25 +39,23 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [lawsuit] Apple, Visa and Mastercard win dismissal of merchant antitrust lawsuit over payment fees
 - [lawsuit] Attorney: Ray McDonald's lawsuit against accuser is dismissed
 - [Lawsuit] Bank of America Whistleblower Lawsuit Dismissed by Judge
+- [lawsuit] Benchmark Capital drops lawsuit against ex-Uber CEO Kalanick
 - [lawsuit] BioNTech, Pfizer defeat Promosome Covid-19 vaccine patent lawsuit at UPC
 - [Lawsuit] Boeing 737 Max Fraud Lawsuit Tossed for Good After Investor Never Bought Stock
 - [Lawsuit] Boeing Faces Dismissed Lawsuit as Malaysia Airlines Orders 787s
 - [lawsuit] Boeing directors win dismissal of lawsuit over 737 Max blowout (BA:NYSE)
-- [lawsuit] Boeing dropped from federal asbestos lawsuit in St. Louis
-- [layoff] Boeing refuses to rule out further layoffs
-- [layoff] Boeing won't rule out more layoffs after December cuts
 - [lawsuit] CFPB drops lawsuit against Bank of America, JPMorgan Chase and Wells Fargo over Zelle fraud
 - [lawsuit] CFPB drops lawsuit against JPMorgan Chase, Bank of America and Wells Fargo over Zelle fraud
 - [Lawsuit] CPI | PayPal Wins Dismissal of Antitrust Lawsuit Over Merchant Rules
 - [lawsuit] CVS, Walgreens, Walmart opioid lawsuit dismissed by Florida judge
+- [demanda] Central Puerto suma 205 MW en baterías para afrontar los picos de demanda
 - [lawsuit] Chevron drops lawsuit, agrees to pay millions to fund clean air projects in Richmond
 - [lawsuit] Coca-Cola defeats U.S. lawsuit over Diet Coke ads
-- [recall] Coca-Cola issues urgent Coke Zero recall after labelling mix-up
 - [Lawsuit] Coinbase Says S.E.C. Will Drop Crypto Lawsuit (Published 2025)
-- [lawsuit] Coinbase beats much of customer lawsuit over US token sales
 - [lawsuit] Coinbase restores crypto staking in New Jersey after state drops lawsuit
 - [lawsuit] Coinbase wins dismissal of four-year investor lawsuit
 - [lawsuit] Coinbase wins dismissal of lawsuit claiming it sold tokens illegally
+- [demanda] Cortes de luz en verano: cómo se preparan Edenor y Edesur ante una demanda récord prevista
 - [Lawsuit] Court Dismisses Class Action Lawsuit Against Coinbase Over TerraUSD Collapse
 - [Lawsuit] Court Dismisses Musi’s Apple Lawsuit, Sanctions Law Firm for "Baseless" Claims - TorrentFreak
 - [Lawsuit] Court Dismisses Photog’s Copyright Lawsuit Against Nike Over Jumpman Photo
@@ -68,6 +64,7 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [lawsuit] Court dismisses lawsuit against Apple over alleged child sexual abuse material on iCloud
 - [lawsuit] Court dismisses lawsuit over Disney's recreation of Peter Cushing in Rogue One
 - [demanda] Crece la demanda de créditos para el agro en dólares; con Federico Taffarel - Gte. Banco Macro
+- [demanda] Cuáles son las soluciones de YPF Luz y Central Puerto para abastecer la demanda energética de los proyectos mineros
 - [demanda] De la línea blanca a los data centers: así crece la demanda de acero de Ternium
 - [Lawsuit] Digest: OpenAI Extends Ad Pilot Beyond April; X Ad Boycott Lawsuit Dismissed by US Judge; Disney+ Seals RTVE Fast-Stream Deal
 - [Lawsuit] Disney 401k Lawsuit Dismissed: Victory for Walt Disney Co.
@@ -81,17 +78,23 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [Lawsuit] Disney, Universal Studios Captioning Class Action Lawsuit Dismissed
 - [lawsuit] Disney’s free speech lawsuit against Ron DeSantis dismissed by judge after ‘Don’t Say Gay’ row
 - [Lawsuit] Drake Fake Streams Spotify Lawsuit Dismissed by Judge
+- [demanda] EDENOR y EDESUR presentaron ante el ENReGE sus planes para afrontar la demanda del verano
+- [demanda] Edenor difundió recomendaciones para un uso eficiente de la energía y aliviar la demanda eléctrica
 - [demanda] Edenor diseñó un plan de emergencia para la alta demanda de verano
 - [demanda] Edenor y Edesur anticipan un verano de alta demanda eléctrica y más tormentas por El Niño
 - [demanda] Edenor y Edesur presentan planes de verano a la espera de récord de demanda
+- [demanda] Edenor y Edesur presentaron al ENReGE sus planes para un verano con un pico de demanda previsto de 32.000 MW
+- [demanda] Edenor y Edesur presentaron al Ente Regulador (ENReGE) sus planes para afrontar la demanda del verano
 - [demanda] Edenor y Edesur presentaron sus planes para afrontar el verano: prevén récord de demanda eléctrica de 32.000 MW
+- [demanda] Edenor y Edesur presentaron sus planes para afrontar la demanda eléctrica del verano
+- [demanda] Edenor y Edesur presentaron sus planes para el verano ante la previsión de una demanda eléctrica récord
 - [demanda] Edenor y Edesur presentaron sus planes para evitar cortes de luz en un verano con récord de demanda eléctrica
 - [demanda] Edenor y Edesur se preparan para un verano con un nuevo récord de demanda eléctrica y tormentas por El Niño
 - [demanda] Edesur presentó su plan para afrontar el récord de demanda eléctrica de la temporada de calor
+- [demanda] El Hospital Británico de Buenos Aires acuerda con YPF Luz cubrir con energía solar el 80% de su demanda eléctrica
 - [Lawsuit] Elon Musk Drops Lawsuit One Day After Trashing Apple & OpenAI
 - [lawsuit] Elon Musk withdraws antitrust lawsuit against Apple, the dispute with OpenAI continues
 - [lawsuit] Elon Musk, Tesla beat lawsuit over self-driving claims
-- [layoff] Engineering union says Boeing hasn’t ruled out more layoffs after recent 5% announcement
 - [lawsuit] Ex-Apple engineer admits 'expensive mistake' after leak lawsuit is dismissed
 - [Lawsuit] Exxon Lawsuit Against Activist Shareholders Thrown Out
 - [lawsuit] Exxon, other oil companies defeat climate lawsuit by Puerto Rican towns
@@ -123,11 +126,10 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [lawsuit] Google voluntarily dismisses lawsuit against SerpApi
 - [lawsuit] Google wins dismissal of Chegg, Penske Media lawsuits over AI overviews
 - [lawsuit] Google wins dismissal of US consumer lawsuit over mobile search
-- [Lawsuit] H3 Company Drops Out of Nvidia AI Scraping Lawsuit
+- [demanda] Hospital Británico cubrirá el 80% de su demanda eléctrica con energía renovable de YPF Luz
 - [lawsuit] IPIC drops lawsuit against Goldman Sachs over 1MDB scandal
 - [lawsuit] Intel beats shareholder lawsuit over $32 billion stock plunge
 - [lawsuit] Intel shareholder lawsuit dismissed — complaints stemmed from single-day $32B devaluation in 2024
-- [lawsuit] JPMorgan accuser drops lawsuit and vows explosive new filing with ‘full story’ still untold
 - [lawsuit] JPMorgan, Barclays, Fifth Third defeat lawsuit over missed 'red flags' at Tricolor
 - [lawsuit] JPMorgan’s sexual harassment ‘victim’ withdrew lawsuit for ‘corrections,’ father breaks silence
 - [lawsuit] Jamie Dimon, JPMorgan board defeat shareholders' Jeffrey Epstein lawsuit
@@ -170,6 +172,7 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [demanda] La Corte rechazó la demanda del municipio de Escobar contra Edenor por el uso de postes
 - [demanda] La Justicia rechazó una demanda del alfarismo y Ledesma ocupará la banca 19 de la Legislatura
 - [despid] La Provincia frenó los despidos en Techint
+- [demanda] La advertencia del presidente de Edenor sobre el pico de demanda eléctrica esperado para el jueves ante la ola de calor
 - [demanda] La distribuidora Edenor informó que presta el servicio con normalidad ante la creciente demanda
 - [demanda] La justicia rechazó una demanda del banco Macro contra Google Argentina
 - [Lawsuit] Las Vegas Judge Dismisses Lawsuit Against Disney And “Duke Caboom” Character
@@ -179,10 +182,8 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [Lawsuit] Lawsuit Accusing Spotify of Inflating Drake Streams Tossed by Judge
 - [Lawsuit] Lawsuit Against Disney Dropped in Doctor’s Food Allergy Death
 - [Lawsuit] Lawsuit dismissed over McDonald's board's severance pay to fired CEO
-- [despid] Ledesma: la marcha por una navidad sin despidos recibió apoyo popular
 - [paro] Levantan el paro en Molinos Río de la Plata: dictaron la conciliación obligatoria
 - [Lawsuit] Lockheed Martin Gets Aircraft Parts Fraud Lawsuit Thrown Out
-- [demanda] Loma Negra apagó el horno principal de L’Amalí por seis meses por la caída de la demanda de cemento
 - [lawsuit] Lubbock judge dismisses Paxton’s lawsuit against Pfizer
 - [lawsuit] MLC's bundling lawsuit against Spotify dismissed
 - [lawsuit] Mastercard defeats mobile wallet platform’s antitrust lawsuit
@@ -234,9 +235,7 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [Lawsuit] Pfizer Gets 401(k) Plan Fee Lawsuit Tossed
 - [lawsuit] Pfizer beats former compliance director's US whistleblower lawsuit
 - [lawsuit] Pfizer beats hundreds of lawsuits alleging Zoloft birth defects
-- [lawsuit] Pfizer dismissed from US states' drug price-fixing lawsuit
 - [Lawsuit] Plainview Widower Drops Lawsuit Against Disney After Wifes Fatal Allergic Reaction
-- [lawsuit] President Trump drops Jamie Dimon from lawsuit against JPMorgan - report
 - [lawsuit] Realtek dismisses US lawsuit against Broadcom, Avago, without prejudice
 - [Demanda] Rechazan Demanda de la Empresa MARS contra ARCOR por Oposición Infundada al Registro de una Marca
 - [demanda] Rechazan demanda contra el Banco Macro por supuesta estafa digital
@@ -246,7 +245,6 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [Lawsuit] Spotify Beats Streaming Fraud Lawsuit That Claimed Drake Gets Billions of Fake Plays
 - [Lawsuit] Spotify Wins Dismissal of Bot-Farming Lawsuit
 - [Lawsuit] Spotify Wins Dismissal of Lawsuit Over Billions of Alleged Fake Drake Streams
-- [lawsuit] Spotify are trying to get Eminem streaming lawsuit thrown out of court
 - [lawsuit] Spotify bot-farming lawsuit gets dismissed by California judge
 - [lawsuit] Spotify defeats US licensing group's lawsuit over royalties
 - [lawsuit] Spotify wins dismissal of lawsuit claiming it allowed ‘billions’ of fraudulent Drake streams
@@ -263,7 +261,6 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [Suspende] Suspenden el paro bancario de este viernes en Santander, Galicia y Supervielle
 - [lawsuit] Teen drops bellwether lawsuit against Meta, Google, and Snap
 - [paro] Ternium Siderar Haedo: la Asamblea acepta propuesta de la empresa y se levanta el paro
-- [demanda] Ternium alerta presión en la demanda de acero mexicano por aranceles de Trump
 - [Lawsuit] Tesla CEO Elon Musk Drops Lawsuit Against Alameda County
 - [lawsuit] Tesla drops lawsuit against California's Alameda County over coronavirus restrictions
 - [lawsuit] Tesla yellow touchscreen lawsuit dismissed
@@ -287,6 +284,7 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [Lawsuit] Universal Music Beats $750M Lawsuit Over Spotify Equity Filed By ’90s Rap Duo Black Sheep
 - [demanda] Vaca Muerta: Corte Suprema rechazó demanda ambiental contra YPF, Chevron y otra petrolera
 - [demanda] Verano 2026-2027 con récord de demanda: cómo se preparan Edenor y Edesur para evitar cortes de luz
+- [demanda] Verano extremo y demanda récord: la estrategia de Edenor para evitar apagones en los días más calurosos
 - [lawsuit] Vietnam's Gilimex shares tumble after US court dismisses lawsuit against Amazon
 - [lawsuit] Walmart beats verdict under Georgia’s new lawsuit rules
 - [lawsuit] Walmart drops lawsuit against Stamford financial firm
@@ -296,143 +294,143 @@ respuestas {'200': 230, '429': 1} | titulares distintos 11826 | malos antes 3472
 - [lawsuit] Wendy's and McDonald's defeat a lawsuit over their burger marketing
 - [lawsuit] Why a judge dismissed the Jamestown harbormaster's $5 million lawsuit against Starbucks
 - [lawsuit] With development deal done, Disney withdraws last lawsuit against DeSantis
+- [demanda] YPF Luz cubrirá demanda eléctrica del Hospital Británico con energía renovable
 - [lawsuit] iCloud $32.8B CSAM lawsuit dismissed, Apple protected under Section 230 laws
-- [lawsuit] £340 MILLION SHOWDOWN: Uber dismisses blockbuster black cab lawsuit as “completely unfounded” in High Court battle
 - [Lawsuit] ‘Bridgerton The Musical’ Lawsuit Tossed By Netflix As UK Performances Of Live Show Cancelled – Update
 - [Lawsuit] ‘Car Thing’ Class Action Lawsuit Voluntarily Dismissed After Spotify Begins Issuing Refunds
 - [Lawsuit] ‘Cars’ Copyright Lawsuit Dismissed in Win for Disney
 - [lawsuit] ’13 Reasons Why’ suicide lawsuit against Netflix dismissed by judge
 
-== SIGUEN MALOS y tienen palabras parecidas (275; muestra de 90)
-- [lawsuit] Article | Judge denies summary judgment for cab companies in Uber lawsuit
-- [paro] Cierre de Pampa Energía: El SOEPU no descarta un paro por tiempo indeterminado en las demás plantas del complejo
+== SIGUEN MALOS y tienen palabras parecidas (281; muestra de 90)
+- [cierra la planta] Arcor cierra la planta de La Campagnola en Mar del Plata y deja a 75 trabajadores sin empleo
 - [quiebra] Cheques rechazados, falsificación y fraude: piden la quiebra de Guillermo Marín, hermano del CEO de YPF
-- [Lawsuit] New York City Lawsuit Against Exxon, BP, Shell Over Climate Change Dismissed
-- [Lawsuit] Ex- Disney Star Kyle Massey Denies Sexual Misconduct Claims After 13-Year-Old Girl Files $1.5M Lawsuit
-- [lawsuit] McDonald's loses bid to dismiss McRib lawsuit over what's really in the sandwich
-- [lawsuit] Judge won't dismiss McRib class-action lawsuit against McDonald's
-- [lawsuit] JPMorgan sexual harassment lawsuit dismissed, refiling expected
-- [lawsuit] Apple says US antitrust lawsuit should be dismissed
-- [sancion] El Gobierno sancionará a Edenor y Edesur por dejar hasta 570.000 usuarios sin servicio eléctrico a lo largo del fin de semana
-- [lawsuit] Singapore court denies xAI’s requests for documents in lawsuit against Apple and OpenAI
-- [Lawsuit] Penske Media Lawsuit Against Google for AI Search Summaries of Articles Dismissed by Judge
-- [demanda] Verano extremo y demanda récord: la estrategia de Edenor para evitar apagones en los días más calurosos
-- [lawsuit] Nvidia denies pirate e-book sites are “shadow libraries” to shut down lawsuit
-- [Lawsuit] Starbucks Settles Florida DEI Lawsuit, Denies Wrongdoing And Pays $1 Million
-- [lawsuit] Uber denies rides to passengers with disabilities, Justice Department claims in lawsuit
-- [Lawsuit] Lawsuit Against Netflix Over ‘13 Reasons Why’ Suicide Scene Dismissed
-- [lawsuit] Walmart encampment property owner pushes back against city’s lawsuit, denies allegations
-- [Lawsuit] Appeals Court Denies Fox Petition In Netflix Exec-Poaching Lawsuit
-- [layoff] Nike shares drop as retailer posts disappointing sales, announces layoffs as part of restructuring
-- [lawsuit] Judge denies Apple’s attempt to dismiss a class-action lawsuit over AirTag stalking
-- [lawsuit] Tesla wins again as lawsuit challenging Autopilot claims is dismissed
-- [lawsuit] Walmart denies alleged discriminatory name calling and item search claimed in lawsuit at Penticton store
-- [lawsuit] Supreme Court tosses Nvidia appeal to dismiss shareholders’ fraud lawsuit
-- [paro] Gremio amenaza con paro si Edenor y Edesur no abonan los pagos acordados
-- [lawsuit] Walmart homeless camp property owner denies claims in city lawsuit
-- [lawsuit] Starbucks says sugar-free lawsuit allegations have no merit
-- [Lawsuit] Starbucks Settles Florida DEI Lawsuit, Agrees to No Race or Sex Preferences Nationwide
-- [Lawsuit] Lawsuit Accusing Elon Musk and Tesla of Rigging Dogecoin Dismissed
-- [Lawsuit] Case Closed: Johnny Cash’s Estate & Coca-Cola Agree To Dismiss Vocal Impersonation Lawsuit
-- [Lawsuit] Lawsuit over Apple's miserly 5GB iCloud plan is dismissed
-- [Lawsuit] Chirayu Rana vs Lorna Hajdini: Former JPMorgan Employee Denies Faking Father’s Death, Attorney Reveals It Was For ‘Dad-Like’ Figure Amid Explosive Harassment Lawsuit
-- [Lawsuit] Court Denies Netflix's Motion to Dismiss in "Operation: Varsity Blues" Defamation Lawsuit
-- [Lawsuit] Court Denies Amazon’s Motion to Dismiss Consumers’ Lawsuit Regarding Price-Gouging
-- [recall] AMD claims it had no knowledge of fake Ryzen 5 7430U CPUs in Chuwi laptops — Chinese vendor announces recall of products and refunds, PCB manufacturer could be culprit
-- [despid] Trabajadores de Molinos Río de la Plata celebraron un convenio para evitar despidos por 18 meses
+- [lawsuit] Capital One dismissal bid puts Trump's JPMorgan Chase "political debanking" lawsuit in sharper focus
+- [lawsuit] Netflix, other streaming companies want East St. Louis lawsuit dismissed
 - [Lawsuit] Elon Musk Denies Epstein Advisory Links Amid U.S. Virgin Islands Subpoena in JPMorgan Lawsuit
-- [Lawsuit] Chevron Ecuador Lawsuit: $224M Claim, No Class Action
-- [lawsuit] Black McDonald’s franchise owners’ lawsuit is narrowed after judge dismisses hundreds of claims
-- [suspende] Juicio por YPF: la jueza Preska rechazó el planteo argentino de suspender la transferencia de acciones
-- [Lawsuit] Tesla Moves To Dismiss Model S Door Handle Lawsuit Over Obscure Technicalities
-- [lawsuit] Fidelity unit warns of 'massive outages across major Fidelity platforms,' in new lawsuit, unless Broadcom walks backs threat to terminate software subscription without price spike
-- [Lawsuit] Kiefer Sutherland Strongly Denies Uber Driver’s Assault Allegations Following Arrest & Lawsuit
-- [despid] Molinos Río de la Plata firmó un acuerdo para no realizar despidos por 18 meses
-- [suspende] Trading of single-stock perpetual swaps on platforms such as Coinbase has been suspended! U.S. judge cites excessive risk, orders halt within seven days.
-- [despid] ¡No a los despidos en el Grupo MIRGOR!
-- [lawsuit] U.S. judge dismisses part of Alibaba counterfeit goods lawsuit
-- [Lawsuit] Judge Denies Disney’s Bid to Dismiss Gina Carano’s Wrongful Termination Lawsuit
-- [Lawsuit] Pfizer Wins Dismissal From Broad Generic Drug Antitrust Lawsuit
-- [lawsuit] JPMorgan says Trump still has a personal bank account as it seeks to toss $5B 'debanking' lawsuit
-- [lawsuit] Northrop Grumman wins dismissal in 401(k) plan forfeiture lawsuit
-- [lawsuit] Tyra Banks faces Netflix push to dismiss defamation lawsuit over America's Next Top Model documentary
-- [lawsuit] Oracle drops Wisconsin data center power transmission cost lawsuit
-- [lawsuit] Former Activision CEO Bobby Kotick says lawsuit opposing Microsoft-Activision deal was secretly meant to help The Embracer Group (Embracer, “humbled,” denies involvement)
-- [lawsuit] Penske Media lawsuit over Google AI Overviews dismissed
-- [Lawsuit] Lorna Hajdini Denies JPMorgan Co-Worker's Sexual Harassment Lawsuit That Was Removed
-- [Lawsuit] Federal Judge Allows Lawsuits Against JPMorgan to Continue After Dismissing Several Claims Made by VI DOJ, Jane Doe
-- [Suspende] Suspended Schlumberger workers demand full severance package
-- [despid] Vuoto reclamó a Mirgor que revierta los despidos: “Esto no es reestructurar, es castigar a los trabajadores”
-- [suspende] Caputo suspende orden de desinversión a YPF mientras avanza la venta de Metrogas a Edenor
-- [lawsuit] OpenAI asks for Apple's trade secrets lawsuit to be dismissed, says it was filed without 'adequate investigation'
-- [suspends dividend] Intel slashes 15,000 jobs and suspends dividend to better compete with chip rivals Nvidia and AMD
-- [Lawsuit] Netflix’s Motion to Dismiss ‘Baby Reindeer’ Lawsuit Denied by Judge
-- [lawsuit] Not surprised, movement says after McDonald’s drops lawsuit
-- [lawsuit] Judge denies Apple request to dismiss iPhone 7 'Loop Disease' class action lawsuit
-- [suspende] Mirgor comenzó a suspender trabajadores y la medida podría alcanzar a 100 operarios en Río Grande
-- [Lawsuit] Lawsuit Accusing Spotify Of Allegedly Allowing Billions Of Fraudulent Streams On Drake’s Music Dismissed
-- [perdió] Cresud perdió más de 2500 millones de pesos en el negocio agrícola que no pudieron ser compensados con los buenos resultados ganaderos
-- [lawsuit] Judge rejects Apple's request to toss out lawsuit over AirTag stalking
-- [Lawsuit] Disney Wrongful Death Lawsuit Should Be Dismissed Because Of Disney+ Subscription, Says Company
-- [lawsuit] Judge tosses former Nike senior director’s pay discrimination lawsuit
-- [Lawsuit] Woody Allen Faces Legal Setback in Lawsuit Against Amazon as 4 Claims Dismissed
-- [lawsuit] US judge dismisses some claims in Uber sexual assault lawsuits
-- [sanción] Secretaría de Medio Ambiente sigue sin definir sanción a Ternium tras derrame en arroyo La Talaverna
-- [despid] Mirgor, el grupo empresario de los Caputo, dejó sin efecto temporalmente los 100 despidos en Tierra del Fuego pero los convirtió en suspensiones hasta el 8 de octubre
-- [Probe] Judge Dismisses Exxon Lawsuit Against Climate Change Probe
-- [Lawsuit] RBX Appeals Spotify Bot-Streaming Lawsuit Dismissal
-- [Lawsuit] Federal Court Denies Dismissal Of EEOC Lawsuit Over Coca-Cola’s Female Employee Retreat
-- [despid] Leandro Strachenco denunció despidos y paritarias sin firmar en Pampa Energía de Zárate
-- [lawsuit] New York Supreme Court denies ExxonMobil’s motion to dismiss InterOil lawsuit
-- [Lawsuit] Lawsuit claiming Uber hid Dutch tax haven is dismissed by US judge
-- [Lawsuit] Spotify Streaming Fraud Lawsuit That Claimed Drake Gets Billions of Fake Plays Dismissed by Judge
-- [Probe] Paxton Drops Challenge as Exxon Mobil Probe Shifts
+- [Lawsuit] McDonald's Loses Bid to Toss McRib Lawsuit Over Missing Rib Meat
 - [lawsuit] Judge questions Starbucks bid to toss ethical sourcing class action lawsuit
-- [suspende] Mirgor y la UOM llegaron a Relaciones Laborales con un acuerdo para suspender los despidos
+- [lawsuit] JPMorgan accuser drops lawsuit and vows explosive new filing with ‘full story’ still untold
+- [Lawsuit] Apple Wants App Store Antitrust Class Action Lawsuit Dismissed
+- [sancion] Edesur y Edenor sancionarán a usuarios por irregularidades en el consumo energético: ¿Cómo evitar pagar una mu
+- [despid] SUTEF rechaza los más de 300 despidos en el Grupo Mirgor y se solidariza con las y los trabajadores metalúrgicos
+- [Probe] Paxton Drops Challenge as Exxon Mobil Probe Shifts
+- [Lawsuit] Uber Secures Dismissal of £340 Million London Taxi Lawsuits
+- [lawsuit] Northrop Grumman wins dismissal in 401(k) plan forfeiture lawsuit
+- [Lawsuit] Spotify Streaming Fraud Lawsuit That Claimed Drake Gets Billions of Fake Plays Dismissed by Judge
+- [lawsuit] US securities regulator files to dismiss lawsuit against Coinbase
+- [despid] La negociación no frenó los despidos: otros 30 trabajadores quedaron afuera de Mirgor
+- [lawsuit] Walmart homeless camp property owner denies claims in city lawsuit
+- [lawsuit] Amazon loses bid to get lawsuit connected to ‘suicide kits’ dismissed
+- [Lawsuit] New York City Lawsuit Against Exxon, BP, Shell Over Climate Change Dismissed
+- [Suspende] Suspended Schlumberger workers demand full severance package
+- [lawsuit] McDonald’s McRib lawsuit moves forward as judge rejects dismissal
+- [Lawsuit] One Venti Mocha, Hold the Frivolous Lawsuit: Case Against Starbucks Dismissed
+- [lawsuit] Raytheon asks judge to toss Tomahawk-warhead lawsuit
+- [sancion] El Gobierno sancionará a Edenor y Edesur por dejar hasta 570.000 usuarios sin servicio eléctrico a lo largo del fin de semana
+- [lawsuit] Exxon bid to dismiss Connecticut climate lawsuit fails
+- [despid] Conflicto laboral en Pampa Energía de Campana: denuncian tres despidos y más de dos años sin aumentos salariales
 - [suspende] Comerciantes suspenden las compras: Arcor envió listas con subas que cuadruplican la inflación
-- [lawsuit] US securities regulator to drop lawsuit against Coinbase, firm says
-- [Lawsuit] Netflix And Mo'Nique Mutually Agree To Dismiss Lawsuit Over 'Discriminatory' Offer
-- [concurso preventivo] Tras 18 años, Sociedad Comercial del Plata levantó su concurso preventivo
+- [Lawsuit] 9th Circuit Affirms Dismissal of Long-Running Intel Investment Lawsuit
+- [Lawsuit] Case Closed: Johnny Cash’s Estate & Coca-Cola Agree To Dismiss Vocal Impersonation Lawsuit
+- [quiebra] El Club Loma Negra apeló la sentencia millonaria aunque no descarta "el cierre, concurso o quiebra"
+- [suspende] Caputo suspende orden de desinversión a YPF mientras avanza la venta de Metrogas a Edenor
+- [lawsuit] Attorney General Ken Paxton appeals dismissal of lawsuit against Pfizer, Inc.
+- [lawsuit] Judge rejects Bank of America's motion to dismiss 'misuse' of 401(k) forfeited funds lawsuit
+- [lawsuit] The ‘beige Amazon influencer’ lawsuit is headed for dismissal
+- [Lawsuit] Federal Court Denies Dismissal Of EEOC Lawsuit Over Coca-Cola’s Female Employee Retreat
+- [lawsuit] Judge tosses former Nike senior director’s pay discrimination lawsuit
+- [despid] Mirgor, el grupo empresario de los Caputo, dejó sin efecto temporalmente los 100 despidos en Tierra del Fuego pero los convirtió en suspensiones hasta el 8 de octubre
+- [Lawsuit] Lawsuit accusing Dothan McDonald’s of putting chemicals in coffee dismissed
+- [lawsuit] £340 MILLION SHOWDOWN: Uber dismisses blockbuster black cab lawsuit as “completely unfounded” in High Court battle
+- [Lawsuit] Spotify Wins Permanent Dismissal Of Lawsuit Over Fraudulent Drake Streams
+- [lawsuit] JPMorgan’s Lorna Hajdini denies sexual assault allegations by ‘Indian’ ex-colleague, calls lawsuit a ‘fabrication’ | Hindustan Times
+- [Lawsuit] Penske Media Lawsuit Against Google for AI Search Summaries of Articles Dismissed by Judge
+- [suspends dividend] Intel slashes 15,000 jobs and suspends dividend to better compete with chip rivals Nvidia and AMD
+- [layoff] Nike shares drop as retailer posts disappointing sales, announces layoffs as part of restructuring
+- [suspende] Juicio por YPF: la jueza Preska rechazó el planteo argentino de suspender la transferencia de acciones
+- [Lawsuit] Starbucks Settles Florida DEI Lawsuit, Denies Wrongdoing And Pays $1 Million
+- [lawsuit] Superior Court judge rejects Chevron’s motion to dismiss landmark climate change lawsuit
+- [lawsuit] OpenAI asks for Apple's trade secrets lawsuit to be dismissed, says it was filed without 'adequate investigation'
+- [Lawsuit] Federal Judge Allows Lawsuits Against JPMorgan to Continue After Dismissing Several Claims Made by VI DOJ, Jane Doe
+- [layoff] PayPal layoffs: Indian employees face major cuts as company follows Oracle-style ‘no-notice’ exit strategy
+- [Lawsuit] Lockheed Martin Fails to Toss Retirement Mismanagement Lawsuit
+- [Lawsuit] UMG Responds to Drake’s Lawsuit. Denies Conspiring with Spotify to Inflate Kendrick Lamar’s Streams
+- [Lawsuit] Texas Appeals Court Upholds Dismissal of Johnson & Johnson and Kenvue Inc. From Tylenol Autism Lawsuit
+- [lawsuit] SGI denies no-fault benefits claim after lawsuit against McDonald's fails
+- [Lawsuit] Tesla Files To Dismiss Model S Defective Door Handle Lawsuit
+- [Lawsuit] CPI | Disney Wins Dismissal of Most Claims in FuboTV Streaming Lawsuit
+- [Lawsuit] Odell Beckham Jr. Scores Win In Court, Judge Won't Dismiss Nike Lawsuit
+- [Tumbles 13%] INTW 2X Intel ETF Tumbles 13% as Intel Drops Amid Shareholder Lawsuit and AI Chip Selloff; Taiwan Semiconductor Falls 5%
+- [lawsuit] Netflix faces lawsuit, executive claims retreat disclosure led to dismissal
+- [layoff] No Wichita machinists affected by Boeing layoffs
+- [Lawsuit] Judge Denies Disney’s Bid to Dismiss Gina Carano’s Wrongful Termination Lawsuit
+- [lawsuit] Microsoft, OpenAI try to dismiss AI copyright lawsuit
+- [Lawsuit] Kiefer Sutherland Strongly Denies Uber Driver’s Assault Allegations Following Arrest & Lawsuit
+- [Lawsuit] Court Denies Netflix's Motion to Dismiss in "Operation: Varsity Blues" Defamation Lawsuit
+- [lawsuit] Judge denies Uber's attempt to stop CEO from testifying in Georgia sex trafficking lawsuit
+- [Despid] Despidos en Mirgor: la UOM Río Grande anticipa que el conflicto seguirá en la Justicia porque la empresa de los Caputo se niega a reincorporar a los delegados
+- [lawsuit] Judge dismisses part of D.C.'s tax lawsuit against Michael Saylor, MicroStrategy
 - [lawsuit] Wrongful death lawsuit against Disney in fatal monorail crash dismissed
+- [Lawsuit] Tesla’s Effort To Short-Circuit Nikola Lawsuit Fizzles As Patent Office Denies Door Argument
+- [despid] Vuoto tras los despidos en Mirgor: “No es reestructurar, es castigar”
+- [Lawsuit] Tesla Moves To Dismiss Model S Door Handle Lawsuit Over Obscure Technicalities
+- [despid] Mirgor apunta a los delegados por el no acuerdo que derivó en una represalia de despidos
+- [probe] Japan antitrust agency closes Broadcom software-licensing probe without action
+- [layoff] Some Boeing workers face a second layoff in three years. This time, they could leave without severance
+- [Lawsuit] Ex- Disney Star Kyle Massey Denies Sexual Misconduct Claims After 13-Year-Old Girl Files $1.5M Lawsuit
+- [Lawsuit] Lawsuit claiming Apple Watch sensor exhibits 'racial bias' is dismissed
+- [Lawsuit] Netflix’s Motion to Dismiss ‘Baby Reindeer’ Lawsuit Denied by Judge
+- [Lawsuit] Lawsuit Claiming Elon Musk, Tesla Rigged Dogecoin Dismissed
+- [lawsuit] President Trump drops Jamie Dimon from lawsuit against JPMorgan - report
+- [lawsuit] Pfizer, BioNTech, Moderna dealt blow in effort to dismiss mRNA patent lawsuits (PFE:NYSE)
+- [lawsuit] Judge denies Apple’s motion to dismiss Brent Sexton’s lawsuit
+- [despid] Mirgor aplicará el primer banco de horas tras la reforma laboral y busca evitar despidos en el sector
+- [Lawsuit] Coca-Cola Secures Dismissal of 401(k) Fund, Forfeiture Lawsuit
+- [concurso preventivo] Tras 18 años, Sociedad Comercial del Plata levantó su concurso preventivo
+- [Lawsuit] NFL, Fanatics Antitrust Lawsuit Over Amazon Sales Dismissed
+- [Lawsuit] CPI | Judge Denies Amazon's Bid to Dismiss FTC Lawsuit Over Prime Membership Practices
+- [multa] Y aún no aplica Estado multa contra Ternium
+- [Block Novo-Metsera Deal] Delaware Court Denies Pfizer’s Bid To Block Novo-Metsera Deal
+- [lawsuit] Judge denies Apple request to dismiss iPhone 7 'Loop Disease' class action lawsuit
 
-== SIGUEN MALOS por 'demanda' (73; muestra de 40)
-- Edesur aumenta capacidad de subestación en Yaguate para atender demanda de casi 26,000 usuarios
-- YPF: 15 estados de EE.UU. avalan la demanda contra Argentina
-- Cortes de luz en verano: cómo se preparan Edenor y Edesur ante una demanda récord prevista
-- La demanda contra YPF por los pasivos ambientales en Comodoro quedó frenada por una disputa judicial, pero “suma apoyos de la comunidad”
-- Techint inició una millonaria demanda al estado por los subsidios de Vaca Muerta
-- Caso YPF: Burford apeló ante la Corte Suprema de EE.UU. para intentar reflotar la demanda de US$ 16.100 millones
-- Accionistas demandaron a Loma Negra en EEUU: la acusan de omitir datos sobre la economía argentina
-- YPF reclama al Municipio más de 50 millones de deuda por combustibles: hay demanda en la Justicia
-- El dueño de Ternium demanda a Macri por violación al derecho de propiedad
-- Edenor y Edesur presentaron sus planes para el verano ante la previsión de una demanda eléctrica récord
-- Central Puerto suma 205 MW en baterías para afrontar los picos de demanda
-- Juicio por YPF: los fondos que perdieron iniciaron una demanda contra la Argentina ante un tribunal del Banco Mundial
-- u$s130 millones en deuda: Tecpetrol y Pampa Energía demandan a Enarsa por pagos atrasados
-- El dueño italiano de Edesur y la represa El Chocón se prepara para demandar al país en el CIADI
-- Pampa Energía y Kaszek preparan un data center de IA en la Patagonia que demandaría US$ 10.000 millones
-- Entablan una demanda contra Ledesma por la falta de aportes sindicales
-- Vecina de Quilmes gana demanda contra Edesur tras casi 10 años de lucha
-- Edenor presta servicio con normalidad ante la creciente demanda por la ola de calor - El Economista
-- Información para adherirse a la demanda colectiva contra Edesur y otros
-- Causa YPF: un abogado designado por Milei ahora trabaja para el fondo que demanda al país
-- Comodoro Rivadavia demandará a YPF en la Justicia por los daños ambientales
-- Por "uso ilegal de una patente", presentan demanda para que se anule la privatización de Transener
-- Sernac se suma a demanda contra Metrogas por sobreprecio del gas licuado
-- Tribunal de Defensa de la Libre Competencia acoge demanda de Generadora Metropolitana contra Metrogas
-- Edenor difundió recomendaciones para un uso eficiente de la energía y aliviar la demanda eléctrica
-- YPF: un fallo de la jueza de Nueva York cerraría la demanda y evitaría el pago de US$16.000 millones a los fondos buitre
-- ALUAR fue demandada por daño ambiental colectivo
-- Juicio por YPF: Burford reclama US$ 14.400 millones a la Argentina en una nueva demanda ante el CIADI
-- Aluar reduce a la mitad su producción ante la menor demanda por el impacto del coronavirus
-- Central Puerto expande su frontera solar en San Juan para abastecer la demanda minera
-- Goles en contra por YPF: abogado promovido por el gobierno y una frase de Milei apoyan nueva demanda de fondo buitre, ahora en el Ciadi
-- Admiten demanda contra el Banco Macro
-- Demanda por YPF: la jueza Loretta Preska dejó sin efecto su sentencia y cerró formalmente el caso
-- Verano extremo y demanda récord: la estrategia de Edenor para evitar apagones en los días más calurosos
-- Cuáles son las soluciones de YPF Luz y Central Puerto para abastecer la demanda energética de los proyectos mineros
-- Presentan una demanda judicial para anular el acuerdo entre Chubut e YPF
+== SIGUEN MALOS por 'demanda' (60; muestra de 40)
+- DPEC informa: Maniobras de Transferencia de Demandas solicitadas por TRANSENER SA
+- Loma Negra apagó el horno principal de L’Amalí por seis meses por la caída de la demanda de cemento
 - La jueza Preska cerró la demanda por la estatización de YPF
-- Edenor y Edesur presentaron al Ente Regulador (ENReGE) sus planes para afrontar la demanda del verano
+- Caso YPF: Burford apeló ante la Corte Suprema de EE.UU. para intentar reflotar la demanda de US$ 16.100 millones
+- El dueño de Ternium demanda a Macri por violación al derecho de propiedad
+- Loma Negra paraliza hasta fin de año el principal horno por baja demanda y exceso de stock
+- Juicio por YPF: Preska cerró la demanda y dejó a los buitres sin argumentos contra la expropiación
+- Pampa Energía y Kaszek preparan un data center de IA en la Patagonia que demandaría US$ 10.000 millones
+- YPF: un fallo de la jueza de Nueva York cerraría la demanda y evitaría el pago de US$16.000 millones a los fondos buitre
+- Aluar reduce a la mitad su producción ante la menor demanda por el impacto del coronavirus
+- Vecina de Quilmes gana demanda contra Edesur tras casi 10 años de lucha
+- ALUAR fue demandada por daño ambiental colectivo
+- Tribunal de Defensa de la Libre Competencia acoge demanda de Generadora Metropolitana contra Metrogas
+- Demanda por YPF: la jueza Loretta Preska dejó sin efecto su sentencia y cerró formalmente el caso
+- Lanús demanda a Edesur por los cortes de luz
+- Corte declara admisible demanda de ODECU en contra de Metrogas
+- Comodoro Rivadavia demanda a YPF y a la Comisión Nacional de Valores por pasivos ambientales
+- Sin comida para los buitres: la jueza Preska cerró la demanda por la estatización de YPF
+- YPF: Preska cerró la demanda y solo queda la instancia de la Corte Suprema de Estados Unidos
+- Presentaron una demanda para anular el acuerdo entre Chubut e YPF por los pasivos ambientales
+- Por menor demanda, Arcor paraliza la producción de su planta de Arroyito
+- Fundación Huésped y Pampa Energía unen esfuerzos para responder a una demanda creciente: la atención de la salud sexual
+- Causa YPF: un abogado designado por Milei ahora trabaja para el fondo que demanda al país
+- Presentan una demanda judicial para anular el acuerdo entre Chubut e YPF
+- Ternium alerta presión en la demanda de acero mexicano por aranceles de Trump
+- La demanda contra YPF por los pasivos ambientales en Comodoro quedó frenada por una disputa judicial, pero “suma apoyos de la comunidad”
+- El dueño italiano de Edesur y la represa El Chocón se prepara para demandar al país en el CIADI
+- Techint inició una millonaria demanda al estado por los subsidios de Vaca Muerta
+- Telecom Argentina colocó Obligaciones Negociables por USD 600 millones con una demanda institucional récord
+- Avanza en Wall Street la demanda contra Ternium por la caída de las acciones
+- Por "uso ilegal de una patente", presentan demanda para que se anule la privatización de Transener
+- Diputados interpondrán demanda en la SVS contra Metrogas por cobros injustificados a los consumidores
+- Accionistas demandaron a Loma Negra en EEUU: la acusan de omitir datos sobre la economía argentina
+- Ternium prevé caída de demanda local de acero en el segundo semestre
+- Juicio por YPF: Burford reclama US$ 14.400 millones a la Argentina en una nueva demanda ante el CIADI
+- Juicio por YPF: los fondos que perdieron iniciaron una demanda contra la Argentina ante un tribunal del Banco Mundial
+- YPF: 15 estados de EE.UU. avalan la demanda contra Argentina
+- u$s130 millones en deuda: Tecpetrol y Pampa Energía demandan a Enarsa por pagos atrasados
+- Edenor anuncia obras para cubrir la demanda de Pilar
 - Por no responder una demanda de accionistas, un juez de Nueva York declaró a Ternium "en falta" legal
-- Edenor y Edesur presentaron sus planes para afrontar la demanda eléctrica del verano
