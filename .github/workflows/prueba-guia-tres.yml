@@ -3,7 +3,7 @@ name: prueba-guia-tres
 on:
   push:
     branches: [claude/prueba-guia-tres]
-    paths: ["scripts/probar_tope_anual.py", ".github/workflows/prueba-guia-tres.yml"]
+    paths: ["scripts/probar_frenos_anuales.py", ".github/workflows/prueba-guia-tres.yml"]
 permissions:
   contents: write  # solo para guardar la salida en esta misma rama
 concurrency: {group: prueba-guia-tres, cancel-in-progress: true}
@@ -18,10 +18,10 @@ jobs:
       - run: pip install -r requirements.txt pandas
       - run: |
           mkdir -p scripts/resultados
-          PYTHONPATH=. python -W ignore scripts/probar_tope_anual.py > scripts/resultados/tope_anual_salida.txt 2>&1 || true
-          cat scripts/resultados/tope_anual_salida.txt
+          PYTHONPATH=. python -W ignore scripts/probar_frenos_anuales.py > scripts/resultados/frenos_anuales_salida.txt 2>&1 || true
+          cat scripts/resultados/frenos_anuales_salida.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scripts/resultados
-          git commit -m "Salida de la prueba del tope de pérdida anual"
+          git commit -m "Salida de la prueba de los frenos anuales"
           git push origin HEAD:claude/prueba-guia-tres
