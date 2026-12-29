@@ -1,0 +1,52 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ADS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] AKOBD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS papeles 353 ruedas 2512 2016-12-29 2026-12-28
+@@ CEDEARS pbo MENU {"opciones": 10, "ruedas": 2251, "PBO": 0.9, "PIERDE": 10.3, "sharpe_elegida_adentro_y_afuera": [0.56, 0.48], "mas_elegidas_pct": {"cazador_gap_60": 91.0, "cazador_gap_20": 7.0, "wallstreet_60": 2.0, "cazador_maximo52_60": 0.0}, "pasa": true}
+@@ CEDEARS opciones MENU {"cazador_gap_60": [7.9, 0.55], "cazador_gap_20": [3.4, 0.15], "wallstreet_60": [0.2, 0.02], "cazador_maximo52_60": [-1.3, -0.12], "cazador_tendencia_60": [-1.9, -0.18], "cazador_maximo52_20": [-9.6, -0.62], "cazador_tendencia_20": [-10.2, -0.85], "cazador_contraccion_60": [-6.3, -0.86], "wallstreet_20": [-8.6, -0.92], "cazador_contraccion_20": [-16.0, -1.6]}
+@@ CEDEARS calibracion MENU sin ventaja {"PBO_mediana_p10_p90": [49.6, 16.2, 79.4], "PIERDE_mediana": 42.9, "pasan_pct": 7.0}
+@@ CEDEARS calibracion MENU una con Sharpe 1 {"PBO_mediana_p10_p90": [4.5, 0.1, 19.5], "PIERDE_mediana": 4.9, "pasan_pct": 85.5}
+@@ CEDEARS pbo MENU sin costos {"opciones": 10, "ruedas": 2251, "PBO": 20.2, "PIERDE": 2.3, "sharpe_elegida_adentro_y_afuera": [1.0, 0.64], "mas_elegidas_pct": {"cazador_gap_60": 52.0, "cazador_gap_20": 30.0, "wallstreet_60": 9.0, "wallstreet_20": 6.0}, "pasa": false}
+@@ CEDEARS opciones MENU sin costos {"cazador_gap_60": [13.2, 0.91], "cazador_gap_20": [18.5, 0.8], "wallstreet_60": [5.4, 0.62], "wallstreet_20": [5.4, 0.58], "cazador_tendencia_20": [5.1, 0.43], "cazador_maximo52_60": [4.2, 0.4], "cazador_maximo52_20": [5.9, 0.38], "cazador_tendencia_60": [3.4, 0.33], "cazador_contraccion_20": [0.1, 0.01], "cazador_contraccion_60": [-0.9, -0.12]}
+@@ CEDEARS pbo AMPLIO {"opciones": 24, "ruedas": 2251, "PBO": 3.9, "PIERDE": 15.3, "sharpe_elegida_adentro_y_afuera": [0.56, 0.45], "mas_elegidas_pct": {"cazador_gap_60": 87.0, "cazador_gap_20": 5.0, "cazador_gap_10": 5.0, "wallstreet_60": 2.0}, "pasa": true}
+@@ CEDEARS opciones AMPLIO {"cazador_gap_60": [7.9, 0.55], "cazador_gap_20": [3.4, 0.15], "cazador_gap_40": [2.4, 0.14], "wallstreet_60": [0.2, 0.02], "cazador_gap_10": [-2.9, -0.1], "cazador_maximo52_60": [-1.3, -0.12], "cazador_tendencia_60": [-1.9, -0.18], "cazador_tendencia_40": [-2.5, -0.23], "wallstreet_40": [-2.5, -0.28], "cazador_maximo52_40": [-5.0, -0.4], "panico_40": [-7.1, -0.5], "cazador_maximo52_20": [-9.6, -0.62], "panico_60": [-7.5, -0.65], "panico_20": [-14.7, -0.82], "cazador_tendencia_20": [-10.2, -0.85], "cazador_contraccion_60": [-6.3, -0.86], "wallstreet_20": [-8.6, -0.92], "cazador_maximo52_10": [-17.9, -1.08], "cazador_contraccion_40": [-9.7, -1.17], "panico_10": [-32.1, -1.59], "cazador_contraccion_20": [-16.0, -1.6], "cazador_tendencia_10": [-26.6, -2.04], "wallstreet_10": [-22.3, -2.34], "cazador_contraccion_10": [-29.7, -2.7]}
+@@ CEDEARS eleccion {"vueltas": 19, "activa_de_cada_100": {"cazador_tendencia": 0.0, "cazador_maximo52": 5.0, "cazador_gap": 95.0, "cazador_contraccion": 0.0}, "plazo_elegido": {"20": 7, "60": 12}, "compras_activas_y_apagadas": [789, 13410], "prometia_contra_el_promedio": 3.47, "activas_contra_grupo_neto": [0.51, [-2.11, 2.82]], "apagadas_contra_grupo_neto": [-0.73, [-1.31, -0.17]], "activas_menos_apagadas": [1.24, [-1.66, 3.76]], "pasa": false}
+@@ SP500 papeles 340 ruedas 6287 2002-01-02 2026-12-28
+@@ SP500 pbo MENU {"opciones": 10, "ruedas": 6026, "PBO": 0.0, "PIERDE": 39.4, "sharpe_elegida_adentro_y_afuera": [0.05, 0.05], "mas_elegidas_pct": {"cazador_gap_60": 100.0, "cazador_gap_20": 0.0, "cazador_tendencia_20": 0.0, "cazador_tendencia_60": 0.0}, "pasa": false}
+@@ SP500 opciones MENU {"cazador_gap_60": [0.5, 0.05], "cazador_gap_20": [-6.6, -0.41], "wallstreet_60": [-4.4, -0.8], "cazador_maximo52_60": [-7.2, -0.92], "cazador_tendencia_60": [-7.3, -0.93], "cazador_contraccion_60": [-9.5, -1.44], "cazador_maximo52_20": [-18.0, -1.84], "cazador_tendencia_20": [-18.2, -2.02], "wallstreet_20": [-12.2, -2.07], "cazador_contraccion_20": [-20.5, -2.47]}
+@@ SP500 calibracion MENU sin ventaja {"PBO_mediana_p10_p90": [47.1, 16.6, 79.2], "PIERDE_mediana": 47.7, "pasan_pct": 9.0}
+@@ SP500 calibracion MENU una con Sharpe 1 {"PBO_mediana_p10_p90": [0.0, 0.0, 3.1], "PIERDE_mediana": 0.0, "pasan_pct": 98.5}
+@@ SP500 pbo MENU sin costos {"opciones": 10, "ruedas": 6026, "PBO": 0.0, "PIERDE": 0.8, "sharpe_elegida_adentro_y_afuera": [0.57, 0.44], "mas_elegidas_pct": {"cazador_gap_60": 64.0, "cazador_gap_20": 33.0, "wallstreet_20": 2.0, "wallstreet_60": 1.0}, "pasa": true}
+@@ SP500 opciones MENU sin costos {"cazador_gap_60": [5.7, 0.54], "cazador_gap_20": [7.5, 0.47], "wallstreet_20": [1.5, 0.26], "wallstreet_60": [0.6, 0.11], "cazador_maximo52_60": [-1.9, -0.25], "cazador_maximo52_20": [-2.5, -0.26], "cazador_tendencia_60": [-2.1, -0.27], "cazador_tendencia_20": [-3.1, -0.34], "cazador_contraccion_20": [-4.8, -0.58], "cazador_contraccion_60": [-4.3, -0.64]}
+@@ SP500 pbo AMPLIO {"opciones": 24, "ruedas": 6026, "PBO": 0.0, "PIERDE": 51.6, "sharpe_elegida_adentro_y_afuera": [0.06, -0.01], "mas_elegidas_pct": {"cazador_gap_60": 87.0, "panico_60": 12.0, "cazador_gap_40": 1.0, "cazador_gap_20": 0.0}, "pasa": false}
+@@ SP500 opciones AMPLIO {"cazador_gap_60": [0.5, 0.05], "panico_60": [-1.4, -0.17], "cazador_gap_40": [-3.3, -0.25], "cazador_gap_20": [-6.6, -0.41], "panico_40": [-5.9, -0.51], "cazador_gap_10": [-12.3, -0.78], "panico_20": [-11.7, -0.8], "wallstreet_60": [-4.4, -0.8], "cazador_maximo52_60": [-7.2, -0.92], "cazador_tendencia_60": [-7.3, -0.93], "wallstreet_40": [-6.5, -1.12], "cazador_maximo52_40": [-10.0, -1.2], "cazador_tendencia_40": [-10.4, -1.28], "cazador_contraccion_60": [-9.5, -1.44], "panico_10": [-23.3, -1.46], "cazador_contraccion_40": [-12.4, -1.68], "cazador_maximo52_20": [-18.0, -1.84], "cazador_tendencia_20": [-18.2, -2.02], "wallstreet_20": [-12.2, -2.07], "cazador_contraccion_20": [-20.5, -2.47], "cazador_maximo52_10": [-32.9, -2.98], "cazador_tendencia_10": [-33.5, -3.52], "wallstreet_10": [-24.9, -4.08], "cazador_contraccion_10": [-35.6, -4.22]}
+@@ SP500 eleccion {"vueltas": 79, "activa_de_cada_100": {"cazador_tendencia": 1.0, "cazador_maximo52": 0.0, "cazador_gap": 52.0, "cazador_contraccion": 0.0}, "plazo_elegido": {"20": 0, "60": 42}, "compras_activas_y_apagadas": [920, 58892], "prometia_contra_el_promedio": 1.97, "activas_contra_grupo_neto": [0.0, [-1.7, 1.53]], "apagadas_contra_grupo_neto": [-1.29, [-1.45, -1.13]], "activas_menos_apagadas": [1.29, [-0.34, 2.81]], "pasa": false}
+@@ VARA {"1_PBO": [true, false], "2_ELECCION": [false, false]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS papeles 68 ruedas 2435
+@@ ARGENTINAS pbo MENU {"opciones": 6, "ruedas": 1684, "PBO": 53.0, "PIERDE": 63.4, "sharpe_elegida_adentro_y_afuera": [0.32, -0.12], "mas_elegidas_pct": {"panico_20": 38.0, "rebote_20": 36.0, "anticipador_arg_60": 15.0, "rebote_60": 9.0}, "pasa": false}
+@@ ARGENTINAS opciones MENU {"rebote_20": [2.9, 0.17], "panico_20": [2.3, 0.14], "anticipador_arg_60": [-0.3, -0.01], "rebote_60": [-1.1, -0.06], "panico_60": [-6.1, -0.3], "anticipador_arg_20": [-11.0, -0.61]}
+@@ ARGENTINAS calibracion MENU sin ventaja {"PBO_mediana_p10_p90": [49.8, 19.1, 78.8], "PIERDE_mediana": 46.5, "pasan_pct": 7.5}
+@@ ARGENTINAS calibracion MENU una con Sharpe 1 {"PBO_mediana_p10_p90": [2.4, 0.0, 22.2], "PIERDE_mediana": 2.9, "pasan_pct": 83.5}
+@@ ARGENTINAS pbo MENU sin costos {"opciones": 6, "ruedas": 1684, "PBO": 27.2, "PIERDE": 20.6, "sharpe_elegida_adentro_y_afuera": [0.65, 0.31], "mas_elegidas_pct": {"rebote_20": 52.0, "panico_20": 37.0, "anticipador_arg_60": 6.0, "rebote_60": 3.0}, "pasa": false}
+@@ ARGENTINAS opciones MENU sin costos {"rebote_20": [9.6, 0.54], "panico_20": [7.5, 0.46], "anticipador_arg_60": [3.7, 0.18], "rebote_60": [2.9, 0.16], "panico_60": [-2.5, -0.12], "anticipador_arg_20": [-3.4, -0.19]}
+@@ ARGENTINAS pbo AMPLIO {"opciones": 12, "ruedas": 1684, "PBO": 52.5, "PIERDE": 68.3, "sharpe_elegida_adentro_y_afuera": [0.39, -0.18], "mas_elegidas_pct": {"rebote_10": 29.0, "panico_20": 25.0, "rebote_20": 17.0, "anticipador_arg_40": 10.0}, "pasa": false}
+@@ ARGENTINAS opciones AMPLIO {"rebote_10": [3.5, 0.21], "rebote_20": [2.9, 0.17], "panico_20": [2.3, 0.14], "panico_10": [0.4, 0.03], "anticipador_arg_60": [-0.3, -0.01], "rebote_60": [-1.1, -0.06], "anticipador_arg_40": [-1.3, -0.07], "panico_40": [-4.7, -0.25], "panico_60": [-6.1, -0.3], "rebote_40": [-6.7, -0.38], "anticipador_arg_20": [-11.0, -0.61], "anticipador_arg_10": [-12.0, -0.74]}
+segundos 75
