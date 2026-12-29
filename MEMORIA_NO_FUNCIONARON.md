@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-86 ideas: 81 no funcionaron y 5 no se pudieron probar.
+87 ideas: 82 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -143,6 +143,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)** (29/12/2026)
+
+- Dónde: CEDEARs (357 compras) y S&P 500 fuera de CEDEARs (558), de 2011 a 2026, a 60 ruedas; calidad = 4 años con ganancia y 12% o más sobre patrimonio, según la SEC. Argentinas sin ese filtro, solo informa
+- El número: Ganó +11,4% y +14,6% neto por compra, pero lo mismo que otras de calidad del mismo día: CEDEARs -0,17 (rango -2,47 a +2,12) y S&P +0,91 (-1,28 a +3,02). Tramo final con costo doble: -1,84 y -0,35. Tampoco pasa a 20, 120 y 250 ruedas, con RSI 35, ni esperando que vuelva arriba de 30. RSI en 25 o menos: +1,26 y +1,58, con el cero adentro (110 y 198 casos). Argentinas +0,51 (-4,30 a +5,95).
+- Qué quedó: No se agregó
+- Volver a probar si: hay más casos con RSI en 25 o menos, o una regla distinta (no se probaron opciones)
+- Fuente: rama claude/prueba-rsi-semanal · scripts/resultados/rsi_semanal.md
 
 **Cuatro métodos de compra de traders conocidos: quiebre de base de Christian (con y sin su salida), vela envolvente de Larry Williams, cuatro estocásticos y comprar una caída brusca con volumen enorme** (28/12/2026)
 

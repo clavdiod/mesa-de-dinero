@@ -777,3 +777,12 @@
   quedo: El Cazador sigue igual; su mensaje aclara que lo que promete es sin comisión y que hacia adelante rindió cerca de la mitad
   volver_si: datos nuevos o una regla distinta
   fuente: rama claude/prueba-pbo · scripts/resultados/pbo.md
+- fecha: '2026-12-29'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)
+  donde: CEDEARs (357 compras) y S&P 500 fuera de CEDEARs (558), de 2011 a 2026, a 60 ruedas; calidad = 4 años con ganancia y 12% o más sobre patrimonio, según la SEC. Argentinas sin ese filtro, solo informa
+  numero: 'Ganó +11,4% y +14,6% neto por compra, pero lo mismo que otras de calidad del mismo día: CEDEARs -0,17 (rango -2,47 a +2,12) y S&P +0,91 (-1,28 a +3,02). Tramo final con costo doble: -1,84 y -0,35. Tampoco pasa a 20, 120 y 250 ruedas, con RSI 35, ni esperando que vuelva arriba de 30. RSI en 25 o menos: +1,26 y +1,58, con el cero adentro (110 y 198 casos). Argentinas +0,51 (-4,30 a +5,95).'
+  quedo: No se agregó
+  volver_si: hay más casos con RSI en 25 o menos, o una regla distinta (no se probaron opciones)
+  fuente: rama claude/prueba-rsi-semanal · scripts/resultados/rsi_semanal.md
