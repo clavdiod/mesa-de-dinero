@@ -1,0 +1,27 @@
+name: prueba-titulares-al-reves
+# Solo en la rama claude/prueba-titulares-al-reves. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-titulares-al-reves]
+    paths: ["scripts/probar_titulares_al_reves.py", ".github/workflows/prueba-titulares-al-reves.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-titulares-al-reves, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          mkdir -p scripts/resultados
+          PYTHONPATH=. python -W ignore scripts/probar_titulares_al_reves.py > scripts/resultados/titulares_al_reves_salida.txt 2>&1 || true
+          cat scripts/resultados/titulares_al_reves_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados
+          git commit -m "Salida de la prueba de titulares al revés"
+          git push origin HEAD:claude/prueba-titulares-al-reves
