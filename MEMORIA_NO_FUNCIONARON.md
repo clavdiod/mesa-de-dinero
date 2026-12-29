@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-87 ideas: 82 no funcionaron y 5 no se pudieron probar.
+88 ideas: 83 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -689,6 +689,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: rama claude/prueba-permutacion
 
 ## Modelos matemáticos y machine learning
+
+**Hidden Markov de 3 estados (calma, tendencia y pánico) para esperar a comprar o salir a letras mientras hay pánico (de un tweet)** (29/12/2026)
+
+- Dónde: 353 CEDEARs en partes iguales desde 2000 y mercado de EE.UU. 1937-2001 y 2002-2026, a 60 ruedas; el modelo mira el mercado de EE.UU. y usa solo lo sabido cada día. Argentinas 2020-2026, solo informa
+- El número: Esperar: comprar sin pánico rindió +3,5% contra +9,3% con pánico en CEDEARs (diferencia -5,8, rango -14,2 a +2,2) y +2,5% contra +5,4% en EE.UU. 1937-2001 (-2,8, de -5,5 a +0,2). Esperar a que pase consiguió mejor precio 49 de cada 100 veces (CEDEARs). Salir: 10,9% por año contra 16,0% de mantener en CEDEARs (peor caída de -54% a -38%), y 6,0% contra 10,0% en EE.UU. desde 2002; ni sin costos gana. La «tendencia» rinde casi cero por día: el modelo mide cuánto se mueve el mercado, no para dónde va.
+- Qué quedó: No se agrega. Tampoco prueba que convenga comprar en pánico, porque el rango cruza el cero
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-regimenes · scripts/resultados/regimenes.md
 
 **Entrenar un modelo para que elija papeles (CEDEARs y EE.UU.)** (28/12/2026)
 

@@ -786,3 +786,12 @@
   quedo: No se agregó
   volver_si: hay más casos con RSI en 25 o menos, o una regla distinta (no se probaron opciones)
   fuente: rama claude/prueba-rsi-semanal · scripts/resultados/rsi_semanal.md
+- fecha: '2026-12-29'
+  tema: Modelos matemáticos y machine learning
+  estado: no funcionó
+  idea: Hidden Markov de 3 estados (calma, tendencia y pánico) para esperar a comprar o salir a letras mientras hay pánico (de un tweet)
+  donde: 353 CEDEARs en partes iguales desde 2000 y mercado de EE.UU. 1937-2001 y 2002-2026, a 60 ruedas; el modelo mira el mercado de EE.UU. y usa solo lo sabido cada día. Argentinas 2020-2026, solo informa
+  numero: 'Esperar: comprar sin pánico rindió +3,5% contra +9,3% con pánico en CEDEARs (diferencia -5,8, rango -14,2 a +2,2) y +2,5% contra +5,4% en EE.UU. 1937-2001 (-2,8, de -5,5 a +0,2). Esperar a que pase consiguió mejor precio 49 de cada 100 veces (CEDEARs). Salir: 10,9% por año contra 16,0% de mantener en CEDEARs (peor caída de -54% a -38%), y 6,0% contra 10,0% en EE.UU. desde 2002; ni sin costos gana. La «tendencia» rinde casi cero por día: el modelo mide cuánto se mueve el mercado, no para dónde va.'
+  quedo: No se agrega. Tampoco prueba que convenga comprar en pánico, porque el rango cruza el cero
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-regimenes · scripts/resultados/regimenes.md
