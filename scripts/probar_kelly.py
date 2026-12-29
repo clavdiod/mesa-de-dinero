@@ -16,6 +16,8 @@ Vara, en los DOS exámenes (CEDEARs desde 12/2016; S&P 500 fuera de CEDEARs desd
   1 más ganancia por año que hoy, con el rango del 95% (sorteando semestres) sobre cero;  2 lo mismo contra hoy nivelado;
   3 peor caída de la cartera no más de 5 puntos peor que hoy.
 Argentinas (dólares CCL, US$ 100.000 por día) informan: pocos episodios.
+Agregado DESPUÉS de la primera corrida (para entender; no cambia la vara): "hoy sin perdedoras" = el monto de hoy, pero sin comprar con una regla cuyo f es 0.
+  Si kelly/4 no le gana, lo que suma es dejar de usar reglas que pierden y no el monto.
 Límites: solo papeles que hoy existen, sin dividendos, sin filtros ni votos del Comité; efectivo a 0%."""
 import csv, io, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -87,6 +89,7 @@ class Mundo:
     def peso(s, modo, r, i, j, f):
         hoy = min(TOPE, .01 / s.D(r, i, j)) * (.5 if s.reglas[r] in s.mitad else 1)
         if modo == "hoy": return min(TOPE, hoy * f)
+        if modo == "sin_perdedoras": return 0.0 if s.K[r, i] == 0 else hoy
         k = (s.KM if modo == "mezclado" else s.K)[r, i]
         return hoy if not np.isfinite(k) else min(TOPE, k * f)
 
@@ -121,7 +124,7 @@ def anual(V): return (V[-1] ** (252 / len(V)) - 1) * 100
 def examen(M):
     print("@@", M.nom, "reglas", json.dumps(M.info, ensure_ascii=False), flush=True)
     corre = lambda modo, f, n=SORTEOS: [M.cartera(modo, f, 100 + k) for k in range(n)]
-    X = {"hoy": corre("hoy", 1), "kelly/4": corre("kelly", .25), "kelly/2": corre("kelly", .5), "kelly mezclado": corre("mezclado", .25)}
+    X = {"hoy": corre("hoy", 1), "kelly/4": corre("kelly", .25), "kelly/2": corre("kelly", .5), "kelly mezclado": corre("mezclado", .25), "hoy sin perdedoras": corre("sin_perdedoras", 1)}
     meta = np.mean([x[1].mean() for x in X["kelly/4"]]); a, b = .02, 25.0        # factor que iguala lo invertido
     for _ in range(9):
         c = (a * b) ** .5
@@ -138,6 +141,7 @@ def examen(M):
         if k != "hoy": res[k]["contra_hoy_por_anio"] = [r2(z := (lg[k] - lg["hoy"]).mean() * 25200), *rango(lg[k] - lg["hoy"])]
         print("@@", M.nom, k, json.dumps(res[k]), flush=True)
     d = lg["kelly/4"] - lg["hoy nivelado"]; m = lg["kelly/4"] - lg["kelly mezclado"]; na, nb = rango(d), rango(m); h = len(d) // 2; dh = lg["kelly/4"] - lg["hoy"]
+    z = lg["kelly/4"] - lg["hoy sin perdedoras"]; print("@@", M.nom, "DESPUES kelly4_contra_hoy_sin_perdedoras", [r2(z.mean() * 25200), *rango(z)], "mitades", [r2(z[:h].mean() * 25200), r2(z[h:].mean() * 25200)], flush=True)
     v = {"1_gana_mas": res["kelly/4"]["contra_hoy_por_anio"][1] > 0, "2_a_igual_inversion": na[0] > 0, "3_caida": res["kelly/4"]["peor_caida"] >= res["hoy"]["peor_caida"] - 5}
     print("@@", M.nom, "VEREDICTO", json.dumps({"desde": M.fe[M.lo], "hasta": M.fe[-1], "factor_nivelado": r2(c), "kelly4_contra_nivelado": [r2(d.mean() * 25200), *na], "kelly4_contra_mezclado": [r2(m.mean() * 25200), *nb],
           "mitades_contra_hoy": [r2(dh[:h].mean() * 25200), r2(dh[h:].mean() * 25200)], **{k: bool(x) for k, x in v.items()}, "pasa": all(v.values())}), flush=True)
