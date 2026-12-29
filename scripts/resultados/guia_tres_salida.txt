@@ -1,0 +1,80 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ADS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] AKOBD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS papeles 353 ruedas 2512
+SEC: con balance 263 de 351
+@@ CEDEARS suerte raya {"t_azar_media": -1.07, "t_azar_desvio": 1.33, "mejor_de_200_mediana": 2.32, "mejor_de_200_p95": 3.42}
+@@ CEDEARS suerte cazador_tendencia {"compras": 8530, "ventaja_sin_costo": 0.46, "t_sin_costo": 2.05, "ventaja_neta": -0.74, "t_neto": -3.33, "t_azar_p95": -0.04, "pasa": false}
+@@ CEDEARS suerte cazador_maximo52 {"compras": 3979, "ventaja_sin_costo": 0.73, "t_sin_costo": 2.63, "ventaja_neta": -0.47, "t_neto": -1.69, "t_azar_p95": 0.43, "pasa": false}
+@@ CEDEARS suerte cazador_gap {"compras": 1213, "ventaja_sin_costo": 2.24, "t_sin_costo": 2.88, "ventaja_neta": 1.04, "t_neto": 1.34, "t_azar_p95": 1.4, "pasa": false}
+@@ CEDEARS suerte cazador_contraccion {"compras": 13489, "ventaja_sin_costo": 0.16, "t_sin_costo": 0.99, "ventaja_neta": -1.04, "t_neto": -6.58, "t_azar_p95": 0.12, "pasa": false}
+@@ CEDEARS suerte wallstreet {"compras": 4280, "ventaja_sin_costo": 1.4, "t_sin_costo": 2.63, "ventaja_neta": 0.2, "t_neto": 0.37, "t_azar_p95": -0.64, "pasa": false}
+@@ CEDEARS suerte panico {"compras": 767, "ventaja_sin_costo": 0.46, "t_sin_costo": 0.34, "ventaja_neta": -0.74, "t_neto": -0.56, "t_azar_p95": 2.2, "pasa": false}
+@@ CEDEARS mezcla hoy {"invertido_pct": 95.0, "TODO_el_periodo": {"real_mediana": 50.0, "real_peor": 60.0, "guia_mediana_y_peor5": [29.4, 51.0]}, "UN_ANIO": {"real_mediana_y_peor5": [21.5, 39.9], "guia": [10.5, 20.4], "meses": [20.9, 39.3]}, "chance_un_anio_mas_de_5_y_8": {"real": [100.0, 99.0], "guia": [96.3, 72.7], "meses": [100.0, 99.1]}, "chance_mas_de_8_segun_parte_del_monto": {"1": 98.8, "0.75": 93.9, "0.5": 72.7, "0.35": 46.5, "0.25": 23.2, "0.15": 2.0, "0.1": 0.0}, "segunda_mitad": {"anios_por_sorteo": 4.0, "limite_guia_y_meses": [21.3, 43.8], "superan_guia_pct": 35.0, "superan_meses_pct": 0.0}, "guia_sirve": false}
+@@ CEDEARS mezcla sin_perdedoras {"invertido_pct": 84.0, "TODO_el_periodo": {"real_mediana": 41.1, "real_peor": 53.5, "guia_mediana_y_peor5": [15.6, 24.9]}, "UN_ANIO": {"real_mediana_y_peor5": [20.6, 32.4], "guia": [6.7, 13.5], "meses": [19.9, 36.3]}, "chance_un_anio_mas_de_5_y_8": {"real": [100.0, 100.0], "guia": [76.2, 35.0], "meses": [100.0, 99.1]}, "chance_mas_de_8_segun_parte_del_monto": {"1": 99.2, "0.75": 94.0, "0.5": 72.8, "0.35": 42.1, "0.25": 16.6, "0.15": 1.1, "0.1": 0.0}, "segunda_mitad": {"anios_por_sorteo": 4.0, "limite_guia_y_meses": [19.7, 41.0], "superan_guia_pct": 49.0, "superan_meses_pct": 0.0}, "guia_sirve": false}
+@@ CEDEARS alarma_reglas hoy {"anual": -0.43, "peor_caida": 50.0}
+@@ CEDEARS alarma_reglas ATR2 {"anual": -4.96, "peor_caida": 59.9, "contra_hoy_por_anio": [-4.44, [-6.81, -2.3]]}
+@@ CEDEARS alarma_reglas ATR3 {"anual": -2.57, "peor_caida": 53.0, "contra_hoy_por_anio": [-1.32, [-3.09, 0.53]]}
+@@ CEDEARS alarma {"n": 7037, "papeles": 351, "desde": "2017-10-17", "hasta": "2026-07-06", "mantener": 4.16, "atr_mediana_pct": 2.27, "distancia_ATR2_p10_50_90": [2.5, 4.5, 9.4]}
+@@ CEDEARS alarma 8% {"reinvierte": 2.78, "quieta": 1.06, "peor5": -21.32, "terminan_ganando": 58.5, "saltan": 78.9, "monto_guia_medio_pct": 12.5, "peor5_en_pct_del_capital": -1.75, "a_mismo_monto": [0.0, [0.0, 0.0]], "b_monto_guia": [0.0, [0.0, 0.0]]}
+@@ CEDEARS alarma ATR2 {"reinvierte": 2.8, "quieta": 0.68, "peor5": -21.14, "terminan_ganando": 48.2, "saltan": 88.8, "monto_guia_medio_pct": 19.7, "peor5_en_pct_del_capital": -2.11, "a_mismo_monto": [0.01, [-0.13, 0.16]], "b_monto_guia": [-0.25, [-0.45, -0.07]]}
+@@ CEDEARS alarma ATR1.5 {"reinvierte": 2.84, "quieta": 0.56, "peor5": -20.72, "terminan_ganando": 43.6, "saltan": 90.5, "monto_guia_medio_pct": 22.1, "peor5_en_pct_del_capital": -2.24, "a_mismo_monto": [0.05, [-0.13, 0.23]], "b_monto_guia": [-0.14, [-0.32, 0.05]]}
+@@ CEDEARS alarma ATR3 {"reinvierte": 2.88, "quieta": 1.03, "peor5": -22.28, "terminan_ganando": 55.5, "saltan": 84.7, "monto_guia_medio_pct": 15.2, "peor5_en_pct_del_capital": -1.86, "a_mismo_monto": [0.1, [-0.02, 0.22]], "b_monto_guia": [-0.25, [-0.49, -0.05]]}
+@@ CEDEARS alarma ATR2_5a12 {"reinvierte": 2.79, "quieta": 0.85, "peor5": -20.87, "terminan_ganando": 53.2, "saltan": 84.8, "monto_guia_medio_pct": 17.4, "peor5_en_pct_del_capital": -2.04, "a_mismo_monto": [0.0, [-0.12, 0.13]], "b_monto_guia": [-0.19, [-0.34, -0.04]]}
+@@ CEDEARS alarma ATR2 contra 8% por tercio (tranquilos, medios, movidos) [-0.07, -0.04, 0.15]
+@@ SP500 papeles 340 ruedas 6287
+@@ SP500 suerte raya {"t_azar_media": -0.55, "t_azar_desvio": 1.24, "mejor_de_200_mediana": 2.82, "mejor_de_200_p95": 3.3}
+@@ SP500 suerte cazador_tendencia {"compras": 22340, "ventaja_sin_costo": -0.06, "t_sin_costo": -0.73, "ventaja_neta": -1.26, "t_neto": -14.66, "t_azar_p95": 0.6, "pasa": false}
+@@ SP500 suerte cazador_maximo52 {"compras": 11179, "ventaja_sin_costo": -0.08, "t_sin_costo": -0.81, "ventaja_neta": -1.28, "t_neto": -13.04, "t_azar_p95": 1.4, "pasa": false}
+@@ SP500 suerte cazador_gap {"compras": 2060, "ventaja_sin_costo": 0.34, "t_sin_costo": 1.54, "ventaja_neta": -0.86, "t_neto": -3.94, "t_azar_p95": 1.63, "pasa": false}
+@@ SP500 suerte cazador_contraccion {"compras": 38839, "ventaja_sin_costo": -0.14, "t_sin_costo": -2.44, "ventaja_neta": -1.34, "t_neto": -23.7, "t_azar_p95": 1.02, "pasa": false}
+@@ SP500 suerte wallstreet {"compras": 11066, "ventaja_sin_costo": 0.25, "t_sin_costo": 1.18, "ventaja_neta": -0.95, "t_neto": -4.47, "t_azar_p95": 0.9, "pasa": false}
+@@ SP500 suerte panico {"compras": 4023, "ventaja_sin_costo": 0.76, "t_sin_costo": 1.98, "ventaja_neta": -0.44, "t_neto": -1.13, "t_azar_p95": 2.3, "pasa": false}
+@@ SP500 mezcla hoy {"invertido_pct": 96.0, "TODO_el_periodo": {"real_mediana": 67.5, "real_peor": 73.1, "guia_mediana_y_peor5": [29.8, 47.4]}, "UN_ANIO": {"real_mediana_y_peor5": [15.9, 40.4], "guia": [8.0, 15.8], "meses": [17.7, 36.4]}, "chance_un_anio_mas_de_5_y_8": {"real": [99.0, 91.0], "guia": [86.6, 49.7], "meses": [99.9, 96.9]}, "chance_mas_de_8_segun_parte_del_monto": {"1": 97.0, "0.75": 87.6, "0.5": 60.4, "0.35": 34.0, "0.25": 15.2, "0.15": 1.3, "0.1": 0.0}, "segunda_mitad": {"anios_por_sorteo": 11.0, "limite_guia_y_meses": [15.0, 37.8], "superan_guia_pct": 48.0, "superan_meses_pct": 4.0}, "guia_sirve": false}
+@@ SP500 mezcla sin_perdedoras {"invertido_pct": 95.0, "TODO_el_periodo": {"real_mediana": 52.0, "real_peor": 58.5, "guia_mediana_y_peor5": [10.6, 15.6]}, "UN_ANIO": {"real_mediana_y_peor5": [13.6, 40.9], "guia": [4.3, 8.4], "meses": [15.3, 35.4]}, "chance_un_anio_mas_de_5_y_8": {"real": [98.0, 87.0], "guia": [34.5, 6.5], "meses": [99.8, 94.9]}, "chance_mas_de_8_segun_parte_del_monto": {"1": 94.3, "0.75": 79.5, "0.5": 49.1, "0.35": 21.0, "0.25": 10.0, "0.15": 0.9, "0.1": 0.0}, "segunda_mitad": {"anios_por_sorteo": 11.0, "limite_guia_y_meses": [9.0, 37.0], "superan_guia_pct": 73.0, "superan_meses_pct": 7.0}, "guia_sirve": false}
+@@ SP500 alarma_reglas hoy {"anual": 0.34, "peor_caida": 67.5}
+@@ SP500 alarma_reglas ATR2 {"anual": -2.97, "peor_caida": 74.1, "contra_hoy_por_anio": [-3.35, [-4.6, -2.14]]}
+@@ SP500 alarma_reglas ATR3 {"anual": 0.57, "peor_caida": 66.9, "contra_hoy_por_anio": [0.09, [-0.95, 1.05]]}
+@@ SP500 alarma {"n": 19342, "papeles": 340, "desde": "2002-10-22", "hasta": "2026-07-06", "mantener": 3.29, "atr_mediana_pct": 2.06, "distancia_ATR2_p10_50_90": [2.7, 4.1, 7.1]}
+@@ SP500 alarma 8% {"reinvierte": 2.37, "quieta": 1.05, "peor5": -19.53, "terminan_ganando": 64.1, "saltan": 76.2, "monto_guia_medio_pct": 12.5, "peor5_en_pct_del_capital": -1.66, "a_mismo_monto": [0.0, [0.0, 0.0]], "b_monto_guia": [0.0, [0.0, 0.0]]}
+@@ SP500 alarma ATR2 {"reinvierte": 2.33, "quieta": 0.59, "peor5": -18.68, "terminan_ganando": 52.6, "saltan": 86.8, "monto_guia_medio_pct": 21.4, "peor5_en_pct_del_capital": -2.1, "a_mismo_monto": [-0.05, [-0.12, 0.03]], "b_monto_guia": [-0.1, [-0.19, -0.01]]}
+@@ SP500 alarma ATR1.5 {"reinvierte": 2.3, "quieta": 0.37, "peor5": -18.16, "terminan_ganando": 46.8, "saltan": 89.1, "monto_guia_medio_pct": 23.5, "peor5_en_pct_del_capital": -2.16, "a_mismo_monto": [-0.07, [-0.15, 0.02]], "b_monto_guia": [-0.11, [-0.19, -0.02]]}
+@@ SP500 alarma ATR3 {"reinvierte": 2.38, "quieta": 0.91, "peor5": -19.6, "terminan_ganando": 60.3, "saltan": 82.0, "monto_guia_medio_pct": 16.4, "peor5_en_pct_del_capital": -1.85, "a_mismo_monto": [0.01, [-0.05, 0.06]], "b_monto_guia": [-0.08, [-0.18, 0.01]]}
+@@ SP500 alarma ATR2_5a12 {"reinvierte": 2.31, "quieta": 0.72, "peor5": -18.83, "terminan_ganando": 57.5, "saltan": 83.2, "monto_guia_medio_pct": 18.6, "peor5_en_pct_del_capital": -2.03, "a_mismo_monto": [-0.06, [-0.11, -0.0]], "b_monto_guia": [-0.1, [-0.17, -0.04]]}
+@@ SP500 alarma ATR2 contra 8% por tercio (tranquilos, medios, movidos) [-0.03, -0.09, -0.02]
+@@ VARA {"1_suerte": {"cazador_tendencia": false, "cazador_maximo52": false, "cazador_gap": false, "cazador_contraccion": false, "wallstreet": false, "panico": false}, "2_guia_sirve": {"hoy": false, "sin_perdedoras": false}, "3_ATR2": [false, false]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS suerte raya {"t_azar_media": -0.27, "t_azar_desvio": 1.05, "mejor_de_200_mediana": 2.53, "mejor_de_200_p95": 3.72}
+@@ ARGENTINAS suerte rebote {"compras": 261, "ventaja_sin_costo": -0.93, "t_sin_costo": -1.07, "ventaja_neta": -2.13, "t_neto": -2.46, "t_azar_p95": 1.63, "pasa": false}
+@@ ARGENTINAS suerte panico {"compras": 189, "ventaja_sin_costo": -1.13, "t_sin_costo": -0.77, "ventaja_neta": -2.33, "t_neto": -1.59, "t_azar_p95": 1.95, "pasa": false}
+@@ ARGENTINAS suerte anticipador_arg {"compras": 432, "ventaja_sin_costo": -0.19, "t_sin_costo": -0.36, "ventaja_neta": -1.39, "t_neto": -2.68, "t_azar_p95": 1.11, "pasa": false}
+@@ ARGENTINAS mezcla hoy {"invertido_pct": 32.0, "TODO_el_periodo": {"real_mediana": 57.2, "real_peor": 63.4, "guia_mediana_y_peor5": [18.6, 28.3]}, "UN_ANIO": {"real_mediana_y_peor5": [15.3, 37.1], "guia": [7.2, 13.9], "meses": [19.8, 38.2]}, "chance_un_anio_mas_de_5_y_8": {"real": [89.0, 89.0], "guia": [80.9, 40.7], "meses": [99.9, 95.6]}, "chance_mas_de_8_segun_parte_del_monto": {"1": 95.4, "0.75": 86.9, "0.5": 70.0, "0.35": 43.4, "0.25": 18.8, "0.15": 1.8, "0.1": 0.0}, "segunda_mitad": {"anios_por_sorteo": 4.0, "limite_guia_y_meses": [25.3, 46.7], "superan_guia_pct": 1.0, "superan_meses_pct": 0.0}, "guia_sirve": true}
+@@ ARGENTINAS mezcla sin_perdedoras {"invertido_pct": 11.0, "TODO_el_periodo": {"real_mediana": 46.6, "real_peor": 50.7, "guia_mediana_y_peor5": [23.8, 31.7]}, "UN_ANIO": {"real_mediana_y_peor5": [7.9, 29.3], "guia": [6.0, 11.3], "meses": [12.0, 29.4]}, "chance_un_anio_mas_de_5_y_8": {"real": [56.0, 49.0], "guia": [65.6, 25.7], "meses": [86.0, 63.8]}, "chance_mas_de_8_segun_parte_del_monto": {"1": 63.3, "0.75": 53.0, "0.5": 39.2, "0.35": 15.8, "0.25": 4.6, "0.15": 0.0, "0.1": 0.0}, "segunda_mitad": {"anios_por_sorteo": 4.0, "limite_guia_y_meses": [14.7, 31.7], "superan_guia_pct": 25.0, "superan_meses_pct": 0.0}, "guia_sirve": false}
+@@ ARGENTINAS alarma_reglas hoy {"anual": -0.6, "peor_caida": 57.2}
+@@ ARGENTINAS alarma_reglas ATR2 {"anual": -2.33, "peor_caida": 65.7, "contra_hoy_por_anio": [-1.4, [-7.33, 3.8]]}
+@@ ARGENTINAS alarma_reglas ATR3 {"anual": -1.48, "peor_caida": 56.6, "contra_hoy_por_anio": [-0.94, [-3.62, 1.68]]}
+@@ ARGENTINAS alarma {"n": 401, "papeles": 40, "desde": "2017-10-26", "hasta": "2026-06-19", "mantener": -0.69, "atr_mediana_pct": 5.24, "distancia_ATR2_p10_50_90": [7.2, 10.5, 15.8]}
+@@ ARGENTINAS alarma 8% {"reinvierte": -1.53, "quieta": -1.31, "peor5": -42.78, "terminan_ganando": 42.9, "saltan": 97.3, "monto_guia_medio_pct": 12.5, "peor5_en_pct_del_capital": -2.26, "a_mismo_monto": [0.0, [0.0, 0.0]], "b_monto_guia": [0.0, [0.0, 0.0]]}
+@@ ARGENTINAS alarma ATR2 {"reinvierte": -1.58, "quieta": -1.47, "peor5": -42.42, "terminan_ganando": 44.4, "saltan": 97.0, "monto_guia_medio_pct": 9.9, "peor5_en_pct_del_capital": -2.12, "a_mismo_monto": [-0.05, [-0.38, 0.28]], "b_monto_guia": [0.24, [-0.17, 0.67]]}
+@@ ARGENTINAS alarma ATR1.5 {"reinvierte": -1.56, "quieta": -1.48, "peor5": -42.78, "terminan_ganando": 41.6, "saltan": 97.8, "monto_guia_medio_pct": 13.2, "peor5_en_pct_del_capital": -2.39, "a_mismo_monto": [-0.03, [-0.31, 0.24]], "b_monto_guia": [0.18, [-0.29, 0.65]]}
+@@ ARGENTINAS alarma ATR3 {"reinvierte": -1.69, "quieta": -1.82, "peor5": -43.45, "terminan_ganando": 47.9, "saltan": 95.8, "monto_guia_medio_pct": 6.6, "peor5_en_pct_del_capital": -1.8, "a_mismo_monto": [-0.16, [-0.54, 0.27]], "b_monto_guia": [0.15, [-0.46, 0.68]]}
+@@ ARGENTINAS alarma ATR2_5a12 {"reinvierte": -1.51, "quieta": -1.44, "peor5": -42.4, "terminan_ganando": 44.1, "saltan": 97.0, "monto_guia_medio_pct": 10.4, "peor5_en_pct_del_capital": -2.12, "a_mismo_monto": [0.02, [-0.19, 0.25]], "b_monto_guia": [0.19, [-0.13, 0.5]]}
+@@ ARGENTINAS alarma ATR2 contra 8% por tercio (tranquilos, medios, movidos) [0.16, -0.13, -0.19]
+segundos 205
