@@ -4,7 +4,7 @@ Para cada propuesta en curso:
 - salir: la idea se rompió (la mesa ahora está en contra o apareció un hecho grave). En las posiciones a meses
   (linea "posicion") solo un hecho relevante: que la mesa la vea floja por la caída es justamente la tesis
   (pánico, rebote) y se sale por alarma, objetivo o fin de plazo.
-- antes_balance: presenta balance antes del objetivo; conviene salir o achicar.
+- antes_balance: presenta balance antes del objetivo; conviene salir o achicar. Ganando 15% o más solo se informa (GANA_BALANCE).
 - subir_stop: ya ganó 1R (stop al precio de compra: no puede perder) o 2R (stop a +1R).
 - cerca_stop: le falta poco para tocar el stop.
 - cancelar: la orden límite todavía no entró y la mesa dejó de verla.
@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+# 29/12 (rama claude/prueba-plan-swing): ganando 15% o más, vender antes del balance costó 4,2 puntos en CEDEARs (298 casos)
+# y 2,7 en el S&P (763). Ahí el balance se informa, pero no sugiere vender ni corta el plazo.
+GANA_BALANCE = 15.0
 ALERTA = {"salir", "antes_balance", "subir_stop", "cancelar"}
+
+
+def solo_informa_balance(gana_pct) -> bool:
+    return gana_pct is not None and gana_pct >= GANA_BALANCE
 
 
 def _balance(ctx, tk: str, dias: int = 3) -> dict | None:
@@ -24,6 +31,18 @@ def _balance(ctx, tk: str, dias: int = 3) -> dict | None:
 
 
 def consejo(p: dict, ctx, senales: list, puntaje: float) -> dict:
+    c = _consejo(p, ctx, senales, puntaje)
+    ult = (ctx.titulo(p["ticker"]) or {}).get("ultimo")
+    entrada = p["seguimiento"].get("precio_entrada") or p["plan"]["entrada"]
+    bal = _balance(ctx, p["ticker"]) if c["accion"] in ("subir_stop", "mantener") and ult and entrada else None
+    if bal and solo_informa_balance((ult / entrada - 1) * 100):
+        c["balance"] = bal["fecha"]
+        c["texto"] += (f" Presenta balance el {bal['fecha'][8:10]}/{bal['fecha'][5:7]} y puede saltar para cualquier lado; ganando 15% o más, "
+                       "en la historia convino no vender por eso.")
+    return c
+
+
+def _consejo(p: dict, ctx, senales: list, puntaje: float) -> dict:
     seg, pl = p["seguimiento"], p["plan"]
     t = ctx.titulo(p["ticker"]) or {}
     ult = t.get("ultimo")
@@ -45,7 +64,7 @@ def consejo(p: dict, ctx, senales: list, puntaje: float) -> dict:
         return {"accion": "salir", "r": round(r, 2),
                 "texto": f"Salir: la idea se rompió. {contra[0].texto if contra else ''}".strip()}
     bal = _balance(ctx, p["ticker"])
-    if bal:
+    if bal and not solo_informa_balance((ult / entrada - 1) * 100 if entrada else None):
         return {"accion": "antes_balance", "r": round(r, 2),
                 "texto": f"Presenta balance el {bal['fecha'][8:10]}/{bal['fecha'][5:7]}: conviene salir o achicar antes ({r:+.1f}R ahora)."}
     if r >= 2:
@@ -69,8 +88,9 @@ def revisar(reg, ctx, por_ticker: dict, puntaje_fn) -> list[dict]:
         sen = por_ticker.get(p["ticker"], [])
         c = consejo(p, ctx, sen, puntaje_fn(sen))
         c["hora"] = ctx.hora
-        previo = (p["seguimiento"].get("consejo") or {}).get("accion")
-        if c["accion"] != previo:  # solo se actualiza si cambia el consejo (cuida las escrituras)
+        antes = p["seguimiento"].get("consejo") or {}
+        previo = antes.get("accion")
+        if c["accion"] != previo or c.get("balance") != antes.get("balance"):  # solo se actualiza si cambia el consejo (cuida las escrituras)
             p["seguimiento"]["consejo"] = c
         if c["accion"] in ALERTA and c["accion"] != previo and p.get("decision") == "aprobada":
             alertas.append({"fecha": ctx.fecha.isoformat(), "hora": ctx.hora, "ticker": f"{p['ticker']} ({c['accion']})",

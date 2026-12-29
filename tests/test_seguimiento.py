@@ -31,6 +31,24 @@ def test_avisa_antes_del_balance():
     assert seguimiento.consejo(_p(), _ctx(705, ev), [], 0.0)["accion"] == "antes_balance"
 
 
+def test_ganando_15_o_mas_el_balance_solo_informa():
+    ev = [{"tipo": "balance", "ticker": "TXAR", "fecha": "2026-10-23"}]
+    assert seguimiento.consejo(_p(), _ctx(804, ev), [], 0.0)["accion"] == "antes_balance"  # +14,9%
+    c = seguimiento.consejo(_p(), _ctx(805, ev), [], 0.0)  # +15%
+    assert c["accion"] == "subir_stop" and "balance el 23/10" in c["texto"] and "conviene salir" not in c["texto"] and c["balance"] == "2026-10-23"
+    assert "balance" not in seguimiento.consejo(_p(), _ctx(805), [], 0.0)["texto"]
+    roto = seguimiento.consejo(_p(), _ctx(805, ev), [Senal("macro_dolar", "TXAR", -1, 0.8, "Malo")], -0.8)
+    assert roto["accion"] == "salir"  # si la idea se rompe, se sigue saliendo
+
+
+def test_el_balance_que_aparece_despues_actualiza_el_texto():
+    p = _p(); reg = type("R", (), {"abiertas": lambda self: [p]})()
+    seguimiento.revisar(reg, _ctx(805), {}, lambda s: 0.0)
+    ev = [{"tipo": "balance", "ticker": "TXAR", "fecha": "2026-10-23"}]
+    assert seguimiento.revisar(reg, _ctx(805, ev), {}, lambda s: 0.0) == []  # sin otro aviso al celular
+    assert "balance el 23/10" in p["seguimiento"]["consejo"]["texto"]
+
+
 def test_cancela_orden_pendiente_si_la_mesa_ya_no_la_ve():
     assert seguimiento.consejo(_p("pendiente"), _ctx(720), [], -0.4)["accion"] == "cancelar"
 

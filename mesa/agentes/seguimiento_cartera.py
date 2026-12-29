@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 from datetime import date, timedelta
 
+from .seguimiento import solo_informa_balance
+
 RF = ("ons", "soberanos", "letras", "bonos", "cauciones", "provinciales", "renta fija")
 NOM_URG = {"vender_todo": "vendé todo", "vender_mitad": "vendé la mitad"}
 NOMBRE_ACCION = {"mantener": "Mantener", "subir_stop": "Subir la alarma de venta", "vender_mitad": "Vender la mitad", "vender_todo": "Vender todo"}
@@ -84,7 +86,8 @@ def replantear_plazo(tk: str, vence: str | None, compra: date | None, hoy: date,
     meses_ = bool(compra and ruedas_entre(compra, v) >= 40)
     bal = None if meses_ else next((e for e in eventos or [] if e.get("tipo") == "balance" and e.get("ticker") in (tk, base)
                                     and hoy.isoformat() <= e.get("fecha", "") <= v.isoformat()), None)
-    if bal:
+    informa = bool(bal) and solo_informa_balance(x.get("resultado_pct"))  # 29/12: ganando 15% o más, el balance no corta el plazo
+    if bal and not informa:
         b = date.fromisoformat(bal["fecha"]) - timedelta(days=1)
         while b.weekday() >= 5:
             b -= timedelta(days=1)
@@ -119,6 +122,8 @@ def replantear_plazo(tk: str, vence: str | None, compra: date | None, hoy: date,
             v = nv
             motivos.append(("La mesa sigue a favor y le queda " + str(round(pot or 0)) + "% de recorrido" if not buena
                             else f"Noticia a favor: «{(buena.get('texto') or '')[:100]}»") + f": plazo estirado al {fv(v)}.")
+    if informa:
+        motivos.append(f"Presenta balance el {bal['fecha'][8:10]}/{bal['fecha'][5:7]}: ganando 15% o más, no corta el plazo (solo informa).")
     return v.isoformat(), motivos
 
 
@@ -383,7 +388,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
                 (len(con) > len(fav), f"Analistas: {len(fav)} a favor, {len(con)} en contra" + (f" ({', '.join(con[:3])})" if con else "")),
                 (bool(n_neg) and not n_pos, "Noticias: " + ("en contra: «" + (n_neg[0].get("texto") or "")[:80] + "»" if n_neg else
                                                               "a favor: «" + (n_pos[0].get("texto") or "")[:80] + "»" if n_pos else "nada relevante hoy")),
-                (bool(bal), f"Balance el {bal['fecha'][8:10]}/{bal['fecha'][5:7]}: puede saltar para cualquier lado" if bal else "Sin balance en los próximos días"),
+                (bool(bal) and not solo_informa_balance(res), f"Balance el {bal['fecha'][8:10]}/{bal['fecha'][5:7]}: puede saltar para cualquier lado" + (" (ganando 15% o más, solo informa)" if solo_informa_balance(res) else "") if bal else "Sin balance en los próximos días"),
                 (not sigue, "Los anticipadores " + ("lo siguen marcando hoy (todavía ven suba)" if sigue else "ya no lo marcan")),
                 (arriba is not None and arriba < 8, f"Recorrido normal que le queda en un mes: +{_m(arriba, 1)}%" if arriba is not None else "Sin datos de recorrido"),
                 (devolviendo, f"Ya devolvió más de la mitad de lo que llegó a ganar ({_m(gan_max, 1)}%)" if devolviendo else

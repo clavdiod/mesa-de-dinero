@@ -137,6 +137,10 @@ def test_posicion_larga_el_balance_no_corta_el_plazo():
     assert v == "2027-02-24" and not mot
     v, mot = replantear_plazo("EDN", "2026-12-15", date(2026, 11, 26), hoy, {}, {}, ev, [])  # idea corta: sí lo corta
     assert v < "2026-12-03" and "balance" in mot[0]
+    v, _ = replantear_plazo("EDN", "2026-12-15", date(2026, 11, 26), hoy, {"resultado_pct": 14.9}, {}, ev, [])
+    assert v < "2026-12-03"
+    v, mot = replantear_plazo("EDN", "2026-12-15", date(2026, 11, 26), hoy, {"resultado_pct": 15.0}, {}, ev, [])  # 29/12: ganando 15% no lo corta
+    assert v == "2026-12-15" and "solo informa" in mot[0]
 
 
 def test_plan_dejar_correr_no_vende_la_mitad_si_los_agentes_estan_divididos():
