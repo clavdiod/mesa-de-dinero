@@ -21,7 +21,7 @@ ALERTA = {"salir", "antes_balance", "subir_stop", "cancelar"}
 
 
 def solo_informa_balance(gana_pct) -> bool:
-    return gana_pct is not None and gana_pct >= GANA_BALANCE
+    return gana_pct is not None and round(gana_pct, 2) >= GANA_BALANCE
 
 
 def _balance(ctx, tk: str, dias: int = 3) -> dict | None:
