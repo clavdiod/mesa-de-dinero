@@ -5,8 +5,8 @@ Exámenes: CEDEARs (10 años) y S&P 500 fuera de CEDEARs (desde 2002). Las argen
 
 1 SUERTE. El control de suerte del 26/12 pedía un Sharpe que ni mantener todo pasaba. Acá se mide la ventaja CONTRA EL GRUPO en las mismas ruedas.
   t = ventaja promedio por compra / su error (sumas por mes, Newey-West por el plazo). Compras sin repetir papel abierto.
-  Raya de la guía: 3,0. Raya propia: se corren las señales en el tiempo (la elección del día pasa a ser azar; se le saca a cada papel su ventaja promedio,
-  corregido con datos inventados antes de la corrida real), se junta el t de esas corridas y se mira el
+  Raya de la guía: 3,0. Raya propia: se corren las señales en el tiempo (la elección del día pasa a ser azar; se le saca a cada papel su ventaja promedio
+  y no se usan corridas que caigan en el año anterior a la señal, que es la suba que la disparó; corregido con datos inventados antes de la corrida real), se junta el t de esas corridas y se mira el
   MEJOR de 200 intentos (los que ya se le cuentan a la mesa); vale el 95% de las veces.
   Vara: una regla tiene ventaja probada si, con costos (1,2%), su t pasa las DOS rayas en los DOS exámenes.
 2 MEZCLA. Cartera simulada con las reglas y montos de hoy (probar_kelly.py: 1% de riesgo, tope 25%, 3 compras por día), 20 sorteos; "hoy" y
@@ -55,7 +55,7 @@ def suerte(nom, P, fe, reglas, en, monto, lo):
         with np.errstate(all="ignore"): X = F - np.nanmean(F, axis=1)[:, None]
         with np.errstate(all="ignore"): X0 = X - np.nanmean(X, axis=0)  # para el azar: sin la ventaja fija de cada papel (correr las fechas no la rompe)
         lag = int(np.ceil(h / 21)); m, e = te(X[d, j], mes[d], nm, lag); L = T - h - a; q = d - a; azar = []
-        for c in R.integers(h, L - h, 300):
+        for c in R.integers(h, L - 280 - h, 300):
             dd = (q + c) % L + a; x = X0[dd, j]; ok = np.isfinite(x)
             if ok.sum() >= 40: mm, ee = te(x[ok], mes[dd[ok]], nm, lag); azar.append(mm / ee)
         pool += azar; res[k] = {"compras": len(d), "ventaja_sin_costo": r2(m), "t_sin_costo": r2(m / e), "ventaja_neta": r2(m - COSTO), "t_neto": r2((m - COSTO) / e), "t_azar_p95": r2(np.percentile(azar, 95))}
