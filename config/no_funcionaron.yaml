@@ -687,3 +687,12 @@
   quedo: No se agrega
   volver_si: hay más historia de argentinas, o se busca achicar caídas aunque cueste ganancia
   fuente: rama claude/prueba-momentum-tendencia · scripts/resultados/momentum_tendencia.md
+- fecha: '2026-12-28'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: 'Quiebre de una resistencia, vuelta al nivel y rebote (break and retest), y cruce de medias exponenciales 8/21, con y sin salida propia'
+  donde: 353 CEDEARs desde 12/2016, 340 empresas del S&P 500 desde 2003 y 68 acciones argentinas desde 2018; velas diarias a 20 ruedas (también 10 y 60)
+  numero: 'Contra el grupo en los mismos días y con costos, CEDEARs, S&P y argentinas: quiebre con vuelta -0,9, -1,4 y -2,0 (3.211, 8.380 y 134 casos); igual con cruce 8/21 antes -0,8, -1,5 y -1,2; cruce solo -1,1, -1,2 y -2,1. Esperar la vuelta no mejora a comprar en el quiebre (CEDEARs -0,9 las dos). Vender si cierra debajo del nivel: -1,0, -1,5 y -3,6. Las señales para abajo no avisan caídas.'
+  quedo: No se agregó
+  volver_si: hay datos dentro del día (las velas de 5 minutos, la preapertura y los primeros 15 minutos no se probaron) o una regla distinta
+  fuente: rama claude/prueba-quiebre-vuelta · scripts/resultados/quiebre_vuelta.md

@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-76 ideas: 71 no funcionaron y 5 no se pudieron probar.
+77 ideas: 72 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -159,6 +159,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay datos dentro del día (los horarios de Londres y Nueva York no se probaron) o una regla distinta
 - Fuente: rama claude/prueba-alblanz · scripts/resultados/alblanz.md
+
+**Quiebre de una resistencia, vuelta al nivel y rebote (break and retest), y cruce de medias exponenciales 8/21, con y sin salida propia** (28/12/2026)
+
+- Dónde: 353 CEDEARs desde 12/2016, 340 empresas del S&P 500 desde 2003 y 68 acciones argentinas desde 2018; velas diarias a 20 ruedas (también 10 y 60)
+- El número: Contra el grupo en los mismos días y con costos, CEDEARs, S&P y argentinas: quiebre con vuelta -0,9, -1,4 y -2,0 (3.211, 8.380 y 134 casos); igual con cruce 8/21 antes -0,8, -1,5 y -1,2; cruce solo -1,1, -1,2 y -2,1. Esperar la vuelta no mejora a comprar en el quiebre (CEDEARs -0,9 las dos). Vender si cierra debajo del nivel: -1,0, -1,5 y -3,6. Las señales para abajo no avisan caídas.
+- Qué quedó: No se agregó
+- Volver a probar si: hay datos dentro del día (las velas de 5 minutos, la preapertura y los primeros 15 minutos no se probaron) o una regla distinta
+- Fuente: rama claude/prueba-quiebre-vuelta · scripts/resultados/quiebre_vuelta.md
 
 **Votar en contra porque el precio perforó el mínimo de 20 ruedas** (27/12/2026)
 
