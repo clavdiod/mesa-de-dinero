@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-74 ideas: 69 no funcionaron y 5 no se pudieron probar.
+76 ideas: 71 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -411,6 +411,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**Momentum como cartera completa (tener los 20 papeles que más subieron en 12 meses, sin contar el último, y rotar cada mes)** (28/12/2026)
+
+- Dónde: 353 CEDEARs y 340 empresas del S&P 500 fuera de CEDEARs, 2002-2026; 68 acciones argentinas en dólares, 2018-2026 (10 papeles); base de French desde 1927
+- El número: Neto contra el grupo, por mes: CEDEARs +0,92 (rango +0,04 a +1,78), S&P +0,20 (-0,55 a +0,97), argentinas -1,10 (-2,45 a +0,14). CEDEARs pasó raspando y con la lista de hoy, que ya incluye a las que terminaron ganando; con costo doble queda el cero adentro. French, con las que desaparecieron adentro: 7,9% por año con costos estimados contra 10,2% del mercado desde 2002. Fondos reales: MTUM 14,3% contra 14,1% del SPY; SPMO 17,1% contra 14,2%.
+- Qué quedó: No se agrega; el voto del Estratega de Wall Street sigue igual
+- Volver a probar si: hay listas de CEDEARs como eran en cada fecha
+- Fuente: rama claude/prueba-momentum-tendencia · scripts/resultados/momentum_tendencia.md
+
+**Filtro de tendencia como cartera completa (comprado si a fin de mes cierra arriba de su media de 200 ruedas; si no, en letras de EE.UU.)** (28/12/2026)
+
+- Dónde: Mercado de EE.UU. 1927-2001 y 2002-2026, 14 fondos, CEDEARs papel por papel desde 2001 y argentinas en dólares desde 2018
+- El número: Por año, con filtro contra mantener: EE.UU. 7,9% contra 9,6% y 8,5% contra 10,3%; CEDEARs 9,1% contra 15,3%. Achica la peor caída (de -55% a -24% en EE.UU. desde 2002), pero costó 1,7 y 1,8 puntos por año y se aceptaba 1. Cumplió en 5 de 14 fondos. En argentinas ayudó (-0,3% contra -5,6%), en un solo período malo.
+- Qué quedó: No se agrega
+- Volver a probar si: hay más historia de argentinas, o se busca achicar caídas aunque cueste ganancia
+- Fuente: rama claude/prueba-momentum-tendencia · scripts/resultados/momentum_tendencia.md
 
 **Otro plan para las compras del Comité con la señal de Wall Street (alarma -25% y objetivo +20%; alarma 20% o 25% debajo del máximo; solo plazo)** (27/12/2026)
 
