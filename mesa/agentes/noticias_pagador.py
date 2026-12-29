@@ -66,14 +66,16 @@ def motivo(titulo: str) -> str | None:
     return next((m for m, p in _MOTIVOS if p.search(t)), None)
 
 
-def clasificar(titulares: list[dict], palabras: list[str]) -> list[dict]:
+def clasificar(titulares: list[dict], palabras: list[str], sin: list[str] | None = None) -> list[dict]:
     """Solo los titulares serios y que nombran al emisor, del más nuevo al más viejo, sin repetidos."""
-    pat = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(_plano(p)) for p in palabras) + r")(?!\w)")
+    def _pal(ps):
+        return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(_plano(p)) for p in ps) + r")(?!\w)")
+    pat, otro = _pal(palabras), _pal(sin) if sin else None
     out, vistos = [], set()
     for n in sorted(titulares, key=lambda x: x.get("fecha") or "", reverse=True):
         t = re.sub(r"\s+-\s+[^-]{2,60}$", "", n.get("titulo") or "")  # Google agrega " - Medio"
         k = _plano(t)[:60]
-        if k in vistos or not pat.search(_plano(t)):
+        if k in vistos or not pat.search(_plano(t)) or (otro and otro.search(_plano(t))):
             continue
         vistos.add(k)
         m = motivo(t)
@@ -101,7 +103,7 @@ def agregar(prop: dict, buscar=None, tope: float = TOPE_SEG) -> dict:
                 if time.monotonic() - t0 < tope:
                     try:
                         tit = buscar(q["buscar"])
-                        ser = clasificar(tit, q["titulo"])
+                        ser = clasificar(tit, q["titulo"], q.get("sin"))
                         # sin ningún titular no se distingue "no hay noticias" de "no contestó": queda n=0 y la web lo aclara
                         res = {"revisado": True, "n": len(tit), "serias": ser[:4], "grave": len(ser) >= 2}
                     except Exception as ex:

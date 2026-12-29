@@ -1,5 +1,6 @@
 # Cómo buscar en las noticias a cada emisor de "Para cobrar". Clave: un pedazo del nombre del emisor (como lo escribe BYMA, sin tildes).
 # buscar: lo que se le pide a Google Noticias. titulo: palabras, alguna tiene que estar en el titular para que cuente.
+# sin: si el titular trae alguna de estas palabras, es otro (hay un juez Ledesma).
 # Al que no está acá se lo busca por su nombre completo sin "S.A.".
 emisores:
   PETROQUIMICA COMODORO RIVADAVIA: {buscar: '("Petroquímica Comodoro Rivadavia" OR "petrolera PCR")', titulo: [PCR, Petroquímica Comodoro]}
@@ -10,4 +11,4 @@ emisores:
   YPF ENERGIA ELECTRICA: {buscar: '"YPF Luz"', titulo: [YPF Luz]}
   RIVER PLATE: {buscar: '"River Plate" (deuda OR balance OR "obligación negociable" OR finanzas)', titulo: [River]}
   CDAD. DE CÓRDOBA: {buscar: '"Municipalidad de Córdoba" (deuda OR bono OR letras OR calificación)', titulo: [Municipalidad de Córdoba, Córdoba, Passerini]}
-  LEDESMA: {buscar: 'Ledesma (ingenio OR azúcar OR papel OR balance OR Blaquier)', titulo: [Ledesma]}
+  LEDESMA: {buscar: 'Ledesma (ingenio OR azúcar OR papel OR balance OR Blaquier)', titulo: [Ledesma], sin: [LIBRA, Casación, juez, jueza, camarista]}

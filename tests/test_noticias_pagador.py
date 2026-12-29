@@ -73,3 +73,10 @@ def test_si_falla_la_lectura_se_dice_y_la_lista_queda_igual():
 def test_minimos_confirmados():
     m = rf.minimos()
     assert m["PQCT"] == 1 and m["NPCE"] == 1 and m["VSCV"] == 1000
+
+
+def test_el_juez_ledesma_no_es_la_empresa():
+    q = np.a_quien_buscar("LEDESMA S.A.A.I. Clase XV")
+    c = np.clasificar([_n("Causa $LIBRA: Hornos reemplazará a Ledesma y definirá si las víctimas pueden volver a ser querellantes"),
+                       _n("Un balance complicado: Ledesma registró pérdidas por $23.072 millones")], q["titulo"], q["sin"])
+    assert [x["motivo"] for x in c] == ["perdió plata o ventas"]
