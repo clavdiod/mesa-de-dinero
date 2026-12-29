@@ -187,7 +187,7 @@ def _parecidos(info: dict, renta: dict | None, tengo: set[str], hoy: date, n: in
     else:
         cand = list(renta.get("ons") or []) + list(renta.get("soberanos") or [])
     cand = [x for x in cand if x.get("ticker") and str(x["ticker"]).upper() not in tengo and x.get("tir") is not None]
-    cand.sort(key=lambda x: (orden.get(x.get("frecuencia"), 3), -float(x["tir"])))
+    cand.sort(key=lambda x: (bool((x.get("noticias") or {}).get("grave")), orden.get(x.get("frecuencia"), 3), -float(x["tir"])))
     if not cand:
         return ""
     txt = lambda x: (f"{x['ticker']} ({'paga ' + x['frecuencia'] if x.get('frecuencia') in orden else x.get('tipo') or x.get('frecuencia') or ''}"
