@@ -19,7 +19,9 @@ Vara (horizonte principal 20 ruedas; 5 ruedas informa; rangos por sorteo de mese
 - 2 pasa (A o B) si las buenas noticias "tarde" rinden menos que las frescas con el cero afuera del rango 97,5% (son dos variantes), con el
   mismo signo en los dos mercados.
 Límites: papeles que hoy existen; Google no devuelve todos los titulares viejos y elige cuáles; precios diarios (dentro del día no se sabe
-si fue primero el precio o la noticia); sin costos (son iguales en los dos lados de cada comparación)."""
+si fue primero el precio o la noticia); sin costos (son iguales en los dos lados de cada comparación).
+Segunda corrida (29/12, mismas reglas y vara): la primera quedó sin argentinas (Yahoo ya no da el Merval) y Google cortó en 2.279 lecturas.
+Ahora se leen SOLO argentinas, más despacio, contra el promedio simple de los 22 papeles, y se suman los CEDEARs ya leídos."""
 import bisect, collections, random, re, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -136,6 +138,21 @@ def alinear(p, ix):
     return tuple(map(list, zip(*v))) if len(v) > 200 else None
 
 
+def indice_grupo(ps):
+    """Promedio simple de lo que hizo cada papel, partido en noche (cierre a apertura) y rueda (apertura a cierre)."""
+    no, ru = collections.defaultdict(list), collections.defaultdict(list)
+    for fs, os_, cs in ps:
+        for i in range(1, len(fs)):
+            a, b = np.log(os_[i] / cs[i - 1]), np.log(cs[i] / os_[i])
+            if abs(a) < .4 and abs(b) < .4: no[fs[i]].append(a); ru[fs[i]].append(b)
+    n, F, O, C = 0.0, [], [], []
+    for f in sorted(no):
+        if len(no[f]) < 8: continue
+        o = n + np.mean(no[f]); n = o + np.mean(ru[f])
+        F.append(f); O.append(float(np.exp(o))); C.append(float(np.exp(n)))
+    return F, O, C
+
+
 def rango(filas, fn, conf=95, n=3000):
     """Sorteo de meses enteros: las noticias del mismo mes se parecen."""
     g = collections.defaultdict(list)
@@ -204,13 +221,14 @@ def informe(S):
 
 def main():
     t0 = time.time(); P = {}
-    IX = {"C": precio("SPY"), "A": precio("^MERV")}
-    with ThreadPoolExecutor(4) as ex:
-        for (m, tk), p in zip([("A", k) for k in ARG] + [("C", k) for k in EN], ex.map(precio, [k + ".BA" for k in ARG] + list(EN))):
-            a = alinear(p, IX[m]) if p[0] else None
-            if a: P[m, tk] = a
-    print(f"precios: {len(P)} de {len(ARG) + len(EN)} papeles; faltan {[k for k in list(ARG) + list(EN) if k not in {t for _, t in P}]}")
-    if len(P) < 40: raise SystemExit("Yahoo no dio precios suficientes: la prueba no vale")
+    with ThreadPoolExecutor(4) as ex: crudos = dict(zip(ARG, ex.map(precio, [k + ".BA" for k in ARG])))
+    ix = indice_grupo([p for p in crudos.values() if p[0]])
+    print(f"índice del grupo: {len(ix[0])} ruedas, {ix[0][0] if ix[0] else '-'} a {ix[0][-1] if ix[0] else '-'}")
+    for tk, p in crudos.items():
+        a = alinear(p, ix) if p[0] else None
+        if a: P["A", tk] = a
+    print(f"precios: {len(P)} de {len(ARG)} papeles; faltan {[k for k in ARG if k not in {t for _, t in P}]}")
+    if len(P) < 12: raise SystemExit("Yahoo no dio precios suficientes: la prueba no vale")
     R = random.Random(29); tareas = []
     for (m, tk), p in sorted(P.items()):
         dias = [f for f in p[0][71:-22] if f >= DESDE.isoformat()]
@@ -219,18 +237,20 @@ def main():
     def uno(z):
         if time.time() - t0 > TOPE_SEG: return "corte"
         m, tk, dia = z; nombre = (ARG if m == "A" else EN)[tk]
-        time.sleep(0.4); ts = titulares(tk, nombre, dia, m == "C")
+        time.sleep(1.1); ts = titulares(tk, nombre, dia, m == "C")
         if ts is None: return "falla"
         if not ts: return "vacio"
         a = analizar(ts, nombre)
         if not a: return "sin signo"
         r = medir(P[m, tk], None, dia, a)
         return {"m": m, "tk": tk, "dia": dia, **a, **r} if r else "sin precio"
-    with ThreadPoolExecutor(4) as ex: out = list(ex.map(uno, tareas))
+    with ThreadPoolExecutor(2) as ex: out = list(ex.map(uno, tareas))
     S = [x for x in out if isinstance(x, dict)]
     print(f"días sorteados {len(tareas)}: " + ", ".join(f"{k} {n}" for k, n in collections.Counter(x if isinstance(x, str) else "con señal" for x in out).items()))
     print("respuestas de Google:", dict(estado), f"| {time.time() - t0:.0f} s | por año:", dict(sorted(collections.Counter(x["dia"][:4] for x in S).items())))
-    informe(S)
+    import csv
+    previas = [{k: (v if k in ("m", "tk", "dia") else float(v)) for k, v in x.items()} for x in csv.DictReader(open("scripts/resultados/noticias_repetidas_tarde_datos_1_cedears.csv"))]
+    print(f"CEDEARs de la primera corrida: {len(previas)}"); informe(S + previas)
     print("\n== MUESTRA de titulares juntados como un mismo hecho (para revisar a ojo)")
     g = [(x["tk"], x["dia"], h) for x in S for h in x["grupos"] if len(h) > 1]
     for tk, dia, h in random.Random(3).sample(g, min(25, len(g))): print(f"- {tk} {dia}: " + " // ".join(z[1][:90] for z in h[:4]))
