@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-77 ideas: 72 no funcionaron y 5 no se pudieron probar.
+78 ideas: 73 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -435,6 +435,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay más historia de argentinas, o se busca achicar caídas aunque cueste ganancia
 - Fuente: rama claude/prueba-momentum-tendencia · scripts/resultados/momentum_tendencia.md
+
+**Un cuarto de Kelly (monto según los aciertos y la ganancia y pérdida promedio de cada regla) en lugar del 1% de riesgo por compra** (28/12/2026)
+
+- Dónde: 351 CEDEARs desde 2018, S&P 500 fuera de CEDEARs desde 2003 y acciones argentinas en dólares desde 2018; 20 sorteos por monto
+- El número: Contra el monto de hoy, puntos por año: CEDEARs +5,7 (rango -3,0 a +13,6), S&P +8,4 (+5,7 a +11,1), argentinas -5,1 (-15,9 a +6,7). Se pedían CEDEARs y S&P, y pasó solo S&P. La mejora viene de no comprar con reglas que pierden: contra el monto de hoy sin esas reglas, -0,8 (-3,7 a +2,2) y +0,5 (-1,2 a +2,3). Concentra: la peor operación cuesta 6,5 a 7,0% del capital contra 1,6 a 1,9%.
+- Qué quedó: Sigue el monto de hoy. En el Cazador ya votan solo las estrategias que le ganaron al promedio en 5 años
+- Volver a probar si: hay suficientes operaciones reales de la mesa para medir sus propios aciertos
+- Fuente: rama claude/prueba-kelly · scripts/resultados/kelly.md
 
 **Otro plan para las compras del Comité con la señal de Wall Street (alarma -25% y objetivo +20%; alarma 20% o 25% debajo del máximo; solo plazo)** (27/12/2026)
 
