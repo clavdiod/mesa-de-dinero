@@ -1,0 +1,30 @@
+precios: 0 de 71 papeles; faltan ['METR', 'YPFD', 'PAMP', 'GGAL', 'BMA', 'BBAR', 'TECO2', 'EDN', 'CEPU', 'TGSU2', 'TGNO4', 'TRAN', 'ALUA', 'TXAR', 'LOMA', 'CRES', 'IRSA', 'MIRG', 'SUPV', 'MOLI', 'LEDE', 'COME', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA', 'NVDA', 'AMD', 'INTC', 'MELI', 'KO', 'PEP', 'MCD', 'WMT', 'DIS', 'NFLX', 'BA', 'JPM', 'BAC', 'GS', 'XOM', 'CVX', 'PBR', 'BABA', 'TSM', 'PFE', 'JNJ', 'MRNA', 'NKE', 'SBUX', 'UBER', 'SPOT', 'PYPL', 'MA', 'ORCL', 'CRM', 'ADBE', 'AVGO', 'QCOM', 'MSTR', 'COIN', 'GLOB', 'LMT', 'RTX', 'NOC', 'SLB', 'OXY', 'NEM', 'ARCO']
+días sorteados 0: 
+respuestas de Google: {} | 185 s | por año: {}
+
+== 0 ¿LA NOTICIA SIRVE? % contra el índice, con el signo de la señal [95%]
+
+== 1 REPETIDAS
+TODO pocos 0
+CEDEARs pocos 0
+Argentinas pocos 0
+
+== 2 TARDE (buenas noticias decide; malas informa). Diferencia = tarde menos fresca [97,5%]
+buenas A antes de la noticia TODO: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+buenas A antes de la noticia CEDEARs: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+buenas A antes de la noticia Argentinas: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+buenas B ya corrió TODO: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+buenas B ya corrió CEDEARs: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+buenas B ya corrió Argentinas: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+malas A antes de la noticia TODO: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+malas A antes de la noticia CEDEARs: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+malas A antes de la noticia Argentinas: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+malas B ya corrió TODO: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+malas B ya corrió CEDEARs: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+malas B ya corrió Argentinas: tarde 0 de 0 | 5 ruedas tarde +nan, dif pocos | 20 ruedas tarde +nan, dif pocos
+
+== VARA
+no se pudo decidir: KeyError(('TODO', 20))
+
+== MUESTRA de titulares juntados como un mismo hecho (para revisar a ojo)
+== MUESTRA de hechos contados por separado
