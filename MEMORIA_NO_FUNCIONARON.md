@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-88 ideas: 83 no funcionaron y 5 no se pudieron probar.
+90 ideas: 84 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -589,6 +589,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 26/12/2026
 
 ## Corto plazo, miedo y contexto
+
+**Contar hechos y no titulares en las noticias de cada papel (que cinco diarios con la misma noticia sumen una sola)** (29/12/2026)
+
+- Dónde: 572 señales de noticias de 2019 a 2026 (478 de CEDEARs y 94 argentinas), a 20 ruedas, contra el SPY o el promedio de 22 argentinas, sin costos
+- El número: Con varios titulares, los de 2 hechos o más (64) contra los de un hecho repetido (61): -1,79 (rango -5,25 a +1,75). Pocos casos: no descarta nada. Solo 13 de cada 100 señales traen titulares repetidos, así que cambiaría poco.
+- Qué quedó: No se agregó; cada titular distinto sigue sumando
+- Volver a probar si: hay muchas más señales con varios titulares (Google cortó las lecturas antes de terminar)
+- Fuente: rama claude/prueba-noticias-repetidas-tarde · scripts/resultados/noticias_repetidas_tarde.md
+
+**No contar una buena noticia si el precio ya se había movido antes (noticia tarde, de un tweet)** (29/12/2026)
+
+- Dónde: 367 buenas noticias de 2019 a 2026 (305 de CEDEARs y 62 argentinas), a 20 ruedas, contra el SPY o el promedio de 22 argentinas, sin costos
+- El número: Las tarde contra las frescas, al revés de lo esperado: si se movió antes, +2,89 (rango -1,15 a +8,03; 59 casos); si la suba ya corrió, +2,00 (-2,23 a +7,50; 30 casos). De paso: las buenas noticias solas dieron +0,61 (-0,44 a +1,77), sin ventaja probada.
+- Qué quedó: No se agregó; las noticias de cada papel siguen solo confirmando
+- Volver a probar si: hay más casos, sobre todo de argentinas, o precios dentro del día
+- Fuente: rama claude/prueba-noticias-repetidas-tarde · scripts/resultados/noticias_repetidas_tarde.md
 
 **Suscripciones y rescates reales de los fondos comunes argentinos para anticipar acciones y bonos** (28/12/2026)
 
