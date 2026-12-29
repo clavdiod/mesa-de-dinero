@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-78 ideas: 73 no funcionaron y 5 no se pudieron probar.
+79 ideas: 74 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -345,6 +345,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Empresas y libros
+
+**Comprar porque compran los directivos, con reglas más exigentes (3 o más en 30 días; CEO o jefe de finanzas con US$ 250.000 o más; compra con el papel 20% o más abajo del máximo)** (28/12/2026)
+
+- Dónde: 310 CEDEARs y 338 empresas del S&P 500 fuera de CEDEARs, formularios 4 de la SEC de 2006 a 09/2026, a 20 y 60 ruedas
+- El número: A 60 ruedas, contra los 15 papeles más parecidos del mismo día y sin costos: 3 o más, CEDEARs -0,8 (rango -5,1 a +3,6) y S&P +2,6 (-0,9 a +5,7); CEO o finanzas, +0,2 y +0,1; con el papel caído, +0,6 y +0,9. Todas con el cero adentro, y entrar y salir cuesta 1,2. A 20 ruedas tampoco pasa ninguna.
+- Qué quedó: No se agregan. La regla simple sigue en las Herramientas de Wall Street: se vuelve a medir los viernes y solo vota si pasa ese examen
+- Volver a probar si: hay datos con las empresas que desaparecieron o con las extranjeras, que no presentaban ese formulario
+- Fuente: rama claude/prueba-directivos · scripts/resultados/directivos.md
 
 **Elegir las empresas con más flujo de caja libre por precio, solas o lejos de su máximo de 12 meses** (27/12/2026)
 
