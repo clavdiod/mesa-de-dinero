@@ -1,10 +1,18 @@
 # Memoria de cosas que no funcionaron
 
-80 ideas: 75 no funcionaron y 5 no se pudieron probar.
+82 ideas: 77 no funcionaron y 5 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
 ## Vender y alarmas
+
+**Alarma inicial a 2 ATR (2 veces lo que el papel se mueve en un día típico), en lugar del tope de 8%** (29/12/2026)
+
+- Dónde: CEDEARs 10 años (7.037 compras) y S&P 500 fuera de CEDEARs desde 2002 (19.342), a 60 ruedas; argentinas 10 años (401)
+- El número: Contra el tope de 8%, con el mismo monto: CEDEARs +0,01 (rango -0,13 a +0,16) y S&P -0,05 (-0,12 a +0,03). Con el monto de la guía (riesgo sobre distancia): -0,25 (-0,45 a -0,07) y -0,10 (-0,19 a -0,01). Terminan ganando 48 y 53 de cada 100, contra 59 y 64. En argentinas, sin diferencia clara.
+- Qué quedó: Sigue el tope de hoy
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-guia-tres · scripts/resultados/guia_tres.md
 
 **Vender una ganadora por triple divergencia del MACD o por la primera baja después de una racha** (28/12/2026)
 
@@ -435,6 +443,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**Mezclar 10.000 veces el orden de las operaciones para saber cuánto puede caer la cartera** (29/12/2026)
+
+- Dónde: Cartera simulada con las reglas de la mesa; CEDEARs 10 años y S&P 500 fuera de CEDEARs desde 2002, 20 sorteos
+- El número: Su peor 5% a un año, armado con la primera mitad de los años, se superó en la segunda en 35 a 49 de cada 100 años (CEDEARs) y 48 a 73 (S&P); se aceptaban 10. Supone que los papeles caen por separado. Sorteando meses enteros de la cartera se superó en 0 y en 4 a 7.
+- Qué quedó: No se agrega. Para medir caídas, sortear meses enteros y no operaciones sueltas
+- Volver a probar si: hay suficientes operaciones reales de la mesa
+- Fuente: rama claude/prueba-guia-tres · scripts/resultados/guia_tres.md
 
 **Momentum como cartera completa (tener los 20 papeles que más subieron en 12 meses, sin contar el último, y rotar cada mes)** (28/12/2026)
 
