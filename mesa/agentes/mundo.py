@@ -161,26 +161,34 @@ _REL_EN = r"(?:(?:company-?\s?wide|mass|more|further|new|additional|major|planne
 _MALO_ES = r"(?:despidos?|cesant[ií]as?|quiebra|default|cierre de (?:la |su )?planta|huelga|paro|concurso preventivo|incumplimientos?)\b"
 _REL_ES = (r"(?:(?:el|la|los|las|un|una|m[aá]s|nuevos|nuevas|masivos|posibles|eventuales|por ahora|haber|que haya|realizar|hacer|efectuar|"
            r"entrar en|caer en|ir a|riesgo de|versiones de|rumores de)\s+){0,4}")
-NEGADO = _r(r"\b(?:no|without|zero|avoids?|avoided|averts?|averted|rules? out|ruled out|denies|denied)\s+" + _REL_EN + _MALO_EN + r"\b|"
+NEGADO = _r(r"(?<!\bnot )(?<!n[’']t )\b(?:no|without|avoids?|avoided|averts?|averted|rules out|ruled out|denies|denied)\s+" + _REL_EN + _MALO_EN + r"\b|"
             r"(?<!\bno )(?<!\bno se )\b(?:no (?:habr[aá]n?|hay|hubo|prev[eé]n?|planean?|contemplan?)|sin|descarta(?:n|ron)?|descart[oó]|niegan?|neg[oó]|desmienten?|desminti[oó]|"
             r"evita(?:n|ron)?|evit[oó]|suspenden?|suspendi[oó]|frenan?|fren[oó]|levantan?|levant[oó]|levantaron)\s+" + _REL_ES + _MALO_ES + r"|"
             # demanda de clientes, no de la Justicia
-            r"\b(?:alta|fuerte|mayor|creciente|gran|s[oó]lida|r[eé]cord de|(?:sube|crece|aumenta|creci[oó]|aument[oó])(?: la)?)\s+demanda\b(?!\s+(?:contra|judicial|colectiva|penal|millonaria|por))|"
-            r"\bdemanda de (?:energ[ií]a|gas|electricidad|petr[oó]leo|combustibles?|cr[eé]ditos?|chips|acero|aluminio|cemento|autos|viajes|d[oó]lares)\b")
+            r"\b(?:alta|fuerte|mayor|creciente|gran|s[oó]lida|r[eé]cord de|(?:sube|crece|aumenta|creci[oó]|aument[oó])(?: la)?)\s+demanda\b(?!\s+(?:contra|judicial|colectiva|penal|millonaria|por))")
 _JUICIO = r"(?:lawsuits?|probes?|investigations?)"
-_SALTO = r"(?:(?!(?:bids?|motions?|appeals?|efforts?|attempts?|requests?|parts?|some|most|one|after|on|as|amid|following|in|by|not|never|to|if|could|should|may|might|must|that|over|alleg\w*|claim\w*|says?|stocks?|shares?)\b)[\w$.,'’&-]+\s+)"
+_SALTO = r"(?:(?!(?:bids?|motions?|appeals?|efforts?|attempts?|requests?|parts?|some|most|much|one|from|after|on|as|amid|following|in|by|not|never|to|if|could|should|may|might|must|that|over|alleg\w*|claim\w*|says?|stocks?|shares?)\b)[\w$.,'’&-]+\s+)"
 JUICIO_CERRADO = _r(r"(?<!\bto )\b(?:drops?|dropped|withdraws?|withdrew|dismiss(?:es|ed)|toss(?:es|ed)|throws? out|threw out|beats?|defeats?|defeated|wins? dismissal of|won dismissal of)\s+" + _SALTO + r"{0,5}?" + _JUICIO + r"\b|"
                     r"\b" + _JUICIO + r"\s+" + _SALTO + r"{0,6}?(?:dismissed|dropped|tossed|thrown out|withdrawn)\b|"
                     r"(?<!\bno )\b(?:rechazan?|rechaz[oó]|rechazaron|desestiman?|desestim[oó]|desestimaron|archivan?|archiv[oó]|retiran?|retir[oó]|anulan?|anul[oó])\s+(?:(?:la|las|una|el)\s+)?(?:demandas?|investigaci[oó]n)\b|"
                     r"\b(?:demanda|investigaci[oó]n)\s+(?:[\w.,'-]+\s+){0,5}?(?:desestimada|rechazada|archivada)\b")
 # el juicio sigue vivo o alguien solo pide que se termine
 _JUICIO_VIVO = _r(r"\b(?:reviv\w*|reinstat\w*|appeal\w*|refil\w*|overturn\w*|revers\w*|wants?|seeks?|asks?|urges?|hopes?|fails?|failed|refus\w*|los(?:es?|t)|bids?|motion|effort|"
-                  r"den(?:y|ies|ied)|not|won't|apel\w*|reabr\w*|reabier\w*|revoc\w*|pide\w*|pidi[oó]|busca\w*)\b")
+                  r"den(?:y|ies|ied)|not|won[’']t|trying|tries|unfounded|new filing|refiling|out of (?:a |the )?[\w ]*lawsuit|apel\w*|reabr\w*|reabier\w*|revoc\w*|pide\w*|pidi[oó]|busca\w*)\b")
+
+
+# consumo de luz: "demanda eléctrica récord" no es un juicio (si cae o presiona, sigue contando en contra)
+CONSUMO = _r(r"\bdemanda (?:el[eé]ctrica|energ[eé]tica|r[eé]cord|del verano)\b|\bpicos? de demanda\b")
+_CONSUMO_MAL = _r(r"\b(?:ca[ií]das?|cae|cay[oó]|bajas?|baj[oó]|menor|presi[oó]n|derrumb\w*|desplom\w*|retrocede|retrocedi[oó]|sin luz|sin servicio)\b")
+_RECLAMO = _r(r"\b(?:marcha|protesta|reclam\w+|exig\w+|piden?|pedido|demand(?:s|ed|ing)? no)\b")  # "marcha por una navidad sin despidos": hay despidos
 
 
 def _sin_negados(t: str) -> str:
     """El titular sin lo malo que se niega o ya se terminó."""
-    t = NEGADO.sub(" ", t)
+    if not _RECLAMO.search(t):
+        t = NEGADO.sub(" ", t)
+    if not _CONSUMO_MAL.search(t):
+        t = CONSUMO.sub(" ", t)
     return t if _JUICIO_VIVO.search(t) else JUICIO_CERRADO.sub(" ", t)
 
 
