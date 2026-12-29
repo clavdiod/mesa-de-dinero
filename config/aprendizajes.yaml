@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2026-12-29'
+  caso: 'ONs para cobrar: comparar con parecidas y calcular por monto'
+  que_paso: 'La lista ordenaba por TIR sin comparar con ONs parecidas, el ejemplo podía dar menos nominales que el mínimo de compra y no mostraba la ley.'
+  leccion: 'Una TIR mucho más alta que la de empresas y plazos parecidos suele ser un aviso de riesgo, no una oportunidad.'
+  cambio: 'La que rinde 2 puntos o más que las parecidas se avisa y va al final. Se respeta el mínimo cuando está confirmado, las ONs en dólares llegan a 7 años y se agrega una calculadora: con un monto, qué comprás, cuánto cobrás y cuándo.'
 - fecha: '2026-12-28'
   caso: 'El Aprendiz: un modelo entrenado que por ahora solo anota'
   que_paso: 'A partir de una guía para entrenar bots se probó con la historia un modelo que elige papeles. En CEDEARs parecía ganar a 3 meses, pero la ventaja casi desaparece con empresas nuevas y con CEDEARs que ya tenían historia en cada fecha. En acciones argentinas rindió menos que el grupo. En bonos no alcanzan los datos.'

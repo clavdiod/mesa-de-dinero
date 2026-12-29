@@ -1,0 +1,6 @@
+# Mínimo de nominales para comprar cada ON (lámina mínima), según su prospecto. Clave: los 4 primeros caracteres del ticker (sin O, D ni C).
+# No se inventan: la que no está acá se muestra como "mínimo sin confirmar" y se calcula de a 1 nominal.
+# Fuente de estas dos: guía de @invertiramateur del 29/12/2026, que cita el prospecto de cada emisión.
+minimos:
+  VSCV: 1000    # Vista Energy 2033
+  MGCR: 10000   # Pampa Energía 2037

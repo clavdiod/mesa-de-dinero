@@ -7,16 +7,46 @@
   * TIR: lo que rinde por año si lo tenés hasta el final y cobrás todo.
   * Cuántas veces paga por año, cuándo es el próximo pago y cuándo vence.
   * Cuánto cobrás en cada fecha con US$ 1.000 invertidos.
-- Se proponen solo los que: vencen entre 6 meses y 6 años, pagan al menos cada 6 meses, tienen una TIR razonable
+- Se proponen solo los que: vencen entre 6 meses y 6 años (ONs en dólares, hasta 7), pagan al menos cada 6 meses, tienen una TIR razonable
   (entre 3% y 16%: más de eso el mercado está avisando que duda de que pague), diferencia entre compra y venta de 2%
   o menos, y sin una baja de calificación reciente. Uno por emisor, para no concentrar.
+- 29/12: cada ON en dólares se compara con las parecidas (plazo similar; mismo sector si hay al menos 3). Si rinde 2 puntos
+  o más que la mediana de esas, se avisa y va al final: más TIR suele ser más riesgo. Se muestra la ley y el mínimo de compra.
 - No pasa por el Comité: es otro tipo de inversión (para cobrar, no para vender más caro).
 """
 from __future__ import annotations
 
 from datetime import date, timedelta
+from math import ceil
 
 MIN_TIR, MAX_TIR = 3.0, 16.0
+MAX_ANIOS_ON = 7.0      # ONs en dólares (los soberanos siguen en 6)
+PLAZO_PARECIDO = 1.5    # años de duration de diferencia para considerarlas parecidas
+RINDE_DEMASIADO = 2.0   # puntos de TIR sobre la mediana de las parecidas
+
+
+def minimos() -> dict[str, int]:
+    """Lámina mínima por ON (config/ons_minimos.yaml), solo las confirmadas."""
+    import yaml
+    from ..nucleo.config import RAIZ
+    d = yaml.safe_load((RAIZ / "config" / "ons_minimos.yaml").read_text(encoding="utf-8")) or {}
+    return {str(k).upper(): int(v) for k, v in (d.get("minimos") or {}).items()}
+
+
+def comparar_parecidas(ons: list[dict]) -> None:
+    """Le agrega a cada ON 'parecidas': contra cuántas se comparó, la TIR mediana de esas y si rinde demasiado. De a otros emisores."""
+    from statistics import median
+    for x in ons:
+        otras = [y for y in ons if y["emisor"] != x["emisor"] and y.get("duration") is not None and x.get("duration") is not None
+                 and abs(y["duration"] - x["duration"]) <= PLAZO_PARECIDO]
+        mismo = [y for y in otras if x.get("sector") and y.get("sector") == x["sector"]]
+        grupo = mismo if len(mismo) >= 3 else otras
+        if len(grupo) < 3:  # con menos de 3 no hay con qué comparar
+            x["parecidas"] = None
+            continue
+        med = round(median(y["tir"] for y in grupo), 2)
+        dif = round(x["tir"] - med, 2)
+        x["parecidas"] = {"n": len(grupo), "mediana": med, "diferencia": dif, "mismo_sector": grupo is mismo, "demasiado": dif >= RINDE_DEMASIADO}
 
 
 def _habil(d: date) -> date:
@@ -133,7 +163,8 @@ def analizar(tk: str, precio: float, flujo: dict, liq: date) -> dict | None:
 
 def ejemplo(x: dict, monto: float = 1000.0, liq: date | None = None) -> dict:
     """Con US$ monto: cuántos nominales comprás y cuánto cobrás en cada fecha."""
-    vn = int(monto / (x["precio"] / 100))
+    lam = int(x.get("lamina_minima") or 1)
+    vn = int(monto / (x["precio"] / 100) // lam * lam)  # múltiplo del mínimo; 0 si no alcanza
     pagos = [{"fecha": f["fecha"], "renta": round(vn * f["renta"] / 100, 2), "amortizacion": round(vn * f["amortizacion"] / 100, 2),
               "total": round(vn * f["total"] / 100, 2), "a_definir": f.get("a_definir")} for f in x["cronograma"]]
     return {"monto": monto, "nominales": vn, "pagos": pagos, "cobras_total": round(sum(p["total"] for p in pagos), 2),
@@ -155,10 +186,11 @@ def _emisor(desc: str, tk: str) -> str:
 
 
 def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[str] | None = None,
-             tengo: set[str] | None = None, n_ons: int = 6, n_sob: int = 2) -> dict:
+             tengo: set[str] | None = None, n_ons: int = 10, n_sob: int = 2) -> dict:
     """panel: {tk: [ultimo, var, compra, venta, grupo]}. flujos: {tk: {...MAE}}. soberanos: flujos_bonos()."""
     liq = liquidacion(hoy)
     malas, tengo = malas or set(), tengo or set()
+    lams = minimos()
     cand = []
     for tk, p in panel.items():
         if not p or len(p) < 5 or p[4] not in ("ons", "soberanos") or not tk.endswith("D"):
@@ -180,9 +212,10 @@ def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[s
         if not x:
             continue
         x.update(grupo=p[4], compra=compra, spread_pct=round(spread, 2), riesgo=_riesgo(x["tir"]),
-                 emisor=("Tesoro Nacional" if p[4] == "soberanos" else _emisor(x["descripcion"], tk)), ya_tenes=base in tengo or tk in tengo)
+                 emisor=("Tesoro Nacional" if p[4] == "soberanos" else _emisor(x["descripcion"], tk)), ya_tenes=base in tengo or tk in tengo,
+                 ley=f.get("ley"), sector=f.get("sector"), lamina_minima=lams.get(base) if p[4] == "ons" else None)
         x["motivos_fuera"] = [m for m, c in (
-            (f"vence en {x['anios']} años", not (0.5 <= x["anios"] <= 6)),
+            (f"vence en {x['anios']} años", not (0.5 <= x["anios"] <= (MAX_ANIOS_ON if p[4] == "ons" else 6))),
             (f"pago {x['frecuencia']}", x["frecuencia"] in ("anual", "pago único al vencimiento", "irregular")),
             (f"TIR {x['tir']}% fuera de rango", not (MIN_TIR <= x["tir"] <= MAX_TIR)),
             ("calificación en baja", tk in malas or base in malas)) if c]
@@ -210,13 +243,16 @@ def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[s
                                              ("calificación en baja", tk in malas)) if c]
         cand.append(x)
     ok = [x for x in cand if not x["motivos_fuera"]]
+    comparar_parecidas([x for x in ok if x["grupo"] == "ons"])
     def mejores(g: str, n: int) -> list[dict]:
         vistos, out = set(), []
-        for x in sorted((y for y in ok if y["grupo"] == g), key=lambda y: -y["tir"]):
+        for x in sorted((y for y in ok if y["grupo"] == g), key=lambda y: (bool((y.get("parecidas") or {}).get("demasiado")), -y["tir"])):
             if x["emisor"] in vistos:
                 continue
             vistos.add(x["emisor"])
-            out.append({**x, "ejemplo": ejemplo(x, 1_000_000.0 if g == "pesos" else 1000.0, liq=liq)})
+            # US$ 1.000, o lo que cueste el mínimo si es más
+            monto = 1_000_000.0 if g == "pesos" else max(1000.0, float(ceil((x.get("lamina_minima") or 1) * x["precio"] / 100)))
+            out.append({**x, "ejemplo": ejemplo(x, monto, liq=liq)})
             if len(out) >= n:
                 break
         return out

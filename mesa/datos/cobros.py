@@ -61,7 +61,7 @@ def asegurar_flujos(almacen, tickers: list[str], hoy: date, maximo: int = 10, ya
                     or guardado[tk].get("flujos") != b["flujos"]):
                 guardado[tk] = {"especie": tk, "moneda": b.get("moneda"), "descripcion": f"{b.get('emisor') or ''} {b.get('descripcion') or ''}".strip(),
                                 "fuente": "BYMA", "flujos": b["flujos"], "bajado": hoy.isoformat(),
-                                **{k: b[k] for k in ("estructura", "indice", "cronograma_corregido") if b.get(k)}}
+                                **{k: b[k] for k in ("estructura", "indice", "cronograma_corregido", "ley", "sector") if b.get(k)}}
                 cambio = True
             continue
         g = guardado.get(tk)

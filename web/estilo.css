@@ -294,3 +294,6 @@ details.reglas li { margin: 6px 0; }
 .plan-g .met span { display: block; }
 .plan-det { margin: 6px 0; } .plan-det summary { padding: 6px 0; font-size: 14px; }
 .graf-modo { display: flex; gap: 6px; margin: 4px 0 8px; }
+
+/* 29/12: opciones de la calculadora de ONs */
+.on-op { border-top: 1px solid var(--borde); padding: 10px 0; }

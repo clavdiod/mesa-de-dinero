@@ -999,6 +999,42 @@ function pintarAnticipos() {
   $("#anticipos").innerHTML = `<h2>⏩ Anticipos <span class="hora">· ${esc(e.hora || "")}</span></h2><div class="card eco">${volTxt}${extras || '<p class="tenue">Hoy los anticipadores de 2 a 4 semanas no marcan nada nuevo.</p>'}${tablaLi}${tablaAt ? `<details class="corto-plazo"><summary><b>🌙 Anticipo NY · en el día</b> <span class="tenue">· CEDEARs que todavía no copiaron a Nueva York</span></summary>${tablaAt}</details>` : ""}${est}</div>`;
 }
 
+// 29/12 (Clau): poner un monto y ver qué ONs hay, cuándo pagan y cuánto. Las cuentas están en ons.js
+const CALC_ON = { monto: "2000", tengo: "USD", paga: "USD", elegidas: null };
+function pintarCalcON() {
+  const box = $("#calc-on-res"); if (!box) return;
+  const r = ESTADO.estado?.renta_fija || {}, mep = ESTADO.estado?.indicadores?.mep_al30, ars = CALC_ON.paga === "ARS";
+  const lista = (ars ? r.pesos : r.ons) || [], ingresado = aNum(CALC_ON.monto) || 0;
+  const usd = (v) => (ars ? "$ " + num(v, 0) : "US$ " + num(v, 2));
+  if (!lista.length) { box.innerHTML = `<p class="tenue">Hoy no hay opciones que pasen los filtros en ${ars ? "pesos" : "dólares"}.</p>`; return; }
+  if (!(ingresado > 0)) { box.innerHTML = '<p class="tenue">Poné un monto.</p>'; return; }
+  if (CALC_ON.tengo !== CALC_ON.paga && !mep) { box.innerHTML = '<p class="tenue">Falta el dólar MEP de hoy para convertir. Poné el monto en la misma moneda en que paga.</p>'; return; }
+  const monto = CALC_ON.tengo === CALC_ON.paga ? ingresado : ars ? ingresado * mep : ingresado / mep, desde = r.liquida || r.fecha;
+  const eleg = CALC_ON.elegidas || lista.filter((x) => !x.parecidas?.demasiado).slice(0, 3).map((x) => x.ticker);
+  const fila = (x) => { const c = calcularON(x, monto), p12 = cobros12m(c.pagos, desde);
+    const cuando = p12.map((p) => `${esc(fecha(p.fecha))}/${esc(p.fecha.slice(2, 4))}: ${p.a_definir ? "según la tasa" : `<b>${(x.tasa_txt ? "≈ " : "") + usd(p.total)}</b>${p.amortizacion ? " (incluye capital)" : ""}`}`).join(" · ");
+    const q = x.parecidas;
+    return `<div class="on-op"><label class="check"><input type="checkbox" data-on="${esc(x.ticker)}" ${eleg.includes(x.ticker) ? "checked" : ""}> <b>${esc(x.ticker)}</b> <span class="tenue">· ${esc(x.descripcion || x.emisor)}</span></label>
+      <p><span class="chip ${q?.demasiado ? "amar" : "verde"}">TIR ${num(x.tir, 1)}%</span> <span class="tenue">vence ${esc(fecha(x.vence))}/${esc(x.vence.slice(0, 4))}</span></p>
+      ${c.alcanza ? `<p>Comprás <b>${num(c.nominales, 0)} nominales</b> por ${usd(c.costo)}. En 12 meses: ${cuando || "sin pagos"}</p>${x.grupo === "ons" && !x.lamina_minima ? `<p class="tenue">Mínimo sin confirmar (suele ser 1.000 nominales o más): miralo en tu bróker.</p>` : ""}` : `<p class="tenue">No alcanza: el mínimo sale ${usd(c.minimo)}.</p>`}
+      ${q?.demasiado ? `<p class="aviso-vol">⚠️ Rinde ${num(q.diferencia, 1)} puntos más que ${q.n} parecidas (${num(q.mediana, 1)}%): el mercado le ve más riesgo.</p>` : ""}</div>`; };
+  const cal = calendarioON(lista.filter((x) => eleg.includes(x.ticker)), monto, desde), no = cal.det.filter((d) => !d.alcanza).map((d) => d.ticker);
+  const tot = cal.meses.reduce((a, m) => a + m.total, 0);
+  box.innerHTML = `<h3>Si ponés todo en una</h3>${lista.map(fila).join("")}
+    <h3>Si repartís entre las marcadas</h3>${cal.det.length ? `<p>${usd(cal.parte)} en cada una de ${cal.det.length}. En 12 meses cobrás <b>${usd(tot)}</b>.</p>` : '<p class="tenue">Marcá al menos una.</p>'}
+    ${no.length ? `<p class="aviso-vol">No llegás al mínimo de ${esc(no.join(", "))}: esa parte queda sin invertir.</p>` : ""}
+    ${cal.meses.length ? `<div class="tabla-scroll"><table><tr><th>Mes</th><th>Paga</th><th class="n">Cobrás</th></tr>${cal.meses.map((m) => `<tr><td>${esc(m.mes.slice(5))}/${esc(m.mes.slice(0, 4))}</td><td>${esc(m.de.join(", "))}</td><td class="n"><b>${usd(m.total)}</b></td></tr>`).join("")}</table></div>` : ""}
+    <p class="tenue">Incluye ~0,6% de comisión de compra. Precio del ${esc(fecha(r.fecha))}. Los cobros suponen que la empresa paga.</p>`;
+  box.querySelectorAll("[data-on]").forEach((b) => b.onchange = () => {
+    CALC_ON.elegidas = [...box.querySelectorAll("[data-on]:checked")].map((i) => i.dataset.on); pintarCalcON(); });
+}
+function engancharCalcON() {
+  const f = $("#calc-on"); if (!f) return;
+  f.onsubmit = (ev) => ev.preventDefault();
+  f.oninput = () => { const d = leerForm(f); if (d.paga !== CALC_ON.paga) CALC_ON.elegidas = null; Object.assign(CALC_ON, d); pintarCalcON(); };
+  pintarCalcON();
+}
+
 // ---------- renta fija para cobrar: ONs y bonos con cronograma ----------
 function pintarRentaFija() {
   const r = ESTADO.estado?.renta_fija || {}, l = [...(r.ons || []), ...(r.soberanos || []), ...(r.pesos || [])];
@@ -1012,12 +1048,17 @@ function pintarRentaFija() {
     return `<details class="dia-pron"><summary><b>${esc(x.ticker)}</b> <span class="tenue">· ${esc(x.descripcion || x.emisor)}</span><br>
       <span class="chip ${x.tir >= 10 ? "amar" : "verde"}">TIR ${num(x.tir, 1)}%</span> <span class="chip">${esc(FREC[x.frecuencia] || x.frecuencia || "")}</span> ${x.tasa && x.tasa !== "fija" ? `<span class="chip">tasa ${esc(x.tasa)}</span>` : ""} <span class="tenue">vence ${esc(fecha(x.vence))}/${esc(x.vence.slice(0, 4))} · próximo pago ${esc(fecha(x.proximo.fecha))}</span></summary>
       <p class="tenue">Precio de venta hoy <b>${ars ? "$ " + num(x.precio, 2) : "US$ " + num(x.precio, 2)}</b> cada 100 nominales${ars ? " (en pesos)" : " (MEP, línea D)"}. Riesgo ${esc(x.riesgo)}. ${x.tasa_txt ? esc(x.tasa_txt) + "." : ""} ${x.ya_tenes ? "<b>Ya lo tenés.</b>" : ""}
+      ${x.grupo === "ons" ? `${x.ley ? `Ley: ${esc(x.ley)}. ` : ""}${x.lamina_minima ? `Mínimo ${num(x.lamina_minima, 0)} nominales. ` : "Mínimo sin confirmar: miralo en tu bróker. "}${x.parecidas ? `Contra ${x.parecidas.n} parecidas (rinden ${num(x.parecidas.mediana, 1)}%): ${num(Math.abs(x.parecidas.diferencia), 1)} puntos ${x.parecidas.diferencia >= 0 ? "más" : "menos"}${x.parecidas.demasiado ? ". <b>⚠️ Rinde demasiado: preguntate por qué</b>" : ""}.` : ""}` : ""}
       ${x.tasa_txt ? "" : `Rinde ${num(x.renta_actual_pct, 1)}% por año solo en cupones; la TIR suma además la diferencia hasta cobrar los 100 al final.`}</p>
       <p><b>Con ${usd(e.monto)}</b> comprás unos <b>${num(e.nominales, 0)} nominales</b> (${usd(e.costo)}, más ~0,6% de comisión). En los próximos 12 meses cobrás <b>${usd(e.cobras_12m)}</b>; hasta el final, <b>${usd(e.cobras_total)}</b>.</p>
       <div class="tabla-scroll"><table><tr><th>Fecha</th><th class="n">Renta</th><th class="n">Amortización</th><th class="n">Cobrás</th></tr>${filas}</table></div></details>`; };
   $("#renta-fija").innerHTML = `<h2>💵 Para cobrar · ONs y bonos <span class="hora">· ${esc(fecha(r.fecha))}</span></h2><div class="card eco">
-    <p class="tenue">En dólares y en pesos, con pagos mensuales, trimestrales o semestrales, que vencen entre 6 meses y 6 años, con buena liquidez y sin bajas de calificación. Uno por empresa.
-    El cronograma es el oficial (MAE), cada 100 nominales; abajo, lo que cobrás con US$ 1.000 (o $ 1.000.000 en pesos). ${r.aptos ? `Pasaron ${r.aptos} de ${r.analizados} con cronograma.` : ""}</p>
+    <p class="tenue">En dólares y en pesos, con pagos mensuales, trimestrales o semestrales, que vencen entre 6 meses y 6 años (las ONs en dólares, hasta 7), con buena liquidez y sin bajas de calificación. Uno por empresa.
+    El cronograma es el oficial (MAE), cada 100 nominales; abajo, lo que cobrás con US$ 1.000 o el mínimo de compra (o $ 1.000.000 en pesos). ${r.aptos ? `Pasaron ${r.aptos} de ${r.analizados} con cronograma.` : ""}</p>
+    <details class="dia-pron" open><summary><b>🧮 ¿Cuánto querés invertir en ONs?</b></summary>
+      <form id="calc-on" class="pila"><label>Monto <input name="monto" inputmode="decimal" value="${esc(CALC_ON.monto)}"></label>
+      <label>Tengo <select name="tengo"><option value="USD" ${CALC_ON.tengo === "USD" ? "selected" : ""}>dólares MEP</option><option value="ARS" ${CALC_ON.tengo === "ARS" ? "selected" : ""}>pesos</option></select></label>
+      <label>Que pague en <select name="paga"><option value="USD" ${CALC_ON.paga === "USD" ? "selected" : ""}>dólares</option><option value="ARS" ${CALC_ON.paga === "ARS" ? "selected" : ""}>pesos</option></select></label></form><div id="calc-on-res"></div></details>
     ${(r.ons || []).length ? "<h3>Obligaciones negociables (empresas)</h3>" + r.ons.map(card).join("") : ""}
     ${(r.soberanos || []).length ? "<h3>Bonos del Tesoro</h3>" + r.soberanos.map(card).join("") : ""}
     ${(r.lecaps || []).length ? `<h3>En pesos, pago único (LECAP y BONCAP)</h3><p class="tenue">Tasa fija: pagan todo junto al vencimiento. TEM = lo que rinde por mes.
@@ -1029,6 +1070,7 @@ function pintarRentaFija() {
       ${(r.lecaps_sin_tasa || []).length ? `<p class="tenue">Sin calcular (BYMA no publica su tasa): ${esc(r.lecaps_sin_tasa.join(", "))}.</p>` : ""}` : ""}
     ${(r.pesos || []).length ? `<h3>En pesos</h3><p class="tenue">Rinden en pesos: para que te convenga, la TIR tiene que ganarle a la inflación esperada. Ejemplo con $ 1.000.000.</p>` + r.pesos.map(card).join("") : ""}
     <p class="tenue">TIR = lo que rinde por año si lo tenés hasta el final y cobrás todo. Más TIR = más riesgo: el mercado pide más porque duda más de que pague.</p></div>`;
+  engancharCalcON();
 }
 
 // ---------- radar del mercado ----------
