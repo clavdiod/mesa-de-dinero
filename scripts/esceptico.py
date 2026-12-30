@@ -44,7 +44,7 @@ def baja_json(url, **kw):
 
 def velas(sym):
     j = baja_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10y&interval=1d")
-    try: r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]
+    try: r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]; q["open"], q["close"], r["timestamp"]
     except Exception: return None
     df = pd.DataFrame({k: pd.to_numeric(pd.Series(q[k]), errors="coerce") for k in ("open", "high", "low", "close", "volume")})
     df.index = [datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") for t in r["timestamp"]]
@@ -217,11 +217,11 @@ def medir(nombre, M, S, h, orig, tol=(.05, .5), desde=INI):
     if len(co) < 20: return p("@@", regla=nombre, compras=len(co), sin="menos de 20 compras")
     d, j, g = (np.array(z) for z in zip(*co)); f = [M.cal[i] for i in d]
     gr = R.mean(axis=1).to_numpy(); neto = g - CI; ex = neto - gr[d]; corte = desde + int((T - desde) * .7); fin = d >= corte; ini = d + h < corte
-    t, G = t_trim(ex, f); R1 = M.ret(h, 1).to_numpy()[d, j]
+    t, G = t_trim(ex, f); tb = t_trim(g - gr[d], f)[0]; R1 = M.ret(h, 1).to_numpy()[d, j]
     gc = Rc.to_numpy()[d, j]; o = np.sort(ex)
     m = lambda z: round(float(np.nanmean(z)), 2) if len(z) else None
     out = dict(regla=nombre, plazo=h, compras=len(co), bruto=m(g), neto=m(neto), neto_doble=m(g - 2 * CI), mediana_neta=round(float(np.median(neto)), 2), ganan=round(float((neto > 0).mean() * 100)),
-               exceso=m(ex), exceso_bruto=m(g - gr[d]), t=t, trimestres=G, exceso_sin_5_mejores=m(o[:-5]), un_dia_despues=m(R1 - CI),
+               exceso=m(ex), exceso_bruto=m(g - gr[d]), t=t, t_bruto=tb, trimestres=G, exceso_sin_5_mejores=m(o[:-5]), un_dia_despues=m(R1 - CI),
                neto_primero=m(neto[ini]), neto_final=m(neto[fin]), exceso_primero=m(ex[ini]), exceso_final=m(ex[fin]), n=[int(ini.sum()), int(fin.sum())],
                desde_nov26=[int(sum(x >= "2026-11-01" for x in f)), m(neto[np.array(f) >= "2026-11-01"])])
     a = orig.get(nombre)
@@ -324,6 +324,13 @@ def correr(g):
         S, SP = ({k: pd.DataFrame(x) for k, x in z.items()} for z in (S, SP))
         p("@I", grupo=g, papeles=len(D), desde=cal[0], hasta=cal[-1], merval_hasta=max(merv) if merv else None)
         medir("anticipador_arg", M, sig_anticipador(D, merv, rp, ccl, cal), 20, orig, (.10, 1.0), 750)
+        # DESPUES de la primera corrida (no cambia el veredicto): ¿por qué no se repite? El original entrena también con las divisiones mal cargadas
+        crudo = varias(uni, ".BA"); rotos = {t: int((np.abs(np.log(v["close"]).diff()) > 1.1).sum()) for t, v in crudo.items()}
+        p("@D", papeles_con_salto_roto={t: n for t, n in rotos.items() if n})
+        U = {t: usd(v) for t, v in crudo.items()}; U = {t: v for t, v in U.items() if len(v) > 300}
+        sa = sig_anticipador(U, merv, rp, ccl, cal); medir("anticipador_arg con saltos rotos en el entrenamiento", M, sa, 20, {"anticipador_arg con saltos rotos en el entrenamiento": orig["anticipador_arg"]}, (.10, 1.0), 750)
+        for k in (3, 10, 21, 63, 125):  # la misma regla, reentrenada empezando k ruedas después: ¿el resultado aguanta?
+            sa = sig_anticipador(D, merv, rp, ccl, cal[k:]).reindex(cal).fillna(False); medir(f"anticipador_arg corrido {k} ruedas", M, sa, 20, {}, desde=750 + k)
         for k, h in (("tecnico_quiebre", 10), ("tecnico_soporte", 10), ("historiador", 10), ("historia_acompana", 40)):
             medir(k, M, S[k], h, orig); medir(k + " (señal en pesos, como la mesa)", M, SP[k], h, {})
         for k in ("rebote", "panico", "retroceso"): medir(k, M, S[k], 63, orig)
