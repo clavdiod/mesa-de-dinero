@@ -1,0 +1,66 @@
+name: prueba-kronos
+# Solo en la rama claude/prueba-kronos. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+# El código de Kronos (de terceros, fijado a un commit) corre en un paso aparte, sin permiso de escritura ni credenciales.
+on:
+  push:
+    branches: [claude/prueba-kronos]
+    paths: ["scripts/ahora.txt"]
+permissions: {contents: read}
+concurrency: {group: prueba-kronos, cancel-in-progress: true}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt pandas requests
+      - run: PYTHONPATH=. python -W ignore scripts/probar_kronos.py preparar 2>&1 | tee datos.txt; test -f datos.npz
+      - uses: actions/upload-artifact@v4
+        with: {name: datos, path: "datos.*", retention-days: 7}
+  kronos:
+    needs: datos
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12   # deja lugar libre para las rondas de la mesa
+      matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: shiyu-coder/Kronos, ref: 67b630e67f6a18c9e9be918d9b4337c960db1e9a, path: kronos_src, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: datos}
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm pandas==2.2.2 "numpy<2.3"
+      - run: PYTHONPATH=kronos_src python -W ignore scripts/probar_kronos.py predecir ${{ matrix.i }} 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "pred-${{ matrix.i }}", path: "pred_*.npz", retention-days: 7}
+  medir:
+    needs: kronos
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write}  # solo para guardar la salida en esta misma rama
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: datos}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "pred-*", path: preds, merge-multiple: true}
+      - run: |
+          pip install -q pandas; mkdir -p scripts/resultados; cp datos.txt scripts/resultados/probar_kronos_salida.txt
+          python -W ignore scripts/probar_kronos.py medir >> scripts/resultados/probar_kronos_salida.txt 2>&1 || true
+          cat scripts/resultados/probar_kronos_salida.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados/probar_kronos_salida.txt; git commit -m "Salida de la prueba de Kronos"; git push origin HEAD:claude/prueba-kronos
