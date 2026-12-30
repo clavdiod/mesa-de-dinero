@@ -840,3 +840,12 @@
   quedo: No se agrega
   volver_si: se pueden operar futuros, también a la baja y con comisiones mucho más bajas, o una regla distinta
   fuente: rama claude/prueba-puntaje-tendencia · scripts/resultados/puntaje_tendencia.md
+- fecha: '2026-12-30'
+  tema: Cuánto comprar y cómo votar
+  estado: no funcionó
+  idea: 'Seguir a los comerciales del informe COT (rotar cada semana entre SPY, QQQ, IEF y GLD, o tener QQQ solo cuando vienen comprando), TLT las últimas 5 ruedas del mes, IWM las 3 ruedas antes de un feriado, y las cuatro juntas (de un tweet de @buildalpha)'
+  donde: Fondos de EE.UU. 2005-2026, en dólares y con dividendos, operando recién cuando el COT ya salió; el COT como aviso de compra, SPY desde 1993 y QQQ desde 1999, a 20 ruedas
+  numero: 'Por año, sin comisión y con 1,2%: rotación 13,4% y -11,1%; QQQ con COT 10,2% y 5,6%; fin de mes 6,6% y -7,7%; feriados 8,4% y -2,9%; las cuatro juntas 15,9% y -12,0%. Mantener: SPY 10,6% y QQQ 14,6%. Las cuatro empatan con SPY si la ida y vuelta cuesta 0,22%. QQQ con COT achica la peor caída (de -53% a -17%, sin comisión). Como aviso de compra: QQQ +1,12 (rango +0,11 a +2,16), pero +0,01 desde 2018; SPY +0,46 (-0,20 a +1,06). Feriados y fin de mes se repiten antes de 2005, pero no pagan la comisión.'
+  quedo: No se agrega
+  volver_si: la comisión baja a cerca de 0,2% ida y vuelta, o una regla distinta
+  fuente: rama claude/prueba-cot-calendario · scripts/resultados/probar_cot_calendario_salida.txt
