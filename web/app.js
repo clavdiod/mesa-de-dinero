@@ -1723,7 +1723,7 @@ async function pintarSimulacion() {
 async function pintarRanking() {
   const r = await api("ranking");
   const BANDA = { fuerte: "cuando dice fuerte", media: "media", debil: "débil" };
-  $("#ranking").innerHTML = r.tabla.length ? r.tabla.map((f) => {
+  $("#ranking").innerHTML = r.tabla.length ? (r.tabla.some((f) => f.vs_grupo?.casos) ? '<p class="tenue">⚖️ <b>Mejor que su grupo</b> compara cada opinión con el papel típico de su grupo (acciones, CEDEARs, bonos) a 10 ruedas: 50% es tirar una moneda. Solo informa, no cambia el voto.</p>' : "") + r.tabla.map((f) => {
     const c = f.calibracion || {};
     const niv = f.nivel === "sin_datos" ? "" : `<span class="chip ${f.nivel === "titular" ? "verde" : f.nivel === "banco" ? "rojo" : f.nivel === "a_prueba" ? "amar" : ""}">${esc(f.nivel.replace("_", " "))}</span>`;
     const voto = (f.peso ?? 1) * (c.factor ?? 1);
@@ -1732,6 +1732,7 @@ async function pintarRanking() {
     return `<div class="item"><div class="item-cab"><b>${esc(nombreAg(f.agente))}</b>${niv}${hbChip}
         <span class="item-precio"><span class="tenue">voto</span> <b style="color:var(--${voto >= 1 ? "verde" : voto >= 0.6 ? "amar" : "rojo"})">x${num(voto, 1)}</b></span></div>
       <div class="item-det">${c.casos ? `Acierta <b>${num(c.acierto_pct, 0)}%</b> a 10 ruedas · ${pct(c.esperanza_pct, 1)} promedio · ${num(c.casos, 0)} casos (${esc(c.fuente)})` : f.casos ? `Acierta ${num(f.aciertos_pct, 0)}% en ${f.casos} casos` : "Juntando casos todavía"}${f.sim_cerradas ? ` · simulación ${plata(f.sim_ganancia)}` : ""}</div>
+      ${f.vs_grupo?.casos ? `<div class="item-det">⚖️ Mejor que su grupo: <b>${num(f.vs_grupo.gana_pct, 0)}%</b> · ${pct(f.vs_grupo.promedio_pct, 1)} de diferencia · ${num(f.vs_grupo.casos, 0)} casos en ${f.vs_grupo.dias} ruedas</div>` : ""}
       ${c.bandas && Object.keys(c.bandas).length ? `<div class="item-det">${Object.entries(c.bandas).map(([b, x]) => `${BANDA[b] || b}: ${num(x.acierto_pct, 0)}%${x.factor != null ? ` (voto x${num(x.factor, 1)})` : ""}`).join(" · ")}</div>` : ""}
       ${hb.texto && hb.etiqueta !== "sin_datos" ? `<div class="item-det">🎲 ${esc(hb.texto)}</div>` : ""}
       ${f.motivo ? `<div class="item-det">${esc(f.motivo)}</div>` : ""}</div>`;

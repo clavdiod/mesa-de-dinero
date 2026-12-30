@@ -19,6 +19,7 @@ A_PRUEBA = {"mundo": 0.5}
 
 
 MIN_TRAMOS = 4       # ventanas de dos semanas (10 ruedas) para poder decir algo
+CLAVE_GRUPO, H_GRUPO, MIN_GRUPO = "ranking/contra_grupo", 10, 10  # contra el papel típico, a 10 ruedas, con 10+ papeles en el grupo
 CORR_TRAMOS = 1.22   # dos tramos seguidos comparten parte de las mismas ruedas: el error real es ~22% más grande
 
 
@@ -202,6 +203,50 @@ class Registro:
         self.a.put("ranking/evaluado", sorted(evaluado)[-2000:])
         return stats
 
+    def medir_contra_grupo(self, fechas_rueda: list[str], cierres: dict[str, dict[str, float]], grupos: dict[str, str]) -> dict:
+        """30/12 (Clau): además de si subió o bajó, ¿el papel le ganó al típico (la mediana) de su grupo a 10 ruedas?
+        El que siempre dice "sube" acierta la dirección cuando sube todo; contra el grupo, 50% es tirar una moneda.
+        Cada día se mide una sola vez. La primera corrida completa sola los días que siguen guardados. Solo informa: no cambia votos ni niveles."""
+        dias = dict(self.a.get(CLAVE_GRUPO) or {})
+        for i, f in enumerate(fechas_rueda):
+            if f in dias or i + H_GRUPO >= len(fechas_rueda):
+                continue
+            senales = (self.a.get(f"senales/{f}") or {}).values()
+            if not senales:
+                continue
+            destino, ret, por_grupo = fechas_rueda[i + H_GRUPO], {}, {}
+            for tk, g in grupos.items():
+                c = cierres.get(tk) or {}
+                if g and c.get(f) and c.get(destino):
+                    ret[tk] = (c[destino] / c[f] - 1) * 100
+                    por_grupo.setdefault(g, []).append(ret[tk])
+            tipico = {g: st.median(xs) for g, xs in por_grupo.items() if len(xs) >= MIN_GRUPO}
+            dia: dict[str, list] = {}
+            for s in senales:
+                tk = s["ticker"]
+                if tk not in ret or grupos[tk] not in tipico:
+                    continue
+                dif = (ret[tk] - tipico[grupos[tk]]) * s["dir"]
+                d = dia.setdefault(s["agente"], [0, 0, 0.0])
+                d[0] += 1
+                d[1] += int(dif > 0)
+                d[2] = round(d[2] + dif, 4)
+            if dia:
+                dias[f] = dia
+        dias = dict(sorted(dias.items())[-150:])
+        self.a.put(CLAVE_GRUPO, dias)
+        return dias
+
+    def contra_grupo(self) -> dict[str, dict]:
+        """agente -> {casos, gana_pct, promedio_pct, dias}, sumando todos los días medidos."""
+        out: dict[str, dict] = {}
+        for dia in (self.a.get(CLAVE_GRUPO) or {}).values():
+            for ag, (n, g, suma) in dia.items():
+                o = out.setdefault(ag, {"casos": 0, "g": 0, "s": 0.0, "dias": 0})
+                o["casos"], o["g"], o["s"], o["dias"] = o["casos"] + n, o["g"] + g, o["s"] + suma, o["dias"] + 1
+        return {ag: {"casos": o["casos"], "gana_pct": round(o["g"] / o["casos"] * 100, 1),
+                     "promedio_pct": round(o["s"] / o["casos"], 2), "dias": o["dias"]} for ag, o in out.items()}
+
     def ranking(self) -> list[dict]:
         """Nivel y peso por agente según aciertos y esperanza a 10 ruedas (incentivos)."""
         cfg = config()["ranking"]
@@ -243,8 +288,10 @@ class Registro:
         for f in filas:
             f.setdefault("nivel", "sin_datos")
             f.setdefault("peso", 1.0)
+        grupo = self.contra_grupo()
         for f in filas:
             f["calibracion"] = self.calibracion.get(f["agente"])
+            f["vs_grupo"] = grupo.get(f["agente"])
         # incentivo en plata: con 10+ simulaciones cerradas, quien pierde dinero no puede ser titular
         sim = (self.a.get("sim/resumen") or {}).get("por_agente", {})
         minimo = config().get("simulacion", {}).get("minimo_cerradas_ranking", 10)
