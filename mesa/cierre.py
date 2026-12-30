@@ -38,6 +38,7 @@ def anticipo_arg(a, cache, hoy) -> int:
                     if len(vs) > 120:
                         acc[tk] = [{"fecha": v["fecha"], "c": v["cierre"], "h": v.get("maximo") or v["cierre"], "l": v.get("minimo") or v["cierre"],
                                     "v": v.get("volumen") or 0} for v in vs[-200:] if v.get("cierre")]
+            acc = {tk: _A.sin_saltos(f) for tk, f in acc.items()}  # 29/12: una división mal cargada no es una suba ni una baja
             mv = _A.merval_pesos("6mo", a)
             mac = (a.get("macro/series") or {}).get("series") or {}
             ccl_m = mac.get("ccl") or {}
