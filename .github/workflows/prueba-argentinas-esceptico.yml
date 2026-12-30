@@ -1,0 +1,16 @@
+name: prueba-argentinas-esceptico
+# Solo en su rama. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-argentinas-esceptico]
+permissions: {contents: read}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt pandas
+      - run: PYTHONPATH=. python -W ignore scripts/comparar_anticipador_limpio.py
