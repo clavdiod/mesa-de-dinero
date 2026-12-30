@@ -1115,6 +1115,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         nuevas = [_expo.anotar(ctx, e, exposicion) for e in nuevas]
     except Exception as ex:
         print(f"[exposición] {type(ex).__name__}")
+    try:  # 29/12 (Clau): qué hecho mostraría que la idea está equivocada. Va última: solo informa, no vota ni frena
+        from .agentes import equivocada as _eq
+        nuevas = _eq.anotar_todas(nuevas, lambda tk_: (ctx.titulo(tk_) or {}).get("grupo"), ctx.eventos, hoy.isoformat(), None if simular else ia)
+    except Exception as ex:
+        print(f"[equivocada] {type(ex).__name__}")
     reg.nuevas(nuevas)
 
     # --- simulación en papel: 1.000 nominales de cada oportunidad/propuesta, medida en pesos ---
