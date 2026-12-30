@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 389, in <module>
+    t0 = time.time(); correr(sys.argv[1]); print("segundos", round(time.time() - t0))
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 269, in correr
+    D = {t: sin_rotos(v) for t, v in varias(uni).items()}; D = {t: v for t, v in D.items() if len(v) > 300}
+                                     ^^^^^^^^^^^
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 59, in varias
+    d = dict(zip(tks, ex.map(lambda t: velas(t.replace(".", "-") + suf), tks)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 59, in <lambda>
+    d = dict(zip(tks, ex.map(lambda t: velas(t.replace(".", "-") + suf), tks)))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 49, in velas
+    df = pd.DataFrame({k: pd.to_numeric(pd.Series(q[k]), errors="coerce") for k in ("open", "high", "low", "close", "volume")})
+                                                  ~^^^
+KeyError: 'open'
