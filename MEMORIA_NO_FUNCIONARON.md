@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-97 ideas: 91 no funcionaron y 6 no se pudieron probar.
+98 ideas: 92 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -167,6 +167,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay bastantes más casos de gap con volumen en CEDEARs, o una regla distinta
 - Fuente: rama claude/prueba-amplitud · scripts/resultados/amplitud.md
+
+**Canal de Donchian en Bitcoin y Ethereum (comprar arriba del máximo de 20 a 50 ruedas, vender debajo del mínimo; de un tweet de @MrRakun35 que lo usaba con velas de 1 hora)** (30/12/2026)
+
+- Dónde: BTC desde 12/2014 y ETH desde 1/2018, velas diarias, cuatro ventanas juntas (20, 30, 40 y 50) y 1,2%; velas de 1 hora, solo 2 años
+- El número: Quedó en el límite: BTC pasó y ETH no, por poco. Por año, regla contra mantener: BTC +54,2% y +49,5% (peor caída de -83% a -55%); ETH +20,9% y +4,3% (de -93% a -71%; fechas al azar rinden igual o más 6,4 de cada 100 veces, se aceptaban 5). Desde 2020 rinde menos que mantener: BTC +23,8% y +31,3%, ETH +31,6% y +42,6%. Entre 9 y 23 compras por ventana. Con velas de 1 hora y 1,2%: BTC -38,0% y ETH -26,0% por año.
+- Qué quedó: No se agrega
+- Volver a probar si: pasó un año (desde 12/2027), porque quedó en el límite; repetir con las mismas reglas
+- Fuente: rama claude/prueba-donchian-cripto · scripts/resultados/donchian_cripto.md
 
 **Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)** (29/12/2026)
 
