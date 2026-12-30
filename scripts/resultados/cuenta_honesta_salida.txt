@@ -1,0 +1,39 @@
+@@ argentinas papeles 68 ruedas 2437 2016-12-29 2026-12-28
+@@ argentinas corto {"compras": 3062, "meses": 107, "neto_mesa": 0.55, "neto_honesta": 0.44, "dif": -0.12, "rango90": [-0.27, 0.01], "ganan_mesa_%": 45.2, "ganan_honesta_%": 45.07, "limite_que_no_se_daba_%": 2.32, "neto_mesa_de_las_que_no_se_daban": 6.55, "terminan_en_alarma_%": 35.6, "dif_en_alarmas": -0.18, "alarmas_con_salto_%": 7.21, "dif_en_objetivos": 0.35, "tandas10_cambia_signo_%": 1.74, "tandas10_de_ganar_a_perder_%": 0.74}
+@@ VARA1 argentinas corto False
+@@ argentinas largo {"compras": 4325, "meses": 105, "neto_mesa": 2.52, "neto_honesta": 2.58, "dif": 0.05, "rango90": [-0.04, 0.14], "ganan_mesa_%": 59.86, "ganan_honesta_%": 59.86, "limite_que_no_se_daba_%": 0.0, "neto_mesa_de_las_que_no_se_daban": null, "terminan_en_alarma_%": 22.87, "dif_en_alarmas": -0.28, "alarmas_con_salto_%": 8.29, "dif_en_objetivos": 0.23, "tandas10_cambia_signo_%": 0.08, "tandas10_de_ganar_a_perder_%": 0.0}
+@@ VARA1 argentinas largo False
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] AKOBD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] SBSPD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ cedears papeles 353 ruedas 2512 2016-12-30 2026-12-29
+@@ cedears corto {"compras": 49050, "meses": 107, "neto_mesa": -1.08, "neto_honesta": -1.11, "dif": -0.03, "rango90": [-0.06, 0.0], "ganan_mesa_%": 37.39, "ganan_honesta_%": 36.72, "limite_que_no_se_daba_%": 5.2, "neto_mesa_de_las_que_no_se_daban": 2.29, "terminan_en_alarma_%": 44.97, "dif_en_alarmas": 0.04, "alarmas_con_salto_%": 18.21, "dif_en_objetivos": 0.73, "tandas10_cambia_signo_%": 5.95, "tandas10_de_ganar_a_perder_%": 2.91}
+@@ VARA1 cedears corto False
+@@ cedears largo {"compras": 70852, "meses": 105, "neto_mesa": 1.08, "neto_honesta": 1.17, "dif": 0.09, "rango90": [0.06, 0.12], "ganan_mesa_%": 55.28, "ganan_honesta_%": 55.28, "limite_que_no_se_daba_%": 0.0, "neto_mesa_de_las_que_no_se_daban": null, "terminan_en_alarma_%": 11.34, "dif_en_alarmas": -0.57, "alarmas_con_salto_%": 21.97, "dif_en_objetivos": 0.6, "tandas10_cambia_signo_%": 0.78, "tandas10_de_ganar_a_perder_%": 0.19}
+@@ VARA1 cedears largo False
+@@ argentinas menos_de_4 {"casos": 283, "bloques_medio_año": 17, "dias_distintos_mediana": 10.0, "ventanas_mediana": 2.0, "error_de_lo_que_muestra": 27.08, "error_de_suponer_50": 15.29, "dif_error_rango90": [8.66, 14.81], "valor_del_peso": -0.12, "valor_rango90": [-0.35, 0.11], "corr_acierto_antes_despues": -0.13, "peso_alto": [132, 55.71, 0.53], "peso_bajo": [92, 59.96, 1.13]}
+@@ argentinas 4_o_mas {"casos": 150, "bloques_medio_año": 17, "dias_distintos_mediana": 22.0, "ventanas_mediana": 5.0, "error_de_lo_que_muestra": 23.23, "error_de_suponer_50": 18.0, "dif_error_rango90": [2.15, 8.19], "valor_del_peso": 0.12, "valor_rango90": [-0.19, 0.45], "corr_acierto_antes_despues": 0.0, "peso_alto": [74, 63.26, 0.59], "peso_bajo": [24, 66.97, 0.81]}
+@@ argentinas arranques 433 con menos de 4 ventanas % 65.36
+@@ VARA2 argentinas True
+@@ cedears menos_de_4 {"casos": 824, "bloques_medio_año": 18, "dias_distintos_mediana": 3.0, "ventanas_mediana": 1.0, "error_de_lo_que_muestra": 21.0, "error_de_suponer_50": 8.45, "dif_error_rango90": [11.52, 13.6], "valor_del_peso": 0.05, "valor_rango90": [-0.03, 0.12], "corr_acierto_antes_despues": -0.09, "peso_alto": [349, 52.5, 0.28], "peso_bajo": [263, 54.5, 0.24]}
+@@ cedears 4_o_mas {"casos": 162, "bloques_medio_año": 17, "dias_distintos_mediana": 21.0, "ventanas_mediana": 5.0, "error_de_lo_que_muestra": 17.79, "error_de_suponer_50": 12.72, "dif_error_rango90": [3.17, 7.34], "valor_del_peso": 0.19, "valor_rango90": [-0.18, 0.63], "corr_acierto_antes_despues": -0.08, "peso_alto": [47, 55.34, 1.4], "peso_bajo": [32, 58.57, 1.23]}
+@@ cedears arranques 986 con menos de 4 ventanas % 83.57
+@@ VARA2 cedears True
+segundos 42
