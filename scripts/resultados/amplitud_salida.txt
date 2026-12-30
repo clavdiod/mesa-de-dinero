@@ -1,0 +1,93 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] AKOBD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] SBSPD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS SEÑAL {"dias_a_favor_pct": 49.26, "cambios_por_anio": 38.68, "ultima_rueda": "2026-12-29", "hoy": {"A_FAVOR": 1, "solo_indice": 1, "solo_amplitud": 1, "indice_y_amplitud_1_dia": 0}}
+@@ CEDEARS A COMUN {"n": 16025, "papeles": 351, "desde": "2016-12-27", "hasta": "2026-09-29", "todas": 0.27, "peor5_todas": -14.87, "terminan_ganando": 55.26}
+@@ CEDEARS A COMUN A_FAVOR {"a_favor_n": 8687, "en_contra_n": 7338, "a_favor": 0.15, "en_contra": 0.41, "dif": [-0.27, [-0.92, 0.39]], "ganan_pct": [54.66, 55.98], "peor5": [-14.49, -15.31, -14.87], "sin_alarmas_dif": [-1.0, [-2.35, 0.37]], "azar_95": [-0.82, 0.75], "GANA": false, "positivo": false, "CUIDA": false, "esperar": {"casos": 6820, "ruedas_mediana": 5.0, "precio_despues_contra_antes": 1.09, "salio_mas_barato_pct": 35.84, "resultado_esperando": 0.48, "resultado_sin_esperar": 0.75}}
+@@ CEDEARS A COMUN solo_indice {"a_favor_n": 10116, "en_contra_n": 5909, "a_favor": 0.19, "en_contra": 0.41, "dif": [-0.22, [-1.02, 0.58]], "ganan_pct": [54.88, 55.91], "peor5": [-14.52, -15.45, -14.87], "sin_alarmas_dif": [-1.34, [-2.86, 0.3]]}
+@@ CEDEARS A COMUN solo_amplitud {"a_favor_n": 10639, "en_contra_n": 5386, "a_favor": 0.08, "en_contra": 0.64, "dif": [-0.56, [-1.26, 0.21]], "ganan_pct": [54.57, 56.63], "peor5": [-14.83, -14.96, -14.87], "sin_alarmas_dif": [-1.07, [-2.34, 0.24]]}
+@@ CEDEARS A COMUN indice_y_amplitud_1_dia {"a_favor_n": 6639, "en_contra_n": 9386, "a_favor": 0.17, "en_contra": 0.34, "dif": [-0.16, [-0.74, 0.46]], "ganan_pct": [55.17, 55.33], "peor5": [-14.54, -15.11, -14.87], "sin_alarmas_dif": [-0.37, [-1.61, 0.84]]}
+@@ CEDEARS A GAP {"n": 1275, "papeles": 279, "desde": "2017-01-10", "hasta": "2026-09-29", "todas": 1.12, "peor5_todas": -17.85, "terminan_ganando": 50.51}
+@@ CEDEARS A GAP A_FAVOR {"a_favor_n": 722, "en_contra_n": 553, "a_favor": 1.99, "en_contra": -0.02, "dif": [2.01, [-0.25, 4.12]], "ganan_pct": [48.89, 52.62], "peor5": [-16.7, -18.94, -17.85], "sin_alarmas_dif": [4.85, [-0.5, 10.43]], "azar_95": [-2.16, 2.14], "GANA": false, "positivo": true, "CUIDA": false, "esperar": {"casos": 521, "ruedas_mediana": 5.0, "precio_despues_contra_antes": 0.85, "salio_mas_barato_pct": 44.15, "resultado_esperando": 0.88, "resultado_sin_esperar": 0.19}}
+@@ CEDEARS A GAP solo_indice {"a_favor_n": 840, "en_contra_n": 435, "a_favor": 1.71, "en_contra": -0.02, "dif": [1.73, [-0.58, 4.07]], "ganan_pct": [49.05, 53.33], "peor5": [-16.69, -19.56, -17.85], "sin_alarmas_dif": [4.62, [-1.89, 10.85]]}
+@@ CEDEARS A GAP solo_amplitud {"a_favor_n": 878, "en_contra_n": 397, "a_favor": 1.56, "en_contra": 0.13, "dif": [1.43, [-0.97, 3.64]], "ganan_pct": [49.89, 51.89], "peor5": [-16.89, -19.73, -17.85], "sin_alarmas_dif": [1.55, [-3.84, 6.56]]}
+@@ CEDEARS A GAP indice_y_amplitud_1_dia {"a_favor_n": 621, "en_contra_n": 654, "a_favor": 2.4, "en_contra": -0.1, "dif": [2.5, [0.44, 4.43]], "ganan_pct": [50.08, 50.92], "peor5": [-16.68, -18.69, -17.85], "sin_alarmas_dif": [1.95, [-2.55, 6.24]]}
+@@ CEDEARS B 120 COMUN SUBA_40 {"n": 15593, "actua_en": 624, "contra_hoy": [-0.07, [-0.15, 0.01]], "donde_actua": [-1.84, [-3.85, 0.13]], "regla": 48.96, "hoy": 50.8, "peor5": [21.16, 7.32], "le_gana_a_hoy_pct": 53.69, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 120 COMUN MITAD_40 {"n": 15593, "actua_en": 624, "contra_hoy": [-0.04, [-0.08, 0.0]], "donde_actua": [-0.92, [-1.96, 0.07]], "regla": 49.88, "hoy": 50.8, "peor5": [17.13, 7.32], "le_gana_a_hoy_pct": 53.69, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 120 COMUN RAPIDA_40 {"n": 15593, "actua_en": 495, "contra_hoy": [-0.11, [-0.18, -0.04]], "donde_actua": [-3.47, [-5.95, -1.34]], "regla": 31.89, "hoy": 35.35, "peor5": [-6.83, -15.52], "le_gana_a_hoy_pct": 62.22, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 120 GAP SUBA_40 {"n": 1238, "actua_en": 97, "contra_hoy": [-0.47, [-1.24, 0.15]], "donde_actua": [-5.98, [-16.21, 1.87]], "regla": 52.95, "hoy": 58.93, "peor5": [20.89, 7.05], "le_gana_a_hoy_pct": 49.48, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 120 GAP MITAD_40 {"n": 1238, "actua_en": 97, "contra_hoy": [-0.23, [-0.62, 0.08]], "donde_actua": [-2.99, [-8.46, 0.93]], "regla": 55.94, "hoy": 58.93, "peor5": [18.69, 7.05], "le_gana_a_hoy_pct": 49.48, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 120 GAP RAPIDA_40 {"n": 1238, "actua_en": 224, "contra_hoy": [-0.66, [-1.65, 0.18]], "donde_actua": [-3.65, [-9.44, 0.87]], "regla": 23.73, "hoy": 27.38, "peor5": [-3.19, -9.52], "le_gana_a_hoy_pct": 66.96, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 60 COMUN SUBA_40 {"n": 16025, "actua_en": 374, "contra_hoy": [-0.08, [-0.16, -0.01]], "donde_actua": [-3.56, [-6.2, -0.69]], "regla": 46.44, "hoy": 50.0, "peor5": [23.94, 5.14], "le_gana_a_hoy_pct": 50.8, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 60 COMUN MITAD_40 {"n": 16025, "actua_en": 374, "contra_hoy": [-0.04, [-0.08, -0.01]], "donde_actua": [-1.78, [-3.07, -0.36]], "regla": 48.22, "hoy": 50.0, "peor5": [17.46, 5.14], "le_gana_a_hoy_pct": 50.8, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 60 COMUN RAPIDA_40 {"n": 16025, "actua_en": 487, "contra_hoy": [-0.09, [-0.16, -0.03]], "donde_actua": [-2.98, [-4.93, -0.96]], "regla": 24.45, "hoy": 27.43, "peor5": [-8.08, -18.64], "le_gana_a_hoy_pct": 61.19, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 60 GAP SUBA_40 {"n": 1275, "actua_en": 72, "contra_hoy": [-0.16, [-0.78, 0.3]], "donde_actua": [-2.78, [-13.8, 5.53]], "regla": 50.42, "hoy": 53.2, "peor5": [16.05, 6.28], "le_gana_a_hoy_pct": 56.94, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 60 GAP MITAD_40 {"n": 1275, "actua_en": 72, "contra_hoy": [-0.08, [-0.38, 0.15]], "donde_actua": [-1.39, [-7.24, 2.74]], "regla": 51.81, "hoy": 53.2, "peor5": [15.6, 6.28], "le_gana_a_hoy_pct": 56.94, "GANA": false, "CUIDA": false}
+@@ CEDEARS B 60 GAP RAPIDA_40 {"n": 1275, "actua_en": 228, "contra_hoy": [-0.66, [-1.59, 0.08]], "donde_actua": [-3.7, [-9.21, 0.56]], "regla": 15.71, "hoy": 19.41, "peor5": [-9.87, -17.04], "le_gana_a_hoy_pct": 63.6, "GANA": false, "CUIDA": false}
+@@ SP500 SEÑAL {"dias_a_favor_pct": 48.91, "cambios_por_anio": 40.43, "ultima_rueda": "2026-12-29", "hoy": {"A_FAVOR": 1, "solo_indice": 1, "solo_amplitud": 1, "indice_y_amplitud_1_dia": 0}}
+@@ SP500 A COMUN {"n": 39001, "papeles": 340, "desde": "2003-01-15", "hasta": "2026-09-29", "todas": 0.26, "peor5_todas": -13.76, "terminan_ganando": 59.86}
+@@ SP500 A COMUN A_FAVOR {"a_favor_n": 20872, "en_contra_n": 18129, "a_favor": 0.08, "en_contra": 0.46, "dif": [-0.39, [-0.81, 0.03]], "ganan_pct": [59.17, 60.65], "peor5": [-13.55, -14.0, -13.76], "sin_alarmas_dif": [-0.64, [-1.51, 0.3]], "azar_95": [-0.45, 0.43], "GANA": false, "positivo": false, "CUIDA": false, "esperar": {"casos": 16844, "ruedas_mediana": 5.0, "precio_despues_contra_antes": 1.1, "salio_mas_barato_pct": 32.88, "resultado_esperando": 0.34, "resultado_sin_esperar": 0.82}}
+@@ SP500 A COMUN solo_indice {"a_favor_n": 23509, "en_contra_n": 15492, "a_favor": 0.13, "en_contra": 0.46, "dif": [-0.33, [-0.76, 0.13]], "ganan_pct": [59.31, 60.7], "peor5": [-13.6, -14.0, -13.76], "sin_alarmas_dif": [-0.62, [-1.52, 0.35]]}
+@@ SP500 A COMUN solo_amplitud {"a_favor_n": 26348, "en_contra_n": 12653, "a_favor": 0.08, "en_contra": 0.63, "dif": [-0.55, [-0.98, -0.13]], "ganan_pct": [58.95, 61.76], "peor5": [-13.72, -13.85, -13.76], "sin_alarmas_dif": [-0.62, [-1.57, 0.3]]}
+@@ SP500 A COMUN indice_y_amplitud_1_dia {"a_favor_n": 15647, "en_contra_n": 23354, "a_favor": 0.07, "en_contra": 0.38, "dif": [-0.31, [-0.59, -0.02]], "ganan_pct": [59.04, 60.41], "peor5": [-13.69, -13.81, -13.76], "sin_alarmas_dif": [-0.44, [-1.02, 0.13]]}
+@@ SP500 A GAP {"n": 2034, "papeles": 298, "desde": "2003-01-24", "hasta": "2026-09-08", "todas": 0.1, "peor5_todas": -15.86, "terminan_ganando": 58.55}
+@@ SP500 A GAP A_FAVOR {"a_favor_n": 1125, "en_contra_n": 909, "a_favor": 0.05, "en_contra": 0.17, "dif": [-0.12, [-1.28, 0.91]], "ganan_pct": [57.87, 59.41], "peor5": [-15.13, -16.71, -15.86], "sin_alarmas_dif": [0.43, [-2.79, 3.74]], "azar_95": [-1.23, 1.16], "GANA": false, "positivo": false, "CUIDA": false, "esperar": {"casos": 852, "ruedas_mediana": 5.0, "precio_despues_contra_antes": 1.66, "salio_mas_barato_pct": 35.68, "resultado_esperando": 0.08, "resultado_sin_esperar": 0.65}}
+@@ SP500 A GAP solo_indice {"a_favor_n": 1278, "en_contra_n": 756, "a_favor": 0.06, "en_contra": 0.17, "dif": [-0.12, [-1.43, 1.08]], "ganan_pct": [58.37, 58.86], "peor5": [-14.87, -17.47, -15.86], "sin_alarmas_dif": [-0.98, [-4.35, 2.7]]}
+@@ SP500 A GAP solo_amplitud {"a_favor_n": 1367, "en_contra_n": 667, "a_favor": 0.12, "en_contra": 0.06, "dif": [0.06, [-1.06, 1.12]], "ganan_pct": [57.94, 59.82], "peor5": [-15.31, -16.95, -15.86], "sin_alarmas_dif": [-0.32, [-3.16, 2.14]]}
+@@ SP500 A GAP indice_y_amplitud_1_dia {"a_favor_n": 969, "en_contra_n": 1065, "a_favor": -0.06, "en_contra": 0.25, "dif": [-0.31, [-1.45, 0.81]], "ganan_pct": [57.79, 59.25], "peor5": [-15.5, -16.16, -15.86], "sin_alarmas_dif": [0.52, [-1.82, 2.85]]}
+@@ SP500 B 120 COMUN SUBA_40 {"n": 38590, "actua_en": 964, "contra_hoy": [-0.08, [-0.13, -0.03]], "donde_actua": [-3.02, [-5.02, -1.23]], "regla": 44.62, "hoy": 47.64, "peor5": [23.0, 9.91], "le_gana_a_hoy_pct": 48.96, "GANA": false, "CUIDA": false}
+@@ SP500 B 120 COMUN MITAD_40 {"n": 38590, "actua_en": 964, "contra_hoy": [-0.04, [-0.07, -0.01]], "donde_actua": [-1.51, [-2.5, -0.61]], "regla": 46.13, "hoy": 47.64, "peor5": [19.3, 9.91], "le_gana_a_hoy_pct": 48.96, "GANA": false, "CUIDA": false}
+@@ SP500 B 120 COMUN RAPIDA_40 {"n": 38590, "actua_en": 329, "contra_hoy": [-0.05, [-0.11, -0.0]], "donde_actua": [-5.84, [-12.46, 0.08]], "regla": 36.05, "hoy": 41.89, "peor5": [-3.27, -11.6], "le_gana_a_hoy_pct": 60.18, "GANA": false, "CUIDA": false}
+@@ SP500 B 120 GAP SUBA_40 {"n": 2019, "actua_en": 74, "contra_hoy": [-0.22, [-0.64, 0.11]], "donde_actua": [-6.1, [-15.74, 3.22]], "regla": 48.41, "hoy": 54.51, "peor5": [12.55, -0.28], "le_gana_a_hoy_pct": 52.7, "GANA": false, "CUIDA": false}
+@@ SP500 B 120 GAP MITAD_40 {"n": 2019, "actua_en": 74, "contra_hoy": [-0.11, [-0.32, 0.06]], "donde_actua": [-3.05, [-7.96, 1.69]], "regla": 51.46, "hoy": 54.51, "peor5": [7.22, -0.28], "le_gana_a_hoy_pct": 52.7, "GANA": false, "CUIDA": false}
+@@ SP500 B 120 GAP RAPIDA_40 {"n": 2019, "actua_en": 156, "contra_hoy": [-0.35, [-0.79, 0.02]], "donde_actua": [-4.57, [-10.07, 0.5]], "regla": 19.95, "hoy": 24.52, "peor5": [-18.07, -21.68], "le_gana_a_hoy_pct": 52.56, "GANA": false, "CUIDA": false}
+@@ SP500 B 60 COMUN SUBA_40 {"n": 39001, "actua_en": 359, "contra_hoy": [-0.03, [-0.05, -0.01]], "donde_actua": [-3.36, [-5.76, -0.99]], "regla": 44.22, "hoy": 47.58, "peor5": [29.32, 9.5], "le_gana_a_hoy_pct": 43.73, "GANA": false, "CUIDA": false}
+@@ SP500 B 60 COMUN MITAD_40 {"n": 39001, "actua_en": 359, "contra_hoy": [-0.02, [-0.03, -0.0]], "donde_actua": [-1.68, [-2.86, -0.46]], "regla": 45.9, "hoy": 47.58, "peor5": [21.96, 9.5], "le_gana_a_hoy_pct": 43.73, "GANA": false, "CUIDA": false}
+@@ SP500 B 60 COMUN RAPIDA_40 {"n": 39001, "actua_en": 315, "contra_hoy": [-0.02, [-0.06, 0.0]], "donde_actua": [-3.0, [-6.03, 0.21]], "regla": 26.09, "hoy": 29.09, "peor5": [-8.13, -14.28], "le_gana_a_hoy_pct": 57.14, "GANA": false, "CUIDA": false}
+@@ SP500 B 60 GAP SUBA_40 {"n": 2034, "actua_en": 54, "contra_hoy": [-0.04, [-0.2, 0.11]], "donde_actua": [-1.43, [-6.68, 4.76]], "regla": 44.81, "hoy": 46.25, "peor5": [21.17, -1.28], "le_gana_a_hoy_pct": 51.85, "GANA": false, "CUIDA": false}
+@@ SP500 B 60 GAP MITAD_40 {"n": 2034, "actua_en": 54, "contra_hoy": [-0.02, [-0.1, 0.06]], "donde_actua": [-0.72, [-3.35, 2.33]], "regla": 45.53, "hoy": 46.25, "peor5": [9.94, -1.28], "le_gana_a_hoy_pct": 51.85, "GANA": false, "CUIDA": false}
+@@ SP500 B 60 GAP RAPIDA_40 {"n": 2034, "actua_en": 156, "contra_hoy": [-0.18, [-0.45, 0.1]], "donde_actua": [-2.31, [-5.84, 1.29]], "regla": 14.16, "hoy": 16.47, "peor5": [-13.19, -17.13], "le_gana_a_hoy_pct": 52.56, "GANA": false, "CUIDA": false}
+@@ VARA A {"gana_comun": [false, false], "gap_positivo": [true, false], "GANA": false, "CUIDA": false}
+@@ VARA B {"GANA": [false, false], "CUIDA": [false, false]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS SEÑAL {"dias_a_favor_pct": 32.54, "cambios_por_anio": 28.31, "ultima_rueda": "2026-12-29", "hoy": {"A_FAVOR": 1, "solo_indice": 1, "solo_amplitud": 1, "indice_y_amplitud_1_dia": 0}}
+@@ ARGENTINAS A COMUN {"n": 765, "papeles": 42, "desde": "2018-01-25", "hasta": "2026-09-24", "todas": -1.07, "peor5_todas": -19.26, "terminan_ganando": 38.04}
+@@ ARGENTINAS A COMUN A_FAVOR {"a_favor_n": 308, "en_contra_n": 456, "a_favor": -1.42, "en_contra": -0.84, "dif": [-0.57, [-3.21, 2.01]], "ganan_pct": [36.69, 38.82], "peor5": [-17.42, -20.69, -19.26], "sin_alarmas_dif": [3.46, [-4.68, 11.54]], "azar_95": [-3.16, 3.08], "GANA": false, "positivo": false, "CUIDA": false, "esperar": {"casos": 300, "ruedas_mediana": 7.0, "precio_despues_contra_antes": 4.29, "salio_mas_barato_pct": 28.67, "resultado_esperando": 0.12, "resultado_sin_esperar": 2.26}}
+@@ ARGENTINAS A COMUN solo_indice {"a_favor_n": 379, "en_contra_n": 386, "a_favor": -1.32, "en_contra": -0.82, "dif": [-0.5, [-2.89, 1.51]], "ganan_pct": [37.73, 38.34], "peor5": [-18.83, -19.89, -19.26], "sin_alarmas_dif": [1.65, [-4.84, 8.02]]}
+@@ ARGENTINAS A COMUN solo_amplitud {"a_favor_n": 367, "en_contra_n": 397, "a_favor": -1.14, "en_contra": -1.01, "dif": [-0.13, [-2.72, 2.6]], "ganan_pct": [37.6, 38.29], "peor5": [-17.36, -21.26, -19.26], "sin_alarmas_dif": [3.77, [-4.02, 12.08]]}
+@@ ARGENTINAS A COMUN indice_y_amplitud_1_dia {"a_favor_n": 253, "en_contra_n": 512, "a_favor": -1.18, "en_contra": -1.02, "dif": [-0.16, [-2.25, 1.48]], "ganan_pct": [37.94, 38.09], "peor5": [-17.32, -20.36, -19.26], "sin_alarmas_dif": [1.21, [-4.48, 6.37]]}
+@@ ARGENTINAS A GAP {"n": 84, "papeles": 22, "desde": "2018-05-16", "hasta": "2025-10-27", "todas": 2.54, "peor5_todas": -18.46, "terminan_ganando": 52.38}
+@@ ARGENTINAS A GAP A_FAVOR {"pocos": [31, 53]}
+@@ ARGENTINAS A GAP solo_indice {"pocos": [65, 19]}
+@@ ARGENTINAS A GAP solo_amplitud {"pocos": [31, 53]}
+@@ ARGENTINAS A GAP indice_y_amplitud_1_dia {"pocos": [63, 21]}
+@@ ARGENTINAS B 120 COMUN SUBA_40 {"pocos": 39}
+@@ ARGENTINAS B 120 COMUN MITAD_40 {"pocos": 39}
+@@ ARGENTINAS B 120 COMUN RAPIDA_40 {"n": 748, "actua_en": 70, "contra_hoy": [-0.14, [-0.56, 0.29]], "donde_actua": [-1.51, [-5.09, 3.46]], "regla": 19.02, "hoy": 20.53, "peor5": [-35.65, -41.19], "le_gana_a_hoy_pct": 60.0, "GANA": false, "CUIDA": false}
+@@ ARGENTINAS B 120 GAP SUBA_40 {"pocos": 9}
+@@ ARGENTINAS B 120 GAP MITAD_40 {"pocos": 9}
+@@ ARGENTINAS B 120 GAP RAPIDA_40 {"pocos": 30}
+@@ ARGENTINAS B 60 COMUN SUBA_40 {"pocos": 37}
+@@ ARGENTINAS B 60 COMUN MITAD_40 {"pocos": 37}
+@@ ARGENTINAS B 60 COMUN RAPIDA_40 {"n": 765, "actua_en": 69, "contra_hoy": [-0.19, [-0.53, 0.13]], "donde_actua": [-2.07, [-4.85, 1.84]], "regla": 11.8, "hoy": 13.88, "peor5": [-38.88, -44.62], "le_gana_a_hoy_pct": 57.97, "GANA": false, "CUIDA": false}
+@@ ARGENTINAS B 60 GAP SUBA_40 {"pocos": 8}
+@@ ARGENTINAS B 60 GAP MITAD_40 {"pocos": 8}
+@@ ARGENTINAS B 60 GAP RAPIDA_40 {"pocos": 30}
+segundos 34
