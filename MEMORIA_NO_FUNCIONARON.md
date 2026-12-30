@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-92 ideas: 86 no funcionaron y 6 no se pudieron probar.
+93 ideas: 87 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -483,6 +483,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**Tendencia con puntaje, al estilo de Robert Carver (pysystemtrade): seis pares de medias, de 2/8 a 64/256, que dan una nota, para decidir cuánto tener de cada papel o para comprar cada mes los 20 de mayor nota (de un tweet)** (30/12/2026)
+
+- Dónde: 353 CEDEARs y 340 empresas del S&P 500 fuera de CEDEARs, 2002-2026, en dólares y con dividendos; informan el mercado de EE.UU. desde 1927 y 66 acciones argentinas desde 2018
+- El número: Por año, neto, con puntaje contra mantener: CEDEARs 2,0% contra 15,2% y S&P 1,4% contra 16,2%; sin comisión, 6,6% contra 15,8% y 6,1% contra 16,7%. Achica la peor caída (CEDEARs de -54% a -15%), pero tener siempre fija la misma parte rindió más (7,8% y 8,6%). La nota rindió menos que el sí o no (3,8% y 4,1%). Los 20 de mayor nota, contra el grupo, por mes: -0,93 (rango -1,41 a -0,42) y -1,31 (-1,73 a -0,89). No ajustar por diferencias chicas suma 0,3 puntos por año. Argentinas -1,3% contra -4,9%, en un solo período malo.
+- Qué quedó: No se agrega
+- Volver a probar si: se pueden operar futuros, también a la baja y con comisiones mucho más bajas, o una regla distinta
+- Fuente: rama claude/prueba-puntaje-tendencia · scripts/resultados/puntaje_tendencia.md
 
 **Mezclar 10.000 veces el orden de las operaciones para saber cuánto puede caer la cartera** (29/12/2026)
 
