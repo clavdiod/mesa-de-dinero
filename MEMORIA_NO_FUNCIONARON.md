@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-90 ideas: 84 no funcionaron y 6 no se pudieron probar.
+91 ideas: 85 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -151,6 +151,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó
 - Volver a probar si: hay más casos con RSI en 25 o menos, o una regla distinta (no se probaron opciones)
 - Fuente: rama claude/prueba-rsi-semanal · scripts/resultados/rsi_semanal.md
+
+**Doble siete de Connors (comprar en el cierre más bajo de 7 ruedas arriba de la media de 200 y vender en el más alto de 7, de un tweet)** (29/12/2026)
+
+- Dónde: CEDEARs (58.205 compras) y S&P 500 fuera de CEDEARs (69.353), 2000 a 2026; SPY desde 1993. Argentinas 10 años, solo informa
+- El número: Contra papeles en tendencia del mismo día, neto: CEDEARs -1,18 (rango -1,25 a -1,10) y S&P -1,13 (-1,19 a -1,08); sin comisión, +0,02 y +0,07. Cada compra dejó -0,46% y -0,47% neto. Tramo final con costo doble: -2,50 y -2,34. Tampoco pasa al mismo cierre, con máximo de 10 ruedas ni con alarma a -8%. SPY acierta 77 de cada 100 y gana +0,83% sin comisión, pero con 1,2% rinde -2,25% por año contra +10,67% de mantener. Argentinas -0,86 (-1,16 a -0,48).
+- Qué quedó: No se agregó
+- Volver a probar si: la comisión baja a cerca de 0,1% ida y vuelta (solo para SPY), o una regla distinta
+- Fuente: rama claude/prueba-doble-siete · scripts/resultados/doble_siete.md
 
 **Cuatro métodos de compra de traders conocidos: quiebre de base de Christian (con y sin su salida), vela envolvente de Larry Williams, cuatro estocásticos y comprar una caída brusca con volumen enorme** (28/12/2026)
 
