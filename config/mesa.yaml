@@ -10,6 +10,8 @@ mercado:
   # 26/12: se sacó el lunes 7 (día no laborable): BYMA e IOL muestran que hubo rueda. Un puente no siempre cierra el mercado.
   dias_sin_mercado:
     - "2026-12-08"
+    - "2026-12-31"  # 29/12 (Clau, y confirmado con el calendario de BYMA): sin negociación ni liquidación
+    - "2027-01-01"  # Año Nuevo
 
 frecuencia:
   # Cada cuántos minutos corre una ronda según el momento del día.

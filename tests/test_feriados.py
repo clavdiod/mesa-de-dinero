@@ -28,3 +28,15 @@ def test_pagos_y_liquidaciones_saltean_el_martes_8():
 def test_racha_de_stops_no_cuenta_feriados_como_rueda():
     from mesa.nucleo.protecciones import _ruedas_atras
     assert _ruedas_atras(date(2026, 12, 9), 2) == ["2026-12-09", "2026-12-07"]
+
+
+def test_fin_de_anio_sin_rueda_hasta_el_lunes_4(tmp_path):
+    """29/12 (Clau): jueves 31/12 y viernes 1/1 no hay operaciones."""
+    from mesa.agentes.renta_fija import liquidacion
+    a = AlmacenLocal(str(tmp_path))
+    a.put("ref/feriados_2026", ["2026-12-08"])
+    a.put("ref/feriados_2027", ["2027-02-08"])
+    assert reloj.es_dia_habil(date(2026, 12, 30), a)
+    assert not reloj.es_dia_habil(date(2026, 12, 31), a) and not reloj.es_dia_habil(date(2027, 1, 1), a)
+    assert reloj.es_dia_habil(date(2027, 1, 4), a)
+    assert liquidacion(date(2026, 12, 30)) == date(2027, 1, 4)
