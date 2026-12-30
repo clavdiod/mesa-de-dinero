@@ -33,6 +33,17 @@ def plazo_de(agente: str | None) -> int:
     return PLAZO_AGENTE.get(agente or "", int(config()["riesgo"]["salida_por_tiempo_dias"]))
 
 
+def plazo_de_idea(agente: str | None, senales: list) -> int:
+    """30/12 (Clau): el Cazador prueba cada estrategia a 20 y a 60 ruedas y se queda con el plazo que mejor le dio, pero el plan salía siempre a 20.
+    Ahora el plan usa el plazo que él eligió. Con las mismas señales de gap y el plan completo (alarma, objetivo, comisión), 60 le ganó a 20 en CEDEARs
+    (+1,5 puntos por compra, rango 0,0 a 3,1), S&P 500 (+1,4) y S&P 400 (+0,5): scripts/probar_plan_cazador.py, rama claude/prueba-ida-vuelta."""
+    if agente == "ganadores":
+        elegidos = [p for s in senales if s.agente == agente and s.direccion > 0 and (p := (s.datos or {}).get("plazo")) in (20, 60)]
+        if elegidos:
+            return max(elegidos)
+    return plazo_de(agente)
+
+
 def armar_plan(ctx: Contexto, ticker: str, ruedas: int | None = None) -> Plan | None:
     """Entrada, stop y objetivo. Con más plazo, stop más holgado y objetivo más lejos (la idea necesita aire)."""
     t = ctx.titulo(ticker)
