@@ -99,3 +99,31 @@ def marcar_parte(parte: dict, faltan: list[str], previos: list[dict] | None = No
         if str(parte.get("hora") or "") >= ABRE and set(faltan) - avisados:
             out["nivel"] = "novedad"
     return out
+
+
+def es_respaldo(t: dict | None) -> bool:
+    """30/12: acción o CEDEAR cuyo precio salió de data912 porque IOL falló (si IOL lo refrescó después, trae su hora)."""
+    t = t or {}
+    return t.get("fuente") == "data912" and t.get("grupo") in ("acciones", "cedears") and not t.get("fecha")
+
+
+def sin_compras_de_respaldo(nuevas: list[dict], titulo) -> list[dict]:
+    """Con precio de respaldo se cuida lo que tenés, pero no se propone comprar: faltan máximo, mínimo y monto operado."""
+    out = []
+    for e in nuevas:
+        if es_respaldo(titulo(str(e.get("ticker") or ""))):
+            print(f"[respaldo] {e.get('ticker')}: no se propone, el precio es de respaldo")
+        else:
+            out.append(e)
+    return out
+
+
+def avisar_respaldo(parte: dict, cartera: list[dict], titulo) -> dict:
+    """Dice en el parte que lo tuyo se revisó con precios de respaldo (no cambia el nivel: no suena por esto)."""
+    if not any(es_respaldo(titulo(str(c.get("ticker") or ""))) for c in cartera or []):
+        return parte
+    aviso = "ℹ️ IOL no respondió: revisé con precios de respaldo (data912) y no propongo compras en esta ronda."
+    out = {**parte, "texto": f"{parte.get('texto') or ''} {aviso}".strip()}
+    if parte.get("detalle"):
+        out["detalle"] = f"{aviso}\n\n{parte['detalle']}"[:4000]
+    return out
