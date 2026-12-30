@@ -88,12 +88,26 @@ def merval_pesos(rango: str = "6mo", almacen=None) -> dict:
     return {**{f: c for f, c in yh.items() if f < desde}, **by}
 
 
+SALTO_ROTO = 3.0  # un cierre 3 veces el anterior (o un tercio) no es una suba: es una división de acciones mal cargada
+
+
+def sin_saltos(velas: list[dict], c: str = "c") -> list[dict]:
+    """29/12 (el Escéptico): 12 papeles (CEPU, MIRG, VALO, ECOG...) traían de Yahoo divisiones mal cargadas y el Anticipador ARG aprendía de esas
+    subas falsas. Se usa solo lo posterior al último salto; lo de antes está en otra unidad."""
+    ult = 0
+    for i in range(1, len(velas)):
+        a, b = velas[i - 1].get(c), velas[i].get(c)
+        if a and b and not 1 / SALTO_ROTO < b / a < SALTO_ROTO:
+            ult = i
+    return velas[ult:] if ult else velas
+
+
 def datos_arg(tickers: list[str], anios: int = 10, almacen=None) -> tuple[dict, dict, dict, dict]:
     """5-10 años gratis de Yahoo (.BA), Merval, riesgo país y CCL. Devuelve (acciones en USD, merval USD, riesgo país, ccl)."""
     from concurrent.futures import ThreadPoolExecutor
     from ..datos import gratis
     with ThreadPoolExecutor(8) as ex:
-        ser = {tk: f for tk, f in zip(tickers, ex.map(lambda t: gratis.yahoo_ohlcv(t + ".BA", f"{anios}y"), tickers)) if len(f) > 300}
+        ser = {tk: f for tk, f in zip(tickers, ex.map(lambda t: sin_saltos(gratis.yahoo_ohlcv(t + ".BA", f"{anios}y")), tickers)) if len(f) > 300}
     macro = gratis.series_macro(anios)
     rp, ccl = macro.get("riesgo_pais") or {}, macro.get("ccl") or {}
     merval = merval_pesos(f"{anios}y", almacen)

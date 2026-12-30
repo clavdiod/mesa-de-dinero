@@ -51,7 +51,8 @@ def test_comite_dos_del_mismo_grafico_no_son_dos_analistas():
     assert v["n_favor"] == 1 and not v["aprobada"]
     assert sum(1 for x in v["votos"] if not x["cuenta"]) == 2
     assert all(x["misma_familia"] == "Técnico" for x in v["votos"] if not x["cuenta"])
-    v2 = comite.votar(_cand(("tecnico", 1, 0.8), ("acciones", 1, 0.7), ("historiador", 1, 0.6)), {})
+    # 29/12: en argentinas el Técnico solo confirma; acá se mira que dos métodos distintos cuenten como dos, en un grupo donde sí alcanza
+    v2 = comite.votar({**_cand(("tecnico", 1, 0.8), ("acciones", 1, 0.7), ("historiador", 1, 0.6)), "grupo": "soberanos"}, {})
     assert v2["n_favor"] == 2 and v2["aprobada"]
 
 

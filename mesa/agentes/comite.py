@@ -26,16 +26,18 @@ HISTORIA = {"anticipador_arg", "anticipador_mundo", "ganadores", "profesionales"
 SOLO_CONFIRMA = {"panico": 0.5, "mundo": 0.7, "anticipo": 0.7, "adr": 0.7, "anticipador": 0.7}  # tope de su peso
 # 26/12 (Clau, cuatro controles con 10 años, rama claude/prueba-cuatro-controles): en CEDEARs, a 10 ruedas y con comisión, el Técnico pierde
 # en los dos tramos (quiebre -0,7% y -0,5% por compra; soporte -0,9% y -0,6%) y el Historiador no gana (-1,2% y +0,1%). Ahí solo confirman:
-# no originan una compra ni cuentan como el analista probado con la historia. Su voto pesa igual. En acciones argentinas no cambia.
-SOLO_CONFIRMA_CEDEARS = {"tecnico", "historiador"}
+# no originan una compra ni cuentan como el analista probado con la historia. Su voto pesa igual.
+# 29/12 (Clau, el Escéptico, rama claude/prueba-esceptico): en acciones argentinas tampoco, con la señal en pesos como la usa la mesa, a 10
+# ruedas y con comisión. Técnico: soporte -2,1% por compra (834) y quiebre +0,2% (940), los dos menos que el grupo. Historiador: -1,1% (148).
+SOLO_CONFIRMA_EN = {"cedears": {"tecnico", "historiador"}, "acciones": {"tecnico", "historiador"}}
 
 
 def puede_proponer(agente: str, grupo: str | None) -> bool:
-    return agente in PROPONEN and not (grupo == "cedears" and agente in SOLO_CONFIRMA_CEDEARS)
+    return agente in PROPONEN and agente not in SOLO_CONFIRMA_EN.get(grupo or "", ())
 
 
 def probado(agente: str, grupo: str | None) -> bool:
-    return agente in HISTORIA and not (grupo == "cedears" and agente in SOLO_CONFIRMA_CEDEARS)
+    return agente in HISTORIA and agente not in SOLO_CONFIRMA_EN.get(grupo or "", ())
 
 
 ORIGENES = ("anticipador", "anticipador_arg", "anticipador_mundo", "anticipo", "mundo", "ganadores", "profesionales")
@@ -112,7 +114,7 @@ def votar(e: dict, pesos: dict) -> dict:
     ok = (n_favor >= MIN_AGENTES + (1 if eco_contra else 0) and favor >= MINIMO_FAVOR and favor >= RELACION * contra
           and n_hist >= 1 and not cayendo_arg)
     if n_hist < 1:
-        quienes = "Anticipador Mundo, Cazador, Wall Street" if e.get("grupo") == "cedears" else "Anticipador ARG o Mundo, Cazador, Wall Street, Técnico"
+        quienes = "Anticipador Mundo, Cazador, Wall Street" if e.get("grupo") == "cedears" else "Anticipador ARG" if e.get("grupo") == "acciones" else "Anticipador ARG o Mundo, Cazador, Wall Street, Técnico"
         motivo = f"Ningún analista probado con la historia ({quienes}) la marca: no se propone."
     elif cayendo_arg:
         motivo = "Acción argentina que perforó su mínimo anual: esperar a que vuelva arriba de ese piso."
