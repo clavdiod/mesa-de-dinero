@@ -17,6 +17,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt pandas scipy
       - run: |
+          mkdir -p scripts/resultados
           for g in arg cedears; do
             PYTHONPATH=. python -W ignore scripts/probar_cuatro_controles.py $g > scripts/resultados/esceptico_original_$g.txt 2>&1 || true
             PYTHONPATH=. python -W ignore scripts/esceptico.py $g > scripts/resultados/esceptico_$g.txt 2>&1 || true
