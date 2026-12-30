@@ -512,6 +512,10 @@ def diario(simular: bool = False) -> dict:
     cierres = {tk: {v["fecha"]: v["cierre"] for v in cache.velas(tk)} for tk in cache.indice}
     reg.evaluar_senales(fechas, cierres)
     reg.guardar()
+    try:  # 30/12 (Clau): el ranking mide también si le ganan al papel típico de su grupo
+        reg.medir_contra_grupo(fechas, cierres, {tk: v[4] for tk, v in ((a.get("ui/panel") or {}).get("titulos") or {}).items() if len(v) > 4})
+    except Exception as ex:
+        print(f"[cierre] contra el grupo: {ex}")
     try:  # el ranking con la etiqueta de habilidad se refresca todos los días (los niveles se cierran los viernes)
         a.put("ranking/tabla", reg.ranking())
     except Exception as ex:
