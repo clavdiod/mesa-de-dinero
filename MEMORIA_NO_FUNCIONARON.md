@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-91 ideas: 85 no funcionaron y 6 no se pudieron probar.
+92 ideas: 86 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -143,6 +143,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
+
+- Dónde: S&P 400 fuera de CEDEARs y S&P 500 (387 empresas, 2003 a 2026), a 60 ruedas; S&P 600 informa
+- El número: 6% contra 4%: +0,03 por compra (rango -0,54 a +0,61) y S&P 600 +0,36 (-0,22 a +0,97). El de 6% contra el grupo, neto: +0,10 (-1,03 a +1,31), y -1,24 desde 2019. En CEDEARs y S&P 500, donde se eligió, daba +2,0 a +2,7 en los años escondidos.
+- Qué quedó: Sigue en 4%. Lo que sí mejora es el plazo de 60 ruedas contra 20
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-ida-vuelta · scripts/resultados/gap6.md
 
 **Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)** (29/12/2026)
 

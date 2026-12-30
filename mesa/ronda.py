@@ -868,7 +868,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         if not largos:
             continue
         principal = max(largos)[1]
-        ruedas = riesgo.plazo_de(principal)
+        ruedas = riesgo.plazo_de_idea(principal, sh)  # 30/12: el Cazador usa el plazo que probó (20 o 60)
         plan = riesgo.armar_plan(ctx, tk, ruedas)
         if not plan:
             continue

@@ -822,3 +822,12 @@
   quedo: No se agregó
   volver_si: la comisión baja a cerca de 0,1% ida y vuelta (solo para SPY), o una regla distinta
   fuente: rama claude/prueba-doble-siete · scripts/resultados/doble_siete.md
+- fecha: '2026-12-30'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)
+  donde: S&P 400 fuera de CEDEARs y S&P 500 (387 empresas, 2003 a 2026), a 60 ruedas; S&P 600 informa
+  numero: '6% contra 4%: +0,03 por compra (rango -0,54 a +0,61) y S&P 600 +0,36 (-0,22 a +0,97). El de 6% contra el grupo, neto: +0,10 (-1,03 a +1,31), y -1,24 desde 2019. En CEDEARs y S&P 500, donde se eligió, daba +2,0 a +2,7 en los años escondidos.'
+  quedo: Sigue en 4%. Lo que sí mejora es el plazo de 60 ruedas contra 20
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-ida-vuelta · scripts/resultados/gap6.md
