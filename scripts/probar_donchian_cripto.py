@@ -74,7 +74,7 @@ def diario(v, dias):
 
 def una_hora(sym):
     from mesa.datos import gratis
-    j = gratis._S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=730d&interval=60m", timeout=60).json()["chart"]["result"][0]; q = j["indicators"]["quote"][0]
+    j = gratis._S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=730d&interval=60m", headers=gratis._UA_JSON, timeout=60).json()["chart"]["result"][0]; q = j["indicators"]["quote"][0]
     d = pd.DataFrame({"C": q["close"], "H": q["high"], "L": q["low"]}, index=pd.to_datetime(j["timestamp"], unit="s"), dtype=float).dropna(); d = d[~d.index.duplicated()]
     h = d["C"].resample("4h").last().dropna(); f = (h.ewm(span=20, adjust=False).mean() > h.ewm(span=50, adjust=False).mean()); f.index = f.index + pd.Timedelta(hours=3)  # recién se sabe al cerrar la vela de 4 horas
     f = f.astype(float).reindex(d.index, method="ffill").fillna(0).to_numpy() > 0; qs = [canal(d, n, f) for n in NS]; r, y, w, W = correr(d, qs, 210, len(d), 8760)
