@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-94 ideas: 88 no funcionaron y 6 no se pudieron probar.
+95 ideas: 89 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -499,6 +499,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: la comisión baja a cerca de 0,2% ida y vuelta, o una regla distinta
 - Fuente: rama claude/prueba-cot-calendario · scripts/resultados/probar_cot_calendario_salida.txt
+
+**Comprar una caída en 4 tramos (20% a -15%, 25% a -30%, 25% a -45% y 30% a -60% desde el máximo) en lugar de todo junto, y juntar plata para esperar esas caídas (de una guía de un tweet de @Facuzamoraff)** (30/12/2026)
+
+- Dónde: CEDEARs (3.191 casos) y S&P 500 fuera de CEDEARs (4.058) desde 1990, e índices de 16 mercados (119, EE.UU. desde 1926), a 2 años, en dólares, con dividendos y con 1,2%
+- El número: Tramos contra todo junto: CEDEARs +21,1% y +36,9% (diferencia -15,8, rango -28,3 a -4,6); S&P +20,4% y +36,9% (-16,5, -27,6 a -6,8); índices +18,7% y +22,3% (-3,6, -32,6 a +13,7). El peor 5% mejora (CEDEARs de -60% a -36%), pero contra tener siempre comprada la misma parte la ventaja no queda probada: +3,4 (-0,3 a +7,7), +3,5 (-0,2 a +7,2) y +6,9 (-3,1 a +15,6). Esperar la caída con plata nueva, contra comprar ya: CEDEARs -12,2 y S&P -14,0. De los CEDEARs que cayeron 60%, recuperó el máximo el 50% en 5 años y el 65% en 10, sin contar las empresas que quebraron.
+- Qué quedó: No se agrega. Si el monto asusta, conviene comprar menos de entrada
+- Volver a probar si: hay datos con las empresas que quebraron, o una regla distinta
+- Fuente: rama claude/prueba-tramos-caida · scripts/resultados/tramos_caida.md
 
 **Mezclar 10.000 veces el orden de las operaciones para saber cuánto puede caer la cartera** (29/12/2026)
 
