@@ -156,6 +156,7 @@ def filtro(nom, s, x, h=20, desde="1990", hasta="9999", cond=None):
     """VARA B. Una observación por informe, comprando al cierre del día en que se puede (lunes)."""
     cal = np.array(s.index); c = s.to_numpy(); x = x.dropna(); d = x - x.shift(4); F = []
     for f in x.index[4:]:
+        if disponible(f, 6) < cal[0]: continue  # el ETF todavía no existía (corregido tras la 1ª corrida: antes contaba el primer día muchas veces)
         k = np.searchsorted(cal, disponible(f, 6))
         if k + h < len(cal) and desde <= cal[k] <= hasta: F.append((cal[k], (c[k + h] / c[k] - 1) * 100, x[f], d[f]))
     if len(F) < 100: dice(nom, pocos=len(F)); return False
