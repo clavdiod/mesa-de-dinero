@@ -858,3 +858,21 @@
   quedo: No se agrega. Si el monto asusta, conviene comprar menos de entrada
   volver_si: hay datos con las empresas que quebraron, o una regla distinta
   fuente: rama claude/prueba-tramos-caida · scripts/resultados/tramos_caida.md
+- fecha: '2026-12-30'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: 'Comprar solo con el mercado a favor (SPY arriba de sus medias de 10 y 20, y más papeles en suba que en baja en las últimas 10 ruedas; amplitud o breadth, de un tweet de @hb_stocks)'
+  donde: CEDEARs desde 12/2016 (16.025 compras) y S&P 500 fuera de CEDEARs desde 2003 (39.001), a 60 ruedas con las alarmas de hoy y 1,2%; argentinas, 764 compras
+  numero: 'A favor contra en contra: CEDEARs +0,15% y +0,41% (diferencia -0,27, rango -0,92 a +0,39); S&P +0,08% y +0,46% (-0,39, -0,81 a +0,03). Índice y amplitud por separado, tampoco. Esperar a que se ponga a favor hizo pagar 1,1% más caro. En el gap con volumen: CEDEARs +2,01 (-0,25 a +4,12), dentro del azar, y S&P -0,12. Argentinas -0,57 (-3,21 a +2,01): no alcanza para decidir.'
+  quedo: No se agrega
+  volver_si: hay bastantes más casos de gap con volumen en CEDEARs, o una regla distinta
+  fuente: rama claude/prueba-amplitud · scripts/resultados/amplitud.md
+- fecha: '2026-12-30'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: 'Vender todo, o la mitad, al llegar a +40%, o cuando el papel sube 40% en 20 ruedas (de un tweet de @hb_stocks)'
+  donde: CEDEARs desde 12/2016 (actúa en 624 compras) y S&P 500 fuera de CEDEARs desde 2003 (964), a 120 ruedas; argentinas, solo 39 casos
+  numero: 'Contra las alarmas de hoy, donde actúa: vender todo -1,84 (rango -3,85 a +0,13) y -3,02 (-5,02 a -1,23); la mitad -0,92 y -1,51; con +40% en 20 ruedas -3,47 y -5,84. El peor 5% mejora (de +7,3% a +21,2% y de +9,9% a +23,0%), pero cuesta más de los 0,25 puntos aceptados.'
+  quedo: No se agrega. Las ganadoras siguen con la alarma 20% debajo del máximo
+  volver_si: hay más casos de acciones argentinas o una regla distinta
+  fuente: rama claude/prueba-amplitud · scripts/resultados/amplitud.md

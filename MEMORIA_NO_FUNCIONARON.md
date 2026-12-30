@@ -1,10 +1,18 @@
 # Memoria de cosas que no funcionaron
 
-95 ideas: 89 no funcionaron y 6 no se pudieron probar.
+97 ideas: 91 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
 ## Vender y alarmas
+
+**Vender todo, o la mitad, al llegar a +40%, o cuando el papel sube 40% en 20 ruedas (de un tweet de @hb_stocks)** (30/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (actúa en 624 compras) y S&P 500 fuera de CEDEARs desde 2003 (964), a 120 ruedas; argentinas, solo 39 casos
+- El número: Contra las alarmas de hoy, donde actúa: vender todo -1,84 (rango -3,85 a +0,13) y -3,02 (-5,02 a -1,23); la mitad -0,92 y -1,51; con +40% en 20 ruedas -3,47 y -5,84. El peor 5% mejora (de +7,3% a +21,2% y de +9,9% a +23,0%), pero cuesta más de los 0,25 puntos aceptados.
+- Qué quedó: No se agrega. Las ganadoras siguen con la alarma 20% debajo del máximo
+- Volver a probar si: hay más casos de acciones argentinas o una regla distinta
+- Fuente: rama claude/prueba-amplitud · scripts/resultados/amplitud.md
 
 **Alarma inicial a 2 ATR (2 veces lo que el papel se mueve en un día típico), en lugar del tope de 8%** (29/12/2026)
 
@@ -151,6 +159,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: Sigue en 4%. Lo que sí mejora es el plazo de 60 ruedas contra 20
 - Volver a probar si: datos nuevos o una regla distinta
 - Fuente: rama claude/prueba-ida-vuelta · scripts/resultados/gap6.md
+
+**Comprar solo con el mercado a favor (SPY arriba de sus medias de 10 y 20, y más papeles en suba que en baja en las últimas 10 ruedas; amplitud o breadth, de un tweet de @hb_stocks)** (30/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (16.025 compras) y S&P 500 fuera de CEDEARs desde 2003 (39.001), a 60 ruedas con las alarmas de hoy y 1,2%; argentinas, 764 compras
+- El número: A favor contra en contra: CEDEARs +0,15% y +0,41% (diferencia -0,27, rango -0,92 a +0,39); S&P +0,08% y +0,46% (-0,39, -0,81 a +0,03). Índice y amplitud por separado, tampoco. Esperar a que se ponga a favor hizo pagar 1,1% más caro. En el gap con volumen: CEDEARs +2,01 (-0,25 a +4,12), dentro del azar, y S&P -0,12. Argentinas -0,57 (-3,21 a +2,01): no alcanza para decidir.
+- Qué quedó: No se agrega
+- Volver a probar si: hay bastantes más casos de gap con volumen en CEDEARs, o una regla distinta
+- Fuente: rama claude/prueba-amplitud · scripts/resultados/amplitud.md
 
 **Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)** (29/12/2026)
 
