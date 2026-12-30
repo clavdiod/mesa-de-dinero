@@ -1,31 +1,32 @@
-Traceback (most recent call last):
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 389, in <module>
-    t0 = time.time(); correr(sys.argv[1]); print("segundos", round(time.time() - t0))
-                      ^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 269, in correr
-    D = {t: sin_rotos(v) for t, v in varias(uni).items()}; D = {t: v for t, v in D.items() if len(v) > 300}
-                                     ^^^^^^^^^^^
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 59, in varias
-    d = dict(zip(tks, ex.map(lambda t: velas(t.replace(".", "-") + suf), tks)))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
-    yield _result_or_cancel(fs.pop())
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
-    return fut.result(timeout)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
-    return self.__get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
-    raise self._exception
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
-    result = self.fn(*self.args, **self.kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 59, in <lambda>
-    d = dict(zip(tks, ex.map(lambda t: velas(t.replace(".", "-") + suf), tks)))
-                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/esceptico.py", line 49, in velas
-    df = pd.DataFrame({k: pd.to_numeric(pd.Series(q[k]), errors="coerce") for k in ("open", "high", "low", "close", "volume")})
-                                                  ~^^^
-KeyError: 'open'
+@I {"grupo": "cedears", "papeles": 352, "desde": "2016-12-30", "hasta": "2026-12-29"}
+@@ {"regla": "wallstreet", "plazo": 60, "compras": 4282, "bruto": 4.59, "neto": 3.39, "neto_doble": 2.19, "mediana_neta": 0.56, "ganan": 51, "exceso": 0.23, "exceso_bruto": 1.43, "t": 0.37, "t_bruto": 2.32, "trimestres": 35, "exceso_sin_5_mejores": -0.17, "un_dia_despues": 3.43, "neto_primero": 2.47, "neto_final": 4.98, "exceso_primero": 0.16, "exceso_final": 0.26, "n": [2784, 1365], "desde_nov26": [0, null], "original": {"n": [2784, 1365], "neto": [2.06, 4.46]}, "mio_igual_medida": [2.06, 4.46], "dif_neto": 0.0, "dif_compras_pct": 0.0, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_gap", "plazo": 20, "compras": 1166, "bruto": 3.79, "neto": 2.59, "neto_doble": 1.39, "mediana_neta": -0.18, "ganan": 49, "exceso": 1.12, "exceso_bruto": 2.32, "t": 1.13, "t_bruto": 2.34, "trimestres": 36, "exceso_sin_5_mejores": -0.03, "un_dia_despues": 2.65, "neto_primero": 2.22, "neto_final": 3.24, "exceso_primero": 0.53, "exceso_final": 2.13, "n": [725, 438], "desde_nov26": [15, -1.3], "original": {"n": [763, 448], "neto": [2.06, 3.21]}, "mio_igual_medida": [1.98, 2.2], "dif_neto": -0.42, "dif_compras_pct": 4.0, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_gap@60", "plazo": 60, "compras": 1022, "bruto": 9.46, "neto": 8.26, "neto_doble": 7.06, "mediana_neta": 1.71, "ganan": 54, "exceso": 3.53, "exceso_bruto": 4.73, "t": 1.92, "t_bruto": 2.57, "trimestres": 35, "exceso_sin_5_mejores": 0.98, "un_dia_despues": 8.89, "neto_primero": 7.15, "neto_final": 10.78, "exceso_primero": 2.51, "exceso_final": 5.96, "n": [632, 358], "desde_nov26": [0, null], "original": {"n": [664, 368], "neto": [5.2, 8.07]}, "mio_igual_medida": [5.31, 7.25], "dif_neto": -0.22, "dif_compras_pct": 4.1, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_tendencia", "plazo": 20, "compras": 8526, "bruto": 1.38, "neto": 0.18, "neto_doble": -1.02, "mediana_neta": -0.57, "ganan": 47, "exceso": -0.74, "exceso_bruto": 0.46, "t": -3.56, "t_bruto": 2.24, "trimestres": 36, "exceso_sin_5_mejores": -0.84, "un_dia_despues": 0.26, "neto_primero": 0.11, "neto_final": 0.4, "exceso_primero": -0.58, "exceso_final": -0.94, "n": [5400, 3039], "desde_nov26": [61, -3.14], "original": {"n": [5401, 3042], "neto": [0.07, 0.36]}, "mio_igual_medida": [0.08, 0.39], "dif_neto": 0.02, "dif_compras_pct": 0.0, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_tendencia@60", "plazo": 60, "compras": 3675, "bruto": 4.55, "neto": 3.35, "neto_doble": 2.15, "mediana_neta": 0.64, "ganan": 52, "exceso": -0.07, "exceso_bruto": 1.13, "t": -0.12, "t_bruto": 1.86, "trimestres": 36, "exceso_sin_5_mejores": -0.67, "un_dia_despues": 3.47, "neto_primero": 2.9, "neto_final": 4.25, "exceso_primero": 0.39, "exceso_final": -0.73, "n": [2319, 1235], "desde_nov26": [0, null], "original": {"n": [2320, 1236], "neto": [2.17, 3.95]}, "mio_igual_medida": [2.2, 3.94], "dif_neto": 0.02, "dif_compras_pct": 0.1, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_maximo52", "plazo": 20, "compras": 3969, "bruto": 1.73, "neto": 0.53, "neto_doble": -0.67, "mediana_neta": -0.45, "ganan": 48, "exceso": -0.4, "exceso_bruto": 0.8, "t": -1.4, "t_bruto": 2.8, "trimestres": 36, "exceso_sin_5_mejores": -0.68, "un_dia_despues": 0.4, "neto_primero": 0.24, "neto_final": 1.07, "exceso_primero": -0.5, "exceso_final": -0.24, "n": [2544, 1399], "desde_nov26": [15, -2.02], "original": {"n": [2544, 1399], "neto": [0.19, 0.91]}, "mio_igual_medida": [0.19, 0.91], "dif_neto": 0.0, "dif_compras_pct": 0.0, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_maximo52@60", "plazo": 60, "compras": 2797, "bruto": 4.27, "neto": 3.07, "neto_doble": 1.87, "mediana_neta": 0.77, "ganan": 53, "exceso": 0.09, "exceso_bruto": 1.29, "t": 0.15, "t_bruto": 2.12, "trimestres": 36, "exceso_sin_5_mejores": -0.68, "un_dia_despues": 3.04, "neto_primero": 2.84, "neto_final": 3.39, "exceso_primero": 0.71, "exceso_final": -0.93, "n": [1737, 960], "desde_nov26": [0, null], "original": {"n": [1737, 960], "neto": [2.05, 3.09]}, "mio_igual_medida": [2.03, 3.09], "dif_neto": -0.01, "dif_compras_pct": 0.0, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_contraccion", "plazo": 20, "compras": 13483, "bruto": 0.97, "neto": -0.23, "neto_doble": -1.43, "mediana_neta": -0.46, "ganan": 47, "exceso": -1.06, "exceso_bruto": 0.14, "t": -7.23, "t_bruto": 0.94, "trimestres": 36, "exceso_sin_5_mejores": -1.13, "un_dia_despues": -0.25, "neto_primero": -0.44, "neto_final": 0.29, "exceso_primero": -1.09, "exceso_final": -1.01, "n": [9007, 4325], "desde_nov26": [73, -3.65], "original": {"n": [9011, 4327], "neto": [-0.44, 0.27]}, "mio_igual_medida": [-0.45, 0.27], "dif_neto": -0.01, "dif_compras_pct": 0.0, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "cazador_contraccion@60", "plazo": 60, "compras": 6128, "bruto": 3.33, "neto": 2.13, "neto_doble": 0.93, "mediana_neta": 0.74, "ganan": 52, "exceso": -1.05, "exceso_bruto": 0.15, "t": -3.61, "t_bruto": 0.52, "trimestres": 36, "exceso_sin_5_mejores": -1.47, "un_dia_despues": 2.17, "neto_primero": 1.47, "neto_final": 3.44, "exceso_primero": -0.83, "exceso_final": -1.46, "n": [4048, 1866], "desde_nov26": [0, null], "original": {"n": [4050, 1867], "neto": [1.0, 3.21]}, "mio_igual_medida": [0.98, 3.24], "dif_neto": -0.0, "dif_compras_pct": 0.1, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "historia_acompana", "plazo": 40, "compras": 452, "bruto": 5.11, "neto": 3.91, "neto_doble": 2.71, "mediana_neta": 0.59, "ganan": 53, "exceso": 1.37, "exceso_bruto": 2.57, "t": 1.37, "t_bruto": 2.57, "trimestres": 36, "exceso_sin_5_mejores": 0.4, "un_dia_despues": 4.01, "neto_primero": 3.15, "neto_final": 5.14, "exceso_primero": 0.55, "exceso_final": 2.68, "n": [265, 182], "desde_nov26": [0, null], "original": {"n": [265, 182], "neto": [3.15, 5.14]}, "mio_igual_medida": [3.15, 5.14], "dif_neto": 0.0, "dif_compras_pct": 0.0, "se_repite": true, "ventaja": "sin probar"}
+@I {"balances": 238}
+@@ {"regla": "panico_gana", "plazo": 63, "compras": 808, "bruto": 8.04, "neto": 6.84, "neto_doble": 5.64, "mediana_neta": 5.03, "ganan": 62, "exceso": -0.8, "exceso_bruto": 0.4, "t": -0.53, "t_bruto": 0.27, "trimestres": 35, "exceso_sin_5_mejores": -1.59, "un_dia_despues": 6.65, "neto_primero": 5.83, "neto_final": 9.24, "exceso_primero": -1.74, "exceso_final": 1.36, "n": [554, 242], "desde_nov26": [0, null], "original": {"n": [523, 233], "neto": [5.67, 8.93]}, "mio_igual_medida": [5.8, 8.87], "dif_neto": 0.07, "dif_compras_pct": 5.3, "se_repite": true, "ventaja": "sin probar"}
+@@ {"regla": "azar", "plazo": 20, "compras": 6185, "bruto": 1.21, "neto": 0.01, "neto_doble": -1.19, "mediana_neta": -0.54, "ganan": 47, "exceso": -1.26, "exceso_bruto": -0.06, "t": -12.13, "t_bruto": -0.57, "trimestres": 36, "exceso_sin_5_mejores": -1.38, "un_dia_despues": 0.03, "neto_primero": -0.1, "neto_final": 0.3, "exceso_primero": -1.26, "exceso_final": -1.21, "n": [4208, 1924], "desde_nov26": [54, -3.26], "ventaja": "sin probar"}
+@M {"regla": "cazador", "comparados": 6572, "con_senal": 826, "distintos": 0}
+@M {"regla": "wallstreet", "comparados": 3968, "con_senal": 951, "distintos": 2}
+@F {"regla": "cazador_tendencia", "cortes": 3, "senales_miradas": 42967, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "cazador_maximo52", "cortes": 3, "senales_miradas": 2856, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "cazador_gap", "cortes": 3, "senales_miradas": 508, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "cazador_contraccion", "cortes": 3, "senales_miradas": 57640, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "tecnico_quiebre", "cortes": 3, "senales_miradas": 19625, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "tecnico_soporte", "cortes": 3, "senales_miradas": 18929, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "historiador", "cortes": 3, "senales_miradas": 1795, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "historia_acompana", "cortes": 3, "senales_miradas": 781, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "panico", "cortes": 3, "senales_miradas": 9977, "cambiaron": 0, "mira_futuro": false}
+@F {"regla": "trampa (control: tiene que saltar)", "cortes": 3, "senales_miradas": 186458, "cambiaron": 357, "mira_futuro": true}
+@F {"regla": "wallstreet", "cortes": 3, "senales_miradas": 59828, "cambiaron": 0, "mira_futuro": false}
+@M {"regla": "tecnico_quiebre", "comparados": 777, "con_senal": 179, "distintos": 0}
+@M {"regla": "tecnico_soporte", "comparados": 777, "con_senal": 187, "distintos": 0}
+@M {"regla": "historiador", "comparados": 777, "con_senal": 74, "distintos": 0}
+@M {"regla": "historia_acompana", "comparados": 777, "con_senal": 34, "distintos": 0}
+segundos 294
