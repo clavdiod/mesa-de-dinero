@@ -17,6 +17,11 @@ from ..nucleo.config import env
 from .consumo import Consumo
 
 BASE = "https://api.invertironline.com"
+ESPERAS_TOKEN = (4, 10)  # segundos entre intentos si IOL rechaza el inicio de sesión por algo pasajero
+
+
+class IOLRechazado(RuntimeError):
+    """IOL no dejó iniciar sesión en esta corrida: no se le vuelve a pedir nada (ni se gasta cupo)."""
 
 
 class IOL:
@@ -30,6 +35,7 @@ class IOL:
         self._token: str | None = None
         self._refresh: str | None = None
         self._vence = 0.0
+        self._rechazo: str | None = None
         self._cargar_token()
 
     # ---------- autenticación ----------
@@ -59,12 +65,23 @@ class IOL:
                 return
         if not (self.usuario and self.clave):
             raise RuntimeError("Faltan IOL_USUARIO / IOL_CLAVE en los secretos.")
-        r = self.s.post(f"{BASE}/token", data={"username": self.usuario, "password": self.clave,
-                                                "grant_type": "password"}, timeout=30)
-        r.raise_for_status()
+        # 30/12 (ronda 12:30 sin precios): IOL contestó 403 al inicio de sesión y cada consulta volvía a mandar la clave
+        # (12 veces seguidas). Ahora se reintenta con pausa solo lo pasajero y, si sigue igual, no se insiste en la corrida.
+        for espera in (*ESPERAS_TOKEN, None):
+            r = self.s.post(f"{BASE}/token", data={"username": self.usuario, "password": self.clave,
+                                                    "grant_type": "password"}, timeout=30)
+            if r.ok or espera is None or not (r.status_code in (403, 429) or r.status_code >= 500):
+                break
+            print(f"[iol] inicio de sesión rechazado ({r.status_code}): se reintenta en {espera} s")
+            time.sleep(espera)
+        if not r.ok:
+            self._rechazo = f"IOL no dejó iniciar sesión ({r.status_code})"
+            raise IOLRechazado(self._rechazo)
         self._guardar_token(r.json())
 
     def _get(self, ruta: str, tipo: str, params: dict | None = None) -> Any:
+        if self._rechazo:
+            raise IOLRechazado(self._rechazo)
         self.consumo.anotar(tipo)
         if not self._token or time.time() >= self._vence:
             self._autenticar()

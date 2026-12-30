@@ -138,7 +138,8 @@ fuentes:
     ons: "https://data912.com/live/arg_corp"
     letras: "https://data912.com/live/arg_notes"
     bonos: "https://data912.com/live/arg_bonds"
-    cedears: "https://data912.com/live/arg_cedears"   # solo para el ranking del dólar MEP (líneas D)
+    cedears: "https://data912.com/live/arg_cedears"   # ranking del dólar MEP (líneas D) y respaldo si IOL falla
+    acciones: "https://data912.com/live/arg_stocks"   # 30/12: solo respaldo, cuando IOL no contesta
   data912_historico: "https://data912.com/historical/{tipo}/{simbolo}"  # 21/12: siembra historia de los ratios (stocks/bonds/cedears)
   google_news: "https://news.google.com/rss/search?q={q}&hl=es-419&gl=AR&ceid=AR:es-419"
 

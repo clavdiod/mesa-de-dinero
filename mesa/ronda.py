@@ -43,11 +43,14 @@ def _eventos() -> list[dict]:
         return yaml.safe_load(f) or []
 
 
-def cargar_paneles(iol, consumo: Consumo, almacen, simular: bool) -> dict[str, list[dict]]:
+def cargar_paneles(iol, consumo: Consumo, almacen, simular: bool, respaldo: bool = False) -> dict[str, list[dict]]:
+    """`respaldo` (solo la ronda, no el cierre): si IOL falla, acciones y CEDEARs salen de data912. El cierre no lo usa
+    porque data912 no trae máximo, mínimo ni apertura y las velas del día quedarían mal."""
     if simular:
         return json.loads((RAIZ / "tests" / "fixtures" / "paneles.json").read_text(encoding="utf-8"))
     nombres = almacen.get("iol/paneles") or {}   # nombres reales descubiertos por scripts/probar_iol.py
     out: dict[str, list[dict]] = {}
+    fallaron = set()
     for p in config()["iol"]["paneles"]:
         clave = f"{p['instrumento']}|{p['panel']}"
         inst, pan = nombres.get(clave, (p["instrumento"], p["panel"]))
@@ -59,6 +62,14 @@ def cargar_paneles(iol, consumo: Consumo, almacen, simular: bool) -> dict[str, l
             break
         except Exception as e:
             print(f"[panel] {clave}: {e}")
+            fallaron.add(p["grupo"])
+    if respaldo:
+        for grupo in ("acciones", "cedears"):
+            if grupo in fallaron:
+                hay = {t.get("simbolo") for t in out.get(grupo, [])}
+                extra = [t for t in gratis.data912(grupo) if t["simbolo"] not in hay]
+                out.setdefault(grupo, []).extend(extra)
+                print(f"[panel] {grupo}: IOL falló, {len(extra)} precios de respaldo (data912)")
     for grupo in ("ons", "letras", "bonos"):  # gratis, no gastan cupo de IOL (bonos: los de pesos para Renta fija, 29/10)
         if not out.get(grupo):
             out[grupo] = gratis.data912(grupo)
@@ -596,7 +607,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
     params = almacen.get("params/agentes") or {}
     rp_ayer = (almacen.get("ref/riesgo_pais_cierre") or {}).get("valor")
 
-    paneles = cargar_paneles(iol, consumo, almacen, simular)
+    paneles = cargar_paneles(iol, consumo, almacen, simular, respaldo=True)
     if not any(paneles.values()):
         consumo.guardar()
         return {"corrio": False, "motivo": "sin datos de paneles"}
@@ -1078,6 +1089,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                     noticias_de=lambda tks: _noticias_papeles(ctx, almacen, hoy, tks, simular), vetos=vetos)
         except Exception as ex:
             print(f"[posiciones] {ex}")
+    nuevas = faltantes.sin_compras_de_respaldo(nuevas, ctx.titulo)
     try:  # 22/12 (Clau): si un CEDEAR se paga con prima contra el CCL del resto, el límite baja al precio arbitrado
         from .agentes import arbitraje as _arb
         nuevas = [_arb.ajustar(ctx, e) for e in nuevas]
@@ -1498,6 +1510,7 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         # si falló el veredicto, nada de lo tuyo con precio se terminó de revisar
         parte = faltantes.marcar_parte(parte, list(dict.fromkeys(
             faltan_precio + faltantes.sin_seguimiento(cartera, ctx.titulo, {} if fallo_veredicto else seg_cartera))), prev_p)
+        parte = faltantes.avisar_respaldo(parte, cartera, ctx.titulo)
         modo = (almacen.get("usuario/aviso_ronda") or {}).get("modo") or "cada_ronda"
         ult_push = next((x["hora"] for x in prev_p if x.get("push")), "")
         parte["push"] = bool(not simular and (parte["nivel"] != "sin_cambios" or modo == "cada_ronda"
