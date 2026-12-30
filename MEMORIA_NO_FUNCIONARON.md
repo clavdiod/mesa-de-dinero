@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-98 ideas: 92 no funcionaron y 6 no se pudieron probar.
+99 ideas: 93 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -769,6 +769,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: rama claude/prueba-permutacion
 
 ## Modelos matemáticos y machine learning
+
+**Kronos, una IA que proyecta velas (de un tweet que prometía 90% de aciertos), para elegir CEDEARs** (30/12/2026)
+
+- Dónde: 200 CEDEARs, 32 fechas del 2/9/2025 al 24/11/2026 (posteriores al modelo), a 10 y 20 ruedas; versiones small y mini, sin reentrenar
+- El número: A 20 ruedas, small acierta si sube o baja 49 de cada 100 veces; decir siempre "sube", 53. Sus 20 preferidos contra el grupo, neto de 1,2%: small -2,31 (rango -5,39 a +0,72) y mini -0,72 (-2,79 a +1,44); sin comisión, -1,11 y +0,48. A 10 ruedas tampoco pasa. Small apuesta sobre todo a que rebota lo que cayó.
+- Qué quedó: No se agrega. El Aprendiz sigue en sombra
+- Volver a probar si: sale una versión nueva del modelo, o se lo reentrena con nuestros papeles; siempre con fechas posteriores a su entrenamiento
+- Fuente: rama claude/prueba-kronos · scripts/resultados/kronos.md
 
 **Hidden Markov de 3 estados (calma, tendencia y pánico) para esperar a comprar o salir a letras mientras hay pánico (de un tweet)** (29/12/2026)
 
