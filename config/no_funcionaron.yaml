@@ -1020,3 +1020,12 @@
   quedo: No se agrega ninguna
   volver_si: hay más casos de base semanal en CEDEARs (84 son pocos) o una regla distinta
   fuente: rama claude/prueba-cuatro-quiebres · scripts/resultados/cuatro_quiebres.md
+- fecha: '2026-12-31'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: VWAP (precio promedio pesado por volumen), el del día y el anclado a un salto, un pánico o un techo, para comprar, para saber quién manda o como salida del Cazador (láminas de un tweet de @waynehopec69)
+  donde: CEDEARs desde 12/2016, S&P 500 fuera de CEDEARs desde 2002 y S&P 400, a 20 ruedas; en el día, 351 CEDEARs en Nueva York con velas de 60 minutos desde 2/2024; argentinas, pocos casos
+  numero: 'Comprar, contra el grupo, neto, CEDEARs y S&P: primer toque tras un salto +0,40 (rango -1,75 a +2,51) y -1,07 (-1,89 a -0,22); tras un pánico +0,12 y -1,89; recupera la línea del salto +0,96 (-1,18 a +2,99) y -0,41; la del techo -0,77 y -1,10. Salida del Cazador al cerrar debajo, contra las alarmas de hoy: -0,46 y -0,27, parecido a una línea al azar. En el día, del mediodía al cierre: -0,01% arriba y 0,00% debajo.'
+  quedo: No se agrega
+  volver_si: hay más casos de acciones argentinas o velas de minutos con muchos años
+  fuente: rama claude/prueba-vwap · scripts/resultados/vwap.md

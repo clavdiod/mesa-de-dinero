@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-113 ideas: 106 no funcionaron y 7 no se pudieron probar.
+114 ideas: 107 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -223,6 +223,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega ninguna
 - Volver a probar si: hay más casos de base semanal en CEDEARs (84 son pocos) o una regla distinta
 - Fuente: rama claude/prueba-cuatro-quiebres · scripts/resultados/cuatro_quiebres.md
+
+**VWAP (precio promedio pesado por volumen), el del día y el anclado a un salto, un pánico o un techo, para comprar, para saber quién manda o como salida del Cazador (láminas de un tweet de @waynehopec69)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016, S&P 500 fuera de CEDEARs desde 2002 y S&P 400, a 20 ruedas; en el día, 351 CEDEARs en Nueva York con velas de 60 minutos desde 2/2024; argentinas, pocos casos
+- El número: Comprar, contra el grupo, neto, CEDEARs y S&P: primer toque tras un salto +0,40 (rango -1,75 a +2,51) y -1,07 (-1,89 a -0,22); tras un pánico +0,12 y -1,89; recupera la línea del salto +0,96 (-1,18 a +2,99) y -0,41; la del techo -0,77 y -1,10. Salida del Cazador al cerrar debajo, contra las alarmas de hoy: -0,46 y -0,27, parecido a una línea al azar. En el día, del mediodía al cierre: -0,01% arriba y 0,00% debajo.
+- Qué quedó: No se agrega
+- Volver a probar si: hay más casos de acciones argentinas o velas de minutos con muchos años
+- Fuente: rama claude/prueba-vwap · scripts/resultados/vwap.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 
