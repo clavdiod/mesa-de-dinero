@@ -21,3 +21,20 @@ Aprendió con 176 CEDEARs (2003-2018). Examen desde 4/2019: 1 = otros 175 CEDEAR
   Meseta: cerca del máximo de 60 ruedas, con volumen en los días de suba, cuando pocos papeles están arriba de su media de 200.
 - Estos exámenes ya se usaron: una versión 2 necesita datos nuevos (en vivo) para confirmarse.
 Límite: solo papeles que hoy existen.
+
+# Examen nuevo: los años anteriores a 2003, que la v1 nunca vio (30/12/2026)
+
+Reglas: scripts/teoria_dabul_historia.py. Salida: teoria_dabul_historia_salida.txt. La v1 no se tocó (misma escuela: 176 papeles, 97.407 casos).
+Examen 3 = 195 CEDEARs, 1969 a 9/2002. Examen 4 = 240 empresas del S&P 500 fuera de CEDEARs, 1974 a 9/2002.
+
+| Modelo de 26 pistas: con aviso / los demás ese día | Examen 3 | Examen 4 |
+|---|---|---|
+| Suba fuerte | 15,0% / 12,0% | 14,5% / 11,4% |
+| Meseta | 36,8% / 30,9% | 39,1% / 31,7% |
+| Baja fuerte | 10,4% / 9,3% | 10,6% / 9,6% |
+
+- Avisan las tres, con el rango 99% sobre cero en los dos. La baja no sirve como dirección: el mismo aviso sube también las subas (+1,1 y +1,7).
+- El aviso de suba se repite en las cuatro épocas y en los dos grupos: entre +2,5 y +4,0 puntos de frecuencia.
+- Plata del aviso de suba contra el grupo, SIN comisión: +1,50 (0,72 a 2,42) y +0,77 (0,33 a 1,25). Con 1,2 de comisión: +0,3 y -0,4. NO pasa.
+- Papel por papel (17): el aviso acertó más que un día cualquiera en 11 y menos en 6 (NVDA, INTC, VIST, BABA, VALE, PFE).
+- Límite: solo papeles que hoy existen. En años viejos favorece a comprar caídas, porque los que quebraron no están.
