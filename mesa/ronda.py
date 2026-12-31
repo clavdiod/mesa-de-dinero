@@ -1133,6 +1133,13 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
             nuevas = _sar.anotar_todas(nuevas, lambda tk_: _expo.clase(tk_, (ctx.titulo(tk_) or {}).get("grupo")) == "accion_ar", lambda: _sar.del_dia(almacen, hoy.isoformat()))
     except Exception as ex:
         print(f"[semáforo argentino] {type(ex).__name__}")
+    try:  # 30/12 (Clau): T. Dabul, desempate entre los CEDEARs ya propuestos. Informa: no vota ni frena
+        from .agentes import t_dabul as _td
+        if not simular:
+            nuevas = _td.anotar_todas(nuevas, lambda tk_: (ctx.titulo(tk_) or {}).get("grupo") == "cedears", lambda: _td.leer(hoy.isoformat()),
+                                      [p_["ticker"] for p_ in reg.de_hoy(hoy) if p_.get("decision") == "pendiente"])
+    except Exception as ex:
+        print(f"[T. Dabul] {type(ex).__name__}")
     try:  # 29/12 (Clau): qué hecho mostraría que la idea está equivocada. Va última: solo informa, no vota ni frena
         from .agentes import equivocada as _eq
         nuevas = _eq.anotar_todas(nuevas, lambda tk_: (ctx.titulo(tk_) or {}).get("grupo"), ctx.eventos, hoy.isoformat(), None if simular else ia)

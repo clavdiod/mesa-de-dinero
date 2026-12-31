@@ -68,6 +68,7 @@ function tarjeta(p) {
     ${p.liquidez?.texto ? `<p class="${p.liquidez.alerta ? "" : "tenue"}" style="margin:6px 0">${p.liquidez.fuerte ? "🚨" : p.liquidez.alerta ? "⚠️" : "💧"} ${esc(p.liquidez.texto)}</p>` : ""}
     ${p.arbitraje?.texto ? `<p class="tenue" style="margin:6px 0">💵 ${esc(p.arbitraje.texto)}</p>` : ""}
     ${p.exposicion?.texto ? `<p class="${p.exposicion.alerta ? "" : "tenue"}" style="margin:6px 0">${p.exposicion.alerta ? "⚠️ " : ""}🇦🇷 ${esc(p.exposicion.texto)}</p>` : ""}
+    ${p.t_dabul?.texto ? `<p class="${p.t_dabul.entre > 1 && p.t_dabul.lugar === 1 ? "" : "tenue"}" style="margin:6px 0">🏅 ${esc(p.t_dabul.texto)}</p>` : ""}
     ${p.semaforo_arg?.texto ? `<p class="${p.semaforo_arg.color === "rojo" ? "" : "tenue"}" style="margin:6px 0">${{ verde: "🟢", amarillo: "🟡", rojo: "🔴" }[p.semaforo_arg.color] || "⚪"} ${esc(p.semaforo_arg.texto)}</p>` : ""}
     ${p.equivocada?.texto ? `<p class="tenue" style="margin:6px 0">🔎 ${esc(p.equivocada.texto)}</p>` : ""}
     ${ok ? `<div class="grilla" style="grid-template-columns:1fr 1fr"><button data-dec="rechazada" data-id="${esc(p.id)}">Rechazar</button>

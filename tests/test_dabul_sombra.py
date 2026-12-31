@@ -1,4 +1,4 @@
-"""30/12: la Teoría Dabul en sombra. No mira el futuro, no se puede retocar lo anotado y nadie de la mesa la usa."""
+"""30/12: la Teoría Dabul en sombra. No mira el futuro, no se puede retocar lo anotado y la mesa solo usa el orden, para desempatar."""
 import json
 from pathlib import Path
 
@@ -36,6 +36,7 @@ def test_acierto_recien_con_60_ruedas():
     assert D.acierto(c, cal[:65], list("ABCD"), E, "suba") is None
 
 
-def test_la_v1_esta_congelada_y_nadie_la_lee():
+def test_la_v1_esta_congelada_y_solo_la_lee_el_desempate():
     assert len(json.loads(D.CONFIG.read_text(encoding="utf-8"))["escuela"]) == 176
-    assert not [p for p in Path("mesa").rglob("*.py") if any(k in p.read_text(encoding="utf-8").lower() for k in ("dabul_sombra", "sombra-dabul", "dabul_v1"))]
+    usan = [p.name for p in Path("mesa").rglob("*.py") if any(k in p.read_text(encoding="utf-8").lower() for k in ("dabul_sombra", "sombra-dabul", "dabul_v1", "t_dabul"))]
+    assert sorted(usan) == ["ronda.py", "t_dabul.py"]  # solo el desempate, que informa
