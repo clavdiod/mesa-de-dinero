@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-106 ideas: 99 no funcionaron y 7 no se pudieron probar.
+107 ideas: 100 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -457,6 +457,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Empresas y libros
+
+**Comprar después de un balance con ventas que crecen 10% o más y se aceleran 5 puntos o más (lo que más pesa en la herramienta de balances de un tweet de @RyshabTalks)** (31/12/2026)
+
+- Dónde: CEDEARs desde 2016 (169 empresas, 756 compras) y S&P 500 fuera de CEDEARs desde 2011 (256 empresas, 1.465 compras), sin financieras ni las de afuera, a 60 ruedas
+- El número: Neto contra el grupo en las mismas ruedas: CEDEARs 0,00 (rango -1,30 a +1,36) y S&P -0,84 (-1,76 a +0,14). Contra los otros balances de la misma empresa: -0,49 y -0,13. Las que frenan, sin comisión: +1,38 y -0,16, contra +1,20 y +0,36 de las que aceleran. Dos trimestres seguidos: +0,06 y -0,59. Con margen en suba: +0,04 y -0,66.
+- Qué quedó: No se agrega. El analista de balances sigue igual
+- Volver a probar si: hay historia de las proyecciones de las empresas, de la sorpresa contra los analistas o de lo que dicen en la charla de resultados
+- Fuente: rama claude/prueba-ventas-aceleran · scripts/resultados/ventas_aceleran.md
 
 **Comprar las empresas baratas contra su rubro, o descartar las caras, según EV/EBITDA (comparables; de un tweet de @LitoralFinanzas)** (30/12/2026)
 

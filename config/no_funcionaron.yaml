@@ -957,3 +957,12 @@
   quedo: No se agrega
   volver_si: la comisión baja a casi cero y hay más años de velas de 1 hora
   fuente: rama claude/prueba-tortugas-oro · scripts/resultados/tortugas_oro.md
+- fecha: '2026-12-31'
+  tema: Empresas y libros
+  estado: no funcionó
+  idea: Comprar después de un balance con ventas que crecen 10% o más y se aceleran 5 puntos o más (lo que más pesa en la herramienta de balances de un tweet de @RyshabTalks)
+  donde: CEDEARs desde 2016 (169 empresas, 756 compras) y S&P 500 fuera de CEDEARs desde 2011 (256 empresas, 1.465 compras), sin financieras ni las de afuera, a 60 ruedas
+  numero: 'Neto contra el grupo en las mismas ruedas: CEDEARs 0,00 (rango -1,30 a +1,36) y S&P -0,84 (-1,76 a +0,14). Contra los otros balances de la misma empresa: -0,49 y -0,13. Las que frenan, sin comisión: +1,38 y -0,16, contra +1,20 y +0,36 de las que aceleran. Dos trimestres seguidos: +0,06 y -0,59. Con margen en suba: +0,04 y -0,66.'
+  quedo: No se agrega. El analista de balances sigue igual
+  volver_si: hay historia de las proyecciones de las empresas, de la sorpresa contra los analistas o de lo que dicen en la charla de resultados
+  fuente: rama claude/prueba-ventas-aceleran · scripts/resultados/ventas_aceleran.md
