@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-110 ideas: 103 no funcionaron y 7 no se pudieron probar.
+111 ideas: 104 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -13,6 +13,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. Sigue el tope de 8%
 - Volver a probar si: la comisión baja a cerca de 0,1% y hay datos dentro del día
 - Fuente: rama claude/prueba-alarma-1 · scripts/resultados/alarma_1.md
+
+**Vender porque se rompe para abajo una cuña alcista semanal, o cuando el precio vuelve a tocar la línea rota (de un tweet de @SomosTraders sobre el SPY, con objetivo de -25%)** (31/12/2026)
+
+- Dónde: S&P 500 desde 1927 (64 roturas), otros 12 índices (326), CEDEARs desde 12/2016 (1.956) y S&P 500 fuera de CEDEARs desde 2002 (4.809), a 26 semanas; argentinas, solo 208 casos
+- El número: Contra lo normal: S&P 500 +1,08 (rango -1,59 a +3,66), otros índices -0,67 (-3,08 a +1,77), CEDEARs +0,78 (-0,32 a +1,95) y S&P fuera de CEDEARs -0,68 (-1,52 a +0,12). La vuelta a la línea tampoco pasa. Cayeron 25% o más en el año 9, 16, 31 y 23 de cada 100, contra 13, 16, 30 y 24 normales. Con pisos de 13 semanas los papeles dieron -3,00 y -1,36, pero en empresas nuevas (S&P 400 y 600) -1,03 y -0,79, con el cero adentro. Argentinas -6,42 (-14,10 a +0,66): no alcanza para decidir.
+- Qué quedó: No se agrega como aviso ni como regla de venta
+- Volver a probar si: hay más casos de acciones argentinas o una regla distinta
+- Fuente: rama claude/prueba-cuna · scripts/resultados/cuna.md
 
 **Vender todo, o la mitad, al llegar a +40%, o cuando el papel sube 40% en 20 ruedas (de un tweet de @hb_stocks)** (30/12/2026)
 
