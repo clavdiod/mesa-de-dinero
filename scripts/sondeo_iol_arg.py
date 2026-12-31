@@ -1,4 +1,6 @@
 """30/12/2026 (Clau autorizó usar IOL este mes dejando 100 sin tocar): cuánto queda y hasta dónde llega la historia. 4 consultas. No imprime secretos."""
+import subprocess, sys
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pandas", "scikit-learn"], check=True)
 import numpy as np, pandas as pd
 from datetime import date
 from mesa.datos.consumo import Consumo
