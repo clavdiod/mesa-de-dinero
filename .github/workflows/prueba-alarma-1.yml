@@ -1,0 +1,27 @@
+name: prueba-alarma-1
+# Solo en la rama claude/prueba-alarma-1. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-alarma-1]
+    paths: ["scripts/probar_alarma_1.py", ".github/workflows/prueba-alarma-1.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-alarma-1, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: |
+          mkdir -p scripts/resultados
+          PYTHONPATH=. python -W ignore scripts/probar_alarma_1.py > scripts/resultados/alarma_1_salida.txt 2>&1 || true
+          cat scripts/resultados/alarma_1_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados
+          git commit -m "Salida de la prueba de la alarma a 1%"
+          git push origin HEAD:claude/prueba-alarma-1
