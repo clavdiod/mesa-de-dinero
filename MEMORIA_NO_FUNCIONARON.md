@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-109 ideas: 102 no funcionaron y 7 no se pudieron probar.
+110 ideas: 103 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -191,6 +191,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. El sector líder sigue solo como confirmación
 - Volver a probar si: hay datos dentro del día o una regla distinta
 - Fuente: rama claude/prueba-plan-sector · scripts/resultados/plan_sector.md
+
+**Ondas de Elliott contadas con reglas fijas (comprar el arranque de la onda 3 o de la onda 5, vender al completarse las cinco; salió del indicador QuantEdge Elliott V6.1 de un tweet de @Kmanoj72152325 y del libro de Ruarte)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (352 papeles, 1.520 compras de onda 3) y S&P 500 fuera de CEDEARs desde 2003 (341 papeles, 3.811 compras), hasta 60 ruedas, con giros que se conocen 12 ruedas después
+- El número: Onda 3, neto por compra: -0,21% (rango -1,04 a +0,66) y +0,06% (-0,80 a +0,95); contra el grupo -1,43 (-1,91 a -0,93) y -1,97 (-2,35 a -1,60); sin comisión -0,23 y -0,77. Onda 5 contra el grupo: -1,38 y -1,61. Vender al completarse las cinco, a 20 ruedas: -0,18 y -0,19, con el cero adentro. Argentinas, 88 compras: -0,91 (-4,14 a +1,27), no alcanza para decidir.
+- Qué quedó: No se agrega. Elliott sigue sin votar
+- Volver a probar si: datos nuevos o una regla distinta (se probó un solo conteo, en velas diarias)
+- Fuente: rama claude/prueba-elliott · scripts/resultados/elliott.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 
