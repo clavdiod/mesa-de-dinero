@@ -1,2 +1,73 @@
-@@ DATOS {"desde": "2000-01-03", "hasta": "2026-12-30", "ruedas": 6789, "sin_vix": 0}
-faltan velas diarias
+@@ DATOS {"desde": "1990-01-02", "hasta": "2026-12-30", "ruedas": 9317, "sin_vix": 0}
+@@ HOY {"fecha": "2026-12-30", "vix": 16.82, "prima": -119.88, "percentil": 6.1, "caro": false}
+@@ INDICE 60 2010-2026 CARO {"dias": 630, "de": 4213, "episodios": 14, "con": 5.54, "sin": 2.48, "dif": [3.07, [1.5, 4.44]], "suben_pct": [83.02, 73.29], "peor5": [-6.05, -9.21], "azar_95": [-1.7, 1.47], "PASA": true}
+@@ INDICE 60 2010-2026 vix_alto {"dias": 596, "de": 4213, "episodios": 17, "con": 6.87, "sin": 2.29, "dif": [4.58, [1.32, 7.92]], "suben_pct": [82.21, 73.51], "peor5": [-5.71, -9.14], "azar_95": [-2.46, 2.13], "PASA": true}
+@@ INDICE 60 2010-2026 prima_en_puntos {"dias": 782, "de": 4213, "episodios": 13, "con": 3.95, "sin": 2.71, "dif": [1.24, [-0.06, 2.41]], "suben_pct": [79.67, 73.62], "peor5": [-7.6, -8.98], "azar_95": [-1.42, 1.65], "PASA": false}
+@@ INDICE 60 2010-2026 prima_20_mas_baja {"dias": 1044, "de": 4213, "episodios": 17, "con": 3.77, "sin": 2.66, "dif": [1.11, [-0.41, 2.82]], "suben_pct": [78.16, 73.62], "peor5": [-5.83, -8.92], "azar_95": [-1.46, 1.71], "PASA": false}
+@@ INDICE 60 2010-2026 prima_negativa {"dias": 606, "de": 4213, "episodios": 22, "con": 4.78, "sin": 2.63, "dif": [2.15, [-0.22, 4.8]], "suben_pct": [79.37, 73.97], "peor5": [-5.45, -8.92], "azar_95": [-1.7, 2.27], "PASA": false}
+@@ INDICE 60 1993-2009 CARO {"dias": 996, "de": 4267, "episodios": 11, "con": 4.17, "sin": 0.86, "dif": [3.3, [1.3, 5.31]], "suben_pct": [73.19, 62.34], "peor5": [-10.03, -12.57], "azar_95": [-3.39, 3.33], "PASA": false}
+@@ INDICE 60 1993-2009 vix_alto {"dias": 1439, "de": 4267, "episodios": 6, "con": 3.51, "sin": 0.68, "dif": [2.83, [-0.39, 5.58]], "suben_pct": [69.84, 62.34], "peor5": [-12.74, -11.49], "azar_95": [-3.63, 3.79], "PASA": false}
+@@ INDICE 60 1993-2009 prima_en_puntos {"dias": 778, "de": 4267, "episodios": 12, "con": 4.2, "sin": 1.06, "dif": [3.13, [1.38, 4.87]], "suben_pct": [75.45, 62.51], "peor5": [-9.72, -12.5], "azar_95": [-2.7, 2.63], "PASA": true}
+@@ INDICE 60 1993-2009 prima_20_mas_baja {"dias": 1260, "de": 4267, "episodios": 11, "con": 0.17, "sin": 2.25, "dif": [-2.07, [-4.75, -0.03]], "suben_pct": [60.0, 66.91], "peor5": [-14.78, -10.65], "azar_95": [-1.77, 2.05], "PASA": false}
+@@ INDICE 60 1993-2009 prima_negativa {"dias": 489, "de": 4267, "episodios": 20, "con": -2.34, "sin": 2.15, "dif": [-4.49, [-9.5, 0.87]], "suben_pct": [48.06, 67.05], "peor5": [-25.16, -10.48], "azar_95": [-3.56, 3.05], "PASA": false}
+@@ INDICE 60 sin_2008_2009_2020 CARO {"dias": 1329, "de": 7722, "episodios": 23, "con": 4.15, "sin": 2.0, "dif": [2.15, [0.89, 3.39]], "suben_pct": [74.19, 69.47], "peor5": [-8.69, -9.64], "azar_95": [-1.74, 1.43], "PASA": true}
+@@ INDICE 60 sin_2008_2009_2020 vix_alto {"dias": 1568, "de": 7722, "episodios": 21, "con": 4.25, "sin": 1.89, "dif": [2.36, [0.44, 4.28]], "suben_pct": [72.64, 69.68], "peor5": [-8.95, -9.48], "azar_95": [-2.31, 1.9], "PASA": true}
+@@ INDICE 60 sin_2008_2009_2020 prima_en_puntos {"dias": 1360, "de": 7722, "episodios": 22, "con": 3.65, "sin": 2.09, "dif": [1.56, [0.5, 2.53]], "suben_pct": [75.74, 69.11], "peor5": [-8.74, -9.63], "azar_95": [-1.16, 1.41], "PASA": true}
+@@ INDICE 60 sin_2008_2009_2020 prima_20_mas_baja {"dias": 2078, "de": 7722, "episodios": 24, "con": 2.34, "sin": 2.38, "dif": [-0.04, [-0.88, 0.81]], "suben_pct": [70.89, 70.06], "peor5": [-9.84, -9.33], "azar_95": [-1.26, 1.15], "PASA": false}
+@@ INDICE 60 sin_2008_2009_2020 prima_negativa {"dias": 901, "de": 7722, "episodios": 38, "con": 2.51, "sin": 2.35, "dif": [0.16, [-1.28, 1.72]], "suben_pct": [69.92, 70.33], "peor5": [-11.39, -9.17], "azar_95": [-1.65, 1.84], "PASA": false}
+@@ QUINTOS 60 2010-2026 [3.77, 2.25, 0.89, 2.74, 5.54]
+@@ QUINTOS 60 1993-2009 [0.17, 1.71, 1.56, 0.6, 4.17]
+@@ INDICE 20 2010-2026 CARO {"dias": 642, "de": 4253, "episodios": 14, "con": 2.21, "sin": 0.75, "dif": [1.46, [0.73, 2.11]], "suben_pct": [75.39, 65.33], "peor5": [-5.96, -6.31], "azar_95": [-0.94, 0.84], "PASA": true}
+@@ INDICE 20 2010-2026 vix_alto {"dias": 605, "de": 4253, "episodios": 18, "con": 2.75, "sin": 0.68, "dif": [2.07, [1.05, 3.17]], "suben_pct": [72.73, 65.87], "peor5": [-6.81, -6.04], "azar_95": [-1.19, 0.99], "PASA": true}
+@@ INDICE 20 2010-2026 prima_en_puntos {"dias": 796, "de": 4253, "episodios": 13, "con": 1.71, "sin": 0.8, "dif": [0.91, [0.2, 1.56]], "suben_pct": [73.87, 65.23], "peor5": [-5.64, -6.37], "azar_95": [-0.85, 0.81], "PASA": true}
+@@ INDICE 20 2010-2026 prima_20_mas_baja {"dias": 1055, "de": 4253, "episodios": 17, "con": 1.13, "sin": 0.92, "dif": [0.21, [-0.54, 1.04]], "suben_pct": [67.01, 66.79], "peor5": [-6.75, -5.99], "azar_95": [-0.95, 0.84], "PASA": false}
+@@ INDICE 20 2010-2026 prima_negativa {"dias": 616, "de": 4253, "episodios": 23, "con": 1.42, "sin": 0.89, "dif": [0.52, [-0.75, 2.03]], "suben_pct": [67.53, 66.73], "peor5": [-6.97, -5.95], "azar_95": [-1.12, 1.07], "PASA": false}
+@@ INDICE 20 1993-2009 CARO {"dias": 996, "de": 4267, "episodios": 11, "con": 1.18, "sin": 0.35, "dif": [0.83, [-0.21, 1.78]], "suben_pct": [62.15, 60.41], "peor5": [-8.89, -6.73], "azar_95": [-1.19, 1.23], "PASA": false}
+@@ INDICE 20 1993-2009 vix_alto {"dias": 1439, "de": 4267, "episodios": 6, "con": 1.2, "sin": 0.22, "dif": [0.98, [-0.24, 1.97]], "suben_pct": [62.89, 59.76], "peor5": [-9.61, -6.27], "azar_95": [-1.3, 1.3], "PASA": false}
+@@ INDICE 20 1993-2009 prima_en_puntos {"dias": 778, "de": 4267, "episodios": 12, "con": 1.3, "sin": 0.38, "dif": [0.92, [-0.17, 1.9]], "suben_pct": [65.68, 59.73], "peor5": [-7.76, -7.02], "azar_95": [-1.04, 1.17], "PASA": false}
+@@ INDICE 20 1993-2009 prima_20_mas_baja {"dias": 1260, "de": 4267, "episodios": 11, "con": 0.18, "sin": 0.7, "dif": [-0.52, [-1.55, 0.51]], "suben_pct": [58.25, 61.89], "peor5": [-7.6, -6.94], "azar_95": [-0.91, 0.85], "PASA": false}
+@@ INDICE 20 1993-2009 prima_negativa {"dias": 489, "de": 4267, "episodios": 20, "con": -0.33, "sin": 0.66, "dif": [-0.99, [-3.05, 1.39]], "suben_pct": [57.06, 61.3], "peor5": [-10.22, -6.41], "azar_95": [-1.69, 1.22], "PASA": false}
+@@ INDICE 20 sin_2008_2009_2020 CARO {"dias": 1341, "de": 7762, "episodios": 23, "con": 1.54, "sin": 0.66, "dif": [0.88, [0.24, 1.47]], "suben_pct": [66.0, 63.65], "peor5": [-6.85, -6.04], "azar_95": [-0.69, 0.67], "PASA": true}
+@@ INDICE 20 sin_2008_2009_2020 vix_alto {"dias": 1577, "de": 7762, "episodios": 22, "con": 1.79, "sin": 0.57, "dif": [1.22, [0.63, 1.85]], "suben_pct": [65.5, 63.69], "peor5": [-7.03, -5.91], "azar_95": [-0.81, 0.73], "PASA": true}
+@@ INDICE 20 sin_2008_2009_2020 prima_en_puntos {"dias": 1374, "de": 7762, "episodios": 22, "con": 1.38, "sin": 0.69, "dif": [0.69, [0.04, 1.26]], "suben_pct": [69.43, 62.9], "peor5": [-6.47, -6.09], "azar_95": [-0.59, 0.65], "PASA": true}
+@@ INDICE 20 sin_2008_2009_2020 prima_20_mas_baja {"dias": 2089, "de": 7762, "episodios": 24, "con": 0.63, "sin": 0.88, "dif": [-0.25, [-0.68, 0.19]], "suben_pct": [62.37, 64.67], "peor5": [-6.44, -6.07], "azar_95": [-0.59, 0.55], "PASA": false}
+@@ INDICE 20 sin_2008_2009_2020 prima_negativa {"dias": 911, "de": 7762, "episodios": 39, "con": 0.59, "sin": 0.84, "dif": [-0.25, [-0.99, 0.49]], "suben_pct": [63.23, 64.17], "peor5": [-7.94, -5.84], "azar_95": [-0.91, 0.8], "PASA": false}
+@@ QUINTOS 20 2010-2026 [1.13, 0.7, 0.16, 0.94, 2.21]
+@@ QUINTOS 20 1993-2009 [0.18, 0.68, 0.8, -0.06, 1.18]
+@@ PASA 1 true
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS A COMUN {"n": 16029, "papeles": 351, "desde": "2016-12-27", "hasta": "2026-09-30", "todas": 0.27, "peor5_todas": -14.87, "terminan_ganando": 55.27}
+@@ CEDEARS A COMUN A_FAVOR {"a_favor_n": 2680, "en_contra_n": 13349, "a_favor": 1.71, "en_contra": -0.02, "dif": [1.73, [0.74, 2.61]], "ganan_pct": [58.73, 54.58], "peor5": [-14.45, -14.95, -14.87], "sin_alarmas_dif": [5.65, [1.96, 8.53]], "azar_95": [-1.32, 1.13], "GANA": true, "positivo": true, "CUIDA": false, "esperar": {"casos": 6075, "ruedas_mediana": 8.0, "precio_despues_contra_antes": -1.04, "salio_mas_barato_pct": 60.72, "resultado_esperando": 0.17, "resultado_sin_esperar": -1.34}}
+@@ CEDEARS A COMUN vix_alto {"a_favor_n": 1736, "en_contra_n": 14293, "a_favor": 2.77, "en_contra": -0.03, "dif": [2.81, [0.25, 4.59]], "ganan_pct": [60.66, 54.62], "peor5": [-14.76, -14.89, -14.87], "sin_alarmas_dif": [9.09, [0.72, 14.54]]}
+@@ CEDEARS A COMUN prima_20_mas_baja {"a_favor_n": 3133, "en_contra_n": 12896, "a_favor": 0.08, "en_contra": 0.31, "dif": [-0.23, [-1.11, 0.75]], "ganan_pct": [55.0, 55.34], "peor5": [-14.97, -14.85, -14.87], "sin_alarmas_dif": [0.35, [-2.01, 2.95]]}
+@@ CEDEARS A GAP {"n": 1275, "papeles": 279, "desde": "2017-01-10", "hasta": "2026-09-29", "todas": 1.12, "peor5_todas": -17.85, "terminan_ganando": 50.51}
+@@ CEDEARS A GAP A_FAVOR {"a_favor_n": 222, "en_contra_n": 1053, "a_favor": 0.88, "en_contra": 1.17, "dif": [-0.28, [-2.65, 2.3]], "ganan_pct": [51.35, 50.33], "peor5": [-19.1, -17.52, -17.85], "sin_alarmas_dif": [7.9, [-6.05, 18.34]], "azar_95": [-2.93, 2.95], "GANA": false, "positivo": false, "CUIDA": false, "esperar": {"casos": 508, "ruedas_mediana": 8.0, "precio_despues_contra_antes": 0.86, "salio_mas_barato_pct": 59.06, "resultado_esperando": -1.11, "resultado_sin_esperar": 0.3}}
+@@ CEDEARS A GAP vix_alto {"a_favor_n": 235, "en_contra_n": 1040, "a_favor": 0.23, "en_contra": 1.32, "dif": [-1.09, [-3.71, 1.67]], "ganan_pct": [46.81, 51.35], "peor5": [-21.87, -16.56, -17.85], "sin_alarmas_dif": [6.21, [-10.57, 19.2]]}
+@@ CEDEARS A GAP prima_20_mas_baja {"a_favor_n": 314, "en_contra_n": 961, "a_favor": 0.61, "en_contra": 1.28, "dif": [-0.67, [-3.45, 1.82]], "ganan_pct": [44.9, 52.34], "peor5": [-20.6, -16.96, -17.85], "sin_alarmas_dif": [4.13, [-1.88, 9.97]]}
+@@ SP500 A COMUN {"n": 39007, "papeles": 340, "desde": "2003-01-15", "hasta": "2026-09-30", "todas": 0.26, "peor5_todas": -13.76, "terminan_ganando": 59.86}
+@@ SP500 A COMUN A_FAVOR {"a_favor_n": 5112, "en_contra_n": 33895, "a_favor": 0.91, "en_contra": 0.16, "dif": [0.75, [-0.03, 1.46]], "ganan_pct": [62.44, 59.47], "peor5": [-14.04, -13.72, -13.76], "sin_alarmas_dif": [3.09, [1.27, 4.56]], "azar_95": [-0.83, 0.82], "GANA": false, "positivo": true, "CUIDA": false, "esperar": {"casos": 12366, "ruedas_mediana": 8.0, "precio_despues_contra_antes": -1.14, "salio_mas_barato_pct": 60.0, "resultado_esperando": 0.26, "resultado_sin_esperar": -1.13}}
+@@ SP500 A COMUN vix_alto {"a_favor_n": 3608, "en_contra_n": 35399, "a_favor": 0.74, "en_contra": 0.21, "dif": [0.53, [-0.68, 1.81]], "ganan_pct": [59.98, 59.85], "peor5": [-14.64, -13.67, -13.76], "sin_alarmas_dif": [3.57, [0.54, 6.06]]}
+@@ SP500 A COMUN prima_20_mas_baja {"a_favor_n": 9615, "en_contra_n": 29392, "a_favor": 0.06, "en_contra": 0.32, "dif": [-0.27, [-0.81, 0.25]], "ganan_pct": [58.58, 60.28], "peor5": [-13.81, -13.75, -13.76], "sin_alarmas_dif": [-0.74, [-2.3, 0.63]]}
+@@ SP500 A GAP {"n": 2034, "papeles": 298, "desde": "2003-01-24", "hasta": "2026-09-08", "todas": 0.1, "peor5_todas": -15.86, "terminan_ganando": 58.55}
+@@ SP500 A GAP A_FAVOR {"a_favor_n": 254, "en_contra_n": 1780, "a_favor": 0.64, "en_contra": 0.02, "dif": [0.61, [-1.14, 2.63]], "ganan_pct": [55.51, 58.99], "peor5": [-16.01, -15.8, -15.86], "sin_alarmas_dif": [1.89, [-1.17, 4.93]], "azar_95": [-1.89, 1.7], "GANA": false, "positivo": true, "CUIDA": false, "esperar": {"casos": 709, "ruedas_mediana": 7.0, "precio_despues_contra_antes": -1.47, "salio_mas_barato_pct": 61.5, "resultado_esperando": -0.21, "resultado_sin_esperar": -1.01}}
+@@ SP500 A GAP vix_alto {"a_favor_n": 326, "en_contra_n": 1708, "a_favor": -0.79, "en_contra": 0.27, "dif": [-1.06, [-2.9, 1.56]], "ganan_pct": [46.32, 60.89], "peor5": [-21.72, -14.34, -15.86], "sin_alarmas_dif": [4.56, [-3.33, 11.47]]}
+@@ SP500 A GAP prima_20_mas_baja {"a_favor_n": 593, "en_contra_n": 1441, "a_favor": 0.29, "en_contra": 0.02, "dif": [0.27, [-1.12, 1.8]], "ganan_pct": [57.84, 58.85], "peor5": [-17.79, -15.03, -15.86], "sin_alarmas_dif": [0.0, [-4.63, 4.33]]}
+@@ VARA {"comun": [true, false], "gap_positivo": [false, true], "PASA_2": false, "SIRVE": false, "SOLO_INFORMA": true}
+segundos 35
