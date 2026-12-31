@@ -18,6 +18,8 @@ VARA (¿sirve para vender?), para ROTURA y para VUELTA por separado:
   AVISA DERRUMBES si las caídas de 25% o más dentro del año son al menos 1,5 veces las normales, en el S&P 500 y en los otros índices.
 OBJETIVO: cuántas veces se llegó en 52 semanas, contra cuántas veces cae eso mismo el mismo papel (o índice) desde cualquier semana.
 Testigo: "tramposa" (roturas de línea que miran el futuro) tiene que dar claramente bajo cero.
+Agregado DESPUÉS de la primera corrida (solo informa, no cambia la vara): ROTURA K13 y VUELTA K13 = lo mismo con pisos y techos de 13 semanas para cada lado, los
+  grandes que usa el dibujo del tweet (4/2025 y 3/2026); y los otros índices sin Brasil ni México (su inflación vieja infla lo «normal»).
 Límites: solo papeles que hoy existen; el dibujante elige a ojo y esto es una regla escrita; antes de 1962 el S&P no tiene máximos y mínimos del día.
 """
 import csv, io, json, os, sys, time
@@ -76,7 +78,7 @@ def juntar(Q):
         v = np.flatnonzero(np.isfinite(Q["C"][:, j]))
         if len(v) < 120: continue
         a = v[0]; z = [Q[k][a:, j] for k in "HLC"]
-        o += [(q, t + a, j, d, x) for q, t, d, x in senales(*z, 4)] + [("ROTURA K6", t + a, j, d, x) for q, t, d, x in senales(*z, 6) if q == "ROTURA"]
+        o += [(q, t + a, j, d, x) for q, t, d, x in senales(*z, 4)] + [("ROTURA K6", t + a, j, d, x) for q, t, d, x in senales(*z, 6) if q == "ROTURA"] + [(q + " K13", t + a, j, d, x) for q, t, d, x in senales(*z, 13) if q != "LINEA"]
     return o
 
 
@@ -92,7 +94,7 @@ def medir(nom, Q, fe, S, desde="0", hasta="9", grupo=True):
     base25 = np.array([np.mean(M[val[:, j], j] <= cae) if val[:, j].any() else np.nan for j in range(C.shape[1])])
     dice(nom, {"series": C.shape[1], "desde": fe[a], "final_desde": fe[min(corte, T - 1)], "hasta": fe[min(z, T) - 1], "normal": {h: [r2(np.nanmean(F[h][a:z])), r2(np.nanmean((F[h][a:z] > 0)[np.isfinite(F[h][a:z])]) * 100)] for h in HS}, "normal_cae_25_en_el_año": r2(np.mean(M[val] <= cae) * 100)})
     tr = [("TRAMPOSA", t, j, d, x) for q, t, j, d, x in S if q == "LINEA" and np.isfinite(F[26][t, j]) and F[26][t, j] < B[26][t, j]]
-    for k in ("ROTURA", "VUELTA", "ROTURA K6", "LINEA", "TRAMPOSA"):
+    for k in ("ROTURA", "VUELTA", "ROTURA K6", "ROTURA K13", "VUELTA K13", "LINEA", "TRAMPOSA"):
         E = [s for s in (tr if k == "TRAMPOSA" else S) if s[0] == k and a <= s[1] < z and Q["vivo"][s[1], s[2]]]
         f = {"senal": k, "n": len(E)}
         if len(E) < 5: dice(nom, f); continue
@@ -114,7 +116,7 @@ def medir(nom, Q, fe, S, desde="0", hasta="9", grupo=True):
 def hoy(nom, Q, fe, S, tks):
     T = len(fe); r = []
     for q, t, j, d, x in S:
-        if q in ("ROTURA", "VUELTA") and t >= T - 8: r.append([tks[j], q, fe[t], "precio %.2f" % np.exp(Q["C"][-1, j]), "línea entonces %.2f" % np.exp(x), "objetivo %.2f" % np.exp(Q["C"][t, j] - d)])
+        if q in ("ROTURA", "VUELTA", "ROTURA K13", "VUELTA K13") and t >= T - 8: r.append([tks[j], q, fe[t], "precio %.2f" % np.exp(Q["C"][-1, j]), "línea entonces %.2f" % np.exp(x), "objetivo %.2f" % np.exp(Q["C"][t, j] - d)])
     dice("HOY " + nom, sorted(r))
 
 
@@ -144,6 +146,9 @@ def main():
     if len(fe) < 3000: raise SystemExit("Yahoo no dio el S&P largo")
     S = juntar(Q); dice("FECHAS ROTURA S&P", [[fe[s[1]], None if s[1] + 26 >= len(fe) else r2((np.exp(Q["C"][s[1] + 26, 0] - Q["C"][s[1], 0]) - 1) * 100)] for s in S if s[0] == "ROTURA"]); i1 = medir("INDICE_SP", Q, fe, S, grupo=False); hoy("S&P", Q, fe, S, ["S&P 500"])
     Qs, fs = ind("SPY"); hoy("SPY", Qs, fs, juntar(Qs), ["SPY"])
+    for K in (4, 13):
+        l = pd.Series(Qs["L"][:, 0]); p = np.flatnonzero((l == l.rolling(2 * K + 1, center=True).min()).to_numpy())[-3:]; dice(f"PISOS SPY K{K}", [[fs[i], r2(np.exp(l[i]))] for i in p])
+    dice("SPY ULTIMAS SEMANAS", [[fs[i], *(r2(np.exp(Qs[k][i, 0])) for k in "HLC")] for i in range(len(fs) - 10, len(fs))])
     tot = {}
     for s in OTROS:
         try: tot[s] = ind(s)
@@ -155,6 +160,7 @@ def main():
         for k in "HLC": Qo[k][ii, c] = q[k][:, 0]
     for k in "HLC": Qo[k] = pd.DataFrame(Qo[k]).ffill().to_numpy()
     Qo["vivo"] = np.isfinite(Qo["C"]); dice("OTROS", list(tot)); i2 = medir("OTROS_INDICES", Qo, sems, juntar(Qo), grupo=False)
+    sin = [i for i, k in enumerate(tot) if k not in ("^BVSP", "^MXX")]; Qx = {k: v[:, sin] for k, v in Qo.items()}; medir("OTROS_SIN_BRASIL_MEXICO", Qx, sems, juntar(Qx), grupo=False)
     ced = PP.universo("cedears"); PP.OPC.update(entrada="O", monto=0.0)
     lim = lambda s: {t: w for t, v in s.items() if len(w := [x for x in v if x["fecha"] >= "2002"]) > 700}
     spy = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "max") if x["fecha"] >= "2002"]
