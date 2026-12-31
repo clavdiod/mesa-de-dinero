@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-99 ideas: 93 no funcionaron y 6 no se pudieron probar.
+100 ideas: 94 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -175,6 +175,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: pasó un año (desde 12/2027), porque quedó en el límite; repetir con las mismas reglas
 - Fuente: rama claude/prueba-donchian-cripto · scripts/resultados/donchian_cripto.md
+
+**Banda roja y azul que junta soportes dinámicos, tendencia, impulso y flujo de dinero, con carteles de arranque, retroceso, techo, piso y ruptura (de un tweet de @vc_btxcap; versión propia), para comprar o para vender** (30/12/2026)
+
+- Dónde: 353 CEDEARs desde 12/2016 y 340 empresas del S&P 500 fuera de CEDEARs desde 2002; informan 65 acciones argentinas desde 2017
+- El número: Contra el grupo, neto: retroceso confirmado, CEDEARs -0,23 (rango -1,63 a +1,63) y S&P -1,07 (-1,68 a -0,34); arranque -0,05 y -1,17; piso -2,52 y -0,42; argentinas, de -3,3 a -5,0. Vender además cuando pasa a azul, contra las alarmas de hoy: -0,03 y -0,11. Cuando se puede vender, el papel ya cayó 12% y 11% desde su máximo, y 32 y 35 de cada 100 avisos se dan vuelta en 20 ruedas. Sola, sin el tope de 8%, rinde más que las alarmas (+0,88 y +0,36) pero menos que mantener, y el peor 5% empeora (de -20,6% a -25,3% y de -19,5% a -21,7%).
+- Qué quedó: No se agrega. Las alarmas siguen como estaban
+- Volver a probar si: la autora publica sus fórmulas, hay datos dentro del día o una regla distinta
+- Fuente: rama claude/prueba-banda-tendencia · scripts/resultados/banda_tendencia.md
 
 **Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)** (29/12/2026)
 

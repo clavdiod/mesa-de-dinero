@@ -894,3 +894,12 @@
   quedo: No se agrega. El Aprendiz sigue en sombra
   volver_si: sale una versión nueva del modelo, o se lo reentrena con nuestros papeles; siempre con fechas posteriores a su entrenamiento
   fuente: rama claude/prueba-kronos · scripts/resultados/kronos.md
+- fecha: '2026-12-30'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: 'Banda roja y azul que junta soportes dinámicos, tendencia, impulso y flujo de dinero, con carteles de arranque, retroceso, techo, piso y ruptura (de un tweet de @vc_btxcap; versión propia), para comprar o para vender'
+  donde: 353 CEDEARs desde 12/2016 y 340 empresas del S&P 500 fuera de CEDEARs desde 2002; informan 65 acciones argentinas desde 2017
+  numero: 'Contra el grupo, neto: retroceso confirmado, CEDEARs -0,23 (rango -1,63 a +1,63) y S&P -1,07 (-1,68 a -0,34); arranque -0,05 y -1,17; piso -2,52 y -0,42; argentinas, de -3,3 a -5,0. Vender además cuando pasa a azul, contra las alarmas de hoy: -0,03 y -0,11. Cuando se puede vender, el papel ya cayó 12% y 11% desde su máximo, y 32 y 35 de cada 100 avisos se dan vuelta en 20 ruedas. Sola, sin el tope de 8%, rinde más que las alarmas (+0,88 y +0,36) pero menos que mantener, y el peor 5% empeora (de -20,6% a -25,3% y de -19,5% a -21,7%).'
+  quedo: No se agrega. Las alarmas siguen como estaban
+  volver_si: la autora publica sus fórmulas, hay datos dentro del día o una regla distinta
+  fuente: rama claude/prueba-banda-tendencia · scripts/resultados/banda_tendencia.md
