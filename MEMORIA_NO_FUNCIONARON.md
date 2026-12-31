@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-111 ideas: 104 no funcionaron y 7 no se pudieron probar.
+112 ideas: 105 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -207,6 +207,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. Elliott sigue sin votar
 - Volver a probar si: datos nuevos o una regla distinta (se probó un solo conteo, en velas diarias)
 - Fuente: rama claude/prueba-elliott · scripts/resultados/elliott.md
+
+**Comprar un papel fuerte que retrocede «sano» (lento, con volumen que se seca) a sus medias de 8, 21 o 50 o a un hueco, con confirmación (undercut & rally o cierre arriba del máximo de ayer; lista de un tweet de @SRxTrades)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (2.460 compras), S&P 500 fuera de CEDEARs desde 2002 (4.887) y S&P 400 (6.417), a 20 ruedas; argentinas, solo 265
+- El número: Contra el grupo, neto: CEDEARs -0,74 (rango -1,42 a -0,04), S&P -1,14 (-1,49 a -0,80), S&P 400 -1,19 (-1,47 a -0,90) y argentinas -1,91 (-3,15 a -0,76). Sin comisión, +0,46 y +0,06, con el cero adentro. Sano menos feo (caída fuerte con volumen): -0,17 (-0,71 a +0,34) y -0,05 (-0,38 a +0,25). Esperar la confirmación: -0,04 y -0,09. Juntar varios apoyos no mejora.
+- Qué quedó: No se agrega. Que el retroceso se vea sano o feo no decide compras ni ventas
+- Volver a probar si: hay historia larga de velas de 30 minutos (esa entrada no se probó tal cual) o una regla distinta
+- Fuente: rama claude/prueba-retroceso-sano · scripts/resultados/retroceso_sano.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 

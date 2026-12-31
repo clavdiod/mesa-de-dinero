@@ -1002,3 +1002,12 @@
   quedo: No se agrega como aviso ni como regla de venta
   volver_si: hay más casos de acciones argentinas o una regla distinta
   fuente: rama claude/prueba-cuna · scripts/resultados/cuna.md
+- fecha: '2026-12-31'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Comprar un papel fuerte que retrocede «sano» (lento, con volumen que se seca) a sus medias de 8, 21 o 50 o a un hueco, con confirmación (undercut & rally o cierre arriba del máximo de ayer; lista de un tweet de @SRxTrades)
+  donde: CEDEARs desde 12/2016 (2.460 compras), S&P 500 fuera de CEDEARs desde 2002 (4.887) y S&P 400 (6.417), a 20 ruedas; argentinas, solo 265
+  numero: 'Contra el grupo, neto: CEDEARs -0,74 (rango -1,42 a -0,04), S&P -1,14 (-1,49 a -0,80), S&P 400 -1,19 (-1,47 a -0,90) y argentinas -1,91 (-3,15 a -0,76). Sin comisión, +0,46 y +0,06, con el cero adentro. Sano menos feo (caída fuerte con volumen): -0,17 (-0,71 a +0,34) y -0,05 (-0,38 a +0,25). Esperar la confirmación: -0,04 y -0,09. Juntar varios apoyos no mejora.'
+  quedo: No se agrega. Que el retroceso se vea sano o feo no decide compras ni ventas
+  volver_si: hay historia larga de velas de 30 minutos (esa entrada no se probó tal cual) o una regla distinta
+  fuente: rama claude/prueba-retroceso-sano · scripts/resultados/retroceso_sano.md
