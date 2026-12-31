@@ -28,6 +28,9 @@ Los números son propios: las láminas casi no los dan.
 
 ## 4. Pista aparte (no era la pregunta)
 
+CORREGIDO el mismo día: "las alarmas de hoy" de esta página son la alarma corta (8% y la mitad de lo ganado). El Cazador usa desde el 30/12 un plan de 60 ruedas con la
+alarma a cerca de 15%. Contra ese plan, una alarma más amplia no mejora y el VWAP como salida da -2,59 y -1,51: rama claude/prueba-alarma-cazador.
+
 En las compras del salto, mantener 60 ruedas sin alarma rindió más que las alarmas de hoy: CEDEARs +6,40 (+2,39 a +10,48), S&P +2,42 (+1,47 a +3,43), S&P 400 +3,32
 (+1,52 a +5,60). El peor 5% empeora mucho: de -21% a -48%, de -25% a -39% y de -29% a -43%. Los papeles que quebraron no están, y eso favorece a mantener. No se probó una
 alarma intermedia para el Cazador.
