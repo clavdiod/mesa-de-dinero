@@ -38,3 +38,19 @@ Examen 3 = 195 CEDEARs, 1969 a 9/2002. Examen 4 = 240 empresas del S&P 500 fuera
 - Plata del aviso de suba contra el grupo, SIN comisión: +1,50 (0,72 a 2,42) y +0,77 (0,33 a 1,25). Con 1,2 de comisión: +0,3 y -0,4. NO pasa.
 - Papel por papel (17): el aviso acertó más que un día cualquiera en 11 y menos en 6 (NVDA, INTC, VIST, BABA, VALE, PFE).
 - Límite: solo papeles que hoy existen. En años viejos favorece a comprar caídas, porque los que quebraron no están.
+
+# 30 CEDEARs de cerca: 13 más, de rubros distintos (30/12/2026)
+
+Reglas: scripts/teoria_dabul_30.py. Salida: teoria_dabul_30_salida.txt. v1 sin tocar; solo años que no estudió. Un aviso por papel cada 20 ruedas, contra los demás CEDEARs el mismo día.
+
+| Aviso de suba | Avisos | Con aviso / los demás | Diferencia (rango 99%) | Contra el grupo a 60 ruedas, sin comisión |
+|---|---|---|---|---|
+| 13 nuevos | 1.258 | 13,8% / 12,1% | +1,8 (-0,5 a +4,2) | +0,55 (-0,67 a +1,92) |
+| 17 de antes | 1.173 | 13,9% / 11,2% | +2,7 (-0,4 a +5,8) | +3,13 (+1,18 a +5,51) |
+| Los 30 | 2.431 | 13,9% / 11,6% | +2,2 (+0,4 a +4,0) | +1,79 (+0,58 a +3,17) |
+| Todos los CEDEARs | 18.982 | 14,2% / 11,2% | +3,0 (+2,1 a +4,0) | +1,41 (+0,68 a +2,22) |
+
+- Meseta: 13 nuevos 36,0% / 30,9% (+5,1; +0,9 a +9,2); los 30, +5,2 (+2,6 a +8,0).
+- Los 17 se eligieron por conocidos (NVDA, TSLA, AMZN): su plata está inflada por ser ganadores vistos desde hoy. El número a mirar es el de todos.
+- Papel por papel la suba avisó mejor en 18 de 30. Con esta medida NVDA y VIST pasan a favor y JPM y XOM en contra (antes se comparaba contra un día cualquiera del papel): de a uno, el dato es frágil.
+- ¿Se repite en el mismo papel? Acierto hasta 2002 contra desde 2019: relación 0,06 (-0,19 a +0,31). No. Plata: 0,44 (0,05 a 0,71), pero puede ser que hay papeles que suben más que el grupo con o sin aviso; sin probar.
