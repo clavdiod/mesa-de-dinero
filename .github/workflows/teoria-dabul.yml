@@ -18,9 +18,8 @@ jobs:
       - run: pip install -r requirements.txt pandas scikit-learn
       - run: |
           mkdir -p scripts/resultados
-          S=teoria_dabul_historia; PYTHONPATH=. python -W ignore scripts/$S.py > scripts/resultados/${S}_salida.txt 2>&1 || true
+          S=teoria_dabul_30; PYTHONPATH=. python -W ignore scripts/$S.py > scripts/resultados/${S}_salida.txt 2>&1 || true
           cat scripts/resultados/${S}_salida.txt
-          cp scripts/resultados/dabul_v1.json config/dabul_v1.json && PYTHONPATH=. python -W ignore scripts/dabul_sombra.py scripts/resultados/ensayo_sombra > scripts/resultados/ensayo_sombra.txt 2>&1 || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scripts/resultados
