@@ -109,3 +109,10 @@ def test_noticias_de_provincia_solo_de_su_deuda():
     s = np_.clasificar(tit, q["titulo"], q.get("sin"), q.get("exige"))
     assert {x["motivo"] for x in s} == {"no pagó o puede no pagar", "quiere cambiar su deuda"}
     json.dumps(s)
+
+
+def test_san_juan_de_republica_dominicana_no_cuenta():
+    q = np_.a_quien_buscar("Provincia: San Juan")
+    t = [{"titulo": "Gobierno pagará más de RD$400 millones por deuda acumulada en San Juan, impaga desde 2023", "fecha": "2026-09-25"},
+         {"titulo": "San Juan reestructura su deuda en dólares", "fecha": "2026-12-01"}]
+    assert [x["motivo"] for x in np_.clasificar(t, q["titulo"], q.get("sin"), q.get("exige"))] == ["quiere cambiar su deuda"]

@@ -71,7 +71,7 @@ def clasificar(titulares: list[dict], palabras: list[str], sin: list[str] | None
     """Solo los titulares serios y que nombran al emisor, del más nuevo al más viejo, sin repetidos.
     exige (31/12, provincias): además tiene que hablar de su deuda; un incendio o un allanamiento en Santa Fe no es que Santa Fe no pague."""
     def _pal(ps):
-        return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(_plano(p)) for p in ps) + r")(?!\w)")
+        return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(_plano(p)) + (r"(?!\w)" if p[-1:].isalnum() else "") for p in ps) + ")")  # "RD$" va pegado al número
     pat, otro, deuda = _pal(palabras), _pal(sin) if sin else None, _pal(exige) if exige else None
     out, vistos = [], set()
     for n in sorted(titulares, key=lambda x: x.get("fecha") or "", reverse=True):

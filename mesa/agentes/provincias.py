@@ -63,7 +63,7 @@ def supervisor(x: dict, rp: dict) -> list[str]:
         (f"diferencia entre puntas de {_n(x['spread_pct'])}%", x["spread_pct"] > SPREAD_AVISO),
         ("mínimo de compra sin confirmar", not x.get("lamina_minima")),
         ("no hay ONs parecidas para comparar", p is None),
-        (f"paga solo {_n(p or 0)} puntos más que las ONs parecidas", p is not None and p < PREMIO_MIN),
+        (f"paga {_n(-p)} puntos menos que las ONs parecidas" if (p or 0) < 0 else f"paga solo {_n(p or 0)} puntos más que las ONs parecidas", p is not None and p < PREMIO_MIN),
         (f"paga {_n(p or 0)} puntos más que las ONs parecidas: demasiado, el mercado duda", p is not None and p > PREMIO_MAX),
         ("no se pudieron leer las noticias", not (n.get("revisado") and n.get("n"))),
         ("noticias serias sobre su capacidad de pago", bool(n.get("serias"))),
