@@ -1,0 +1,102 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS papeles 352
+@@ CEDEARS ONDA_3 K12 SENAL 20 {"casos": 1533, "ganan_pct": 46.77, "neto": -0.11, "rango95": [-1.19, 0.9], "contra_grupo": -0.9, "rango95_grupo": [-1.45, -0.35], "sin_comision_contra_grupo": 0.3, "ruedas": 20.0, "peor5": -24.14, "mejor": 192.46}
+@@ CEDEARS ONDA_3 K12 SENAL 60 {"casos": 1533, "ganan_pct": 49.18, "neto": 0.78, "rango95": [-1.49, 2.93], "contra_grupo": -2.19, "rango95_grupo": [-3.05, -1.29], "sin_comision_contra_grupo": -0.99, "ruedas": 60.0, "peor5": -40.23, "mejor": 221.77}
+@@ CEDEARS ONDA_3 K12 PLAN {"casos": 1520, "ganan_pct": 42.63, "neto": -0.21, "rango95": [-1.04, 0.66], "contra_grupo": -1.43, "rango95_grupo": [-1.91, -0.93], "sin_comision_contra_grupo": -0.23, "ruedas": 24.0, "peor5": -11.82, "mejor": 80.23}
+@@ CEDEARS ONDA_3 K12 PLAN_AUTOR {"casos": 1520, "ganan_pct": 51.58, "neto": 0.56, "rango95": [-0.81, 1.81], "contra_grupo": -1.62, "rango95_grupo": [-2.62, -0.69], "sin_comision_contra_grupo": -0.42, "ruedas": 43.0, "peor5": -26.58, "mejor": 95.28}
+@@ CEDEARS ONDA_5 K12 SENAL 20 {"casos": 981, "ganan_pct": 47.09, "neto": -0.48, "rango95": [-2.08, 0.74], "contra_grupo": -1.26, "rango95_grupo": [-2.09, -0.51], "sin_comision_contra_grupo": -0.06, "ruedas": 20.0, "peor5": -25.67, "mejor": 71.36}
+@@ CEDEARS ONDA_5 K12 SENAL 60 {"casos": 981, "ganan_pct": 51.17, "neto": 1.56, "rango95": [-2.43, 5.76], "contra_grupo": -1.01, "rango95_grupo": [-2.81, 1.26], "sin_comision_contra_grupo": 0.19, "ruedas": 60.0, "peor5": -39.83, "mejor": 391.18}
+@@ CEDEARS ONDA_5 K12 PLAN {"casos": 597, "ganan_pct": 52.93, "neto": -0.54, "rango95": [-1.41, 0.26], "contra_grupo": -1.38, "rango95_grupo": [-1.87, -0.87], "sin_comision_contra_grupo": -0.18, "ruedas": 10.0, "peor5": -10.24, "mejor": 21.9}
+@@ CEDEARS ONDA_5 K12 PLAN_AUTOR {"casos": 597, "ganan_pct": 59.13, "neto": 0.01, "rango95": [-0.79, 0.82], "contra_grupo": -1.08, "rango95_grupo": [-1.53, -0.62], "sin_comision_contra_grupo": 0.12, "ruedas": 13.0, "peor5": -17.47, "mejor": 21.9}
+@@ CEDEARS FIN K12 SENAL 20 {"casos": 1268, "ganan_pct": 54.81, "neto": 0.75, "rango95": [-0.97, 2.15], "contra_grupo": -0.18, "rango95_grupo": [-0.82, 0.44], "sin_comision_contra_grupo": -0.18, "ruedas": 20.0, "peor5": -23.75, "mejor": 100.75}
+@@ CEDEARS FIN K12 SENAL 60 {"casos": 1268, "ganan_pct": 59.15, "neto": 4.62, "rango95": [1.69, 7.77], "contra_grupo": 0.38, "rango95_grupo": [-0.78, 1.53], "sin_comision_contra_grupo": 0.38, "ruedas": 60.0, "peor5": -32.01, "mejor": 175.91}
+@@ CEDEARS TRAMPOSA K12 SENAL 20 {"casos": 2538, "ganan_pct": 75.3, "neto": 6.47, "rango95": [5.35, 7.86], "contra_grupo": 2.91, "rango95_grupo": [2.39, 3.52], "sin_comision_contra_grupo": 4.11, "ruedas": 20.0, "peor5": -12.32, "mejor": 541.28}
+@@ CEDEARS TRAMPOSA K12 SENAL 60 {"casos": 2538, "ganan_pct": 64.74, "neto": 8.89, "rango95": [6.23, 11.71], "contra_grupo": 2.55, "rango95_grupo": [1.5, 3.66], "sin_comision_contra_grupo": 3.75, "ruedas": 60.0, "peor5": -29.77, "mejor": 878.27}
+@@ CEDEARS TRAMPOSA K12 PLAN {"casos": 2534, "ganan_pct": 45.66, "neto": 7.15, "rango95": [5.22, 9.29], "contra_grupo": 2.48, "rango95_grupo": [1.86, 3.17], "sin_comision_contra_grupo": 3.68, "ruedas": 37.0, "peor5": -9.75, "mejor": 198.2}
+@@ CEDEARS TRAMPOSA K12 PLAN_AUTOR {"casos": 2534, "ganan_pct": 45.94, "neto": 7.22, "rango95": [5.31, 9.4], "contra_grupo": 2.52, "rango95_grupo": [1.83, 3.29], "sin_comision_contra_grupo": 3.72, "ruedas": 37.0, "peor5": -11.23, "mejor": 198.2}
+@@ CEDEARS ONDA_3 K5 SENAL 20 {"casos": 2211, "ganan_pct": 49.8, "neto": 0.26, "rango95": [-1.0, 1.41], "contra_grupo": -1.0, "rango95_grupo": [-1.53, -0.45], "sin_comision_contra_grupo": 0.2, "ruedas": 20.0, "peor5": -25.86, "mejor": 163.89}
+@@ CEDEARS ONDA_3 K5 SENAL 60 {"casos": 2211, "ganan_pct": 49.89, "neto": 3.25, "rango95": [0.22, 6.54], "contra_grupo": -0.48, "rango95_grupo": [-1.85, 0.93], "sin_comision_contra_grupo": 0.72, "ruedas": 60.0, "peor5": -38.66, "mejor": 850.93}
+@@ CEDEARS ONDA_3 K5 PLAN {"casos": 2177, "ganan_pct": 42.81, "neto": -0.53, "rango95": [-1.47, 0.28], "contra_grupo": -1.84, "rango95_grupo": [-2.26, -1.37], "sin_comision_contra_grupo": -0.64, "ruedas": 14.0, "peor5": -11.89, "mejor": 57.76}
+@@ CEDEARS ONDA_3 K5 PLAN_AUTOR {"casos": 2177, "ganan_pct": 49.98, "neto": 0.38, "rango95": [-1.19, 2.12], "contra_grupo": -1.65, "rango95_grupo": [-2.13, -1.18], "sin_comision_contra_grupo": -0.45, "ruedas": 20.0, "peor5": -22.28, "mejor": 65.87}
+@@ CEDEARS ONDA_5 K5 SENAL 20 {"casos": 2104, "ganan_pct": 46.67, "neto": 0.13, "rango95": [-1.12, 1.11], "contra_grupo": -0.61, "rango95_grupo": [-1.2, -0.03], "sin_comision_contra_grupo": 0.59, "ruedas": 20.0, "peor5": -24.99, "mejor": 315.53}
+@@ CEDEARS ONDA_5 K5 SENAL 60 {"casos": 2104, "ganan_pct": 53.37, "neto": 3.15, "rango95": [-0.19, 6.55], "contra_grupo": 0.32, "rango95_grupo": [-1.41, 2.1], "sin_comision_contra_grupo": 1.52, "ruedas": 60.0, "peor5": -36.96, "mejor": 1052.36}
+@@ CEDEARS ONDA_5 K5 PLAN {"casos": 1197, "ganan_pct": 48.54, "neto": -0.87, "rango95": [-1.21, -0.55], "contra_grupo": -1.36, "rango95_grupo": [-1.62, -1.07], "sin_comision_contra_grupo": -0.16, "ruedas": 6.0, "peor5": -9.66, "mejor": 16.75}
+@@ CEDEARS ONDA_5 K5 PLAN_AUTOR {"casos": 1197, "ganan_pct": 50.04, "neto": -0.83, "rango95": [-1.19, -0.48], "contra_grupo": -1.4, "rango95_grupo": [-1.68, -1.1], "sin_comision_contra_grupo": -0.2, "ruedas": 6.0, "peor5": -13.77, "mejor": 16.75}
+@@ CEDEARS FIN K5 SENAL 20 {"casos": 2477, "ganan_pct": 54.46, "neto": 1.19, "rango95": [0.06, 2.16], "contra_grupo": 0.43, "rango95_grupo": [-0.18, 1.07], "sin_comision_contra_grupo": 0.43, "ruedas": 20.0, "peor5": -23.46, "mejor": 404.73}
+@@ CEDEARS FIN K5 SENAL 60 {"casos": 2477, "ganan_pct": 58.74, "neto": 4.51, "rango95": [1.68, 7.63], "contra_grupo": 1.12, "rango95_grupo": [-0.53, 2.9], "sin_comision_contra_grupo": 1.12, "ruedas": 60.0, "peor5": -36.41, "mejor": 816.17}
+@@ CEDEARS TRAMPOSA K5 SENAL 20 {"casos": 3450, "ganan_pct": 60.52, "neto": 3.8, "rango95": [2.62, 5.04], "contra_grupo": 1.1, "rango95_grupo": [0.56, 1.61], "sin_comision_contra_grupo": 2.3, "ruedas": 20.0, "peor5": -18.55, "mejor": 337.47}
+@@ CEDEARS TRAMPOSA K5 SENAL 60 {"casos": 3450, "ganan_pct": 58.52, "neto": 7.04, "rango95": [3.91, 10.29], "contra_grupo": 1.42, "rango95_grupo": [0.48, 2.49], "sin_comision_contra_grupo": 2.62, "ruedas": 60.0, "peor5": -34.48, "mejor": 898.8}
+@@ CEDEARS TRAMPOSA K5 PLAN {"casos": 3441, "ganan_pct": 34.41, "neto": 3.99, "rango95": [2.35, 5.94], "contra_grupo": 0.62, "rango95_grupo": [0.14, 1.05], "sin_comision_contra_grupo": 1.82, "ruedas": 16.0, "peor5": -9.49, "mejor": 206.52}
+@@ CEDEARS TRAMPOSA K5 PLAN_AUTOR {"casos": 3441, "ganan_pct": 34.61, "neto": 4.02, "rango95": [2.32, 5.94], "contra_grupo": 0.62, "rango95_grupo": [0.19, 1.06], "sin_comision_contra_grupo": 1.82, "ruedas": 16.0, "peor5": -10.76, "mejor": 206.52}
+@@ SP500 papeles 341
+@@ SP500 ONDA_3 K12 SENAL 20 {"casos": 3836, "ganan_pct": 47.34, "neto": -0.58, "rango95": [-1.29, 0.08], "contra_grupo": -1.54, "rango95_grupo": [-1.82, -1.28], "sin_comision_contra_grupo": -0.34, "ruedas": 20.0, "peor5": -20.2, "mejor": 112.91}
+@@ SP500 ONDA_3 K12 SENAL 60 {"casos": 3836, "ganan_pct": 54.8, "neto": 1.3, "rango95": [-0.3, 2.8], "contra_grupo": -2.15, "rango95_grupo": [-2.75, -1.59], "sin_comision_contra_grupo": -0.95, "ruedas": 60.0, "peor5": -31.24, "mejor": 259.39}
+@@ SP500 ONDA_3 K12 PLAN {"casos": 3811, "ganan_pct": 47.68, "neto": 0.06, "rango95": [-0.8, 0.95], "contra_grupo": -1.97, "rango95_grupo": [-2.35, -1.6], "sin_comision_contra_grupo": -0.77, "ruedas": 37.0, "peor5": -11.55, "mejor": 78.93}
+@@ SP500 ONDA_3 K12 PLAN_AUTOR {"casos": 3811, "ganan_pct": 54.05, "neto": 0.62, "rango95": [-0.43, 1.61], "contra_grupo": -2.01, "rango95_grupo": [-2.41, -1.62], "sin_comision_contra_grupo": -0.81, "ruedas": 56.0, "peor5": -21.16, "mejor": 78.93}
+@@ SP500 ONDA_5 K12 SENAL 20 {"casos": 2558, "ganan_pct": 47.89, "neto": -0.57, "rango95": [-1.15, -0.06], "contra_grupo": -1.37, "rango95_grupo": [-1.69, -1.04], "sin_comision_contra_grupo": -0.17, "ruedas": 20.0, "peor5": -18.33, "mejor": 52.02}
+@@ SP500 ONDA_5 K12 SENAL 60 {"casos": 2558, "ganan_pct": 52.62, "neto": 1.21, "rango95": [-0.1, 2.45], "contra_grupo": -1.77, "rango95_grupo": [-2.29, -1.24], "sin_comision_contra_grupo": -0.57, "ruedas": 60.0, "peor5": -28.84, "mejor": 61.79}
+@@ SP500 ONDA_5 K12 PLAN {"casos": 1687, "ganan_pct": 52.58, "neto": -0.86, "rango95": [-1.29, -0.42], "contra_grupo": -1.61, "rango95_grupo": [-1.88, -1.33], "sin_comision_contra_grupo": -0.41, "ruedas": 11.0, "peor5": -9.88, "mejor": 22.22}
+@@ SP500 ONDA_5 K12 PLAN_AUTOR {"casos": 1687, "ganan_pct": 55.78, "neto": -0.7, "rango95": [-1.2, -0.2], "contra_grupo": -1.63, "rango95_grupo": [-1.94, -1.32], "sin_comision_contra_grupo": -0.43, "ruedas": 13.0, "peor5": -14.93, "mejor": 22.22}
+@@ SP500 FIN K12 SENAL 20 {"casos": 3294, "ganan_pct": 55.65, "neto": 1.03, "rango95": [0.26, 1.63], "contra_grupo": -0.19, "rango95_grupo": [-0.49, 0.09], "sin_comision_contra_grupo": -0.19, "ruedas": 20.0, "peor5": -17.54, "mejor": 65.46}
+@@ SP500 FIN K12 SENAL 60 {"casos": 3294, "ganan_pct": 61.93, "neto": 3.75, "rango95": [2.52, 4.99], "contra_grupo": -0.08, "rango95_grupo": [-0.63, 0.49], "sin_comision_contra_grupo": -0.08, "ruedas": 60.0, "peor5": -26.29, "mejor": 218.54}
+@@ SP500 TRAMPOSA K12 SENAL 20 {"casos": 5839, "ganan_pct": 77.05, "neto": 5.23, "rango95": [4.69, 5.9], "contra_grupo": 1.85, "rango95_grupo": [1.46, 2.21], "sin_comision_contra_grupo": 3.05, "ruedas": 20.0, "peor5": -10.32, "mejor": 126.56}
+@@ SP500 TRAMPOSA K12 SENAL 60 {"casos": 5839, "ganan_pct": 71.25, "neto": 7.72, "rango95": [5.92, 9.57], "contra_grupo": 1.67, "rango95_grupo": [1.17, 2.16], "sin_comision_contra_grupo": 2.87, "ruedas": 60.0, "peor5": -25.45, "mejor": 339.86}
+@@ SP500 TRAMPOSA K12 PLAN {"casos": 5834, "ganan_pct": 50.86, "neto": 6.45, "rango95": [5.3, 7.66], "contra_grupo": 1.7, "rango95_grupo": [1.23, 2.16], "sin_comision_contra_grupo": 2.9, "ruedas": 45.5, "peor5": -8.7, "mejor": 146.52}
+@@ SP500 TRAMPOSA K12 PLAN_AUTOR {"casos": 5834, "ganan_pct": 50.94, "neto": 6.46, "rango95": [5.26, 7.67], "contra_grupo": 1.7, "rango95_grupo": [1.22, 2.16], "sin_comision_contra_grupo": 2.9, "ruedas": 46.0, "peor5": -9.33, "mejor": 146.52}
+@@ SP500 ONDA_3 K5 SENAL 20 {"casos": 5245, "ganan_pct": 49.06, "neto": -0.19, "rango95": [-1.0, 0.59], "contra_grupo": -1.26, "rango95_grupo": [-1.56, -0.87], "sin_comision_contra_grupo": -0.06, "ruedas": 20.0, "peor5": -20.27, "mejor": 146.8}
+@@ SP500 ONDA_3 K5 SENAL 60 {"casos": 5245, "ganan_pct": 55.5, "neto": 1.55, "rango95": [-0.46, 3.39], "contra_grupo": -1.66, "rango95_grupo": [-2.04, -1.29], "sin_comision_contra_grupo": -0.46, "ruedas": 60.0, "peor5": -33.46, "mejor": 238.11}
+@@ SP500 ONDA_3 K5 PLAN {"casos": 5174, "ganan_pct": 47.53, "neto": -0.22, "rango95": [-0.96, 0.57], "contra_grupo": -1.48, "rango95_grupo": [-1.69, -1.28], "sin_comision_contra_grupo": -0.28, "ruedas": 19.0, "peor5": -11.55, "mejor": 74.39}
+@@ SP500 ONDA_3 K5 PLAN_AUTOR {"casos": 5174, "ganan_pct": 52.2, "neto": 0.26, "rango95": [-0.82, 1.31], "contra_grupo": -1.42, "rango95_grupo": [-1.67, -1.16], "sin_comision_contra_grupo": -0.22, "ruedas": 24.0, "peor5": -19.56, "mejor": 75.07}
+@@ SP500 ONDA_5 K5 SENAL 20 {"casos": 5000, "ganan_pct": 45.48, "neto": -0.68, "rango95": [-1.2, -0.2], "contra_grupo": -1.53, "rango95_grupo": [-1.73, -1.3], "sin_comision_contra_grupo": -0.33, "ruedas": 20.0, "peor5": -17.87, "mejor": 54.81}
+@@ SP500 ONDA_5 K5 SENAL 60 {"casos": 5000, "ganan_pct": 54.02, "neto": 1.49, "rango95": [0.07, 2.86], "contra_grupo": -1.62, "rango95_grupo": [-2.16, -1.03], "sin_comision_contra_grupo": -0.42, "ruedas": 60.0, "peor5": -29.14, "mejor": 211.29}
+@@ SP500 ONDA_5 K5 PLAN {"casos": 3176, "ganan_pct": 48.52, "neto": -1.04, "rango95": [-1.34, -0.74], "contra_grupo": -1.42, "rango95_grupo": [-1.58, -1.27], "sin_comision_contra_grupo": -0.22, "ruedas": 6.0, "peor5": -9.64, "mejor": 19.17}
+@@ SP500 ONDA_5 K5 PLAN_AUTOR {"casos": 3176, "ganan_pct": 49.59, "neto": -1.0, "rango95": [-1.35, -0.66], "contra_grupo": -1.41, "rango95_grupo": [-1.58, -1.25], "sin_comision_contra_grupo": -0.21, "ruedas": 7.0, "peor5": -12.17, "mejor": 19.17}
+@@ SP500 FIN K5 SENAL 20 {"casos": 5868, "ganan_pct": 56.63, "neto": 0.96, "rango95": [0.28, 1.54], "contra_grupo": -0.08, "rango95_grupo": [-0.31, 0.14], "sin_comision_contra_grupo": -0.08, "ruedas": 20.0, "peor5": -17.51, "mejor": 68.66}
+@@ SP500 FIN K5 SENAL 60 {"casos": 5868, "ganan_pct": 59.83, "neto": 3.16, "rango95": [1.76, 4.52], "contra_grupo": -0.38, "rango95_grupo": [-0.89, 0.19], "sin_comision_contra_grupo": -0.38, "ruedas": 60.0, "peor5": -27.62, "mejor": 147.15}
+@@ SP500 TRAMPOSA K5 SENAL 20 {"casos": 7754, "ganan_pct": 64.77, "neto": 3.14, "rango95": [2.32, 4.06], "contra_grupo": 0.41, "rango95_grupo": [0.13, 0.72], "sin_comision_contra_grupo": 1.61, "ruedas": 20.0, "peor5": -16.44, "mejor": 152.13}
+@@ SP500 TRAMPOSA K5 SENAL 60 {"casos": 7754, "ganan_pct": 65.95, "neto": 5.52, "rango95": [3.02, 7.92], "contra_grupo": 0.33, "rango95_grupo": [-0.14, 0.83], "sin_comision_contra_grupo": 1.53, "ruedas": 60.0, "peor5": -32.71, "mejor": 339.86}
+@@ SP500 TRAMPOSA K5 PLAN {"casos": 7748, "ganan_pct": 37.91, "neto": 3.5, "rango95": [2.38, 4.87], "contra_grupo": 0.32, "rango95_grupo": [-0.05, 0.68], "sin_comision_contra_grupo": 1.52, "ruedas": 18.0, "peor5": -8.92, "mejor": 141.64}
+@@ SP500 TRAMPOSA K5 PLAN_AUTOR {"casos": 7748, "ganan_pct": 38.09, "neto": 3.53, "rango95": [2.35, 4.99], "contra_grupo": 0.34, "rango95_grupo": [-0.0, 0.7], "sin_comision_contra_grupo": 1.54, "ruedas": 18.5, "peor5": -9.82, "mejor": 141.64}
+@@ VARA {'CEDEARS': {'comprar': False, 'vender': False}, 'SP500': {'comprar': False, 'vender': False}} {'comprar': False, 'vender': False}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS papeles 65
+@@ ARGENTINAS ONDA_3 K12 SENAL 20 {"casos": 89, "ganan_pct": 61.8, "neto": 5.59, "rango95": [-0.98, 11.48], "contra_grupo": 0.02, "rango95_grupo": [-2.67, 2.06], "sin_comision_contra_grupo": 1.22, "ruedas": 20.0, "peor5": -24.03, "mejor": 81.81}
+@@ ARGENTINAS ONDA_3 K12 SENAL 60 {"casos": 89, "ganan_pct": 43.82, "neto": 4.22, "rango95": [-13.03, 18.52], "contra_grupo": 0.86, "rango95_grupo": [-7.76, 6.95], "sin_comision_contra_grupo": 2.06, "ruedas": 60.0, "peor5": -43.25, "mejor": 114.12}
+@@ ARGENTINAS ONDA_3 K12 PLAN {"casos": 88, "ganan_pct": 36.36, "neto": 2.8, "rango95": [-3.56, 9.47], "contra_grupo": -0.91, "rango95_grupo": [-4.14, 1.27], "sin_comision_contra_grupo": 0.29, "ruedas": 11.5, "peor5": -15.71, "mejor": 50.2}
+@@ ARGENTINAS ONDA_3 K12 PLAN_AUTOR {"casos": 88, "ganan_pct": 55.68, "neto": 4.36, "rango95": [-6.97, 13.53], "contra_grupo": -0.33, "rango95_grupo": [-5.64, 3.37], "sin_comision_contra_grupo": 0.87, "ruedas": 37.0, "peor5": -34.04, "mejor": 50.2}
+@@ ARGENTINAS ONDA_5 K12 {'pocos': 21}
+@@ ARGENTINAS FIN K12 {'pocos': 32}
+@@ ARGENTINAS TRAMPOSA K12 SENAL 20 {"casos": 158, "ganan_pct": 67.09, "neto": 6.56, "rango95": [3.67, 8.92], "contra_grupo": -0.98, "rango95_grupo": [-3.94, 1.57], "sin_comision_contra_grupo": 0.22, "ruedas": 20.0, "peor5": -17.81, "mejor": 104.52}
+@@ ARGENTINAS TRAMPOSA K12 SENAL 60 {"casos": 158, "ganan_pct": 53.8, "neto": 10.67, "rango95": [-1.48, 23.8], "contra_grupo": 2.81, "rango95_grupo": [-2.3, 7.9], "sin_comision_contra_grupo": 4.01, "ruedas": 60.0, "peor5": -38.01, "mejor": 180.22}
+@@ ARGENTINAS TRAMPOSA K12 PLAN {"casos": 158, "ganan_pct": 35.44, "neto": 9.23, "rango95": [1.37, 17.77], "contra_grupo": 1.46, "rango95_grupo": [-1.68, 5.01], "sin_comision_contra_grupo": 2.66, "ruedas": 30.0, "peor5": -15.61, "mejor": 94.76}
+@@ ARGENTINAS TRAMPOSA K12 PLAN_AUTOR {"casos": 158, "ganan_pct": 39.24, "neto": 10.15, "rango95": [2.36, 19.12], "contra_grupo": 1.52, "rango95_grupo": [-1.57, 4.95], "sin_comision_contra_grupo": 2.72, "ruedas": 35.0, "peor5": -19.26, "mejor": 94.76}
+@@ ARGENTINAS ONDA_3 K5 SENAL 20 {"casos": 149, "ganan_pct": 42.28, "neto": -2.31, "rango95": [-8.8, 4.33], "contra_grupo": -4.59, "rango95_grupo": [-6.46, -2.35], "sin_comision_contra_grupo": -3.39, "ruedas": 20.0, "peor5": -37.78, "mejor": 46.04}
+@@ ARGENTINAS ONDA_3 K5 SENAL 60 {"casos": 149, "ganan_pct": 36.91, "neto": -5.15, "rango95": [-16.18, 8.32], "contra_grupo": -5.95, "rango95_grupo": [-8.75, -3.37], "sin_comision_contra_grupo": -4.75, "ruedas": 60.0, "peor5": -54.36, "mejor": 126.25}
+@@ ARGENTINAS ONDA_3 K5 PLAN {"casos": 146, "ganan_pct": 32.88, "neto": -0.44, "rango95": [-4.89, 4.67], "contra_grupo": -2.92, "rango95_grupo": [-4.64, -0.95], "sin_comision_contra_grupo": -1.72, "ruedas": 6.0, "peor5": -11.17, "mejor": 48.36}
+@@ ARGENTINAS ONDA_3 K5 PLAN_AUTOR {"casos": 146, "ganan_pct": 43.15, "neto": -1.99, "rango95": [-8.7, 5.81], "contra_grupo": -3.0, "rango95_grupo": [-5.47, 0.09], "sin_comision_contra_grupo": -1.8, "ruedas": 16.0, "peor5": -31.85, "mejor": 48.36}
+@@ ARGENTINAS ONDA_5 K5 SENAL 20 {"casos": 89, "ganan_pct": 33.71, "neto": -2.66, "rango95": [-8.04, 1.18], "contra_grupo": -2.95, "rango95_grupo": [-5.5, -1.03], "sin_comision_contra_grupo": -1.75, "ruedas": 20.0, "peor5": -24.13, "mejor": 38.43}
+@@ ARGENTINAS ONDA_5 K5 SENAL 60 {"casos": 89, "ganan_pct": 26.97, "neto": -10.98, "rango95": [-22.3, -3.56], "contra_grupo": -2.7, "rango95_grupo": [-6.37, -0.13], "sin_comision_contra_grupo": -1.5, "ruedas": 60.0, "peor5": -57.54, "mejor": 61.45}
+@@ ARGENTINAS ONDA_5 K5 PLAN {'pocos': 39}
+@@ ARGENTINAS ONDA_5 K5 PLAN_AUTOR {'pocos': 39}
+@@ ARGENTINAS FIN K5 SENAL 20 {"casos": 97, "ganan_pct": 38.14, "neto": -3.66, "rango95": [-11.01, 1.68], "contra_grupo": -0.39, "rango95_grupo": [-2.24, 1.28], "sin_comision_contra_grupo": -0.39, "ruedas": 20.0, "peor5": -51.71, "mejor": 39.7}
+@@ ARGENTINAS FIN K5 SENAL 60 {"casos": 97, "ganan_pct": 27.84, "neto": -8.06, "rango95": [-17.94, -0.9], "contra_grupo": 1.07, "rango95_grupo": [-2.13, 3.74], "sin_comision_contra_grupo": 1.07, "ruedas": 60.0, "peor5": -57.49, "mejor": 76.27}
+@@ ARGENTINAS TRAMPOSA K5 SENAL 20 {"casos": 232, "ganan_pct": 53.45, "neto": 4.18, "rango95": [-0.65, 9.35], "contra_grupo": -2.48, "rango95_grupo": [-4.12, -0.8], "sin_comision_contra_grupo": -1.28, "ruedas": 20.0, "peor5": -28.34, "mejor": 71.26}
+@@ ARGENTINAS TRAMPOSA K5 SENAL 60 {"casos": 232, "ganan_pct": 47.84, "neto": 2.8, "rango95": [-7.31, 13.76], "contra_grupo": -4.01, "rango95_grupo": [-7.0, -1.62], "sin_comision_contra_grupo": -2.81, "ruedas": 60.0, "peor5": -51.28, "mejor": 133.77}
+@@ ARGENTINAS TRAMPOSA K5 PLAN {"casos": 232, "ganan_pct": 28.02, "neto": 3.51, "rango95": [-0.56, 8.7], "contra_grupo": -1.89, "rango95_grupo": [-3.61, 0.05], "sin_comision_contra_grupo": -0.69, "ruedas": 16.0, "peor5": -11.59, "mejor": 87.06}
+@@ ARGENTINAS TRAMPOSA K5 PLAN_AUTOR {"casos": 232, "ganan_pct": 31.9, "neto": 4.78, "rango95": [0.34, 10.12], "contra_grupo": -1.9, "rango95_grupo": [-3.9, -0.01], "sin_comision_contra_grupo": -0.7, "ruedas": 17.0, "peor5": -16.37, "mejor": 87.06}
