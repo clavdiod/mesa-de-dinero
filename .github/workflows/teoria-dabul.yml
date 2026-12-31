@@ -18,7 +18,7 @@ jobs:
       - run: pip install -r requirements.txt pandas scikit-learn
       - run: |
           mkdir -p scripts/resultados
-          S=teoria_dabul_30; PYTHONPATH=. python -W ignore scripts/$S.py > scripts/resultados/${S}_salida.txt 2>&1 || true
+          S=explorar_arg; PYTHONPATH=. python -W ignore scripts/$S.py > scripts/resultados/${S}_salida.txt 2>&1 || true
           cat scripts/resultados/${S}_salida.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
