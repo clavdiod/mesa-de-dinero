@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-108 ideas: 101 no funcionaron y 7 no se pudieron probar.
+109 ideas: 102 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -183,6 +183,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: la comisión baja a casi cero y hay más años de velas de 1 hora
 - Fuente: rama claude/prueba-tortugas-oro · scripts/resultados/tortugas_oro.md
+
+**Sector fuerte primero y después sus papeles más fuertes, solo o con el plan swing completo (base angosta que se quiebra con volumen, mercado a favor, alarma a 4%, un tercio a +15% y el resto con la media de 10; guía Swing Niveshak de un tweet de @jasoniba95)** (31/12/2026)
+
+- Dónde: CEDEARs de empresas del S&P 500 desde 12/2016 (157 papeles, 121 compras del plan) y S&P 500 fuera de CEDEARs desde 2003 (340 papeles, 413 compras)
+- El número: Plan completo, neto por compra: -1,40% (rango -2,45 a -0,40) y -1,51% (-2,02 a -0,96); contra el grupo -1,93 y -1,85; sin comisión -0,73 y -0,65. Ganan 27 y 24 de cada 100. Sin pedir sector: -1,41% y -1,30%. Solo sector y papel fuertes, a 60 ruedas: +2,96% y +1,79%, pero -1,04 (-1,73 a -0,34) y -1,74 (-2,16 a -1,34) contra el grupo.
+- Qué quedó: No se agrega. El sector líder sigue solo como confirmación
+- Volver a probar si: hay datos dentro del día o una regla distinta
+- Fuente: rama claude/prueba-plan-sector · scripts/resultados/plan_sector.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 

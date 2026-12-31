@@ -975,3 +975,12 @@
   quedo: No se agrega. Sigue el tope de 8%
   volver_si: la comisión baja a cerca de 0,1% y hay datos dentro del día
   fuente: rama claude/prueba-alarma-1 · scripts/resultados/alarma_1.md
+- fecha: '2026-12-31'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Sector fuerte primero y después sus papeles más fuertes, solo o con el plan swing completo (base angosta que se quiebra con volumen, mercado a favor, alarma a 4%, un tercio a +15% y el resto con la media de 10; guía Swing Niveshak de un tweet de @jasoniba95)
+  donde: CEDEARs de empresas del S&P 500 desde 12/2016 (157 papeles, 121 compras del plan) y S&P 500 fuera de CEDEARs desde 2003 (340 papeles, 413 compras)
+  numero: 'Plan completo, neto por compra: -1,40% (rango -2,45 a -0,40) y -1,51% (-2,02 a -0,96); contra el grupo -1,93 y -1,85; sin comisión -0,73 y -0,65. Ganan 27 y 24 de cada 100. Sin pedir sector: -1,41% y -1,30%. Solo sector y papel fuertes, a 60 ruedas: +2,96% y +1,79%, pero -1,04 (-1,73 a -0,34) y -1,74 (-2,16 a -1,34) contra el grupo.'
+  quedo: No se agrega. El sector líder sigue solo como confirmación
+  volver_si: hay datos dentro del día o una regla distinta
+  fuente: rama claude/prueba-plan-sector · scripts/resultados/plan_sector.md
