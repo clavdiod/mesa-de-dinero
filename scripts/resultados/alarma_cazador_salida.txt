@@ -1,0 +1,45 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS {"papeles": 352, "desde": "2017-01-03", "hasta": "2026-12-31"}
+@@ VERIFICA {"planes": 372, "distintos": 0}
+@@ CEDEARS {"compras": 954, "distintas_del_simulador_verificado": 0}
+@@ CEDEARS HOY {"dif": 0.0, "rango": [0, 0], "por_riesgo": 0.0, "por_tercio": [0.0, 0.0, 0.0], "neto": 6.15, "ganan": 49.0, "ventaja_contra_grupo": [2.55, [0.07, 5.06]], "peor5_promedio": -34.81, "alarma_a_pct": 15.0, "saltan": 38.0, "ruedas": 46.0, "neto_por_riesgo": 0.306, "peor5_por_riesgo": -1.3}
+@@ CEDEARS X1.5 {"dif": 0.01, "rango": [-0.66, 0.76], "por_riesgo": -0.039, "por_tercio": [0.71, -0.34, -0.35], "neto": 6.84, "ganan": 53.0, "ventaja_contra_grupo": [2.56, [-0.13, 5.29]], "peor5_promedio": -42.87, "alarma_a_pct": 22.4, "saltan": 21.0, "ruedas": 53.0, "neto_por_riesgo": 0.218, "peor5_por_riesgo": -1.17}
+@@ CEDEARS X2 {"dif": -0.12, "rango": [-0.9, 0.71], "por_riesgo": -0.053, "por_tercio": [0.44, -0.49, -0.31], "neto": 7.14, "ganan": 54.0, "ventaja_contra_grupo": [2.43, [-0.32, 5.24]], "peor5_promedio": -46.0, "alarma_a_pct": 29.9, "saltan": 11.0, "ruedas": 57.0, "neto_por_riesgo": 0.171, "peor5_por_riesgo": -1.11}
+@@ CEDEARS SIN {"dif": -0.13, "rango": [-0.89, 0.67], "por_riesgo": -0.045, "por_tercio": [0.13, -0.14, -0.38], "neto": 7.37, "ganan": 55.0, "ventaja_contra_grupo": [2.42, [-0.24, 5.18]], "peor5_promedio": -47.73, "alarma_a_pct": 100.0, "saltan": 0.0, "ruedas": 59.0, "neto_por_riesgo": 0.074, "peor5_por_riesgo": -0.48}
+@@ CEDEARS VWAP {"dif": -2.59, "rango": [-4.67, -0.48], "por_riesgo": -0.094, "por_tercio": [-3.12, 0.27, -4.93], "neto": 0.29, "ganan": 27.0, "ventaja_contra_grupo": [-0.05, [-1.05, 1.06]], "peor5_promedio": -14.29, "alarma_a_pct": 15.0, "saltan": 97.0, "ruedas": 7.0, "neto_por_riesgo": 0.001, "peor5_por_riesgo": -0.74}
+@@ SP500 {"papeles": 341, "desde": "2002-01-02", "hasta": "2026-12-31"}
+@@ VERIFICA {"planes": 366, "distintos": 0}
+@@ SP500 {"compras": 1780, "distintas_del_simulador_verificado": 0}
+@@ SP500 HOY {"dif": 0.0, "rango": [0, 0], "por_riesgo": 0.0, "por_tercio": [0.0, 0.0, 0.0], "neto": 3.8, "ganan": 56.0, "ventaja_contra_grupo": [0.46, [-0.63, 1.62]], "peor5_promedio": -26.54, "alarma_a_pct": 12.0, "saltan": 30.0, "ruedas": 51.0, "neto_por_riesgo": 0.194, "peor5_por_riesgo": -1.35}
+@@ SP500 X1.5 {"dif": 0.19, "rango": [-0.12, 0.53], "por_riesgo": 0.027, "por_tercio": [0.31, 0.15, 0.13], "neto": 4.35, "ganan": 59.0, "ventaja_contra_grupo": [0.66, [-0.52, 1.83]], "peor5_promedio": -31.79, "alarma_a_pct": 18.0, "saltan": 16.0, "ruedas": 57.0, "neto_por_riesgo": 0.152, "peor5_por_riesgo": -1.2}
+@@ SP500 X2 {"dif": 0.02, "rango": [-0.35, 0.41], "por_riesgo": 0.034, "por_tercio": [-0.02, 0.1, 0.0], "neto": 4.31, "ganan": 60.0, "ventaja_contra_grupo": [0.49, [-0.74, 1.73]], "peor5_promedio": -36.3, "alarma_a_pct": 24.0, "saltan": 9.0, "ruedas": 59.0, "neto_por_riesgo": 0.114, "peor5_por_riesgo": -1.12}
+@@ SP500 SIN {"dif": 0.14, "rango": [-0.27, 0.56], "por_riesgo": 0.079, "por_tercio": [0.0, 0.23, 0.19], "neto": 4.51, "ganan": 60.0, "ventaja_contra_grupo": [0.6, [-0.63, 1.85]], "peor5_promedio": -38.37, "alarma_a_pct": 100.0, "saltan": 0.0, "ruedas": 61.0, "neto_por_riesgo": 0.045, "peor5_por_riesgo": -0.38}
+@@ SP500 VWAP {"dif": -1.51, "rango": [-2.51, -0.53], "por_riesgo": -0.029, "por_tercio": [-1.05, -0.24, -3.23], "neto": -0.77, "ganan": 23.0, "ventaja_contra_grupo": [-1.04, [-1.5, -0.49]], "peor5_promedio": -11.16, "alarma_a_pct": 12.0, "saltan": 97.0, "ruedas": 8.0, "neto_por_riesgo": -0.074, "peor5_por_riesgo": -0.63}
+@@ SP400 {"papeles": 387, "desde": "2002-01-02", "hasta": "2026-12-31"}
+@@ VERIFICA {"planes": 316, "distintos": 0}
+@@ SP400 {"compras": 2271, "distintas_del_simulador_verificado": 0}
+@@ SP400 HOY {"dif": 0.0, "rango": [0, 0], "por_riesgo": 0.0, "por_tercio": [0.0, 0.0, 0.0], "neto": 2.55, "ganan": 49.0, "ventaja_contra_grupo": [-0.67, [-1.54, 0.27]], "peor5_promedio": -30.29, "alarma_a_pct": 13.8, "saltan": 36.0, "ruedas": 50.0, "neto_por_riesgo": 0.139, "peor5_por_riesgo": -1.31}
+@@ SP400 X1.5 {"dif": 0.26, "rango": [-0.03, 0.55], "por_riesgo": 0.036, "por_tercio": [0.43, 0.39, -0.03], "neto": 3.24, "ganan": 54.0, "ventaja_contra_grupo": [-0.41, [-1.29, 0.48]], "peor5_promedio": -36.25, "alarma_a_pct": 20.7, "saltan": 18.0, "ruedas": 57.0, "neto_por_riesgo": 0.123, "peor5_por_riesgo": -1.15}
+@@ SP400 X2 {"dif": 0.31, "rango": [-0.01, 0.65], "por_riesgo": 0.049, "por_tercio": [0.53, 0.39, 0.01], "neto": 3.31, "ganan": 54.0, "ventaja_contra_grupo": [-0.36, [-1.22, 0.56]], "peor5_promedio": -40.83, "alarma_a_pct": 27.6, "saltan": 9.0, "ruedas": 60.0, "neto_por_riesgo": 0.095, "peor5_por_riesgo": -1.09}
+@@ SP400 SIN {"dif": 0.37, "rango": [0.0, 0.74], "por_riesgo": 0.077, "por_tercio": [0.78, 0.25, 0.07], "neto": 3.52, "ganan": 55.0, "ventaja_contra_grupo": [-0.31, [-1.18, 0.63]], "peor5_promedio": -42.27, "alarma_a_pct": 100.0, "saltan": 0.0, "ruedas": 62.0, "neto_por_riesgo": 0.035, "peor5_por_riesgo": -0.42}
+@@ SP400 VWAP {"dif": -0.46, "rango": [-1.25, 0.29], "por_riesgo": -0.001, "por_tercio": [-0.45, 0.01, -0.93], "neto": -0.75, "ganan": 23.0, "ventaja_contra_grupo": [-1.13, [-1.53, -0.71]], "peor5_promedio": -12.19, "alarma_a_pct": 13.8, "saltan": 97.0, "ruedas": 8.0, "neto_por_riesgo": -0.052, "peor5_por_riesgo": -0.65}
+@@ VARA X1.5 {"1_mejor": false, "2_nunca_peor": true, "3_por_riesgo": false, "pasa": false}
+@@ VARA X2 {"1_mejor": false, "2_nunca_peor": true, "3_por_riesgo": false, "pasa": false}
+@@ VARA VWAP {"1_mejor": false, "2_nunca_peor": false, "3_por_riesgo": false, "pasa": false}
+segundos 54
