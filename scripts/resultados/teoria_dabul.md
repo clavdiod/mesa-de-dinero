@@ -54,3 +54,16 @@ Reglas: scripts/teoria_dabul_30.py. Salida: teoria_dabul_30_salida.txt. v1 sin t
 - Los 17 se eligieron por conocidos (NVDA, TSLA, AMZN): su plata está inflada por ser ganadores vistos desde hoy. El número a mirar es el de todos.
 - Papel por papel la suba avisó mejor en 18 de 30. Con esta medida NVDA y VIST pasan a favor y JPM y XOM en contra (antes se comparaba contra un día cualquiera del papel): de a uno, el dato es frágil.
 - ¿Se repite en el mismo papel? Acierto hasta 2002 contra desde 2019: relación 0,06 (-0,19 a +0,31). No. Plata: 0,44 (0,05 a 0,71), pero puede ser que hay papeles que suben más que el grupo con o sin aviso; sin probar.
+
+# Acciones argentinas, 2000-2026 (30/12/2026)
+
+Reglas, escritas antes de mirar: scripts/teoria_dabul_arg.py. Salida: teoria_dabul_arg_salida.txt. IOL (96 consultas en total con el sondeo; quedaron 13.277) y Yahoo, en dólares CCL. 73 papeles con datos, 62 operables; 5 ya no cotizan (TS, PSUR, INDU, CAPU, IRCP).
+
+- La v1 tal cual, 2001-2026: suba 12,3% con aviso / 11,4% (+0,95; -0,01 a +2,06): NO avisa. Meseta 35,4% / 32,8% (+2,6; +1,1 a +3,9): avisa. Baja: no. Plata: ninguna. Desde 2019 la suba da 0,0.
+- Teoría propia (aprendió 2001-2013, examen desde 4/2014): ninguna etapa pasa, ni con modelo ni con regla, ni con US$ 20.000 ni 100.000 por día.
+- Se mueven en bloque: el día solo explica 45% de las bajas (CEDEARs 23%), 24% de las subas (8%) y 22% de las mesetas (13%). Relación mediana entre papeles 0,57 contra 0,27.
+- El momento del país, seis condiciones. SIRVEN dos, y solo para las bajas del promedio argentino a 60 ruedas:
+  promedio debajo de su media de 200: baja fuerte 28,4% contra 11,0% (rango de la diferencia 2,9 a 31,6; mitades 23 y 10);
+  riesgo país arriba de su promedio de 250: 27,9% contra 9,8% (4,1 a 32,3; mitades 23 y 12).
+  Ninguna anuncia la suba. Lo que rindió después (+5,4% contra -1,2%) no alcanza para probar que venda o compre mejor (rango -4 a +16).
+- Límites: 26 subas y 23 bajas del promedio en 26 años, son pocas. Faltan la mayoría de las que quebraron. MIRG perdió su historia por una división de acciones mal cargada en las dos fuentes; VALO, antes de 2017.
