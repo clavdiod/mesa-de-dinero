@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-104 ideas: 97 no funcionaron y 7 no se pudieron probar.
+105 ideas: 98 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -693,6 +693,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 26/12/2026
 
 ## Corto plazo, miedo y contexto
+
+**Comprar el SPY cuando el miedo está caro (VIX muy por encima de lo que el S&P se movió de verdad, entre el 20% más alto de su historia; salió de una guía de opciones de un tweet de @ViveKSingh_DC)** (31/12/2026)
+
+- Dónde: SPY 1993-2009 y 2010-2026, 42 compras en cada época, a 60 ruedas, sin alarma y con alarma de 8% y 15%; además S&P 500, CEDEARs y S&P 500 fuera de CEDEARs
+- El número: Una compra por señal, neto, contra comprar cualquier día: 1993-2009 -0,18% y +0,40%; 2010-2026 +2,14% y +1,70% (el azar iguala 27 de cada 100 veces). Con alarma tampoco. El promedio por día engaña: +5,54% contra +2,48% desde 2010, porque cuenta muchas veces los episodios largos. Papeles en tendencia: CEDEARs +1,73 (rango +0,74 a +2,61) y S&P +0,75 (-0,03 a +1,46).
+- Qué quedó: No se agrega. Para juzgar una señal de compra, medir una compra por episodio y no todos los días
+- Volver a probar si: hay datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-miedo-caro · scripts/resultados/miedo_caro.md
 
 **Contar hechos y no titulares en las noticias de cada papel (que cinco diarios con la misma noticia sumen una sola)** (29/12/2026)
 

@@ -939,3 +939,12 @@
   quedo: Sigue la regla. Tampoco es una ventaja probada, porque en días tranquilos el límite más abajo da casi lo mismo
   volver_si: hay datos dentro del día o una regla distinta
   fuente: rama claude/prueba-no-perseguir · scripts/resultados/no_perseguir.md
+- fecha: '2026-12-31'
+  tema: Corto plazo, miedo y contexto
+  estado: no funcionó
+  idea: Comprar el SPY cuando el miedo está caro (VIX muy por encima de lo que el S&P se movió de verdad, entre el 20% más alto de su historia; salió de una guía de opciones de un tweet de @ViveKSingh_DC)
+  donde: SPY 1993-2009 y 2010-2026, 42 compras en cada época, a 60 ruedas, sin alarma y con alarma de 8% y 15%; además S&P 500, CEDEARs y S&P 500 fuera de CEDEARs
+  numero: 'Una compra por señal, neto, contra comprar cualquier día: 1993-2009 -0,18% y +0,40%; 2010-2026 +2,14% y +1,70% (el azar iguala 27 de cada 100 veces). Con alarma tampoco. El promedio por día engaña: +5,54% contra +2,48% desde 2010, porque cuenta muchas veces los episodios largos. Papeles en tendencia: CEDEARs +1,73 (rango +0,74 a +2,61) y S&P +0,75 (-0,03 a +1,46).'
+  quedo: No se agrega. Para juzgar una señal de compra, medir una compra por episodio y no todos los días
+  volver_si: hay datos nuevos o una regla distinta
+  fuente: rama claude/prueba-miedo-caro · scripts/resultados/miedo_caro.md
