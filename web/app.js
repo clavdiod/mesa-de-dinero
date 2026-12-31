@@ -1004,6 +1004,14 @@ function pintarAnticipos() {
 }
 
 // 29/12: noticias de los últimos 100 días sobre quien tiene que pagar (mesa/agentes/noticias_pagador.py)
+// 31/12: el visto del supervisor y del auditor en los bonos de provincias (mesa/agentes/provincias.py)
+function controlProvincia(x) {
+  const c = x.control; if (!c) return "";
+  const min = x.lamina_minima ? `Mínimo ${num(x.lamina_minima, 0)} nominales. ` : "Mínimo sin confirmar: miralo en tu bróker. ";
+  const mala = `Si el riesgo país sube 400 puntos, en un año quedarías cerca de ${c.si_sube_riesgo > 0 ? "+" : ""}${num(c.si_sube_riesgo, 1)}%.`;
+  return c.ok ? `<p>✅ <b>Supervisor y auditor de acuerdo.</b> <span class="tenue">${min}${mala}</span></p>`
+    : `<p>⏸ <b>Por ahora no:</b> ${esc([...c.supervisor, ...c.auditor].join("; "))}. <span class="tenue">${min}${mala}</span></p>`;
+}
 function noticiasPagador(x, corto) {
   const n = x.noticias; if (!n) return "";
   if (n.serias?.length) return `<div class="aviso-vol">⚠️ <b>Noticias serias:</b> ${n.serias.slice(0, corto ? 1 : 4).map((t) => { const u = /^https?:/.test(t.link || "") ? t.link : "";
@@ -1049,7 +1057,7 @@ function engancharCalcON() {
 
 // ---------- renta fija para cobrar: ONs y bonos con cronograma ----------
 function pintarRentaFija() {
-  const r = ESTADO.estado?.renta_fija || {}, l = [...(r.ons || []), ...(r.soberanos || []), ...(r.pesos || [])];
+  const r = ESTADO.estado?.renta_fija || {}, l = [...(r.ons || []), ...(r.provincias || []), ...(r.soberanos || []), ...(r.pesos || [])];
   if (!l.length) { $("#renta-fija").innerHTML = ""; return; }
   const card = (x) => { const e = x.ejemplo || {}, ars = x.grupo === "pesos";
     const usd = (v) => (ars ? "$ " + num(v, 0) : "US$ " + num(v, 2));
@@ -1062,7 +1070,7 @@ function pintarRentaFija() {
       <p class="tenue">Precio de venta hoy <b>${ars ? "$ " + num(x.precio, 2) : "US$ " + num(x.precio, 2)}</b> cada 100 nominales${ars ? " (en pesos)" : " (MEP, línea D)"}. Riesgo ${esc(x.riesgo)}. ${x.tasa_txt ? esc(x.tasa_txt) + "." : ""} ${x.ya_tenes ? "<b>Ya lo tenés.</b>" : ""}
       ${x.grupo === "ons" ? `${x.ley ? `Ley: ${esc(x.ley)}. ` : ""}${x.lamina_minima ? `Mínimo ${num(x.lamina_minima, 0)} nominales. ` : "Mínimo sin confirmar: miralo en tu bróker. "}${x.parecidas ? `Contra ${x.parecidas.n} parecidas (rinden ${num(x.parecidas.mediana, 1)}%): ${num(Math.abs(x.parecidas.diferencia), 1)} puntos ${x.parecidas.diferencia >= 0 ? "más" : "menos"}${x.parecidas.demasiado ? ". <b>⚠️ Rinde demasiado: preguntate por qué</b>" : ""}.` : ""}` : ""}
       ${x.tasa_txt ? "" : `Rinde ${num(x.renta_actual_pct, 1)}% por año solo en cupones; la TIR suma además la diferencia hasta cobrar los 100 al final.`}</p>
-      ${noticiasPagador(x)}
+      ${controlProvincia(x)}${noticiasPagador(x)}
       <p><b>Con ${usd(e.monto)}</b> comprás unos <b>${num(e.nominales, 0)} nominales</b> (${usd(e.costo)}, más ~0,6% de comisión). En los próximos 12 meses cobrás <b>${usd(e.cobras_12m)}</b>; hasta el final, <b>${usd(e.cobras_total)}</b>.</p>
       <div class="tabla-scroll"><table><tr><th>Fecha</th><th class="n">Renta</th><th class="n">Amortización</th><th class="n">Cobrás</th></tr>${filas}</table></div></details>`; };
   $("#renta-fija").innerHTML = `<h2>💵 Para cobrar · ONs y bonos <span class="hora">· ${esc(fecha(r.fecha))}</span></h2><div class="card eco">
@@ -1073,6 +1081,7 @@ function pintarRentaFija() {
       <label>Tengo <select name="tengo"><option value="USD" ${CALC_ON.tengo === "USD" ? "selected" : ""}>dólares MEP</option><option value="ARS" ${CALC_ON.tengo === "ARS" ? "selected" : ""}>pesos</option></select></label>
       <label>Que pague en <select name="paga"><option value="USD" ${CALC_ON.paga === "USD" ? "selected" : ""}>dólares</option><option value="ARS" ${CALC_ON.paga === "ARS" ? "selected" : ""}>pesos</option></select></label></form><div id="calc-on-res"></div></details>
     ${(r.ons || []).length ? "<h3>Obligaciones negociables (empresas)</h3>" + r.ons.map(card).join("") : ""}
+    ${(r.provincias || []).length ? `<h3>Bonos de provincias</h3><p class="tenue">Vencen hasta en 9 años y se mueven con el riesgo país. La mesa te avisa solo si el supervisor y el auditor dan el ok.</p>` + r.provincias.map(card).join("") : ""}
     ${(r.soberanos || []).length ? "<h3>Bonos del Tesoro</h3>" + r.soberanos.map(card).join("") : ""}
     ${(r.lecaps || []).length ? `<h3>En pesos, pago único (LECAP y BONCAP)</h3><p class="tenue">Tasa fija: pagan todo junto al vencimiento. TEM = lo que rinde por mes.
       ${r.lecaps[0].inflacion_mensual_esperada != null ? `Inflación esperada (REM del BCRA): <b>${num(r.lecaps[0].inflacion_mensual_esperada, 2)}% por mes</b>. Si la TEM le gana, ganás contra la inflación.` : ""}</p>

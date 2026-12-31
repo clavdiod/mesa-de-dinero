@@ -21,6 +21,7 @@ from math import ceil
 
 MIN_TIR, MAX_TIR = 3.0, 16.0
 MAX_ANIOS_ON = 7.0      # ONs en dólares (los soberanos siguen en 6)
+MAX_ANIOS_PRO = 9.0     # 31/12: bonos de provincias (Santa Fe, Córdoba y San Juan vencen en 2034 y 2035)
 PLAZO_PARECIDO = 1.5    # años de duration de diferencia para considerarlas parecidas
 RINDE_DEMASIADO = 2.0   # puntos de TIR sobre la mediana de las parecidas
 
@@ -31,6 +32,14 @@ def minimos() -> dict[str, int]:
     from ..nucleo.config import RAIZ
     d = yaml.safe_load((RAIZ / "config" / "ons_minimos.yaml").read_text(encoding="utf-8")) or {}
     return {str(k).upper(): int(v) for k, v in (d.get("minimos") or {}).items()}
+
+
+def minimos_provincias() -> dict[str, int]:
+    """31/12: mínimo de compra de los bonos de provincias (clave: ticker en pesos, ej. SFD34). Solo los confirmados."""
+    import yaml
+    from ..nucleo.config import RAIZ
+    d = yaml.safe_load((RAIZ / "config" / "ons_minimos.yaml").read_text(encoding="utf-8")) or {}
+    return {str(k).upper(): int(v) for k, v in (d.get("provincias") or {}).items()}
 
 
 def comparar_parecidas(ons: list[dict]) -> None:
@@ -190,10 +199,14 @@ def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[s
     """panel: {tk: [ultimo, var, compra, venta, grupo]}. flujos: {tk: {...MAE}}. soberanos: flujos_bonos()."""
     liq = liquidacion(hoy)
     malas, tengo = malas or set(), tengo or set()
-    lams = minimos()
+    lams, lams_pro = minimos(), minimos_provincias()
     cand = []
     for tk, p in panel.items():
-        if not p or len(p) < 5 or p[4] not in ("ons", "soberanos") or not tk.endswith("D"):
+        if not p or len(p) < 5 or p[4] not in ("ons", "soberanos", "bonos") or not tk.endswith("D"):
+            continue
+        # 31/12: bonos de provincias, aparte de los del Tesoro (BYMA los marca "pro"; en data912 vienen en el grupo "bonos")
+        pro = p[4] != "ons" and str((soberanos.get(tk) or {}).get("segmento") or "") == "pro"
+        if p[4] == "bonos" and not pro:
             continue
         ult, compra, venta = p[0], p[2], p[3]
         if not compra or not venta or not (30 <= venta <= 130):
@@ -202,7 +215,7 @@ def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[s
         if spread > 2:
             continue
         base = tk[:-1]
-        f = soberanos.get(tk) or soberanos.get(base) if p[4] == "soberanos" else (flujos.get(tk) or flujos.get(base + "O"))
+        f = (soberanos.get(tk) or soberanos.get(base)) if p[4] != "ons" else (flujos.get(tk) or flujos.get(base + "O"))
         if not f or not f.get("flujos"):
             continue
         mon = str(f.get("moneda") or "USD").upper()
@@ -211,11 +224,15 @@ def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[s
         x = analizar(tk, float(venta), f, liq)
         if not x:
             continue
-        x.update(grupo=p[4], compra=compra, spread_pct=round(spread, 2), riesgo=_riesgo(x["tir"]),
+        x.update(grupo="provincias" if pro else p[4], compra=compra, spread_pct=round(spread, 2), riesgo=_riesgo(x["tir"]),
                  emisor=("Tesoro Nacional" if p[4] == "soberanos" else _emisor(x["descripcion"], tk)), ya_tenes=base in tengo or tk in tengo,
                  ley=f.get("ley"), sector=f.get("sector"), lamina_minima=lams.get(base) if p[4] == "ons" else None)
+        if pro:
+            b = f.get("base") or tk
+            x.update(base=b, emisor=str(f.get("emisor") or b), descripcion=f"Provincia: {str(f.get('emisor') or b).title()}", lamina_minima=lams_pro.get(b),
+                     tir_byma=f.get("tir"), residual=round(sum(q["amortizacion"] for q in x["cronograma"]), 4), ya_tenes=bool({b, tk, base} & tengo))
         x["motivos_fuera"] = [m for m, c in (
-            (f"vence en {x['anios']} años", not (0.5 <= x["anios"] <= (MAX_ANIOS_ON if p[4] == "ons" else 6))),
+            (f"vence en {x['anios']} años", not (0.5 <= x["anios"] <= (MAX_ANIOS_PRO if pro else MAX_ANIOS_ON if p[4] == "ons" else 6))),
             (f"pago {x['frecuencia']}", x["frecuencia"] in ("anual", "pago único al vencimiento", "irregular")),
             (f"TIR {x['tir']}% fuera de rango", not (MIN_TIR <= x["tir"] <= MAX_TIR)),
             ("calificación en baja", tk in malas or base in malas)) if c]
@@ -258,6 +275,8 @@ def proponer(panel: dict, flujos: dict, soberanos: dict, hoy: date, malas: set[s
         return out
     return {"fecha": hoy.isoformat(), "liquida": liq.isoformat(), "analizados": len(cand), "aptos": len(ok),
             "ons": mejores("ons", n_ons), "soberanos": mejores("soberanos", n_sob), "pesos": mejores("pesos", 5),
+            "provincias": mejores("provincias", 6), "provincias_mias": [x for x in cand if x["grupo"] == "provincias" and x["ya_tenes"]],
+            "ons_aptas": [{"tir": x["tir"], "duration": x["duration"]} for x in ok if x["grupo"] == "ons"],
             "pesos_vistos": [{k: x.get(k) for k in ("ticker", "descripcion", "precio", "tir", "frecuencia", "tasa", "vence", "motivos_fuera")} for x in cand if x["grupo"] == "pesos"]}
 
 

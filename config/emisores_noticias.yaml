@@ -12,3 +12,14 @@ emisores:
   RIVER PLATE: {buscar: '"River Plate" (deuda OR balance OR "obligación negociable" OR finanzas)', titulo: [River]}
   CDAD. DE CÓRDOBA: {buscar: '"Municipalidad de Córdoba" (deuda OR bono OR letras OR calificación)', titulo: [Municipalidad de Córdoba, Córdoba, Passerini]}
   LEDESMA: {buscar: 'Ledesma (ingenio OR azúcar OR papel OR balance OR Blaquier)', titulo: [Ledesma], sin: [LIBRA, Casación, juez, jueza, camarista]}
+  # 31/12: provincias (la descripción empieza con "Provincia:"). La frase del nombre evita que entre cualquier noticia local.
+  "Provincia: Santa Fe": {buscar: '"Santa Fe" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Santa Fe], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Cordoba": {buscar: '"Córdoba" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Córdoba], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: San Juan": {buscar: '"San Juan" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [San Juan], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Neuquen": {buscar: '"Neuquén" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Neuquén], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Mendoza": {buscar: '"Mendoza" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Mendoza], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Entre Rios": {buscar: '"Entre Ríos" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Entre Ríos], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Chubut": {buscar: '"Chubut" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Chubut], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Salta": {buscar: '"Salta" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Salta], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: Buenos Aires": {buscar: '"Buenos Aires" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Buenos Aires], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}
+  "Provincia: C.A.B.A": {buscar: '"Ciudad de Buenos Aires" (bono OR deuda OR vencimiento OR calificación) provincia', titulo: [Ciudad de Buenos Aires], exige: [bono, bonos, deuda, default, calificación, vencimiento, vencimientos, acreedores, canje]}

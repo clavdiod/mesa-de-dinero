@@ -25,6 +25,7 @@ MOTIVOS = [  # (motivo, patrón) en orden de gravedad; sobre el titular sin tild
     ("perdió plata o ventas", r"perdi\w* (?:\w+ ){0,3}(?:\$|u\$s|us\$|usd|millon)|perdidas? (?:\w+ ){0,3}(?:\$|u\$s|us\$|usd|millon|record|operativ|net)|"
                               r"(?:caida|desplome|derrumbe) (?:\w+ ){0,2}ventas|cierr\w* (?:\w+ ){0,2}planta|despidos? masiv"),
 ]
+SOLO_EMPRESAS = ("accidente grave", "problema con la Justicia", "perdió plata o ventas")  # en una provincia no dicen si paga
 _MOTIVOS = [(m, re.compile(p)) for m, p in MOTIVOS]
 # lo mismo dicho al revés no es una mala noticia
 _BUENO = re.compile(r"evit\w* (?:el |la |un |una )?(?:default|quiebra|concurso)|sal(?:e|io|ir) del? (?:default|concurso)|levant\w* (?:el |la )?(?:embargo|concurso)|"
@@ -66,11 +67,12 @@ def motivo(titulo: str) -> str | None:
     return next((m for m, p in _MOTIVOS if p.search(t)), None)
 
 
-def clasificar(titulares: list[dict], palabras: list[str], sin: list[str] | None = None) -> list[dict]:
-    """Solo los titulares serios y que nombran al emisor, del más nuevo al más viejo, sin repetidos."""
+def clasificar(titulares: list[dict], palabras: list[str], sin: list[str] | None = None, exige: list[str] | None = None) -> list[dict]:
+    """Solo los titulares serios y que nombran al emisor, del más nuevo al más viejo, sin repetidos.
+    exige (31/12, provincias): además tiene que hablar de su deuda; un incendio o un allanamiento en Santa Fe no es que Santa Fe no pague."""
     def _pal(ps):
         return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(_plano(p)) for p in ps) + r")(?!\w)")
-    pat, otro = _pal(palabras), _pal(sin) if sin else None
+    pat, otro, deuda = _pal(palabras), _pal(sin) if sin else None, _pal(exige) if exige else None
     out, vistos = [], set()
     for n in sorted(titulares, key=lambda x: x.get("fecha") or "", reverse=True):
         t = re.sub(r"\s+-\s+[^-]{2,60}$", "", n.get("titulo") or "")  # Google agrega " - Medio"
@@ -78,8 +80,10 @@ def clasificar(titulares: list[dict], palabras: list[str], sin: list[str] | None
         if k in vistos or not pat.search(_plano(t)) or (otro and otro.search(_plano(t))):
             continue
         vistos.add(k)
+        if deuda and not deuda.search(_plano(t)):
+            continue
         m = motivo(t)
-        if m:
+        if m and not (deuda and m in SOLO_EMPRESAS):
             out.append({"titulo": t[:180], "link": n.get("link"), "fecha": (n.get("fecha") or "")[:10], "motivo": m})
     return out
 
@@ -93,7 +97,7 @@ def agregar(prop: dict, buscar=None, tope: float = TOPE_SEG) -> dict:
         def buscar(q: str) -> list[dict]:
             return [n for c in (q, f"{q} {PROBLEMAS}") for n in buscar_noticias(f"{c} when:{DIAS}d", horas=DIAS * 24, max_items=100)]
     conf, cache, t0 = _config(), {}, time.monotonic()
-    for g in ("ons", "pesos"):
+    for g in ("ons", "pesos", "provincias", "provincias_mias"):
         for x in prop.get(g) or []:
             q = a_quien_buscar(x.get("descripcion") or "", conf)
             if not q:
@@ -103,7 +107,7 @@ def agregar(prop: dict, buscar=None, tope: float = TOPE_SEG) -> dict:
                 if time.monotonic() - t0 < tope:
                     try:
                         tit = buscar(q["buscar"])
-                        ser = clasificar(tit, q["titulo"], q.get("sin"))
+                        ser = clasificar(tit, q["titulo"], q.get("sin"), q.get("exige"))
                         # sin ningún titular no se distingue "no hay noticias" de "no contestó": queda n=0 y la web lo aclara
                         res = {"revisado": True, "n": len(tit), "serias": ser[:4], "grave": len(ser) >= 2}
                     except Exception as ex:

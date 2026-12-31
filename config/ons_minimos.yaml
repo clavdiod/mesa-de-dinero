@@ -7,3 +7,8 @@ minimos:
   # Estas dos, del suplemento de prospecto y del aviso de suscripción de cada una (leídos el 29/12/2026): se compran de a 1 nominal.
   PQCT: 1       # PCR Clase T
   NPCE: 1       # Central Puerto Clase E
+
+# 31/12/2026: bonos de provincias. Clave: ticker en pesos. Fuente: El Cronista (nov-2026, mínimos de negociación en BYMA).
+provincias:
+  SFD34: 1000    # Santa Fe 2034
+  CO32: 10000    # Córdoba 2032

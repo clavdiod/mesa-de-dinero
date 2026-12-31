@@ -382,6 +382,14 @@ def diario(simular: bool = False) -> dict:
                 _np.agregar(prop_rf)
             except Exception as ex3:
                 print(f"[cierre] noticias de los que pagan: {ex3}")
+            try:  # 31/12: bonos de provincias, con visto del supervisor y del auditor; avisa solo si pasan los dos
+                from .agentes import provincias as _pro
+                from .nucleo.reloj import ahora as _ah
+                n_pro = _pro.correr(a, prop_rf, hoy, _ah().strftime("%H:%M"), (a.get("ui/panel") or {}).get("fecha"), malas_rf)
+                print(f"[cierre] provincias: {len(prop_rf.get('provincias') or [])} para mirar, {n_pro} avisos")
+            except Exception as ex6:
+                print(f"[cierre] provincias: {type(ex6).__name__}")
+            prop_rf.pop("ons_aptas", None)
             a.put("renta_fija/propuestas", prop_rf)
             try:  # 12/11: dólar, tasas e inflación esperada (banda, dólar futuro, CER contra LECAP)
                 from datetime import date as _d
