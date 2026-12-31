@@ -118,11 +118,25 @@ def hoy(nom, Q, fe, S, tks):
     dice("HOY " + nom, sorted(r))
 
 
+def largo(s):
+    """Velas diarias de Yahoo desde el principio (la mesa las pide recién desde 2000)."""
+    from datetime import datetime, timedelta
+    from urllib.parse import quote
+    from mesa.datos import gratis
+    for k in range(4):
+        try:
+            x = gratis._S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(s)}?period1=-1500000000&period2={int(time.time())}&interval=1d", headers=gratis._UA_JSON, timeout=40).json()["chart"]["result"][0]
+            q = x["indicators"]["quote"][0]; dia = lambda ts: (datetime(1970, 1, 1) + timedelta(seconds=ts + (x["meta"].get("gmtoffset") or 0))).date().isoformat()
+            return list({dia(ts): {"fecha": dia(ts), "o": q["open"][i] or c, "h": q["high"][i] or c, "l": q["low"][i] or c, "c": c} for i, ts in enumerate(x["timestamp"]) if (c := q["close"][i])}.values())
+        except Exception as e: print("reintento", s, type(e).__name__, flush=True); time.sleep(2 + k)
+    raise RuntimeError("Yahoo no dio " + s)
+
+
 def main():
     from mesa.datos import gratis
     from mesa.agentes import anticipadores as AA
     def ind(s, desde="0"):
-        v = [x for x in gratis.yahoo_ohlcv(s, "max") if x["fecha"] >= desde]; fe = [x["fecha"] for x in v]
+        v = [x for x in largo(s) if x["fecha"] >= desde]; fe = [x["fecha"] for x in v]
         P = {k: np.array([[x.get(c) or np.nan] for x in v], float) for k, c in zip("OHLC", "ohlc")}
         for k in "HL": P[k] = np.where(np.isfinite(P[k]), P[k], P["C"])
         P["H"], P["L"] = np.fmax(P["H"], P["C"]), np.fmin(P["L"], P["C"]); P["V"] = np.ones_like(P["C"]); return semanal(P, fe)
