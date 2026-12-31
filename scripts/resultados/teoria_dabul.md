@@ -67,3 +67,15 @@ Reglas, escritas antes de mirar: scripts/teoria_dabul_arg.py. Salida: teoria_dab
   riesgo país arriba de su promedio de 250: 27,9% contra 9,8% (4,1 a 32,3; mitades 23 y 12).
   Ninguna anuncia la suba. Lo que rindió después (+5,4% contra -1,2%) no alcanza para probar que venda o compre mejor (rango -4 a +16).
 - Límites: 26 subas y 23 bajas del promedio en 26 años, son pocas. Faltan la mayoría de las que quebraron. MIRG perdió su historia por una división de acciones mal cargada en las dos fuentes; VALO, antes de 2017.
+
+# Semáforo argentino con más historia: 1994-2026 (30/12/2026)
+
+Reglas, escritas antes de mirar: scripts/semaforo_arg_historia.py. Salida: semaforo_arg_historia_salida.txt. El Merval anterior a 11/2023 ya no está en Yahoo, IOL ni stooq: ese examen quedó sin datos.
+Se usó el promedio de ADR en dólares (2 papeles en 1994, 5 o 6 de 1995 a 2000). Las cuentas de las dos luces con ADR se agregaron después de la primera corrida, por esa falta.
+
+- EXAMEN NUEVO 11/1994-12/2000, índice bajo su media de 200: bajas fuertes 19,0% contra 16,8%, con las mitades de signo opuesto. No confirma la señal del índice en esos años (tampoco la desmiente: rango -25 a +28).
+- Toda la historia 1994-2026, índice bajo su media: 25,9% contra 11,6% (0,9 a 28,0).
+- Riesgo país arriba de su promedio de 250, 2000-2026: 30,0% contra 9,0% (7,5 a 35,3; mitades 24 y 15). Es la más firme.
+- Juntas, 2000-2026: ninguna 8,3%; una 17,1%; las dos 34,0% (las dos contra el resto: 5,4 a 40,6).
+- Peor 5% de los casos a 60 ruedas: -22% sin luces, -50% con las dos. El rendimiento promedio no se distingue (-3,5% contra +5,7%; -20 a +4).
+- Otros 13 países, solo el índice: más bajas bajo la media en 12, diferencia mediana 6 puntos.
