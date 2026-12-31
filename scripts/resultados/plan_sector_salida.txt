@@ -1,0 +1,11 @@
+@@ CEDEARS papeles 157
+@@ CEDEARS COMPLETO {"compras": 121, "ganan_pct": 27.27, "neto": -1.4, "rango95": [-2.45, -0.4], "contra_grupo": -1.93, "rango95_grupo": [-2.99, -0.92], "sin_comision_contra_grupo": -0.73, "ruedas": 8.0, "peor": -25.43, "mejor": 24.73}
+@@ CEDEARS SIN_SECTOR {"compras": 198, "ganan_pct": 25.25, "neto": -1.41, "rango95": [-2.27, -0.69], "contra_grupo": -1.75, "rango95_grupo": [-2.62, -0.96], "sin_comision_contra_grupo": -0.55, "ruedas": 8.0, "peor": -25.43, "mejor": 24.73}
+@@ CEDEARS SOLO_SECTOR_FUERTE 60 {"compras": 5034, "ganan_pct": 55.38, "neto": 2.96, "rango95": [1.27, 4.61], "contra_grupo": -1.04, "rango95_grupo": [-1.73, -0.34], "sin_comision_contra_grupo": 0.16, "ruedas": 60.0, "peor": -62.41, "mejor": 149.95}
+@@ CEDEARS SOLO_SECTOR_FUERTE 20 {"compras": 5034, "ganan_pct": 50.38, "neto": 0.34, "rango95": [-0.32, 1.03], "contra_grupo": -1.03, "rango95_grupo": [-1.36, -0.64], "sin_comision_contra_grupo": 0.17, "ruedas": 20.0, "peor": -41.42, "mejor": 97.45}
+@@ SP500 papeles 340
+@@ SP500 COMPLETO {"compras": 413, "ganan_pct": 23.97, "neto": -1.51, "rango95": [-2.02, -0.96], "contra_grupo": -1.85, "rango95_grupo": [-2.32, -1.31], "sin_comision_contra_grupo": -0.65, "ruedas": 7.0, "peor": -14.09, "mejor": 25.94}
+@@ SP500 SIN_SECTOR {"compras": 807, "ganan_pct": 25.28, "neto": -1.3, "rango95": [-1.73, -0.87], "contra_grupo": -1.67, "rango95_grupo": [-2.02, -1.31], "sin_comision_contra_grupo": -0.47, "ruedas": 7.0, "peor": -14.09, "mejor": 36.11}
+@@ SP500 SOLO_SECTOR_FUERTE 60 {"compras": 20246, "ganan_pct": 55.12, "neto": 1.79, "rango95": [0.47, 3.06], "contra_grupo": -1.74, "rango95_grupo": [-2.16, -1.34], "sin_comision_contra_grupo": -0.54, "ruedas": 60.0, "peor": -86.89, "mejor": 301.54}
+@@ SP500 SOLO_SECTOR_FUERTE 20 {"compras": 20246, "ganan_pct": 49.5, "neto": -0.19, "rango95": [-0.63, 0.22], "contra_grupo": -1.36, "rango95_grupo": [-1.52, -1.21], "sin_comision_contra_grupo": -0.16, "ruedas": 20.0, "peor": -73.7, "mejor": 165.63}
+@@ VARA {'CEDEARS': {'plan': False, 'sector': False}, 'SP500': {'plan': False, 'sector': False}} {'plan': False, 'sector': False}
