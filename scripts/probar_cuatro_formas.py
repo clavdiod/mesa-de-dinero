@@ -12,6 +12,8 @@ Compra en la apertura siguiente. Un caso por papel cada 20 ruedas. 1,2% ida y vu
 SENAL = vender a 20 ruedas (60 informa). PLAN (informa) = alarma dentro del día en el piso de la forma, nunca a más de 8%, sin objetivo, hasta 60 ruedas.
 Exámenes: CEDEARs desde 12/2016 y S&P 500 fuera de CEDEARs desde 2003. Argentinas (dólares CCL, US$ 100.000 por día, al cierre) y oro (GLD, contra un día cualquiera) informan.
 VARA, por forma: SENAL a 20 ruedas, neto, contra el promedio del grupo en las mismas ruedas, con rango 99% (son tres formas) por semestres sobre cero en los DOS.
+Agregado DESPUÉS de la primera corrida (control, no para elegir el mejor número): TOQUE_ESPERA = igual que D, pero si el toque cae en vela roja espera hasta 5 ruedas la primera vela en
+  suba sin cierres debajo de la línea. La D original descarta esos casos.
 Testigo: el mercado inventado (--inventado) no tiene que pasar. Límites: velas diarias, no de minutos; solo papeles que hoy existen."""
 import csv, io, json, os, sys
 
@@ -27,7 +29,7 @@ r2, COM, K = A.r2, 1.2, 5
 
 def buscar(o, h, l, c):
     """{forma: [(rueda de la señal, piso de la alarma)]}"""
-    T = len(c); S = lambda x, n, f: getattr(pd.Series(x).rolling(n, min_periods=n), f)().to_numpy(); out = {"DOBLE_PISO": [], "MEDIA_20": [], "TERCER_TOQUE": []}
+    T = len(c); S = lambda x, n, f: getattr(pd.Series(x).rolling(n, min_periods=n), f)().to_numpy(); out = {"DOBLE_PISO": [], "MEDIA_20": [], "TERCER_TOQUE": [], "TOQUE_ESPERA": []}
     lo60 = S(l, 60, "min"); pisos = np.flatnonzero((l == pd.Series(l).rolling(2 * K + 1, center=True).min().to_numpy()) & (h > l))
     m = S(c, 20, "mean"); arriba = S((c > m).astype(float), 5, "sum")
     for t in range(30, T):
@@ -49,6 +51,9 @@ def buscar(o, h, l, c):
                 lejos = np.maximum.accumulate(np.where(np.arange(len(x)) > g, h[a:len(x) + a] / r, 0)) >= 1.05
                 toca = np.flatnonzero((np.arange(len(x)) > g + K) & np.concatenate([[False], lejos[:-1]]) & (l[a:len(x) + a] <= r * 1.01) & (np.arange(len(x)) < fin))[:1]
                 if len(toca) and c[a + toca[0]] > o[a + toca[0]]: out["TERCER_TOQUE"].append((a + toca[0], l[a + toca[0]]))
+                if len(toca):
+                    y = a + toca[0]; ve = y + np.flatnonzero(c[y:min(y + 6, a + fin)] > o[y:min(y + 6, a + fin)])[:1]
+                    if len(ve): out["TOQUE_ESPERA"].append((ve[0], l[y:ve[0] + 1].min()))
     return {k: [(t, p) for t, p in sorted(set(v)) if t < T] for k, v in out.items()}
 
 
@@ -75,7 +80,7 @@ def medir(nom, P, fe, desde="0"):
             for t, p in xs:
                 t += b
                 if t >= a0 and t < T - 63 and t - u >= 20 and np.isfinite(F[t, j]): S.setdefault(tp, []).append((t, j, p)); u = t
-    for tp in ("DOBLE_PISO", "MEDIA_20", "TERCER_TOQUE"):
+    for tp in ("DOBLE_PISO", "MEDIA_20", "TERCER_TOQUE", "TOQUE_ESPERA"):
         w = S.get(tp, []); V[tp] = False
         if len(w) < 40: print("@@", nom, tp, {"pocos": len(w)}, flush=True); continue
         d, j = np.array([x[0] for x in w]), np.array([x[1] for x in w])
