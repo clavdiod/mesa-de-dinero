@@ -41,6 +41,27 @@ def cuenta(nom, s, c, desde="0", hasta="9", rango=True):
     p = lambda x: r2(np.sort(x)[: max(1, len(x) // 20)].mean()) if len(x) else None; f["peor5_rinde_con_y_sin"] = [p(F[ok][k]), p(F[ok][~k])]; dice(nom, f); return f
 
 
+def merval_viejo(alm):
+    """Agregado DESPUÉS de la primera corrida: Yahoo ya no trae el Merval de antes. Se busca en IOL (hasta 3 consultas) y en stooq."""
+    from datetime import date
+    from mesa.datos import gratis
+    from mesa.datos.consumo import Consumo
+    from mesa.datos.iol import IOL
+    out = {}; c = Consumo(alm); iol = IOL(c, almacen=alm)
+    for t in ("MERVAL", "MERV", "IMV"):
+        try: v = {x["fecha"]: x["cierre"] for x in iol.historial(t, date(1990, 1, 1), date(2026, 12, 30), ajustada=False) if x.get("cierre")}
+        except Exception as ex: print("IOL", t, type(ex).__name__); continue
+        print("IOL", t, len(v), min(v) if v else None, max(v) if v else None)
+        if len(v) > 1000: out["IOL " + t] = v; break
+    c.guardar(); print("quedan", c.tope - c.total)
+    for t in ("^mrv", "^merv"):
+        try:
+            x = [l.split(",") for l in gratis._S.get(f"https://stooq.com/q/d/l/?s={t}&i=d", timeout=30).text.splitlines()[1:]]; v = {l[0]: float(l[4]) for l in x if len(l) >= 5}; print("stooq", t, len(v), min(v) if v else None)
+            if len(v) > 1000: out["stooq"] = v
+        except Exception as ex: print("stooq", t, type(ex).__name__)
+    return out
+
+
 def media(s): m = s.rolling(200).mean(); return (s < m).where(m.notna())
 
 
@@ -52,7 +73,7 @@ def main():
     ser = lambda t: pd.Series({x["fecha"]: x["c"] for x in gratis.yahoo_ohlcv(t, "max")}, dtype=float).sort_index()
     X = pd.DataFrame({t: ser(t) for t in ADR}).sort_index(); r = np.log(X / X.shift()).clip(-.6, .6); r = r.where(r.notna().sum(axis=1) >= 2).mean(axis=1).dropna(); A = np.exp(r.cumsum()); dice("ADR", {"desde": A.index[0], "papeles_por_anio": {k: int(v) for k, v in X.notna().sum(axis=1).groupby(X.index.str[:4]).median().items() if k <= "2001"}})
     Y = {l: gratis.yahoo_ohlcv(l + ".BA", "max") for l in TA.PAR}; adr = {a: gratis.yahoo_ohlcv(a, "max") for a in TA.PAR.values()}; mac = gratis.series_macro(40); of = pd.Series(mac["ccl"], dtype=float).sort_index(); ccl = TA.ccl_largo(Y, adr, of)
-    mv = pd.Series(AA.merval_pesos("max", almacen_por_defecto()), dtype=float).sort_index(); mv = mv[mv > 0]; cc = ccl.reindex(sorted(set(ccl.index) | set(mv.index))).ffill().reindex(mv.index); cc[mv.index < ccl.index[0]] = 1.0; M = (mv / cc).dropna(); j = np.log(M / M.shift()).abs(); hue = pd.Series(pd.to_datetime(M.index)).diff().dt.days
+    alm = almacen_por_defecto(); vie = merval_viejo(alm); mv = AA.merval_pesos("max", alm); d0 = min(mv); [mv.update({f: x * mv[d0] / v[max(k for k in v if k <= d0)] for f, x in v.items() if f < min(mv)}) for v in vie.values() if min(v) < d0 <= max(v)]; mv = pd.Series(mv, dtype=float).sort_index(); mv = mv[mv > 0]; cc = ccl.reindex(sorted(set(ccl.index) | set(mv.index))).ffill().reindex(mv.index); cc[mv.index < ccl.index[0]] = 1.0; M = (mv / cc).dropna(); j = np.log(M / M.shift()).abs(); hue = pd.Series(pd.to_datetime(M.index)).diff().dt.days
     dice("MERVAL", {"desde": M.index[0], "hasta": M.index[-1], "ruedas": len(M), "saltos_mayores_25pct": {f: r2((M[f] / M.shift()[f] - 1) * 100) for f in j[j > .25].index}, "hueco_mas_largo_dias": int(hue.max()), "por_anio": {k: r2(v) for k, v in M.groupby(M.index.str[:4]).median().items()}})
     v = {}
     for n, s in (("ADR", A), ("MERVAL", M)):
@@ -63,6 +84,9 @@ def main():
     rs, q, m = riesgo(M); w = cuenta("RIESGO_PAIS_MERVAL_TODO", M, rs); cuenta("RIESGO_PAIS_ADR_TODO", A, riesgo(A)[0])
     d = (media(M).astype(float) + rs.astype(float)); ok = d.notna()
     for k, n in ((0, "NINGUNA"), (1, "UNA"), (2, "LAS_DOS")): cuenta("LUCES_" + n, M, (d == k).where(ok))
+    qa, ra, ma = riesgo(A); la = media(A).astype(float) + qa.astype(float); dice("AHORA_CON_ADR", "agregado despues de la primera corrida, porque el Merval viejo no esta")
+    for k, n in ((0, "NINGUNA"), (1, "UNA"), (2, "LAS_DOS")): cuenta("LUCES_ADR_" + n, A, (la == k).where(la.notna()))
+    aa = A.rolling(200).mean(); print("@@ HOY_ADR", {"fecha": A.index[-1], "contra_media_pct": r2((A.iloc[-1] / aa.iloc[-1] - 1) * 100), "dias_seguidos_abajo": int((A < aa)[::-1].cumprod().sum()), "dias_seguidos_riesgo_arriba": int(qa.dropna().astype(bool)[::-1].cumprod().sum())}, flush=True)
     t = v["MERVAL", "todo"]["baja"]; print("@@ VARA", {"nuevo_ADR": bool(v["ADR", "nuevo"] and np.subtract(*v["ADR", "nuevo"]["baja"]["con_y_sin"]) > 0), "nuevo_MERVAL": bool(v["MERVAL", "nuevo"] and np.subtract(*v["MERVAL", "nuevo"]["baja"]["con_y_sin"]) > 0), "todo_rango": t["rango99"][0] > 0, "todo_mitades": min(t["mitades"]) > 0,
           "riesgo_rango": w["baja"]["rango99"][0] > 0, "riesgo_mitades": min(w["baja"]["mitades"]) > 0}, flush=True)
     mm = M.rolling(200).mean(); print("@@ HOY", {"fecha": M.index[-1], "merval_usd": r2(M.iloc[-1]), "media200": r2(mm.iloc[-1]), "contra_media_pct": r2((M.iloc[-1] / mm.iloc[-1] - 1) * 100), "riesgo": float(rp.iloc[-1]), "riesgo_fecha": rp.index[-1], "riesgo_prom250": r2(m.iloc[-1])}, flush=True)
