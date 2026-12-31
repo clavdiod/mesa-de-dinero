@@ -1,0 +1,25 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS alarma 1% {"compras": 10092, "papeles": 338, "ganan_pct": 11.07, "ganan_sin_comision_pct": 13.41, "salto_alarma_pct": 84.09, "neto": -1.0, "rango95": [-1.2, -0.78], "sin_comision": 0.2, "rango95_sin_comision": [-0.01, 0.42], "contra_grupo": -1.33, "rango95_grupo": [-1.47, -1.19], "R_neto": -0.46, "R_sin_comision": 0.2, "ganadora_media": 8.97, "perdedora_media": -2.25, "peor": -17.75, "ruedas_mediana": 1.0, "sin_el_2pct_mejor": -1.64}
+@@ CEDEARS alarma 3% {"compras": 10092, "papeles": 338, "ganan_pct": 21.56, "ganan_sin_comision_pct": 27.22, "salto_alarma_pct": 49.83, "neto": -0.65, "rango95": [-1.08, -0.17], "sin_comision": 0.55, "rango95_sin_comision": [0.12, 1.04], "contra_grupo": -1.26, "rango95_grupo": [-1.59, -0.88], "R_neto": -0.16, "R_sin_comision": 0.18, "ganadora_media": 10.28, "perdedora_media": -3.66, "peor": -29.16, "ruedas_mediana": 5.0, "sin_el_2pct_mejor": -1.7}
+@@ CEDEARS alarma 8% {"compras": 10092, "papeles": 338, "ganan_pct": 26.26, "ganan_sin_comision_pct": 32.98, "salto_alarma_pct": 11.08, "neto": -0.37, "rango95": [-0.96, 0.3], "sin_comision": 0.83, "rango95_sin_comision": [0.22, 1.46], "contra_grupo": -1.14, "rango95_grupo": [-1.55, -0.72], "R_neto": -0.04, "R_sin_comision": 0.1, "ganadora_media": 11.52, "perdedora_media": -4.61, "peor": -31.26, "ruedas_mediana": 8.0, "sin_el_2pct_mejor": -1.72}
+@@ SP500 alarma 1% {"compras": 25531, "papeles": 340, "ganan_pct": 11.65, "ganan_sin_comision_pct": 14.86, "salto_alarma_pct": 81.92, "neto": -1.06, "rango95": [-1.2, -0.92], "sin_comision": 0.14, "rango95_sin_comision": [0.0, 0.28], "contra_grupo": -1.37, "rango95_grupo": [-1.46, -1.27], "R_neto": -0.48, "R_sin_comision": 0.14, "ganadora_media": 7.47, "perdedora_media": -2.19, "peor": -20.04, "ruedas_mediana": 2.0, "sin_el_2pct_mejor": -1.59}
+@@ SP500 alarma 3% {"compras": 25531, "papeles": 340, "ganan_pct": 22.73, "ganan_sin_comision_pct": 29.93, "salto_alarma_pct": 40.03, "neto": -0.87, "rango95": [-1.14, -0.59], "sin_comision": 0.33, "rango95_sin_comision": [0.08, 0.61], "contra_grupo": -1.46, "rango95_grupo": [-1.61, -1.33], "R_neto": -0.21, "R_sin_comision": 0.11, "ganadora_media": 7.58, "perdedora_media": -3.35, "peor": -40.89, "ruedas_mediana": 7.0, "sin_el_2pct_mejor": -1.59}
+@@ SP500 alarma 8% {"compras": 25531, "papeles": 340, "ganan_pct": 26.12, "ganan_sin_comision_pct": 34.13, "salto_alarma_pct": 5.13, "neto": -0.73, "rango95": [-1.08, -0.36], "sin_comision": 0.47, "rango95_sin_comision": [0.12, 0.83], "contra_grupo": -1.43, "rango95_grupo": [-1.63, -1.24], "R_neto": -0.08, "R_sin_comision": 0.06, "ganadora_media": 8.03, "perdedora_media": -3.83, "peor": -40.89, "ruedas_mediana": 9.0, "sin_el_2pct_mejor": -1.56}
+@@ VARA [False, False] PASA False
