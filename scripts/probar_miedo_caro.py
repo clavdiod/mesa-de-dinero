@@ -53,9 +53,18 @@ def indice(c, fe, sen, R, h, desde, hasta, sin=()):
     return out
 
 
+def cierres(t):
+    """{fecha: cierre} diario desde 1990 (el cargador de la mesa arranca en 2000). La fecha se toma en hora de Nueva York."""
+    from urllib.parse import quote
+    from mesa.datos import gratis
+    x = gratis._S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(t)}?period1=631152000&period2={int(time.time())}&interval=1d", headers=gratis._UA_JSON, timeout=40).json()["chart"]["result"][0]
+    f = pd.to_datetime(x["timestamp"], unit="s", utc=True).tz_convert("America/New_York").strftime("%Y-%m-%d")
+    return {a: b for a, b in zip(f, x["indicators"]["quote"][0]["close"]) if b}
+
+
 def main():
     from mesa.datos import gratis
-    R = np.random.default_rng(20261231); Y = {t: {x["fecha"]: x["c"] for x in gratis.yahoo_ohlcv(t, "max") if x["fecha"] >= "1990"} for t in ("^GSPC", "^VIX")}
+    R = np.random.default_rng(20261231); Y = {t: cierres(t) for t in ("^GSPC", "^VIX")}
     fe = np.array(sorted(set(Y["^GSPC"]) & set(Y["^VIX"]))); dice("DATOS", {"desde": fe[0], "hasta": fe[-1], "ruedas": len(fe), "sin_vix": len(set(Y["^GSPC"])) - len(fe)})
     if len(fe) < 8500: raise SystemExit("faltan velas diarias")
     c, v = (np.array([Y[t][f] for f in fe], float) for t in ("^GSPC", "^VIX")); sen, p, pr = senales(c, v)
