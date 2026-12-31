@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-103 ideas: 96 no funcionaron y 7 no se pudieron probar.
+104 ideas: 97 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -159,6 +159,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó. Descartadas por comisión, sin prueba propia; el Doble siete, muy parecido, sí se probó y tampoco pasó
 - Volver a probar si: la comisión baja a cerca de 0,1% ida y vuelta
 - Fuente: tweet de @AEY_Capital del 29/12/2026 (sin rama ni resultados propios)
+
+**Sacar la regla de «no perseguir» y comprar ya cuando el papel sube 2,5% o más en el día, en lugar de poner el límite 0,5 ATR más abajo (salió de un tweet de @imdailytrader)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (14.467 señales) y S&P 500 fuera de CEDEARs desde 2003 (31.023), a 60 ruedas con las alarmas de hoy; argentinas (1.136) solo informa
+- El número: Comprar ya contra el límite, por señal: CEDEARs +0,09 (rango -0,18 a +0,35) y S&P -0,08 (-0,27 a +0,11). Si lo que no entra va al promedio del grupo: -0,15 (-0,37 a +0,06) y -0,36 (-0,48 a -0,26). El límite entra 70 de cada 100 veces y se pierde 40 de cada 100 de las que después suben 20% o más, pero lo compensa donde entra. Argentinas: límite mejor por 1,1, pero cambia según cómo se mida la entrada.
+- Qué quedó: Sigue la regla. Tampoco es una ventaja probada, porque en días tranquilos el límite más abajo da casi lo mismo
+- Volver a probar si: hay datos dentro del día o una regla distinta
+- Fuente: rama claude/prueba-no-perseguir · scripts/resultados/no_perseguir.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 

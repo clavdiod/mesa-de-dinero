@@ -930,3 +930,12 @@
   quedo: No se agregó. Descartadas por comisión, sin prueba propia; el Doble siete, muy parecido, sí se probó y tampoco pasó
   volver_si: la comisión baja a cerca de 0,1% ida y vuelta
   fuente: tweet de @AEY_Capital del 29/12/2026 (sin rama ni resultados propios)
+- fecha: '2026-12-31'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Sacar la regla de «no perseguir» y comprar ya cuando el papel sube 2,5% o más en el día, en lugar de poner el límite 0,5 ATR más abajo (salió de un tweet de @imdailytrader)
+  donde: CEDEARs desde 12/2016 (14.467 señales) y S&P 500 fuera de CEDEARs desde 2003 (31.023), a 60 ruedas con las alarmas de hoy; argentinas (1.136) solo informa
+  numero: 'Comprar ya contra el límite, por señal: CEDEARs +0,09 (rango -0,18 a +0,35) y S&P -0,08 (-0,27 a +0,11). Si lo que no entra va al promedio del grupo: -0,15 (-0,37 a +0,06) y -0,36 (-0,48 a -0,26). El límite entra 70 de cada 100 veces y se pierde 40 de cada 100 de las que después suben 20% o más, pero lo compensa donde entra. Argentinas: límite mejor por 1,1, pero cambia según cómo se mida la entrada.'
+  quedo: Sigue la regla. Tampoco es una ventaja probada, porque en días tranquilos el límite más abajo da casi lo mismo
+  volver_si: hay datos dentro del día o una regla distinta
+  fuente: rama claude/prueba-no-perseguir · scripts/resultados/no_perseguir.md
