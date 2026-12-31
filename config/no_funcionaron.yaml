@@ -966,3 +966,12 @@
   quedo: No se agrega. El analista de balances sigue igual
   volver_si: hay historia de las proyecciones de las empresas, de la sorpresa contra los analistas o de lo que dicen en la charla de resultados
   fuente: rama claude/prueba-ventas-aceleran · scripts/resultados/ventas_aceleran.md
+- fecha: '2026-12-31'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Comprar el retroceso de un papel líder a sus medias de 9 y 21 con la alarma pegada, a 1% (de un hilo de @jhunjhunwala_b sobre el campeón Martin Luk)
+  donde: CEDEARs desde 12/2016 (10.092 compras) y S&P 500 fuera de CEDEARs desde 2003 (25.531), hasta 60 ruedas, con la alarma ejecutada dentro del día
+  numero: 'Neto por compra: CEDEARs -1,00% (rango -1,20 a -0,78) y S&P -1,06% (-1,20 a -0,92); contra el grupo -1,33 y -1,37. Ganan 11 y 12 de cada 100. Sin comisión +0,20% y +0,14%. Con alarma de 3%: -0,65% y -0,87%; de 8%: -0,37% y -0,73%. Con 1% de alarma y 1,2% de comisión se arriesga 2,2%.'
+  quedo: No se agrega. Sigue el tope de 8%
+  volver_si: la comisión baja a cerca de 0,1% y hay datos dentro del día
+  fuente: rama claude/prueba-alarma-1 · scripts/resultados/alarma_1.md

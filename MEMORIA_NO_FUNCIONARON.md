@@ -1,10 +1,18 @@
 # Memoria de cosas que no funcionaron
 
-107 ideas: 100 no funcionaron y 7 no se pudieron probar.
+108 ideas: 101 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
 ## Vender y alarmas
+
+**Comprar el retroceso de un papel líder a sus medias de 9 y 21 con la alarma pegada, a 1% (de un hilo de @jhunjhunwala_b sobre el campeón Martin Luk)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (10.092 compras) y S&P 500 fuera de CEDEARs desde 2003 (25.531), hasta 60 ruedas, con la alarma ejecutada dentro del día
+- El número: Neto por compra: CEDEARs -1,00% (rango -1,20 a -0,78) y S&P -1,06% (-1,20 a -0,92); contra el grupo -1,33 y -1,37. Ganan 11 y 12 de cada 100. Sin comisión +0,20% y +0,14%. Con alarma de 3%: -0,65% y -0,87%; de 8%: -0,37% y -0,73%. Con 1% de alarma y 1,2% de comisión se arriesga 2,2%.
+- Qué quedó: No se agrega. Sigue el tope de 8%
+- Volver a probar si: la comisión baja a cerca de 0,1% y hay datos dentro del día
+- Fuente: rama claude/prueba-alarma-1 · scripts/resultados/alarma_1.md
 
 **Vender todo, o la mitad, al llegar a +40%, o cuando el papel sube 40% en 20 ruedas (de un tweet de @hb_stocks)** (30/12/2026)
 
