@@ -1,6 +1,6 @@
 [yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
-[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
 [yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
 [yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
 [yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
 [yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
@@ -25,6 +25,9 @@
 @@ CEDEARS TERCER_TOQUE SENAL 20 {"casos": 5091, "ganan_pct": 48.4, "neto": -0.01, "contra_grupo": -1.21, "rango99_grupo": [-1.56, -0.88], "sin_comision_contra_grupo": -0.01, "ruedas": 20.0, "peor5": -26.27, "mejor": 168.19}
 @@ CEDEARS TERCER_TOQUE SENAL 60 {"casos": 5091, "ganan_pct": 53.92, "neto": 4.14, "contra_grupo": 0.02, "rango99_grupo": [-1.29, 2.0], "sin_comision_contra_grupo": 1.22, "ruedas": 60.0, "peor5": -38.6, "mejor": 1855.21}
 @@ CEDEARS TERCER_TOQUE PLAN {"casos": 4747, "ganan_pct": 14.94, "neto": 0.25, "contra_grupo": -0.77, "rango99_grupo": [-1.36, 0.06], "sin_comision_contra_grupo": 0.43, "ruedas": 4.0, "peor5": -9.62, "mejor": 835.39}
+@@ CEDEARS TOQUE_ESPERA SENAL 20 {"casos": 9483, "ganan_pct": 48.41, "neto": -0.04, "contra_grupo": -1.36, "rango99_grupo": [-1.73, -1.02], "sin_comision_contra_grupo": -0.16, "ruedas": 20.0, "peor5": -25.06, "mejor": 295.98}
+@@ CEDEARS TOQUE_ESPERA SENAL 60 {"casos": 9483, "ganan_pct": 53.42, "neto": 3.18, "contra_grupo": -0.93, "rango99_grupo": [-1.69, 0.12], "sin_comision_contra_grupo": 0.27, "ruedas": 60.0, "peor5": -37.73, "mejor": 1855.21}
+@@ CEDEARS TOQUE_ESPERA PLAN {"casos": 9033, "ganan_pct": 16.32, "neto": -0.09, "contra_grupo": -1.17, "rango99_grupo": [-1.41, -0.9], "sin_comision_contra_grupo": 0.03, "ruedas": 5.0, "peor5": -9.82, "mejor": 835.39}
 @@ SP500 papeles 341
 @@ SP500 DOBLE_PISO SENAL 20 {"casos": 5181, "ganan_pct": 49.82, "neto": -0.27, "contra_grupo": -1.45, "rango99_grupo": [-1.72, -1.18], "sin_comision_contra_grupo": -0.25, "ruedas": 20.0, "peor5": -19.43, "mejor": 77.56}
 @@ SP500 DOBLE_PISO SENAL 60 {"casos": 5181, "ganan_pct": 56.57, "neto": 1.53, "contra_grupo": -1.62, "rango99_grupo": [-2.19, -1.11], "sin_comision_contra_grupo": -0.42, "ruedas": 60.0, "peor5": -30.51, "mejor": 111.24}
@@ -35,13 +38,18 @@
 @@ SP500 TERCER_TOQUE SENAL 20 {"casos": 11672, "ganan_pct": 50.71, "neto": 0.11, "contra_grupo": -1.15, "rango99_grupo": [-1.37, -0.92], "sin_comision_contra_grupo": 0.05, "ruedas": 20.0, "peor5": -21.83, "mejor": 117.57}
 @@ SP500 TERCER_TOQUE SENAL 60 {"casos": 11672, "ganan_pct": 57.61, "neto": 2.83, "contra_grupo": -1.21, "rango99_grupo": [-1.83, -0.69], "sin_comision_contra_grupo": -0.01, "ruedas": 60.0, "peor5": -32.49, "mejor": 587.69}
 @@ SP500 TERCER_TOQUE PLAN {"casos": 11311, "ganan_pct": 17.3, "neto": -0.3, "contra_grupo": -1.33, "rango99_grupo": [-1.59, -1.07], "sin_comision_contra_grupo": -0.13, "ruedas": 5.0, "peor5": -9.08, "mejor": 305.47}
-@@ VARA {'CEDEARS': {'DOBLE_PISO': False, 'MEDIA_20': False, 'TERCER_TOQUE': False}, 'SP500': {'DOBLE_PISO': False, 'MEDIA_20': False, 'TERCER_TOQUE': False}} {'DOBLE_PISO': False, 'MEDIA_20': False, 'TERCER_TOQUE': False}
+@@ SP500 TOQUE_ESPERA SENAL 20 {"casos": 23268, "ganan_pct": 49.81, "neto": -0.03, "contra_grupo": -1.28, "rango99_grupo": [-1.41, -1.15], "sin_comision_contra_grupo": -0.08, "ruedas": 20.0, "peor5": -20.6, "mejor": 148.8}
+@@ SP500 TOQUE_ESPERA SENAL 60 {"casos": 23268, "ganan_pct": 57.31, "neto": 2.59, "contra_grupo": -1.37, "rango99_grupo": [-1.75, -1.04], "sin_comision_contra_grupo": -0.17, "ruedas": 60.0, "peor5": -31.05, "mejor": 587.69}
+@@ SP500 TOQUE_ESPERA PLAN {"casos": 22671, "ganan_pct": 17.89, "neto": -0.41, "contra_grupo": -1.46, "rango99_grupo": [-1.63, -1.29], "sin_comision_contra_grupo": -0.26, "ruedas": 6.0, "peor5": -9.18, "mejor": 305.47}
+@@ VARA {'CEDEARS': {'DOBLE_PISO': False, 'MEDIA_20': False, 'TERCER_TOQUE': False, 'TOQUE_ESPERA': False}, 'SP500': {'DOBLE_PISO': False, 'MEDIA_20': False, 'TERCER_TOQUE': False, 'TOQUE_ESPERA': False}} {'DOBLE_PISO': False, 'MEDIA_20': False, 'TERCER_TOQUE': False, 'TOQUE_ESPERA': False}
 @@ ORO DOBLE_PISO 20 {'casos': 10, 'neto': -0.87, 'cualquier_dia_sin_comision': 0.81, 'ventaja_neta': -1.68}
 @@ ORO MEDIA_20 20 {'casos': 30, 'neto': -1.64, 'cualquier_dia_sin_comision': 0.81, 'ventaja_neta': -2.45}
 @@ ORO TERCER_TOQUE 20 {'casos': 15, 'neto': -2.34, 'cualquier_dia_sin_comision': 0.81, 'ventaja_neta': -3.15}
+@@ ORO TOQUE_ESPERA 20 {'casos': 35, 'neto': -1.45, 'cualquier_dia_sin_comision': 0.81, 'ventaja_neta': -2.26}
 @@ ORO DOBLE_PISO 60 {'casos': 10, 'neto': -0.96, 'cualquier_dia_sin_comision': 2.59, 'ventaja_neta': -3.55}
 @@ ORO MEDIA_20 60 {'casos': 30, 'neto': 0.1, 'cualquier_dia_sin_comision': 2.59, 'ventaja_neta': -2.49}
 @@ ORO TERCER_TOQUE 60 {'casos': 15, 'neto': 0.68, 'cualquier_dia_sin_comision': 2.59, 'ventaja_neta': -1.92}
+@@ ORO TOQUE_ESPERA 60 {'casos': 35, 'neto': 2.34, 'cualquier_dia_sin_comision': 2.59, 'ventaja_neta': -0.25}
 [yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
 @@ ARGENTINAS papeles 65
 @@ ARGENTINAS DOBLE_PISO SENAL 20 {"casos": 97, "ganan_pct": 51.55, "neto": 4.04, "contra_grupo": -3.48, "rango99_grupo": [-6.75, -0.31], "sin_comision_contra_grupo": -2.28, "ruedas": 20.0, "peor5": -25.74, "mejor": 60.74}
@@ -53,3 +61,6 @@
 @@ ARGENTINAS TERCER_TOQUE SENAL 20 {"casos": 380, "ganan_pct": 41.84, "neto": -1.59, "contra_grupo": -2.32, "rango99_grupo": [-5.0, -0.12], "sin_comision_contra_grupo": -1.12, "ruedas": 20.0, "peor5": -39.04, "mejor": 63.88}
 @@ ARGENTINAS TERCER_TOQUE SENAL 60 {"casos": 380, "ganan_pct": 41.84, "neto": -1.68, "contra_grupo": -3.35, "rango99_grupo": [-8.47, -0.17], "sin_comision_contra_grupo": -2.15, "ruedas": 60.0, "peor5": -52.61, "mejor": 91.47}
 @@ ARGENTINAS TERCER_TOQUE PLAN {"casos": 333, "ganan_pct": 10.81, "neto": -1.64, "contra_grupo": -3.09, "rango99_grupo": [-4.98, -1.48], "sin_comision_contra_grupo": -1.89, "ruedas": 6.0, "peor5": -11.46, "mejor": 76.89}
+@@ ARGENTINAS TOQUE_ESPERA SENAL 20 {"casos": 611, "ganan_pct": 37.48, "neto": -2.77, "contra_grupo": -1.73, "rango99_grupo": [-3.67, -0.12], "sin_comision_contra_grupo": -0.53, "ruedas": 20.0, "peor5": -39.75, "mejor": 63.88}
+@@ ARGENTINAS TOQUE_ESPERA SENAL 60 {"casos": 611, "ganan_pct": 39.12, "neto": -3.32, "contra_grupo": -2.05, "rango99_grupo": [-5.4, 0.3], "sin_comision_contra_grupo": -0.85, "ruedas": 60.0, "peor5": -53.44, "mejor": 155.68}
+@@ ARGENTINAS TOQUE_ESPERA PLAN {"casos": 548, "ganan_pct": 9.49, "neto": -2.58, "contra_grupo": -2.71, "rango99_grupo": [-3.96, -1.66], "sin_comision_contra_grupo": -1.51, "ruedas": 5.0, "peor5": -11.1, "mejor": 82.71}
