@@ -1127,6 +1127,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
         nuevas = [_expo.anotar(ctx, e, exposicion) for e in nuevas]
     except Exception as ex:
         print(f"[exposición] {type(ex).__name__}")
+    try:  # 30/12 (Clau): semáforo del momento argentino, solo en compras de acciones argentinas. Informa: no vota ni frena
+        from .agentes import exposicion as _expo, semaforo_arg as _sar
+        if not simular:
+            nuevas = _sar.anotar_todas(nuevas, lambda tk_: _expo.clase(tk_, (ctx.titulo(tk_) or {}).get("grupo")) == "accion_ar", lambda: _sar.del_dia(almacen, hoy.isoformat()))
+    except Exception as ex:
+        print(f"[semáforo argentino] {type(ex).__name__}")
     try:  # 29/12 (Clau): qué hecho mostraría que la idea está equivocada. Va última: solo informa, no vota ni frena
         from .agentes import equivocada as _eq
         nuevas = _eq.anotar_todas(nuevas, lambda tk_: (ctx.titulo(tk_) or {}).get("grupo"), ctx.eventos, hoy.isoformat(), None if simular else ia)

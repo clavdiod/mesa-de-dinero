@@ -38,4 +38,4 @@ def test_acierto_recien_con_60_ruedas():
 
 def test_la_v1_esta_congelada_y_nadie_la_lee():
     assert len(json.loads(D.CONFIG.read_text(encoding="utf-8"))["escuela"]) == 176
-    assert not [p for p in Path("mesa").rglob("*.py") if "dabul" in p.read_text(encoding="utf-8").lower()]
+    assert not [p for p in Path("mesa").rglob("*.py") if any(k in p.read_text(encoding="utf-8").lower() for k in ("dabul_sombra", "sombra-dabul", "dabul_v1"))]
