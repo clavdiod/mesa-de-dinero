@@ -1,0 +1,19 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+hasta 2026-12-29 grupo 352 casos 98094 nueva True {'suba': ['BAK', 'LAC', 'GT', 'STLA', 'BIOX', 'DBA', 'NIO', 'LND', 'BIDU', 'SID', 'EWY', 'AI', 'IEMG', 'WDC', 'AAP', 'WEAT', 'MSTR', 'GPRK', 'AMAT', 'EBAY', 'REMX', 'HOG', 'UPST', 'XLV', 'NKE', 'DBB', 'BABA', 'CQQQ', 'PFE', 'SPCE', 'KMB', 'GLNG', 'HSBC', 'ALAB', 'LRCX'], 'meseta': ['SPGI', 'RBLX', 'DHR', 'RACE', 'CAR', 'TLN', 'IBM', 'TMUS', 'T', 'AEG', 'AMZN', 'F', 'PLTR', 'VST', 'SPOT', 'PYPL', 'NVO', 'MCD', 'ANET', 'CEG', 'VZ', 'SHOP', 'SCHW', 'SNOW', 'XLC', 'SAP', 'TMO', 'HON', 'SBUX', 'VIV', 'HWM', 'VRSN', 'GE', 'MOS', 'CCL']}
