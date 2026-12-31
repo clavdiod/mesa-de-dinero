@@ -11,7 +11,7 @@ for a, (t, v) in zip(ax, g.items()):
     a.plot(x, c, color="#0b0b0b", lw=1); e, z = np.datetime64("2002-10-01"), np.datetime64("2019-04-01")
     s = [d for d in np.array(v["avisos"]["suba"], "datetime64[D]")]; a.plot(s, [-.07] * len(s), "|", ms=7, color="#b87a00", mew=.8, transform=a.get_xaxis_transform(), clip_on=False)
     a.set_title(f"{t}  desde {v['fecha'][0][:4]}", loc="left", fontsize=11.5, fontweight="bold", color="#0b0b0b"); f = lambda n: f"US$ {n:,.0f}".replace(",", ".") if n >= 10 else f"US$ {n:.2f}".replace(".", ",")
-    a.set_yticks([c.min(), c.max()]); a.set_yticklabels([f(c.min()), f(c.max())]); a.minorticks_off(); a.tick_params(length=0, labelcolor=G, labelsize=8.5); a.tick_params(axis="x", pad=9); a.set_xlim(x[0], x[-1]); a.xaxis.set_major_locator(md.AutoDateLocator(maxticks=9)); a.xaxis.set_major_formatter(md.DateFormatter("%Y"))
+    a.set_yticks([c.min(), c.max()]); a.set_yticklabels([f(c.min()), f(c.max())]); a.minorticks_off(); a.tick_params(length=0, labelcolor=G, labelsize=8.5); a.tick_params(axis="x", pad=15); a.set_xlim(x[0], x[-1]); a.xaxis.set_major_locator(md.AutoDateLocator(maxticks=9)); a.xaxis.set_major_formatter(md.DateFormatter("%Y"))
     for q in a.spines.values(): q.set_visible(False)
 fig.suptitle("Teoría Dabul: 17 CEDEARs con toda su historia", fontsize=15, fontweight="bold", y=.996)
 fig.legend(handles=[Patch(color=CO["suba"], alpha=.4, label="Suba fuerte"), Patch(color=CO["baja"], alpha=.4, label="Baja fuerte"), Patch(color=CO["meseta"], alpha=.35, label="Meseta"), Line2D([], [], marker="|", ls="", color="#b87a00", ms=10, mew=1.5, label="Aviso de suba (rayitas abajo)")], loc="upper center", ncol=4, frameon=False, fontsize=10.5, bbox_to_anchor=(.5, .988))
