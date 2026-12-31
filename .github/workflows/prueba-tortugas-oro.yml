@@ -1,0 +1,17 @@
+name: prueba-tortugas-oro
+# Solo en esta rama. Sin secretos ni IOL. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-tortugas-oro]
+    paths: ["scripts/probar_tortugas_oro.py"]
+permissions: {contents: read}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas
+      - run: PYTHONPATH=. python -W ignore scripts/probar_tortugas_oro.py
