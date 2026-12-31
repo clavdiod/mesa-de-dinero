@@ -1,0 +1,2 @@
+@@ LARGO S&P {"semanas": 1409, "desde": "2000-01-07"}
+Yahoo no dio el S&P largo
