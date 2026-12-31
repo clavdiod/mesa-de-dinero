@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-112 ideas: 105 no funcionaron y 7 no se pudieron probar.
+113 ideas: 106 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -215,6 +215,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. Que el retroceso se vea sano o feo no decide compras ni ventas
 - Volver a probar si: hay historia larga de velas de 30 minutos (esa entrada no se probó tal cual) o una regla distinta
 - Fuente: rama claude/prueba-retroceso-sano · scripts/resultados/retroceso_sano.md
+
+**Cuatro quiebres de base con su alarma y su salida, VCP (caídas cada vez más chicas), caja sobre la media de 10, caja de Darvas y base semanal (láminas de un tweet de @GetMktStrength)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (130, 4.132, 612 y 84 compras), S&P 500 fuera de CEDEARs desde 2002 (315, 8.887, 1.778 y 202) y S&P 400; argentinas, solo la caja de 10 (257)
+- El número: Neto contra el grupo, CEDEARs y S&P: VCP -1,20 (rango -2,78 a +0,48) y -1,41 (-2,56 a -0,21); caja de 10 -1,17 y -1,45; Darvas -1,93 y -1,95; semanal +1,20 (-2,64 a +4,82) y -1,58 (-3,05 a +0,01). VCP y semanal dejan ganancia (+1,91% y +2,24% en CEDEARs), pero dentro del azar o menos que el grupo. Solo con los papeles más fuertes, sin pedir volumen o a 60 ruedas fijas, tampoco pasa ninguna. Argentinas, caja de 10: -2,47 (-3,23 a -1,52).
+- Qué quedó: No se agrega ninguna
+- Volver a probar si: hay más casos de base semanal en CEDEARs (84 son pocos) o una regla distinta
+- Fuente: rama claude/prueba-cuatro-quiebres · scripts/resultados/cuatro_quiebres.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 
