@@ -1,0 +1,96 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS_2002_2016 {"papeles": 352, "desde": "2003-01-14", "final_desde": "2012-07-30", "hasta": "2016-09-01"}
+@@ CEDEARS_2002_2016 {"regla": "TOQUE SALTO", "pasa": true, "a20": {"n": 196, "neto": 2.3, "suben": 60.2, "neto_contra_grupo": [1.41, [0.03, 3.59]], "final": [73, 0.41]}, "a60": {"n": 196, "neto": 7.09, "suben": 64.29, "neto_contra_grupo": [3.59, [0.78, 6.55]], "final": [73, 1.58]}}
+@@ CEDEARS_2002_2016 {"regla": "TOQUE PÁNICO", "pasa": false, "a20": {"n": 74, "neto": -0.41, "suben": 52.7, "neto_contra_grupo": [-0.72, [-2.72, 1.13]], "final": [28, -0.27]}, "a60": {"n": 74, "neto": 4.24, "suben": 63.51, "neto_contra_grupo": [1.91, [-1.53, 5.63]], "final": [28, 0.49]}}
+@@ CEDEARS_2002_2016 {"regla": "RECUPERA SALTO", "pasa": false, "a20": {"n": 211, "neto": 1.22, "suben": 53.08, "neto_contra_grupo": [0.27, [-2.45, 4.18]], "final": [53, 0.29]}, "a60": {"n": 211, "neto": 6.36, "suben": 59.24, "neto_contra_grupo": [3.43, [-0.48, 8.21]], "final": [53, 3.05]}}
+@@ CEDEARS_2002_2016 {"regla": "RECUPERA TECHO", "pasa": false, "a20": {"n": 1800, "neto": -0.45, "suben": 53.5, "neto_contra_grupo": [-1.18, [-1.59, -0.76]], "final": [615, -0.97]}, "a60": {"n": 1800, "neto": 2.27, "suben": 59.22, "neto_contra_grupo": [-0.49, [-1.21, 0.21]], "final": [615, 0.05]}}
+@@ CEDEARS_2002_2016 {"regla": "tramposa", "pasa": true, "a20": {"n": 923, "neto": 5.97, "suben": 85.37, "neto_contra_grupo": [5.41, [4.55, 6.54]], "final": [305, 5.42]}, "a60": {"n": 923, "neto": 9.35, "suben": 74.32, "neto_contra_grupo": [6.69, [5.44, 8.16]], "final": [305, 6.76]}}
+@@ CEDEARS_2002_2016 {"salida_del_cazador": 965}
+@@ CEDEARS_2002_2016 {"salida": "mantener", "termina": 7.34, "peor5": -43.05, "salta": 0.0, "contra_hoy": [4.56, [2.34, 7.09]]}
+@@ CEDEARS_2002_2016 {"salida": "HOY", "termina": 2.78, "peor5": -27.66, "salta": 84.97, "contra_hoy": [0.0, [0.0, 0.0]]}
+@@ CEDEARS_2002_2016 {"salida": "A: o cierra debajo de la línea", "termina": 2.55, "peor5": -25.23, "salta": 97.51, "contra_hoy": [-0.23, [-0.91, 0.41]]}
+@@ CEDEARS_2002_2016 {"salida": "B: o debajo con volumen", "termina": 2.79, "peor5": -26.79, "salta": 92.85, "contra_hoy": [0.01, [-0.37, 0.38]]}
+@@ CEDEARS_2002_2016 {"salida": "línea sola", "termina": 2.41, "peor5": -25.42, "salta": 96.89, "contra_hoy": [-0.37, [-1.05, 0.28]]}
+@@ CEDEARS_2002_2016 {"salida": "testigo: línea corrida al azar", "termina": 2.41, "peor5": -25.61, "salta": 96.58, "contra_hoy": [-0.37, [-1.03, 0.27]]}
+@@ CEDEARS_2002_2016 {"10 ruedas después del salto": {"arriba": [519, 1.1], "debajo": [453, 2.35], "diferencia": [-1.24, [-3.24, 0.6]]}}
+@@ EXAMEN_CEDEARS {"papeles": 352, "desde": "2016-12-27", "final_desde": "2023-12-26", "hasta": "2026-12-30"}
+@@ EXAMEN_CEDEARS {"regla": "TOQUE SALTO", "pasa": false, "a20": {"n": 235, "neto": 1.63, "suben": 58.72, "neto_contra_grupo": [0.4, [-1.75, 2.51]], "final": [87, -0.77]}, "a60": {"n": 233, "neto": 4.14, "suben": 57.08, "neto_contra_grupo": [1.14, [-2.49, 4.67]], "final": [85, 0.6]}}
+@@ EXAMEN_CEDEARS {"regla": "TOQUE PÁNICO", "pasa": false, "a20": {"n": 65, "neto": 1.0, "suben": 60.0, "neto_contra_grupo": [0.12, [-1.91, 2.28]], "final": [30, -2.17]}, "a60": {"n": 64, "neto": 1.81, "suben": 54.69, "neto_contra_grupo": [-3.02, [-8.44, 2.83]], "final": [29, -7.27]}}
+@@ EXAMEN_CEDEARS {"regla": "RECUPERA SALTO", "pasa": false, "a20": {"n": 280, "neto": 2.27, "suben": 52.5, "neto_contra_grupo": [0.96, [-1.18, 2.99]], "final": [123, 2.13]}, "a60": {"n": 274, "neto": 5.87, "suben": 48.91, "neto_contra_grupo": [2.51, [-1.43, 6.72]], "final": [117, 4.24]}}
+@@ EXAMEN_CEDEARS {"regla": "RECUPERA TECHO", "pasa": false, "a20": {"n": 2029, "neto": 0.49, "suben": 52.74, "neto_contra_grupo": [-0.77, [-1.29, -0.3]], "final": [686, -0.56]}, "a60": {"n": 1998, "neto": 3.79, "suben": 56.16, "neto_contra_grupo": [0.05, [-1.12, 1.16]], "final": [655, 1.45]}}
+@@ EXAMEN_CEDEARS {"regla": "tramposa", "pasa": true, "a20": {"n": 993, "neto": 10.11, "suben": 88.02, "neto_contra_grupo": [9.09, [7.66, 10.42]], "final": [333, 11.15]}, "a60": {"n": 970, "neto": 13.42, "suben": 71.44, "neto_contra_grupo": [10.12, [7.6, 12.57]], "final": [310, 14.23]}}
+@@ EXAMEN_CEDEARS {"salida_del_cazador": 1274}
+@@ EXAMEN_CEDEARS {"salida": "mantener", "termina": 11.06, "peor5": -48.4, "salta": 0.0, "contra_hoy": [6.4, [2.39, 10.48]]}
+@@ EXAMEN_CEDEARS {"salida": "HOY", "termina": 4.66, "peor5": -20.98, "salta": 88.93, "contra_hoy": [0.0, [0.0, 0.0]]}
+@@ EXAMEN_CEDEARS {"salida": "A: o cierra debajo de la línea", "termina": 4.21, "peor5": -19.51, "salta": 98.27, "contra_hoy": [-0.46, [-0.98, -0.01]]}
+@@ EXAMEN_CEDEARS {"salida": "B: o debajo con volumen", "termina": 4.15, "peor5": -20.07, "salta": 95.05, "contra_hoy": [-0.52, [-0.89, -0.15]]}
+@@ EXAMEN_CEDEARS {"salida": "línea sola", "termina": 4.31, "peor5": -19.9, "salta": 96.7, "contra_hoy": [-0.36, [-1.02, 0.25]]}
+@@ EXAMEN_CEDEARS {"salida": "testigo: línea corrida al azar", "termina": 4.41, "peor5": -19.26, "salta": 97.1, "contra_hoy": [-0.25, [-0.69, 0.16]]}
+@@ EXAMEN_CEDEARS {"10 ruedas después del salto": {"arriba": [709, 1.05], "debajo": [600, 0.62], "diferencia": [0.42, [-1.79, 2.6]]}}
+@@ EXAMEN_SP {"papeles": 341, "desde": "2003-01-14", "final_desde": "2019-10-17", "hasta": "2026-12-30"}
+@@ EXAMEN_SP {"regla": "TOQUE SALTO", "pasa": false, "a20": {"n": 509, "neto": 0.18, "suben": 57.76, "neto_contra_grupo": [-1.07, [-1.89, -0.22]], "final": [145, -0.88]}, "a60": {"n": 506, "neto": 3.29, "suben": 60.47, "neto_contra_grupo": [-0.3, [-2.19, 1.68]], "final": [142, 0.28]}}
+@@ EXAMEN_SP {"regla": "TOQUE PÁNICO", "pasa": false, "a20": {"n": 168, "neto": -1.67, "suben": 45.83, "neto_contra_grupo": [-1.89, [-3.07, -0.73]], "final": [48, -0.49]}, "a60": {"n": 165, "neto": 2.87, "suben": 58.18, "neto_contra_grupo": [-0.02, [-2.07, 1.99]], "final": [45, 2.71]}}
+@@ EXAMEN_SP {"regla": "RECUPERA SALTO", "pasa": false, "a20": {"n": 367, "neto": 0.64, "suben": 55.86, "neto_contra_grupo": [-0.41, [-1.46, 0.62]], "final": [116, -1.27]}, "a60": {"n": 365, "neto": 5.44, "suben": 63.84, "neto_contra_grupo": [1.3, [-0.98, 3.63]], "final": [114, 1.28]}}
+@@ EXAMEN_SP {"regla": "RECUPERA TECHO", "pasa": false, "a20": {"n": 4172, "neto": 0.0, "suben": 57.24, "neto_contra_grupo": [-1.1, [-1.35, -0.84]], "final": [1273, -0.95]}, "a60": {"n": 4135, "neto": 2.43, "suben": 61.89, "neto_contra_grupo": [-1.03, [-1.45, -0.6]], "final": [1236, -0.85]}}
+@@ EXAMEN_SP {"regla": "tramposa", "pasa": true, "a20": {"n": 2131, "neto": 5.56, "suben": 87.8, "neto_contra_grupo": [4.55, [4.17, 4.98]], "final": [656, 5.16]}, "a60": {"n": 2111, "neto": 8.48, "suben": 78.16, "neto_contra_grupo": [4.92, [4.26, 5.64]], "final": [636, 6.26]}}
+@@ EXAMEN_SP {"salida_del_cazador": 2037}
+@@ EXAMEN_SP {"salida": "mantener", "termina": 5.22, "peor5": -38.94, "salta": 0.0, "contra_hoy": [2.42, [1.47, 3.43]]}
+@@ EXAMEN_SP {"salida": "HOY", "termina": 2.8, "peor5": -24.82, "salta": 85.76, "contra_hoy": [0.0, [0.0, 0.0]]}
+@@ EXAMEN_SP {"salida": "A: o cierra debajo de la línea", "termina": 2.53, "peor5": -23.12, "salta": 98.23, "contra_hoy": [-0.27, [-0.62, 0.08]]}
+@@ EXAMEN_SP {"salida": "B: o debajo con volumen", "termina": 2.65, "peor5": -23.75, "salta": 93.96, "contra_hoy": [-0.15, [-0.39, 0.07]]}
+@@ EXAMEN_SP {"salida": "línea sola", "termina": 2.66, "peor5": -23.35, "salta": 96.56, "contra_hoy": [-0.14, [-0.56, 0.27]]}
+@@ EXAMEN_SP {"salida": "testigo: línea corrida al azar", "termina": 2.6, "peor5": -23.4, "salta": 96.66, "contra_hoy": [-0.2, [-0.52, 0.15]]}
+@@ EXAMEN_SP {"10 ruedas después del salto": {"arriba": [1160, 0.48], "debajo": [916, 0.52], "diferencia": [-0.04, [-0.96, 0.87]]}}
+@@ SP400 {"papeles": 387, "desde": "2003-01-14", "final_desde": "2019-10-17", "hasta": "2026-12-30"}
+@@ SP400 {"regla": "TOQUE SALTO", "pasa": false, "a20": {"n": 607, "neto": 0.97, "suben": 56.18, "neto_contra_grupo": [-0.14, [-1.13, 0.88]], "final": [225, -0.59]}, "a60": {"n": 602, "neto": 4.62, "suben": 59.63, "neto_contra_grupo": [1.36, [-0.34, 3.35]], "final": [220, -0.35]}}
+@@ SP400 {"regla": "TOQUE PÁNICO", "pasa": false, "a20": {"n": 189, "neto": -0.42, "suben": 56.08, "neto_contra_grupo": [-1.19, [-2.34, -0.1]], "final": [62, -1.4]}, "a60": {"n": 188, "neto": 0.38, "suben": 59.04, "neto_contra_grupo": [-1.99, [-4.54, 0.56]], "final": [61, -3.81]}}
+@@ SP400 {"regla": "RECUPERA SALTO", "pasa": false, "a20": {"n": 563, "neto": -0.44, "suben": 49.56, "neto_contra_grupo": [-1.52, [-2.87, -0.09]], "final": [184, -1.1]}, "a60": {"n": 560, "neto": 1.23, "suben": 49.64, "neto_contra_grupo": [-1.25, [-3.24, 0.85]], "final": [181, 0.81]}}
+@@ SP400 {"regla": "RECUPERA TECHO", "pasa": false, "a20": {"n": 4760, "neto": 0.02, "suben": 55.23, "neto_contra_grupo": [-1.18, [-1.52, -0.84]], "final": [1551, -1.4]}, "a60": {"n": 4702, "neto": 2.23, "suben": 57.49, "neto_contra_grupo": [-1.35, [-1.93, -0.77]], "final": [1493, -2.15]}}
+@@ SP400 {"regla": "tramposa", "pasa": true, "a20": {"n": 2304, "neto": 7.34, "suben": 87.85, "neto_contra_grupo": [6.36, [5.85, 6.91]], "final": [761, 6.43]}, "a60": {"n": 2278, "neto": 9.5, "suben": 73.57, "neto_contra_grupo": [6.22, [5.36, 7.18]], "final": [735, 5.34]}}
+@@ SP400 {"salida_del_cazador": 2644}
+@@ SP400 {"salida": "mantener", "termina": 6.06, "peor5": -42.76, "salta": 0.0, "contra_hoy": [3.32, [1.52, 5.6]]}
+@@ SP400 {"salida": "HOY", "termina": 2.74, "peor5": -28.71, "salta": 88.24, "contra_hoy": [0.0, [0.0, 0.0]]}
+@@ SP400 {"salida": "A: o cierra debajo de la línea", "termina": 2.6, "peor5": -26.89, "salta": 97.81, "contra_hoy": [-0.14, [-0.52, 0.23]]}
+@@ SP400 {"salida": "B: o debajo con volumen", "termina": 2.69, "peor5": -27.98, "salta": 94.21, "contra_hoy": [-0.05, [-0.29, 0.18]]}
+@@ SP400 {"salida": "línea sola", "termina": 2.75, "peor5": -26.92, "salta": 96.56, "contra_hoy": [0.01, [-0.4, 0.43]]}
+@@ SP400 {"salida": "testigo: línea corrida al azar", "termina": 2.33, "peor5": -27.28, "salta": 97.31, "contra_hoy": [-0.41, [-0.81, -0.06]]}
+@@ SP400 {"10 ruedas después del salto": {"arriba": [1464, 0.52], "debajo": [1223, 0.33], "diferencia": [0.19, [-0.85, 1.2]]}}
+@@ VARA COMPRA [CEDEARs, S&P 500, S&P 400 informa] {'TOQUE SALTO': [False, False, False], 'TOQUE PÁNICO': [False, False, False], 'RECUPERA SALTO': [False, False, False], 'RECUPERA TECHO': [False, False, False], 'tramposa': [True, True, True]}
+@@ VARA SALIDA {'mantener': [True, True, True], 'A: o cierra debajo de la línea': [False, False, False], 'B: o debajo con volumen': [False, False, False], 'línea sola': [False, False, False], 'testigo: línea corrida al azar': [False, False, False]}
+@@ DEL DÍA {"papeles": 351, "desde": "2024-02-05", "hasta": "2026-12-30"}
+@@ DEL DÍA {"al": "arriba", "casos": 124089, "hasta_el_cierre": -0.01, "sube": 48.78, "contra_el_grupo_del_día": -0.01}
+@@ DEL DÍA {"al": "debajo", "casos": 119531, "hasta_el_cierre": -0.0, "sube": 49.86, "contra_el_grupo_del_día": 0.01}
+@@ DEL DÍA {"al": "recupera", "casos": 65057, "hasta_el_cierre": -0.01, "sube": 48.47, "contra_el_grupo_del_día": -0.06}
+@@ DEL DÍA {"arriba_menos_debajo": [-0.02, [-0.04, 0.0]]}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"papeles": 65, "desde": "2018-01-24", "final_desde": "2024-04-29", "hasta": "2026-12-29"}
+@@ ARGENTINAS {"regla": "TOQUE SALTO", "pasa": false, "a20": {"n": 30, "neto": 5.74, "suben": 70.0, "neto_contra_grupo": [1.25, [-1.09, 4.8]], "final": [17, 1.9]}, "a60": {"n": 30, "neto": 4.32, "suben": 60.0, "neto_contra_grupo": [1.52, [-5.6, 13.59]], "final": [17, 0.5]}}
+@@ ARGENTINAS {"regla": "TOQUE PÁNICO", "pasa": false, "a20": {"pocos": 4}, "a60": {"pocos": 4}}
+@@ ARGENTINAS {"regla": "RECUPERA SALTO", "pasa": false, "a20": {"pocos": 28}, "a60": {"pocos": 28}}
+@@ ARGENTINAS {"regla": "RECUPERA TECHO", "pasa": false, "a20": {"n": 178, "neto": 1.28, "suben": 56.18, "neto_contra_grupo": [-2.04, [-3.76, -0.18]], "final": [79, -1.95]}, "a60": {"n": 178, "neto": -0.52, "suben": 50.0, "neto_contra_grupo": [-1.88, [-3.6, -0.01]], "final": [79, -2.14]}}
+@@ ARGENTINAS {"regla": "tramposa", "pasa": true, "a20": {"n": 83, "neto": 8.25, "suben": 68.67, "neto_contra_grupo": [7.01, [5.86, 8.27]], "final": [39, 6.47]}, "a60": {"n": 83, "neto": 8.78, "suben": 60.24, "neto_contra_grupo": [8.08, [4.44, 12.5]], "final": [39, 7.66]}}
+@@ ARGENTINAS {"salida_del_cazador": 84}
+@@ ARGENTINAS {"salida": "mantener", "termina": 0.97, "peor5": -63.67, "salta": 0.0, "contra_hoy": [-0.2, [-6.08, 5.3]]}
+@@ ARGENTINAS {"salida": "HOY", "termina": 1.17, "peor5": -50.84, "salta": 94.05, "contra_hoy": [0.0, [0.0, 0.0]]}
+@@ ARGENTINAS {"salida": "A: o cierra debajo de la línea", "termina": 3.4, "peor5": -48.29, "salta": 98.81, "contra_hoy": [2.23, [0.4, 5.01]]}
+@@ ARGENTINAS {"salida": "B: o debajo con volumen", "termina": 2.82, "peor5": -50.71, "salta": 97.62, "contra_hoy": [1.65, [0.36, 3.6]]}
+@@ ARGENTINAS {"salida": "línea sola", "termina": 3.52, "peor5": -48.29, "salta": 96.43, "contra_hoy": [2.35, [0.03, 5.06]]}
+@@ ARGENTINAS {"salida": "testigo: línea corrida al azar", "termina": 2.97, "peor5": -48.26, "salta": 98.81, "contra_hoy": [1.8, [-0.05, 4.39]]}
+@@ ARGENTINAS {"10 ruedas después del salto": {"arriba": [62, -0.39], "debajo": [42, -1.78], "diferencia": [1.39, [-1.57, 4.49]]}}
+segundos 118
