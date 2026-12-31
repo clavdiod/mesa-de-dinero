@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-105 ideas: 98 no funcionaron y 7 no se pudieron probar.
+106 ideas: 99 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -167,6 +167,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: Sigue la regla. Tampoco es una ventaja probada, porque en días tranquilos el límite más abajo da casi lo mismo
 - Volver a probar si: hay datos dentro del día o una regla distinta
 - Fuente: rama claude/prueba-no-perseguir · scripts/resultados/no_perseguir.md
+
+**Tortugas en oro (comprar arriba del máximo de 20 ruedas y de la media de 200, vender debajo del mínimo de 10, con alarma a 3 ATR; robot gratis de MQL5, de un tweet de @mql5com)** (31/12/2026)
+
+- Dónde: GLD en dólares, velas diarias, 2006-2015 y 2016-2026 (82 compras), con 1,2%; plata (SLV) y oro en velas de 1 hora (solo 2 años) informan
+- El número: Por año, regla contra mantener: 2006-2015 -0,3% y +7,0%; 2016-2026 -2,9% y +11,0%. Ganan 27 de 82 y el azar iguala 55 de cada 100 veces. Desde 2016 no achica la peor caída (-41% contra -38%). Sin comisión, +3,1% contra +9,1%. Canales 55/20 +1,6%. Plata -6,1% contra +5,3%. Velas de 1 hora: sin comisión +22% contra +17%, con 1,2% -41%.
+- Qué quedó: No se agrega
+- Volver a probar si: la comisión baja a casi cero y hay más años de velas de 1 hora
+- Fuente: rama claude/prueba-tortugas-oro · scripts/resultados/tortugas_oro.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 

@@ -948,3 +948,12 @@
   quedo: No se agrega. Para juzgar una señal de compra, medir una compra por episodio y no todos los días
   volver_si: hay datos nuevos o una regla distinta
   fuente: rama claude/prueba-miedo-caro · scripts/resultados/miedo_caro.md
+- fecha: '2026-12-31'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Tortugas en oro (comprar arriba del máximo de 20 ruedas y de la media de 200, vender debajo del mínimo de 10, con alarma a 3 ATR; robot gratis de MQL5, de un tweet de @mql5com)
+  donde: GLD en dólares, velas diarias, 2006-2015 y 2016-2026 (82 compras), con 1,2%; plata (SLV) y oro en velas de 1 hora (solo 2 años) informan
+  numero: 'Por año, regla contra mantener: 2006-2015 -0,3% y +7,0%; 2016-2026 -2,9% y +11,0%. Ganan 27 de 82 y el azar iguala 55 de cada 100 veces. Desde 2016 no achica la peor caída (-41% contra -38%). Sin comisión, +3,1% contra +9,1%. Canales 55/20 +1,6%. Plata -6,1% contra +5,3%. Velas de 1 hora: sin comisión +22% contra +17%, con 1,2% -41%.'
+  quedo: No se agrega
+  volver_si: la comisión baja a casi cero y hay más años de velas de 1 hora
+  fuente: rama claude/prueba-tortugas-oro · scripts/resultados/tortugas_oro.md
