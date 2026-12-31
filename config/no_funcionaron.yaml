@@ -1029,3 +1029,12 @@
   quedo: No se agrega
   volver_si: hay más casos de acciones argentinas o velas de minutos con muchos años
   fuente: rama claude/prueba-vwap · scripts/resultados/vwap.md (la salida, en claude/prueba-alarma-cazador · alarma_cazador.md)
+- fecha: '2026-12-31'
+  tema: Vender y alarmas
+  estado: no funcionó
+  idea: Alarma más amplia para las compras del Cazador (1,5 o 2 veces más lejos que la de su plan de 60 ruedas, o sin alarma hasta el objetivo)
+  donde: Gap con volumen en CEDEARs, 10 años (954 compras), S&P 500 (1.780) y S&P 400 (2.271) fuera de CEDEARs desde 2002, con el plan real de la mesa
+  numero: 'Contra la alarma de hoy: 1,5 veces, CEDEARs +0,01 (rango -0,66 a +0,76), S&P +0,19 (-0,12 a +0,53) y S&P 400 +0,26 (-0,03 a +0,55); 2 veces, -0,12, +0,02 y +0,31; sin alarma, -0,13, +0,14 y +0,37 (0,00 a +0,74). Por unidad de riesgo, en CEDEARs empeora. El promedio del peor 5% de los CEDEARs pasa de -35% a -43% con 1,5 veces y a -46% con 2.'
+  quedo: La alarma del Cazador sigue como está, a cerca de 15% de la compra
+  volver_si: cambia el plan del Cazador o hay datos con las empresas que quebraron
+  fuente: rama claude/prueba-alarma-cazador · scripts/resultados/alarma_cazador.md

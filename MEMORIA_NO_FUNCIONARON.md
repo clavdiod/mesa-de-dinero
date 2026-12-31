@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-114 ideas: 107 no funcionaron y 7 no se pudieron probar.
+115 ideas: 108 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -21,6 +21,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega como aviso ni como regla de venta
 - Volver a probar si: hay más casos de acciones argentinas o una regla distinta
 - Fuente: rama claude/prueba-cuna · scripts/resultados/cuna.md
+
+**Alarma más amplia para las compras del Cazador (1,5 o 2 veces más lejos que la de su plan de 60 ruedas, o sin alarma hasta el objetivo)** (31/12/2026)
+
+- Dónde: Gap con volumen en CEDEARs, 10 años (954 compras), S&P 500 (1.780) y S&P 400 (2.271) fuera de CEDEARs desde 2002, con el plan real de la mesa
+- El número: Contra la alarma de hoy: 1,5 veces, CEDEARs +0,01 (rango -0,66 a +0,76), S&P +0,19 (-0,12 a +0,53) y S&P 400 +0,26 (-0,03 a +0,55); 2 veces, -0,12, +0,02 y +0,31; sin alarma, -0,13, +0,14 y +0,37 (0,00 a +0,74). Por unidad de riesgo, en CEDEARs empeora. El promedio del peor 5% de los CEDEARs pasa de -35% a -43% con 1,5 veces y a -46% con 2.
+- Qué quedó: La alarma del Cazador sigue como está, a cerca de 15% de la compra
+- Volver a probar si: cambia el plan del Cazador o hay datos con las empresas que quebraron
+- Fuente: rama claude/prueba-alarma-cazador · scripts/resultados/alarma_cazador.md
 
 **Vender todo, o la mitad, al llegar a +40%, o cuando el papel sube 40% en 20 ruedas (de un tweet de @hb_stocks)** (30/12/2026)
 
