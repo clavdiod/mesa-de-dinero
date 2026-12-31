@@ -34,6 +34,7 @@ import teoria_dabul as TD
 from probar_permutacion import atras, rol
 from teoria_dabul import dice, r2
 
+SOLO_ARG = False  # la primera corrida no pudo leer Yahoo de Buenos Aires: el tramo argentino se corrió después, sin cambiar nada
 PARECIDAS = {"plata ganando", "peso de arriba", "noche", "día", "calendario", "salto mayor", "asimetría"}
 
 
@@ -108,6 +109,19 @@ def medir(nom, quien, D, S, h, R):
     u, t, s = D["U"][h][d, j], D["T"][h][d, j], D["sem"][d]; dice(nom, {"quien": quien, "ruedas": h, "casos": len(d), "rindio": r2(D["R"][h][d, j].mean()), "contra_igual_de_nerviosos": [r2(u.mean()), TD.rango99(u, s, R)], "contra_todos": [r2(t.mean()), TD.rango99(t, s, R)], "le_gana_pct": r2((u > 0).mean() * 100)}); return s, u
 
 
+def argentinas(mod, spy, cal, examen, ind, vale, pas, R):
+    from mesa.datos import gratis
+    # argentinas
+    import teoria_dabul_arg as TA
+    viv = [t for t in PP.universo("acciones") if "." not in t]; t_ = sorted(set(viv) | {"TS", "PSUR", "INDU", "CAPU", "IRCP"}); I = TA.bajar_iol(t_); Y = {t: gratis.yahoo_ohlcv(t + ".BA", "max") for t in viv}; adr = {a: gratis.yahoo_ohlcv(a, "max") for a in TA.PAR.values()}; ccl = TA.ccl_largo(Y, adr, pd.Series(gratis.series_macro(40)["ccl"]).sort_index())
+    S = {t: v for t in t_ if len(v := TA.unir(I.get(t) or [], Y.get(t) or [], ccl)) > 400}; cu = pd.Series([x["fecha"] for v in S.values() for x in v]).value_counts(); fa = sorted(cu[cu >= 15].index); fin = {t: v[-1]["fecha"] for t, v in S.items()}; P, ta = PP.panel(S, fa); P = {k: v.copy() for k, v in P.items()}; PP.OPC.update(entrada="C", monto=2e4)
+    for j, t in enumerate(ta):
+        for k in "OHLCV": P[k][np.array(fa) > fin[t], j] = np.nan
+    D = armar(P, fa, pd.Series(spy, cal).reindex(sorted(set(cal) | set(fa))).ffill().bfill().reindex(fa).to_numpy(), n=2); examen("ARGENTINAS", D, cortes=(.8,), cuenta=False)
+    dice("SOLAS_ARGENTINAS", [[f"{k[0]} ({k[1]})", r2(ind[k]["ARGENTINAS"][1].mean()), TD.rango99(ind[k]["ARGENTINAS"][1], ind[k]["ARGENTINAS"][0], R)] for k in (vale or pas[:8]) if "ARGENTINAS" in ind[k]])
+
+
+
 def main():
     from mesa.datos import gratis
     from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
@@ -134,6 +148,7 @@ def main():
             for co in cortes:
                 x = medir(nom, f"{q} {round((1 - co) * 100)}%", D, rk > co, h, R)
                 if x and cuenta: acum.setdefault((q, co), {})[nom] = x
+    if SOLO_ARG: return argentinas(mod, spy, cal, examen, ind, vale=[], pas=pas, R=R)
     D = armar(P, cal, spy, desde="2019-04", cols=~esc); examen("EX1_CEDEARS_2019", D); del D, P; gc.collect()
     vieja = lambda s: PP.panel({t: [x for x in v if x["fecha"] < "2003-06"] for t, v in corta(s, "1968").items() if sum(x["fecha"] < "2002-06" for x in v) > 400}, cl[:iv])[0]
     D = armar(vieja(todo), cl[:iv], idx[:iv], desde="1975", hasta="2002-10"); examen("EX3_CEDEARS_VIEJOS", D); del D, todo; gc.collect()
@@ -146,14 +161,7 @@ def main():
         if abs(t) >= 2 or l[0] * l[1] > 0: dice("SOLA_EXAMEN", {"medida": f"{k[0]} ({k[1]})", "parecida_a_algo_publicado": k[0] in PARECIDAS, "escuela": [r2(m), r2(t)], "exámenes_1_2_3_4": pr, "juntos": [r2(x.mean()), l], "VALE": bool(si)})
     for (q, co), v in acum.items():
         s, x = (np.concatenate([v[e][i] for e in ex if e in v]) for i in (0, 1)); l = TD.rango99(x - 1.2, s, R); pr = [r2(v[e][1].mean() - 1.2) for e in ex if e in v]; dice("VARA_MODELO", {"quien": q, "corte": f"{round((1 - co) * 100)}%", "neto_1_2_3_4": pr, "juntos_neto": [r2(x.mean() - 1.2), l], "PASA": bool(min(pr) > 0 and l[0] > 0)})
-    # argentinas
-    import teoria_dabul_arg as TA
-    viv = [t for t in PP.universo("acciones") if "." not in t]; t_ = sorted(set(viv) | {"TS", "PSUR", "INDU", "CAPU", "IRCP"}); I = TA.bajar_iol(t_); Y = {t[:-3]: v for t, v in A.bajar([t + ".BA" for t in viv], "max").items()}; adr = {a: gratis.yahoo_ohlcv(a, "max") for a in TA.PAR.values()}; ccl = TA.ccl_largo(Y, adr, pd.Series(gratis.series_macro(40)["ccl"]).sort_index())
-    S = {t: v for t in t_ if len(v := TA.unir(I.get(t) or [], Y.get(t) or [], ccl)) > 400}; cu = pd.Series([x["fecha"] for v in S.values() for x in v]).value_counts(); fa = sorted(cu[cu >= 15].index); fin = {t: v[-1]["fecha"] for t, v in S.items()}; P, ta = PP.panel(S, fa); P = {k: v.copy() for k, v in P.items()}; PP.OPC.update(entrada="C", monto=2e4)
-    for j, t in enumerate(ta):
-        for k in "OHLCV": P[k][np.array(fa) > fin[t], j] = np.nan
-    D = armar(P, fa, pd.Series(spy, cal).reindex(sorted(set(cal) | set(fa))).ffill().bfill().reindex(fa).to_numpy(), n=2); examen("ARGENTINAS", D, cortes=(.8,), cuenta=False)
-    dice("SOLAS_ARGENTINAS", [[f"{k[0]} ({k[1]})", r2(ind[k]["ARGENTINAS"][1].mean()), TD.rango99(ind[k]["ARGENTINAS"][1], ind[k]["ARGENTINAS"][0], R)] for k in (vale or pas[:8]) if "ARGENTINAS" in ind[k]])
+    argentinas(mod, spy, cal, examen, ind, vale, pas, R)
 
 
 if __name__ == "__main__":

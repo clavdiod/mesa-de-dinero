@@ -1,0 +1,87 @@
+@@ ESCUELA {"papeles": 142}
+@@ SOLAS_ESCUELA {"pasan": 1, "de": 40, "todas": [["silencio (alto)", -3.79, -0.95, 5674], ["noche (alto)*", 2.5, 0.53, 7128], ["devolución propia (alto)", 2.42, 0.5, 6293], ["esfuerzo (bajo)", 1.93, 0.31, 7656], ["salto mayor (alto)*", 1.75, 0.38, 6971], ["calendario (bajo)*", -1.75, -0.43, 6030], ["noche (bajo)*", -1.63, -0.37, 6819], ["asimetría (alto)*", 1.59, 0.31, 6725], ["silencio (bajo)", 1.56, 0.39, 7851], ["ritmo (alto)", 1.55, 0.37, 7097], ["colas (bajo)", 1.54, 0.21, 9131], ["forma de subir (bajo)", 1.44, 0.26, 7667], ["absorción (alto)", 1.39, 0.33, 6501], ["salto mayor (bajo)*", -1.38, -0.15, 9383], ["calendario (alto)*", 1.29, 0.34, 6310], ["absorción (bajo)", -1.02, -0.38, 737], ["huecos que aguantan (alto)", 0.91, 0.18, 7242], ["vecinos adelantados (bajo)", -0.91, -0.13, 9226], ["día (bajo)*", 0.85, 0.2, 7176], ["plata ganando (alto)*", 0.84, 0.24, 9069], ["huecos que aguantan (bajo)", -0.8, -0.14, 6912], ["vecinos en máximos (bajo)", -0.79, -0.22, 6601], ["días de suba (bajo)", 0.76, 0.21, 7401], ["colas (alto)", -0.73, -0.11, 9339], ["peso de arriba (bajo)*", 0.64, 0.2, 8679], ["pisadas (alto)", -0.54, -0.17, 5929], ["forma de subir (alto)", -0.52, -0.09, 7877], ["rebote propio (bajo)", 0.49, 0.16, 6073], ["devolución propia (bajo)", 0.45, 0.1, 6169], ["asimetría (bajo)*", 0.42, 0.07, 6597], ["vecinos en máximos (alto)", -0.4, -0.08, 8444], ["día (alto)*", 0.39, 0.08, 7414], ["esfuerzo (alto)", -0.38, -0.06, 7779], ["ritmo (bajo)", -0.34, -0.07, 6799], ["rebote propio (alto)", 0.34, 0.09, 6227], ["peso de arriba (alto)*", 0.17, 0.08, 6621], ["plata ganando (bajo)*", 0.14, 0.05, 7156], ["días de suba (alto)", 0.04, 0.01, 7703], ["pisadas (bajo)", 0.02, 0.01, 4645], ["vecinos adelantados (alto)", 0.01, 0.0, 9304]]}
+@@ MODELOS {"casos": 96272}
+@@ EX1_CEDEARS_2019 {"desde": "2019-04-01", "hasta": "2026-10-02", "papeles": 175}
+@@ EX1_CEDEARS_2019 {"quien": "BASE", "orden_acertado": 2.8, "t": 2.06}
+@@ EX1_CEDEARS_2019 {"quien": "BASE 5%", "ruedas": 60, "casos": 1529, "rindio": 5.59, "contra_igual_de_nerviosos": [0.96, [-0.03, 1.9]], "contra_todos": [1.27, [-0.05, 2.78]], "le_gana_pct": 47.81}
+@@ EX1_CEDEARS_2019 {"quien": "BASE 10%", "ruedas": 60, "casos": 2326, "rindio": 5.29, "contra_igual_de_nerviosos": [0.61, [-0.1, 1.34]], "contra_todos": [0.88, [-0.06, 1.99]], "le_gana_pct": 47.94}
+@@ EX1_CEDEARS_2019 {"quien": "M60", "orden_acertado": 3.3, "t": 2.51}
+@@ EX1_CEDEARS_2019 {"quien": "M60 5%", "ruedas": 60, "casos": 1354, "rindio": 5.58, "contra_igual_de_nerviosos": [0.5, [-0.89, 2.06]], "contra_todos": [0.86, [-1.11, 3.02]], "le_gana_pct": 47.71}
+@@ EX1_CEDEARS_2019 {"quien": "M60 10%", "ruedas": 60, "casos": 2074, "rindio": 5.58, "contra_igual_de_nerviosos": [0.74, [-0.26, 1.69]], "contra_todos": [0.87, [-0.32, 1.98]], "le_gana_pct": 47.83}
+@@ EX1_CEDEARS_2019 {"quien": "TESTIGO", "orden_acertado": -1.1, "t": -1.27}
+@@ EX1_CEDEARS_2019 {"quien": "TESTIGO 5%", "ruedas": 60, "casos": 2923, "rindio": 4.34, "contra_igual_de_nerviosos": [-0.11, [-0.89, 0.71]], "contra_todos": [0.09, [-0.64, 0.88]], "le_gana_pct": 46.39}
+@@ EX1_CEDEARS_2019 {"quien": "TESTIGO 10%", "ruedas": 60, "casos": 3834, "rindio": 4.31, "contra_igual_de_nerviosos": [0.04, [-0.6, 0.6]], "contra_todos": [0.2, [-0.38, 0.75]], "le_gana_pct": 46.87}
+@@ EX1_CEDEARS_2019 {"quien": "SUBA", "orden_acertado": 1.12, "t": 0.92}
+@@ EX1_CEDEARS_2019 {"quien": "SUBA 5%", "ruedas": 60, "casos": 1454, "rindio": 5.39, "contra_igual_de_nerviosos": [1.41, [-0.38, 3.33]], "contra_todos": [1.63, [-0.69, 4.56]], "le_gana_pct": 49.24}
+@@ EX1_CEDEARS_2019 {"quien": "SUBA 10%", "ruedas": 60, "casos": 2261, "rindio": 5.09, "contra_igual_de_nerviosos": [0.72, [-0.45, 1.77]], "contra_todos": [1.06, [-0.31, 2.82]], "le_gana_pct": 47.24}
+@@ EX1_CEDEARS_2019 {"quien": "M120", "orden_acertado": 3.83, "t": 2.72}
+@@ EX1_CEDEARS_2019 {"quien": "M120 5%", "ruedas": 120, "casos": 891, "rindio": 9.49, "contra_igual_de_nerviosos": [-0.3, [-1.74, 1.2]], "contra_todos": [0.29, [-1.24, 1.75]], "le_gana_pct": 46.35}
+@@ EX1_CEDEARS_2019 {"quien": "M120 10%", "ruedas": 120, "casos": 1262, "rindio": 10.75, "contra_igual_de_nerviosos": [0.93, [-0.71, 2.53]], "contra_todos": [1.43, [-0.03, 2.83]], "le_gana_pct": 49.6}
+@@ EX3_CEDEARS_VIEJOS {"desde": "1975-01-02", "hasta": "2002-09-30", "papeles": 190}
+@@ EX3_CEDEARS_VIEJOS {"quien": "BASE", "orden_acertado": 5.12, "t": 6.9}
+@@ EX3_CEDEARS_VIEJOS {"quien": "BASE 5%", "ruedas": 60, "casos": 3951, "rindio": 5.53, "contra_igual_de_nerviosos": [1.02, [0.28, 1.88]], "contra_todos": [1.22, [0.29, 2.23]], "le_gana_pct": 50.39}
+@@ EX3_CEDEARS_VIEJOS {"quien": "BASE 10%", "ruedas": 60, "casos": 5781, "rindio": 5.34, "contra_igual_de_nerviosos": [0.79, [0.32, 1.29]], "contra_todos": [0.96, [0.34, 1.59]], "le_gana_pct": 50.56}
+@@ EX3_CEDEARS_VIEJOS {"quien": "M60", "orden_acertado": 4.29, "t": 6.14}
+@@ EX3_CEDEARS_VIEJOS {"quien": "M60 5%", "ruedas": 60, "casos": 3161, "rindio": 5.63, "contra_igual_de_nerviosos": [1.12, [0.14, 2.22]], "contra_todos": [1.46, [0.26, 2.84]], "le_gana_pct": 50.74}
+@@ EX3_CEDEARS_VIEJOS {"quien": "M60 10%", "ruedas": 60, "casos": 4940, "rindio": 5.11, "contra_igual_de_nerviosos": [0.7, [0.04, 1.39]], "contra_todos": [0.99, [0.23, 1.88]], "le_gana_pct": 49.6}
+@@ EX3_CEDEARS_VIEJOS {"quien": "TESTIGO", "orden_acertado": 0.74, "t": 1.18}
+@@ EX3_CEDEARS_VIEJOS {"quien": "TESTIGO 5%", "ruedas": 60, "casos": 5944, "rindio": 4.22, "contra_igual_de_nerviosos": [0.11, [-0.34, 0.6]], "contra_todos": [0.32, [-0.1, 0.76]], "le_gana_pct": 48.42}
+@@ EX3_CEDEARS_VIEJOS {"quien": "TESTIGO 10%", "ruedas": 60, "casos": 8299, "rindio": 4.15, "contra_igual_de_nerviosos": [-0.01, [-0.31, 0.28]], "contra_todos": [0.14, [-0.17, 0.45]], "le_gana_pct": 48.17}
+@@ EX3_CEDEARS_VIEJOS {"quien": "SUBA", "orden_acertado": 2.79, "t": 3.87}
+@@ EX3_CEDEARS_VIEJOS {"quien": "SUBA 5%", "ruedas": 60, "casos": 3496, "rindio": 5.82, "contra_igual_de_nerviosos": [1.18, [0.51, 1.89]], "contra_todos": [1.49, [0.66, 2.31]], "le_gana_pct": 51.06}
+@@ EX3_CEDEARS_VIEJOS {"quien": "SUBA 10%", "ruedas": 60, "casos": 5304, "rindio": 5.27, "contra_igual_de_nerviosos": [0.7, [0.22, 1.2]], "contra_todos": [0.94, [0.39, 1.56]], "le_gana_pct": 50.17}
+@@ EX3_CEDEARS_VIEJOS {"quien": "M120", "orden_acertado": 3.95, "t": 5.04}
+@@ EX3_CEDEARS_VIEJOS {"quien": "M120 5%", "ruedas": 120, "casos": 2098, "rindio": 10.6, "contra_igual_de_nerviosos": [1.62, [0.28, 3.0]], "contra_todos": [2.27, [0.7, 3.89]], "le_gana_pct": 49.81}
+@@ EX3_CEDEARS_VIEJOS {"quien": "M120 10%", "ruedas": 120, "casos": 3125, "rindio": 9.56, "contra_igual_de_nerviosos": [0.96, [-0.02, 1.9]], "contra_todos": [1.29, [0.22, 2.34]], "le_gana_pct": 48.86}
+@@ EX2_SP_2019 {"desde": "2019-04-01", "hasta": "2026-10-02", "papeles": 340}
+@@ EX2_SP_2019 {"quien": "BASE", "orden_acertado": 2.45, "t": 2.1}
+@@ EX2_SP_2019 {"quien": "BASE 5%", "ruedas": 60, "casos": 3085, "rindio": 4.83, "contra_igual_de_nerviosos": [0.69, [-0.36, 1.92]], "contra_todos": [0.92, [-0.46, 2.6]], "le_gana_pct": 49.89}
+@@ EX2_SP_2019 {"quien": "BASE 10%", "ruedas": 60, "casos": 4696, "rindio": 4.33, "contra_igual_de_nerviosos": [0.47, [-0.29, 1.29]], "contra_todos": [0.62, [-0.31, 1.79]], "le_gana_pct": 49.57}
+@@ EX2_SP_2019 {"quien": "M60", "orden_acertado": 1.61, "t": 1.48}
+@@ EX2_SP_2019 {"quien": "M60 5%", "ruedas": 60, "casos": 2628, "rindio": 4.02, "contra_igual_de_nerviosos": [0.12, [-0.94, 1.22]], "contra_todos": [0.47, [-0.72, 1.7]], "le_gana_pct": 48.93}
+@@ EX2_SP_2019 {"quien": "M60 10%", "ruedas": 60, "casos": 4075, "rindio": 4.0, "contra_igual_de_nerviosos": [0.21, [-0.67, 1.14]], "contra_todos": [0.45, [-0.48, 1.47]], "le_gana_pct": 48.79}
+@@ EX2_SP_2019 {"quien": "TESTIGO", "orden_acertado": -0.54, "t": -0.75}
+@@ EX2_SP_2019 {"quien": "TESTIGO 5%", "ruedas": 60, "casos": 5765, "rindio": 3.57, "contra_igual_de_nerviosos": [0.0, [-0.38, 0.39]], "contra_todos": [0.1, [-0.23, 0.41]], "le_gana_pct": 48.24}
+@@ EX2_SP_2019 {"quien": "TESTIGO 10%", "ruedas": 60, "casos": 7568, "rindio": 3.43, "contra_igual_de_nerviosos": [-0.12, [-0.36, 0.15]], "contra_todos": [-0.02, [-0.28, 0.24]], "le_gana_pct": 48.45}
+@@ EX2_SP_2019 {"quien": "SUBA", "orden_acertado": 1.91, "t": 1.9}
+@@ EX2_SP_2019 {"quien": "SUBA 5%", "ruedas": 60, "casos": 2863, "rindio": 4.22, "contra_igual_de_nerviosos": [0.85, [-0.22, 1.89]], "contra_todos": [0.88, [-0.34, 2.07]], "le_gana_pct": 48.86}
+@@ EX2_SP_2019 {"quien": "SUBA 10%", "ruedas": 60, "casos": 4406, "rindio": 3.62, "contra_igual_de_nerviosos": [0.51, [-0.12, 1.06]], "contra_todos": [0.45, [-0.24, 1.05]], "le_gana_pct": 48.62}
+@@ EX2_SP_2019 {"quien": "M120", "orden_acertado": 1.6, "t": 1.45}
+@@ EX2_SP_2019 {"quien": "M120 5%", "ruedas": 120, "casos": 1805, "rindio": 7.99, "contra_igual_de_nerviosos": [-0.19, [-2.29, 1.35]], "contra_todos": [0.53, [-1.65, 2.18]], "le_gana_pct": 47.98}
+@@ EX2_SP_2019 {"quien": "M120 10%", "ruedas": 120, "casos": 2557, "rindio": 7.56, "contra_igual_de_nerviosos": [0.13, [-1.18, 1.26]], "contra_todos": [0.58, [-0.87, 1.75]], "le_gana_pct": 48.03}
+@@ EX4_SP_VIEJOS {"desde": "1975-01-02", "hasta": "2002-09-30", "papeles": 233}
+@@ EX4_SP_VIEJOS {"quien": "BASE", "orden_acertado": 4.06, "t": 5.93}
+@@ EX4_SP_VIEJOS {"quien": "BASE 5%", "ruedas": 60, "casos": 4347, "rindio": 5.02, "contra_igual_de_nerviosos": [0.95, [0.4, 1.51]], "contra_todos": [1.03, [0.46, 1.6]], "le_gana_pct": 51.0}
+@@ EX4_SP_VIEJOS {"quien": "BASE 10%", "ruedas": 60, "casos": 6649, "rindio": 4.62, "contra_igual_de_nerviosos": [0.68, [0.31, 1.04]], "contra_todos": [0.75, [0.32, 1.18]], "le_gana_pct": 49.42}
+@@ EX4_SP_VIEJOS {"quien": "M60", "orden_acertado": 3.44, "t": 4.92}
+@@ EX4_SP_VIEJOS {"quien": "M60 5%", "ruedas": 60, "casos": 3353, "rindio": 5.14, "contra_igual_de_nerviosos": [0.96, [0.15, 1.75]], "contra_todos": [1.25, [0.33, 2.22]], "le_gana_pct": 49.81}
+@@ EX4_SP_VIEJOS {"quien": "M60 10%", "ruedas": 60, "casos": 5441, "rindio": 4.47, "contra_igual_de_nerviosos": [0.52, [0.07, 0.99]], "contra_todos": [0.71, [0.23, 1.2]], "le_gana_pct": 49.51}
+@@ EX4_SP_VIEJOS {"quien": "TESTIGO", "orden_acertado": 0.91, "t": 1.45}
+@@ EX4_SP_VIEJOS {"quien": "TESTIGO 5%", "ruedas": 60, "casos": 6632, "rindio": 4.11, "contra_igual_de_nerviosos": [0.28, [-0.15, 0.7]], "contra_todos": [0.4, [-0.0, 0.83]], "le_gana_pct": 48.63}
+@@ EX4_SP_VIEJOS {"quien": "TESTIGO 10%", "ruedas": 60, "casos": 9121, "rindio": 3.96, "contra_igual_de_nerviosos": [0.2, [-0.12, 0.52]], "contra_todos": [0.28, [-0.06, 0.62]], "le_gana_pct": 48.26}
+@@ EX4_SP_VIEJOS {"quien": "SUBA", "orden_acertado": 3.94, "t": 5.7}
+@@ EX4_SP_VIEJOS {"quien": "SUBA 5%", "ruedas": 60, "casos": 3947, "rindio": 4.77, "contra_igual_de_nerviosos": [1.23, [0.57, 1.97]], "contra_todos": [1.12, [0.5, 1.83]], "le_gana_pct": 51.36}
+@@ EX4_SP_VIEJOS {"quien": "SUBA 10%", "ruedas": 60, "casos": 5956, "rindio": 4.57, "contra_igual_de_nerviosos": [0.95, [0.53, 1.38]], "contra_todos": [0.89, [0.4, 1.36]], "le_gana_pct": 50.59}
+@@ EX4_SP_VIEJOS {"quien": "M120", "orden_acertado": 4.26, "t": 6.54}
+@@ EX4_SP_VIEJOS {"quien": "M120 5%", "ruedas": 120, "casos": 2233, "rindio": 9.43, "contra_igual_de_nerviosos": [1.49, [0.22, 3.1]], "contra_todos": [1.82, [0.57, 3.2]], "le_gana_pct": 49.35}
+@@ EX4_SP_VIEJOS {"quien": "M120 10%", "ruedas": 120, "casos": 3356, "rindio": 8.16, "contra_igual_de_nerviosos": [0.73, [0.07, 1.39]], "contra_todos": [0.92, [0.19, 1.65]], "le_gana_pct": 48.36}
+@@ SOLA_EXAMEN {"medida": "silencio (alto)", "parecida_a_algo_publicado": false, "escuela": [-0.95, -3.79], "exámenes_1_2_3_4": [-0.54, -0.04, 0.05, 0.06], "juntos": [-0.04, [-0.38, 0.28]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "noche (alto)", "parecida_a_algo_publicado": true, "escuela": [0.53, 2.5], "exámenes_1_2_3_4": [0.11, -0.04, -0.41, 0.07], "juntos": [-0.09, [-0.4, 0.22]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "devolución propia (alto)", "parecida_a_algo_publicado": false, "escuela": [0.5, 2.42], "exámenes_1_2_3_4": [0.11, 0.24, 0.1, -0.25], "juntos": [0.02, [-0.31, 0.34]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "calendario (bajo)", "parecida_a_algo_publicado": true, "escuela": [-0.43, -1.75], "exámenes_1_2_3_4": [0.18, -0.55, -0.79, -0.98], "juntos": [-0.66, [-1.07, -0.26]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "absorción (alto)", "parecida_a_algo_publicado": false, "escuela": [0.33, 1.39], "exámenes_1_2_3_4": [-0.12, -0.05, 0.39, 0.72], "juntos": [0.35, [0.08, 0.63]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "calendario (alto)", "parecida_a_algo_publicado": true, "escuela": [0.34, 1.29], "exámenes_1_2_3_4": [-0.02, 0.17, 0.92, 0.86], "juntos": [0.59, [0.2, 1.0]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "vecinos adelantados (bajo)", "parecida_a_algo_publicado": false, "escuela": [-0.13, -0.91], "exámenes_1_2_3_4": [-0.06, -0.33, -0.49, -0.61], "juntos": [-0.44, [-0.66, -0.2]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "esfuerzo (alto)", "parecida_a_algo_publicado": false, "escuela": [-0.06, -0.38], "exámenes_1_2_3_4": [0.2, 0.18, 0.03, 0.72], "juntos": [0.32, [0.05, 0.58]], "VALE": false}
+@@ SOLA_EXAMEN {"medida": "vecinos adelantados (alto)", "parecida_a_algo_publicado": false, "escuela": [0.0, 0.01], "exámenes_1_2_3_4": [0.02, 0.07, 0.48, 0.59], "juntos": [0.36, [0.06, 0.65]], "VALE": false}
+@@ VARA_MODELO {"quien": "BASE", "corte": "5%", "neto_1_2_3_4": [-0.24, -0.51, -0.18, -0.25], "juntos_neto": [-0.29, [-0.77, 0.2]], "PASA": false}
+@@ VARA_MODELO {"quien": "BASE", "corte": "10%", "neto_1_2_3_4": [-0.59, -0.73, -0.41, -0.52], "juntos_neto": [-0.54, [-0.87, -0.21]], "PASA": false}
+@@ VARA_MODELO {"quien": "M60", "corte": "5%", "neto_1_2_3_4": [-0.7, -1.08, -0.08, -0.24], "juntos_neto": [-0.46, [-1.09, 0.24]], "PASA": false}
+@@ VARA_MODELO {"quien": "M60", "corte": "10%", "neto_1_2_3_4": [-0.46, -0.99, -0.5, -0.68], "juntos_neto": [-0.67, [-1.07, -0.27]], "PASA": false}
+@@ VARA_MODELO {"quien": "TESTIGO", "corte": "5%", "neto_1_2_3_4": [-1.31, -1.2, -1.09, -0.92], "juntos_neto": [-1.1, [-1.34, -0.85]], "PASA": false}
+@@ VARA_MODELO {"quien": "TESTIGO", "corte": "10%", "neto_1_2_3_4": [-1.16, -1.32, -1.21, -1.0], "juntos_neto": [-1.16, [-1.33, -0.99]], "PASA": false}
+@@ VARA_MODELO {"quien": "SUBA", "corte": "5%", "neto_1_2_3_4": [0.21, -0.35, -0.02, 0.03], "juntos_neto": [-0.06, [-0.57, 0.46]], "PASA": false}
+@@ VARA_MODELO {"quien": "SUBA", "corte": "10%", "neto_1_2_3_4": [-0.48, -0.69, -0.5, -0.25], "juntos_neto": [-0.46, [-0.81, -0.1]], "PASA": false}
+@@ VARA_MODELO {"quien": "M120", "corte": "5%", "neto_1_2_3_4": [-1.5, -1.39, 0.42, 0.29], "juntos_neto": [-0.33, [-1.21, 0.52]], "PASA": false}
+@@ VARA_MODELO {"quien": "M120", "corte": "10%", "neto_1_2_3_4": [-0.27, -1.07, -0.24, -0.47], "juntos_neto": [-0.52, [-1.1, 0.04]], "PASA": false}
+@@ IOL {'consultas_usadas': 77, 'quedan': 13197, 'sin_respuesta': []}
