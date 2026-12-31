@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-100 ideas: 94 no funcionaron y 6 no se pudieron probar.
+102 ideas: 96 no funcionaron y 6 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -183,6 +183,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. Las alarmas siguen como estaban
 - Volver a probar si: la autora publica sus fórmulas, hay datos dentro del día o una regla distinta
 - Fuente: rama claude/prueba-banda-tendencia · scripts/resultados/banda_tendencia.md
+
+**Pares de papeles gemelos (pairs trading) que se separan, comprando el que quedó atrás, con o sin vender en corto el otro (de un tweet de @RitOnchain)** (30/12/2026)
+
+- Dónde: Los 200 pares más parecidos del mismo rubro en cada período, con los filtros del tweet; CEDEARs (234 operaciones) y S&P 500 fuera de CEDEARs (597), 2010-2026; argentinas en Nueva York, solo 38
+- El número: Comprar solo el atrasado, contra su rubro y neto de 1,2: CEDEARs -1,76 (rango -2,51 a -1,06) y S&P -1,16 (-1,50 a -0,83); sin comisión, -0,56 y +0,04. Comprar uno y vender el otro, con 2,4: -2,67 y -2,14; con el 0,28 del tweet, -0,55 y -0,02. La diferencia se cerró a tiempo en 37 de 234 y 108 de 597. Con los 20 pares más parecidos tampoco pasa. Argentinas -0,43 (-3,11 a +2,56): no alcanza para decidir.
+- Qué quedó: No se agrega. Los ratios entre pares de la mesa siguen solo como información
+- Volver a probar si: hay bastantes más casos de acciones argentinas, o una regla distinta
+- Fuente: rama claude/prueba-comparables-pares · scripts/resultados/comparables_pares.md
 
 **Comprar empresas de calidad cuando el RSI semanal cae a 30 o menos (de un tweet)** (29/12/2026)
 
@@ -425,6 +433,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Empresas y libros
+
+**Comprar las empresas baratas contra su rubro, o descartar las caras, según EV/EBITDA (comparables; de un tweet de @LitoralFinanzas)** (30/12/2026)
+
+- Dónde: CEDEARs y S&P 500 fuera de CEDEARs, 2010-2026, a 20 y 60 ruedas; sin financieras ni empresas que presentan 20-F o 40-F
+- El número: Contra las otras de su rubro, sin comisión, a 60 ruedas: baratas, CEDEARs -0,40 (rango -1,45 a +0,62; 1.190 casos) y S&P +0,57 (-0,01 a +1,12; 2.154); caras, +0,76 (-0,02 a +1,66) y +0,31 (-0,45 a +1,09). A 20 ruedas: baratas -0,17 y +0,13; caras +0,29 y +0,09. Las caras no rindieron menos.
+- Qué quedó: No se agrega, ni para comprar ni para descartar entradas
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-comparables-pares · scripts/resultados/comparables_pares.md
 
 **Frenar compras o avisar por cuatro alertas del balance (caja libre menor al 70% de la ganancia, inversión en equipos de 25% o más de las ventas, más acciones, margen operativo en baja)** (29/12/2026)
 
