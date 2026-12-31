@@ -1,0 +1,2 @@
+@@ DATOS {"desde": "2000-01-03", "hasta": "2026-12-30", "ruedas": 6789, "sin_vix": 0}
+faltan velas diarias
