@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-102 ideas: 96 no funcionaron y 6 no se pudieron probar.
+103 ideas: 96 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -151,6 +151,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
+
+- Dónde: Sin prueba propia. Números del tweet, con los costos de su autor, sobre índices de EE.UU. y oro
+- El número: Ganancia por operación calculada a ojo desde sus gráficos: caída del S&P ~0,55% (123 operaciones), cierre débil ~0,5% (428 y 446), Nasdaq contra S&P ~0,15% (215). La comisión de 1,2% ida y vuelta se la come entera. RSI corto y oro: no se pudo calcular; el RSI llegó a caer 47% y el oro no mostró nada antes de 2020.
+- Qué quedó: No se agregó. Descartadas por comisión, sin prueba propia; el Doble siete, muy parecido, sí se probó y tampoco pasó
+- Volver a probar si: la comisión baja a cerca de 0,1% ida y vuelta
+- Fuente: tweet de @AEY_Capital del 29/12/2026 (sin rama ni resultados propios)
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 

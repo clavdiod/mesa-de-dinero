@@ -921,3 +921,12 @@
   quedo: No se agrega. Los ratios entre pares de la mesa siguen solo como información
   volver_si: hay bastantes más casos de acciones argentinas, o una regla distinta
   fuente: rama claude/prueba-comparables-pares · scripts/resultados/comparables_pares.md
+- fecha: '2026-12-31'
+  tema: Gráfico e indicadores
+  estado: no se pudo probar
+  idea: Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)
+  donde: Sin prueba propia. Números del tweet, con los costos de su autor, sobre índices de EE.UU. y oro
+  numero: 'Ganancia por operación calculada a ojo desde sus gráficos: caída del S&P ~0,55% (123 operaciones), cierre débil ~0,5% (428 y 446), Nasdaq contra S&P ~0,15% (215). La comisión de 1,2% ida y vuelta se la come entera. RSI corto y oro: no se pudo calcular; el RSI llegó a caer 47% y el oro no mostró nada antes de 2020.'
+  quedo: No se agregó. Descartadas por comisión, sin prueba propia; el Doble siete, muy parecido, sí se probó y tampoco pasó
+  volver_si: la comisión baja a cerca de 0,1% ida y vuelta
+  fuente: tweet de @AEY_Capital del 29/12/2026 (sin rama ni resultados propios)
