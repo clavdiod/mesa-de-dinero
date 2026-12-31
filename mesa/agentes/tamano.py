@@ -6,6 +6,8 @@
    solo día raro no la infle). SOLO AVISA: no frena ni cambia la cantidad. Los umbrales (2% y 5%) salen de la historia:
    13.641 salidas por alarma en 210 papeles de BYMA, 2013-2026 (scripts/probar_liquidez.py, rama claude/prueba-liquidez).
    La prueba no ve el efecto de la propia orden ni las puntas de cada época: el costo real es mayor.
+3. 31/12/2026 (Clau): cuánto cuesta entrar y salir hoy (comisión + diferencia entre puntas), a la vista en la tarjeta.
+   SOLO INFORMA. Usa las puntas que ya trajo el panel en la ronda: no gasta consultas de IOL.
 """
 from __future__ import annotations
 
@@ -77,3 +79,31 @@ def anotar(ctx, p: dict, hoy: str | None = None) -> dict:
     """Agrega p['liquidez'] a una propuesta (Comité o posición a meses)."""
     x = liquidez(ctx.cache.velas(p["ticker"]) if ctx.cache else [], p.get("cantidad_sugerida"), hoy)
     return {**p, "liquidez": x} if x else p
+
+
+def costo_puntas(ctx, p: dict) -> dict:
+    """Lo que se pierde comprando a la punta vendedora y vendiendo enseguida a la compradora, más la comisión."""
+    from ..nucleo.calc import spread_pct
+    tk, cant = p["ticker"], p.get("cantidad_sugerida")
+    t = ctx.titulo(tk) or {}
+    com = float(config()["capital"]["comision_ida_vuelta_pct"])
+    sp = spread_pct(t, getattr(ctx, "hora", None))
+    if sp is None:
+        return {"spread_pct": None, "costo_pct": None, "alerta": False,
+                "texto": f"Entrar y salir cuesta {_n(com, 1)}% de comisión más la diferencia entre puntas, que ahora no se pudo leer: "
+                         "mirala en tu broker antes de poner la orden."}
+    costo = com + sp
+    plata = ""
+    if cant and _moneda(tk, t) != "USD":
+        plata = f", unos ${_n(cant * t['venta'] * _factor(t.get('grupo')) * costo / 100)} en tu orden"
+    txt = f"Entrar y salir hoy te cuesta {_n(costo, 1)}%{plata}: {_n(com, 1)}% de comisión y {_n(sp, 1)}% por las puntas."
+    en_punta = ((t.get("puntas_venta") or [{}])[0]).get("cantidad") or 0
+    corta = bool(cant and en_punta and cant > en_punta)
+    if corta:
+        txt += f" A ese precio venden {_n(en_punta)} y tu orden es de {_n(cant)}: usá orden límite, el resto puede salir más caro."
+    return {"spread_pct": sp, "costo_pct": round(costo, 2), "alerta": corta, "texto": txt}
+
+
+def anotar_costo(ctx, p: dict) -> dict:
+    """Agrega p['costo_puntas']. No toca el plan, la cantidad ni la decisión."""
+    return {**p, "costo_puntas": costo_puntas(ctx, p)}

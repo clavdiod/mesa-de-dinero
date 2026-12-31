@@ -1140,6 +1140,11 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
                                       [p_["ticker"] for p_ in reg.de_hoy(hoy) if p_.get("decision") == "pendiente"])
     except Exception as ex:
         print(f"[T. Dabul] {type(ex).__name__}")
+    try:  # 31/12 (Clau): cuánto cuesta entrar y salir hoy, con las puntas que ya trajo la ronda. Informa: no vota ni frena
+        from .agentes import tamano as _tam
+        nuevas = [_tam.anotar_costo(ctx, e) for e in nuevas]
+    except Exception as ex:
+        print(f"[costo de puntas] {type(ex).__name__}")
     try:  # 29/12 (Clau): qué hecho mostraría que la idea está equivocada. Va última: solo informa, no vota ni frena
         from .agentes import equivocada as _eq
         nuevas = _eq.anotar_todas(nuevas, lambda tk_: (ctx.titulo(tk_) or {}).get("grupo"), ctx.eventos, hoy.isoformat(), None if simular else ia)

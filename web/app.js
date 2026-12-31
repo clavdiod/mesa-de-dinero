@@ -66,6 +66,7 @@ function tarjeta(p) {
     ${p.tope_posicion ? `<p class="tenue" style="margin:6px 0">📏 ${esc(p.tope_posicion)}</p>` : ""}
     ${p.aviso_racha ? `<p style="margin:6px 0">⚠️ ${esc(p.aviso_racha)}</p>` : ""}
     ${p.liquidez?.texto ? `<p class="${p.liquidez.alerta ? "" : "tenue"}" style="margin:6px 0">${p.liquidez.fuerte ? "🚨" : p.liquidez.alerta ? "⚠️" : "💧"} ${esc(p.liquidez.texto)}</p>` : ""}
+    ${p.costo_puntas?.texto ? `<p class="${p.costo_puntas.alerta ? "" : "tenue"}" style="margin:6px 0">${p.costo_puntas.alerta ? "⚠️" : "↔️"} ${esc(p.costo_puntas.texto)}</p>` : ""}
     ${p.arbitraje?.texto ? `<p class="tenue" style="margin:6px 0">💵 ${esc(p.arbitraje.texto)}</p>` : ""}
     ${p.exposicion?.texto ? `<p class="${p.exposicion.alerta ? "" : "tenue"}" style="margin:6px 0">${p.exposicion.alerta ? "⚠️ " : ""}🇦🇷 ${esc(p.exposicion.texto)}</p>` : ""}
     ${p.t_dabul?.texto ? `<p class="${p.t_dabul.entre > 1 && p.t_dabul.lugar === 1 ? "" : "tenue"}" style="margin:6px 0">🏅 ${esc(p.t_dabul.texto)}</p>` : ""}

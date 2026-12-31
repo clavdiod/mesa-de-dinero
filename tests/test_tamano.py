@@ -104,3 +104,4 @@ def test_ronda_completa_recorta_y_avisa(almacen, monkeypatch):
     # sin tope: $15.000 de riesgo / $15 por acción = 1.000 acciones = $1.000.000, todo el capital
     assert p["cantidad_sugerida"] == 250 and "de 1.000 a 250" in p["tope_posicion"]
     assert p["liquidez"]["alerta"] and p["liquidez"]["pct"] == 5
+    assert "Entrar y salir" in p["costo_puntas"]["texto"]  # 31/12: llega a la propuesta guardada
