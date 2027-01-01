@@ -8,6 +8,8 @@ de la mesa. NO mezclar en main. Definido ANTES de mirar. Se usan las funciones d
 2 VENTAS, los dos mercados. Ganadora = la primera vez que sube 25% contra 60 ruedas antes. analizar() con el MACD y sin él (sin votos de la mesa). Según la acción se guarda todo,
   la mitad o nada desde la apertura (argentinas: el cierre) siguiente, 20 y 60 ruedas; lo vendido queda en 0. Diferencia = sin MACD menos con MACD, en puntos sobre la posición.
   VARA: se saca si la diferencia no es peor que -0,25 puntos con t <= -2 en ninguno de los dos mercados y plazos.
+Agregado DESPUES de la primera corrida, con la misma vara (@3): en la mesa, si los agentes están divididos se mantiene (30/11 y 17/12), no se vende la mitad. Ahí solo
+  cuenta si el puntaje llega a -1 (vender todo) o no.
 Límites: solo papeles que hoy existen; sin votos ni noticias; la regla de dejar correr con alarma no se simula.
 """
 import os, sys, time
@@ -49,8 +51,12 @@ def compras(acc):
 
 
 def ventas(g, ser, ent):
+    una_venta(g, ser, ent, .5, "@2"); una_venta(g, ser, ent, 1., "@3")
+
+
+def una_venta(g, ser, ent, mitad, eti):
     from mesa.agentes import salida
-    F = {"dejar_correr": 1., "vender_mitad": .5, "vender_todo": 0.}; accion = lambda z: F["dejar_correr"] if z >= 2 else F["vender_todo"] if z <= -1 else F["vender_mitad"]; out = []; cam = {}
+    F = {"dejar_correr": 1., "vender_mitad": mitad, "vender_todo": 0.}; accion = lambda z: F["dejar_correr"] if z >= 2 else F["vender_todo"] if z <= -1 else F["vender_mitad"]; out = []; cam = {}
     for t, v in ser.items():
         c = [x["cierre"] for x in v]; ult = -99
         for i in range(260, len(v) - 62):
@@ -62,7 +68,7 @@ def ventas(g, ser, ent):
     for h in ("r20", "r60"):
         x = ((d.b - d.a) * d[h].clip(-80, 150)).to_numpy(); tt = E.t_trim(x, list(d.f))[0]; s = x[(d.a != d.b).to_numpy()]
         res[h] = dict(dif=m(x), t=tt, rango=rango(x, list(d.f)), dif_en_los_que_cambian=round(float(s.mean()), 2) if len(s) else None, macd_positivo=m(d[h][d.k > 0]), macd_negativo=m(d[h][d.k < 0]), peor=bool(x.mean() <= -.25 and (tt or 0) <= -2))
-    p("@2", mercado=g, ganadoras=len(d), cambian=int((d.a != d.b).sum()), de_a={f"{a} a {b}": n for (a, b), n in sorted(cam.items())}, **res)
+    p(eti, mercado=g, ganadoras=len(d), cambian=int((d.a != d.b).sum()), de_a={f"{a} a {b}": n for (a, b), n in sorted(cam.items())}, **res)
 
 
 def main():
