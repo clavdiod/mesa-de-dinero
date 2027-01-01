@@ -2,7 +2,7 @@
 
 Reglas, vara y límites: scripts/probar_entrada_siguiente.py (definidos antes de mirar). Salidas: entrada_siguiente_*.txt. Yahoo, sin IOL. Comisión 1,2%.
 
-- NINGUNA de las 15 mediciones de reglas que hoy pueden originar una compra depende del precio que ya pasó. Del cierre de la señal a la entrada real, la ventaja cambia entre -0,53 y +0,30 puntos, ninguna con t >= 2 y ninguna pasa de ganar a perder.
+- NINGUNA de las 16 mediciones de reglas que hoy pueden originar una compra depende del precio que ya pasó. Del cierre de la señal a la entrada real, la ventaja cambia entre -0,53 y +0,30 puntos, ninguna con t >= 2 y ninguna pasa de ganar a perder.
   Ejemplos, neto por compra (cierre / real): gap a 60 ruedas +8,16 / +8,07; Wall Street +3,49 / +3,43; Anticipador ARG +3,93 / +3,69; pánico en empresas que ganan +6,48 / +6,79.
 - Cuánto inflaría el error del paper (anotarse la suba del día de la señal): gap a 20 ruedas, de +2,60 a +17,70; máximo de 52 semanas, de +0,57 a +5,57.
 - Controles: el azar no depende; "subió 5%" muestra la trampa (ventaja 7,26 contra 0,68 en CEDEARs) y en argentinas es la única que da "depende".
