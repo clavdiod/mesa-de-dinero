@@ -20,7 +20,7 @@ def test_las_pistas_y_los_puntajes_no_cambian_si_cambia_el_futuro():
     a, b = ({**RA.pistas(d), **RA.nuevas(d, {})} for d in (D, largo)); dia = D["c"].index[-1]
     for k in a:
         if k != "mismo mes otros anios": assert np.allclose(a[k].loc[dia], b[k].loc[dia], equal_nan=True), k
-    assert S.puntaje_modelo(D, a, 100)[0].keys() == {t for t in D["ok"] if D["ok"][t].iloc[-1]}
+    assert S.puntaje_modelo(D, {k: x for k, x in a.items() if k != "mismo mes otros anios"}, 100)[0].keys() == {t for t in D["ok"] if D["ok"][t].iloc[-1]}
 
 
 def test_anota_una_vez_y_no_pisa(tmp_path):
