@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-121 ideas: 114 no funcionaron y 7 no se pudieron probar.
+122 ideas: 115 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -215,6 +215,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay datos con las empresas que quebraron o más casos de acciones argentinas
 - Fuente: rama claude/prueba-multibagger · scripts/resultados/multibagger.md
+
+**Dabul 2 como aviso de compra o de venta por sí solo (lo que el papel se mueve descontando el mercado y sus pares, en momentos tensos o siempre, a 3, 6 y 12 meses)** (01/01/2027)
+
+- Dónde: Aprendió con CEDEARs 2003-2018; examen con 1.137 empresas nuevas, S&P 400, S&P 600 y Europa, 2003-2026; argentinas informan
+- El número: 90 pruebas de señales sueltas: ninguna llegó al examen. Teoría Dabul y Dabul 2, 8 pruebas, neto contra papeles igual de nerviosos: entre -0,61 y +0,02, ninguna paga la comisión. Sin comisión, la teoría se confirma: +0,59 a 60 ruedas (rango 0,12 a 1,17).
+- Qué quedó: Sirve solo para el desempate entre compras ya decididas, junto con la v1
+- Volver a probar si: hay datos que no salgan del precio (opciones, puntas) con varios años
+- Fuente: rama claude/teoria-dabul-2 · scripts/resultados/dabul_2.md
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 
