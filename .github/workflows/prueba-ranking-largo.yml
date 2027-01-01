@@ -19,7 +19,6 @@ jobs:
       - run: |
           mkdir -p scripts/resultados
           PYTHONPATH=. python -W ignore scripts/probar_ranking_largo.py > scripts/resultados/ranking_largo_salida.txt 2>&1 || true
-          OMP_NUM_THREADS=1 PYTHONPATH=. python -W ignore scripts/probar_ranking_largo.py --nulo > scripts/resultados/ranking_largo_nulo.txt 2>&1 || true
           cat scripts/resultados/ranking_largo_salida.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

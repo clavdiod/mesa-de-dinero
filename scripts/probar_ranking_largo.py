@@ -11,7 +11,9 @@ CARTERAS, 0,6% por punta, cada 20 ruedas, promedio de todos los arranques: A) 5 
 OTROS PAÍSES, la misma máquina: Chile, México, Turquía y Polonia, examen 2010-2026. GENERAL si en 3 de 4 mejores menos peores tiene t de 2,5 o más. (Brasil ya dio que no.)
 Testigo: blancos mezclados.
 CORRECCIÓN, agregada después de probar con precios inventados y ANTES de ver un solo dato real: con azar puro una corrida dio t de -3,6, así que el t exagera. El t pasa a mirar 60 ruedas de arrastre (antes 23) y --nulo mide
-  en 40 mercados inventados cuánto se dispersa. Los t de la vara se dividen por esa dispersión. Los t de las dos pruebas anteriores de hoy tienen la misma exageración."""
+  en 40 mercados inventados cuánto se dispersa. Los t de la vara se dividen por esa dispersión. Los t de las dos pruebas anteriores de hoy tienen la misma exageración.
+SEGUNDA CORRIDA, escrita después de ver que el ranking NO se confirmó en 2006-2018 (diferencia +0,16): ¿faltaba historia para aprender o cambió el mercado? Se aprende de 2019-2026 y se examina 2006-2018, y se aprende de 2006-2013 y
+  se examina 2014-2018. Si al revés anda (t 2,5 o más), la relación existía y faltaban datos; si no, el mercado cambió y nada asegura que siga. No cambia la vara, que ya dio NO. La primera corrida quedó en ranking_largo_salida_1.txt."""
 import json, os, sys, warnings
 from concurrent.futures import ThreadPoolExecutor
 
@@ -26,11 +28,14 @@ TR = "AKBNK GARAN ISCTR YKBNK HALKB VAKBN SKBNK TSKB ALBRK THYAO PGSUS TAVHL TUP
 PO = "PKO PEO SPL PZU KGH PKN PGE TPE ENA LPP CCC CDR CPS OPL ALR MBK BHW ING MIL ACP KTY KER JSW LWB DVL GTC EUR BDX CAR ATT PXM TRK RBW FTE AMC NEU CIE EAT STX AGO BRS COG APT ABC MRC PLW TEN 11B DOM ECH WWL SNK GPW KRU XTB LBW PCR ZEP".split()
 
 
-def puntaje(D, F, h, y0, mezcla=False, semilla=1):
+def puntaje(D, F, h, y0, mezcla=False, semilla=1, reves=None):
     from sklearn.ensemble import HistGradientBoostingRegressor as HR
     X = pd.DataFrame({k: (x if k.endswith("*") else x.rank(axis=1, pct=True)).stack(future_stack=True) for k, x in F.items()}).astype("float32"); X = X[D["ok"].stack(future_stack=True).reindex(X.index)]; fe = D["c"].index; pos = {f: i for i, f in enumerate(fe)}
-    dia = X.index.get_level_values(0); di = np.array([pos[f] for f in dia]); an = dia.str[:4].astype(int); Y = P2.simple(D, h)[0].rank(axis=1, pct=True).stack(future_stack=True).reindex(X.index).to_numpy(); z = np.isfinite(Y); p = np.full(len(X), np.nan)
+    dia = X.index.get_level_values(0); di = np.array([pos[f] for f in dia]); an = dia.str[:4].astype(int); Y = P2.simple(D, h)[0].rank(axis=1, pct=True).stack(future_stack=True).reindex(X.index).to_numpy().copy(); z = np.isfinite(Y); p = np.full(len(X), np.nan)
     if mezcla: Y[z] = np.random.default_rng(7).permutation(Y[z])
+    if reves:
+        (a, b), (c_, d_) = reves; te = (an >= c_) & (an < d_); tr = (an >= a) & (an < b) & z; lej = di[te].max() + h + 3 if a > c_ else 0; tr &= di > lej
+        p[te] = HR(max_iter=200, learning_rate=.04, max_leaf_nodes=12, min_samples_leaf=300, l2_regularization=5., random_state=1).fit(X[tr], Y[tr]).predict(X[te]); return pd.Series(p, index=X.index).unstack().reindex(index=fe, columns=D["c"].columns)
     for y in range(y0, 2027):
         te = an == y
         if te.any(): tr = (di < di[te].min() - h - 3) & z; p[te] = HR(max_iter=200, learning_rate=.04, max_leaf_nodes=12, min_samples_leaf=300, l2_regularization=5., random_state=semilla, max_features=1.0 if semilla == 1 else .5).fit(X[tr], Y[tr]).predict(X[te])
@@ -103,9 +108,10 @@ def main():
     lr = lambda t: np.log(pd.Series({x["fecha"]: x["c"] for x in baja(t)}).sort_index()).diff().clip(-.3, .3); rp = pd.Series({x["fecha"]: float(x["valor"]) for x in G._json("https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais") if x.get("valor")}).sort_index(); rp = np.log(rp.reindex(sorted(set(rp.index) | set(fe))).ffill().reindex(fe)).diff().clip(-.3, .3)
     fac = {"riesgo pais": rp, "petroleo": lr("CL=F"), "Brasil": lr("EWZ"), "S&P": lr("SPY"), "dolar": (D["r"]["GGAL"] - np.log(N["c"]["GGAL"] / N["c"]["GGAL"].shift())).clip(-.2, .2)}; F = {**V.pistas(D, N), **P2.nuevas(D, fac)}; ep = (("2006", "2019"), ("2019", "2027"))
     dice("DATOS", {"papeles": len(loc), "pistas": len(F), "en_el_grupo": {k: int(v) for k, v in D["ok"].sum(axis=1).groupby(pd.Index(fe).str[:4]).median().items()}})
-    S, r = juzgar("ARG", D, F, ep, 2006); n = r["2006"]; fav = int(n["a_favor"].split()[0]); dice("VARA ARG", {"CONFIRMA": bool(n["mejores"][1] >= 2.5 and n["peores"][1] <= -2.5 and fav >= 10)})
-    for h in (10, 60): medir("ARG MODELO", D, S, ep, h, False)
-    for s in (2, 3): medir(f"ARG semilla {s}", D, puntaje(D, F, 20, 2006, semilla=s), ep, 20, False)
+    medir("ARG AL REVES aprende 2019-2026", D, puntaje(D, F, 20, 0, reves=((2019, 2027), (2006, 2019))), (("2006", "2019"), ("2006", "2013"), ("2013", "2019")), 20, False)
+    medir("ARG aprende 2006-2013", D, puntaje(D, F, 20, 0, reves=((2006, 2014), (2014, 2019))), (("2014", "2019"),), 20, False); medir("ARG aprende 2001-2018 de una vez", D, puntaje(D, F, 20, 0, reves=((2001, 2019), (2019, 2027))), (("2019", "2027"),), 20, False)
+    medir("ARG REGLA SIMPLE", D, simple_regla(F), (("2003", "2006"), ("2006", "2010"), ("2010", "2014"), ("2014", "2018"), ("2018", "2022"), ("2022", "2027"), ("2003", "2027")), 20)
+    S = puntaje(D, F, 20, 2006)
     medir("ARG mezclado", D, puntaje(D, F, 20, 2006, True), ep, 20, False); sin = [t for t in D["c"].columns if not t.endswith("_NY")]; medir("ARG sin APBR ni TS", {k: (v[sin] if isinstance(v, pd.DataFrame) else v) for k, v in D.items()}, S[sin], ep, 20, False)
     ok = 0
     for nom, ts, suf, g in (("CHILE", P2.CL, ".SN", 30), ("MEXICO", P2.MX, ".MX", 35), ("TURQUIA", TR, ".IS", 50), ("POLONIA", PO, ".WA", 45)):
