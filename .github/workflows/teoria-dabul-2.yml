@@ -3,7 +3,7 @@ name: teoria-dabul-2
 on:
   push:
     branches: [claude/teoria-dabul-2]
-    paths: ["scripts/desempate_dabul2.py", ".github/workflows/teoria-dabul-2.yml"]
+    paths: ["scripts/verificar_dabul_2.py", ".github/workflows/teoria-dabul-2.yml"]
 permissions:
   contents: write  # solo para guardar la salida en esta misma rama
 concurrency: {group: teoria-dabul-2, cancel-in-progress: true}
@@ -17,9 +17,9 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt pandas scikit-learn lxml
       - run: |
-          mkdir -p scripts/resultados
-          PYTHONPATH=. python -W ignore scripts/desempate_dabul2.py > scripts/resultados/desempate_dabul2_salida.txt 2>&1 || true
-          tail -c 5000 scripts/resultados/desempate_dabul2_salida.txt
+          mkdir -p scripts/resultados; cp scripts/dabul_sombra_main.txt /tmp/dabul_sombra_main.py
+          PYTHONPATH=. python -W ignore scripts/verificar_dabul_2.py > scripts/resultados/verificar_dabul_2_salida.txt 2>&1 || true
+          tail -c 5000 scripts/resultados/verificar_dabul_2_salida.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scripts/resultados

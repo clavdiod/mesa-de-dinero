@@ -4,6 +4,9 @@ No propone, no vota ni frena. Lo único que usa la mesa es el orden de CEDEARs (
 Guarda en la carpeta que se le pasa (la rama `sombra-dabul`): una anotación por semana (nunca se pisa), informe.json e INFORME.md.
 Uso: PYTHONPATH=. python scripts/dabul_sombra.py CARPETA [puestos]   ("puestos": solo actualiza el orden, sin anotar)
 
+Desde el 01/01/2027 puestos.json trae también `orden_2`: la v1 junto con Dabul 2 (scripts/dabul_2.py), que es lo que usa el desempate; si Dabul 2 falla, queda el orden de la v1. Cada anotación
+semanal guarda además el 10% mejor de las dos juntas (`juntas`) para medirlo hacia adelante. La cuenta de la v1 no cambia.
+
 La v1 está congelada en config/dabul_v1.json: los papeles con los que aprendió (2003 a 2018) no cambian. Si se cambia algo, se sube VERSION y la cuenta empieza de cero.
 Etapas, a 60 ruedas y con la medida de cada papel (u = desvío diario de 250 ruedas x raíz de 60): SUBA = +1,5 u antes de cerrar 0,5 u abajo; MESETA = nunca se aleja más de 0,8 u.
 Elegidos: el 10% con más chance según el modelo. Cómo se mide, fijado antes de la primera anotación:
@@ -23,6 +26,7 @@ from mesa.agentes import aprendiz as AP
 from mesa.datos import gratis
 from mesa.nucleo.reloj import ahora
 from scripts import aprendiz_sombra as S
+from scripts import dabul_2 as D2
 from scripts.aprendiz_sombra import atras, rol
 
 VERSION, HP, ETAPAS = "1", AP.PLAZO, ("suba", "baja", "meseta")
@@ -64,15 +68,15 @@ def pistas(P, spy):
 
 
 def elegir(P, tks, cal, spy, escuela):
-    """Aprende siempre con la misma escuela y puntúa la última rueda. -> ({etapa: elegidos}, grupo, casos, orden por chance de suba)"""
+    """Aprende siempre con la misma escuela y puntúa la última rueda. -> ({etapa: elegidos}, grupo, casos, {ticker: chance de suba}, del que más tiene al que menos)"""
     F = pistas(P, spy); E = etapas(P["C"]); fe = np.array(cal); X = np.stack(list(F.values()), 2).astype(np.float32); ok = np.isfinite(X).all(2)
     m = ok & np.isfinite(E["suba"]) & ((fe >= "2003") & (fe < "2018-12") & (np.arange(len(fe)) % 5 == 0))[:, None] & np.isin(tks, escuela)[None]
     vivo = ok[-1] & (rol((P["V"] > 0).astype(float), 20, "sum")[-1] >= 15); o = np.flatnonzero(vivo)
     if len(o) < 100 or m.sum() < 50000: raise RuntimeError(f"pocos datos: {len(o)} papeles, {int(m.sum())} casos")
-    out, orden = {}, []
+    out, orden = {}, {}
     for e in ("suba", "meseta"):
         mod = HistGradientBoostingClassifier(max_iter=150, learning_rate=.05, max_leaf_nodes=15, min_samples_leaf=400, l2_regularization=1, random_state=1).fit(X[m], E[e][m])
-        q = o[np.argsort(-mod.predict_proba(X[-1, o])[:, 1], kind="stable")]; out[e] = [tks[j] for j in q[: len(o) // 10]]; orden = [tks[j] for j in q] if e == "suba" else orden
+        p = mod.predict_proba(X[-1, o])[:, 1]; i = np.argsort(-p, kind="stable"); out[e] = [tks[j] for j in o[i][: len(o) // 10]]; orden = {tks[o[k]]: float(p[k]) for k in i} if e == "suba" else orden
     return out, sorted(tks[j] for j in o), int(m.sum()), orden
 
 
@@ -95,14 +99,17 @@ def main(carpeta, solo_puestos=False):
     carpeta = Path(carpeta); hoy = ahora().date(); s, cal = S.datos("cedears", hoy)
     if not cal or (hoy - date.fromisoformat(cal[-1])).days > 6: raise SystemExit(f"datos viejos: {cal[-1] if cal else 'nada'}")
     P, tks = S.panel(s, cal); ind = {x["fecha"]: x["c"] for x in gratis.yahoo_ohlcv("SPY", "max")}; spy = np.array([ind[f] for f in cal], float)
-    el, gr, casos, orden = elegir(P, tks, cal, spy, json.loads(CONFIG.read_text(encoding="utf-8"))["escuela"])
-    carpeta.mkdir(parents=True, exist_ok=True); (carpeta / "puestos.json").write_text(json.dumps({"fecha": cal[-1], "version": VERSION, "orden": orden}, ensure_ascii=False), encoding="utf-8")
-    if solo_puestos: print("puestos hasta", cal[-1], len(orden), orden[:5]); return
+    esc = json.loads(CONFIG.read_text(encoding="utf-8"))["escuela"]; el, gr, casos, chance = elegir(P, tks, cal, spy, esc); orden = list(chance); extra = {}
+    try:
+        o2 = D2.orden(P, tks, cal, spy, esc, pistas, chance); extra = {"version_2": D2.VERSION_2, "orden_2": o2}; el["juntas"] = o2[: len(o2) // 10]
+    except Exception as ex: print("ERROR Dabul 2:", type(ex).__name__, str(ex)[:150])  # el desempate sigue con la v1
+    carpeta.mkdir(parents=True, exist_ok=True); (carpeta / "puestos.json").write_text(json.dumps({"fecha": cal[-1], "version": VERSION, "orden": orden, **extra}, ensure_ascii=False), encoding="utf-8")
+    if solo_puestos: print("puestos hasta", cal[-1], len(orden), orden[:5], "juntas", extra.get("orden_2", [])[:5]); return
     nueva = anotar(carpeta, cal[-1], el, gr, casos)
     co = [c for p in sorted((carpeta / "anotaciones").glob("*.json")) if (c := json.loads(p.read_text(encoding="utf-8")))["version"] == VERSION]; E = etapas(P["C"])
     ac = {e: [a for c in co if (a := acierto(c, cal, tks, E, e))] for e in ("suba", "meseta")}; nan = lambda M: {t: [None if x != x else float(x) for x in M[:, j]] for j, t in enumerate(tks)}; O, C = nan(P["O"]), nan(P["C"])
-    pl = [{**c, "elegidos": c["suba"]} for c in co]; ms = [m for c in pl if (m := AP.medir(c, cal, O, C))]; se = AP.semanas(pl, cal, C); sf = AP.semaforo(se); u = co[-1]
-    (carpeta / "informe.json").write_text(json.dumps({"actualizado": ahora().isoformat(timespec="minutes"), "version": VERSION, "ultima": {k: u[k] for k in ("fecha", "suba", "meseta")}, "nueva": nueva, "anotaciones": len(co), "acierto": ac, "plata": ms, "semanas": se, "semaforo": sf}, ensure_ascii=False, indent=1), encoding="utf-8")
+    pj = [m for c in co if c.get("juntas") and (m := AP.medir({**c, "elegidos": c["juntas"]}, cal, O, C))]; pl = [{**c, "elegidos": c["suba"]} for c in co]; ms = [m for c in pl if (m := AP.medir(c, cal, O, C))]; se = AP.semanas(pl, cal, C); sf = AP.semaforo(se); u = co[-1]
+    (carpeta / "informe.json").write_text(json.dumps({"actualizado": ahora().isoformat(timespec="minutes"), "version": VERSION, "ultima": {k: u[k] for k in ("fecha", "suba", "meseta")}, "nueva": nueva, "anotaciones": len(co), "acierto": ac, "plata": ms, "plata_juntas": pj, "semanas": se, "semaforo": sf}, ensure_ascii=False, indent=1), encoding="utf-8")
     md = [f"# La Teoría Dabul v1, en sombra ({hoy:%d/%m/%Y})", "", "No son recomendaciones: con la historia no alcanzó para pagar la comisión.", "", f"Última anotación: {u['fecha']}, entre {len(u['grupo'])} CEDEARs.", "",
           f"- Más chance de suba fuerte: {', '.join(u['suba'])}", f"- Más chance de meseta: {', '.join(u['meseta'])}", "", f"Plata de los de suba contra el grupo: {sf['texto']}.", "", "| Anotación | Ruedas | Elegidos % | Grupo % | Neto % |", "|---|---|---|---|---|"]
     md += [f"| {m['fecha']} | {m['ruedas']}{' ✔' if m['cerrada'] else ''} | {m['elegidos']} | {m['grupo']} | {m['neto']} |" for m in ms[-20:]] + ["", "Aciertos (anotaciones con 60 ruedas cumplidas)", "", "| Etapa | Anotación | Elegidos % | Grupo % |", "|---|---|---|---|"]
