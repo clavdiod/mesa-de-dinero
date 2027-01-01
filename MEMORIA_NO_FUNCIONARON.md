@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-122 ideas: 115 no funcionaron y 7 no se pudieron probar.
+123 ideas: 116 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -223,6 +223,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: Sirve solo para el desempate entre compras ya decididas, junto con la v1
 - Volver a probar si: hay datos que no salgan del precio (opciones, puntas) con varios años
 - Fuente: rama claude/teoria-dabul-2 · scripts/resultados/dabul_2.md
+
+**Comprar líderes que hacen una base mientras el mercado corrige y la quiebran con volumen (estudiar a los grandes ganadores, de un tweet de @BlogJulianKomar)** (01/01/2027)
+
+- Dónde: CEDEARs desde 12/2016 (84 compras) y S&P 500 fuera de CEDEARs desde 2003 (142), a 120 ruedas; argentinas, pocos casos
+- El número: Neto, contra papeles igual de nerviosos los mismos días: CEDEARs -2,4 (rango -11,5 a +4,2; pocos casos) y S&P -0,5 (-7,1 a +6,5). Sin pedir corrección, +3,0 (-3,5 a +10,4) y +1,0 (-1,2 a +3,2). Duplican en un año 13 de cada 100 con la receta en CEDEARs contra 11 sin ella, y 6 contra 5 en el S&P. De 660 subas de 100% en CEDEARs, 37 tuvieron la receta cerca del arranque.
+- Qué quedó: No se agrega
+- Volver a probar si: hay listas con las empresas que quebraron o ventas y ganancias tal como se conocían en cada fecha (no se probaron)
+- Fuente: rama claude/prueba-lideres-correccion · scripts/resultados/lideres_correccion.md
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 
