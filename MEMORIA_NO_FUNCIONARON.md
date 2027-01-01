@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-123 ideas: 116 no funcionaron y 7 no se pudieron probar.
+124 ideas: 117 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -231,6 +231,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay listas con las empresas que quebraron o ventas y ganancias tal como se conocían en cada fecha (no se probaron)
 - Fuente: rama claude/prueba-lideres-correccion · scripts/resultados/lideres_correccion.md
+
+**Fisher Transform de Ehlers para comprar caídas arriba de la media de 200 y vender apenas rebota (de un tweet de @Triforcetrader)** (01/01/2027)
+
+- Dónde: CEDEARs (37.729 compras) y S&P 500 fuera de CEDEARs (42.480), 2000 a 2026; SPY desde 1993 y GLD desde 2004. Argentinas desde 2017, solo informa
+- El número: Cada compra dejó -0,87% y -0,89% neto. Contra papeles en suba del mismo día, neto: CEDEARs -1,15 (rango -1,22 a -1,09) y S&P -1,17 (-1,22 a -1,11); sin comisión, +0,05 y +0,03. Un estocástico común da +0,10 y +0,09. SPY desde 2017 acierta 80 de cada 100 y gana +0,66% sin comisión, pero -0,54% con 1,2%; GLD con la regla del oro, +0,52% y -0,68%. Argentinas -1,12% neto. Con precios al azar la misma regla acierta 68 de cada 100.
+- Qué quedó: No se agregó. Sin el último suavizado es más exigente y da +0,28 sin comisión en CEDEARs (0,15 a 0,43), que tampoco la paga
+- Volver a probar si: la comisión baja a menos de 0,2% ida y vuelta, o una regla distinta
+- Fuente: rama claude/prueba-fisher · scripts/resultados/fisher.md
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 
