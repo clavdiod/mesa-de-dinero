@@ -1,0 +1,28 @@
+name: prueba-ranking-largo
+# Solo en la rama claude/prueba-ranking-largo. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-ranking-largo]
+    paths: ["scripts/probar_ranking_largo.py", ".github/workflows/prueba-ranking-largo.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-ranking-largo, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas scikit-learn
+      - run: |
+          mkdir -p scripts/resultados
+          PYTHONPATH=. python -W ignore scripts/probar_ranking_largo.py > scripts/resultados/ranking_largo_salida.txt 2>&1 || true
+          OMP_NUM_THREADS=1 PYTHONPATH=. python -W ignore scripts/probar_ranking_largo.py --nulo > scripts/resultados/ranking_largo_nulo.txt 2>&1 || true
+          cat scripts/resultados/ranking_largo_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados
+          git commit -m "Salida de la prueba del ranking en 21 anios"
+          git push origin HEAD:claude/prueba-ranking-largo
