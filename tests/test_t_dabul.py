@@ -14,7 +14,7 @@ P = lambda t: {"ticker": t, "cantidad_sugerida": 3, "plan": {"stop": 9}, "decisi
 def test_ordena_y_no_toca_nada_mas():
     ps = [P("BABA"), P("GGAL"), P("KO"), P("NKE")]; antes = copy.deepcopy(ps); r = T.anotar_todas(ps, CED, lambda: X)
     assert ps == antes and r[1] == ps[1] and [(q["t_dabul"]["lugar"], q["t_dabul"]["entre"], q["t_dabul"]["puesto"]) for q in (r[0], r[2], r[3])] == [(2, 3, 3), (1, 3, 2), (3, 3, 4)]
-    assert {k: v for k, v in r[0].items() if k != "t_dabul"} == ps[0] and "2º de 3" in r[0]["t_dabul"]["texto"] and "0,6 puntos" in r[0]["t_dabul"]["texto"]
+    assert {k: v for k, v in r[0].items() if k != "t_dabul"} == ps[0] and "2º de 3" in r[0]["t_dabul"]["texto"] and "0,4 puntos" in r[0]["t_dabul"]["texto"] and not r[0]["t_dabul"]["con_dabul_2"]
 
 
 def test_cuenta_las_pendientes_de_hoy_sin_repetir_y_la_linea_en_dolares():
@@ -49,3 +49,15 @@ def test_lee_solo_si_es_fresco_y_completo(x, hoy, vale):
 def test_va_despues_del_auditor():
     t = Path("mesa/ronda.py").read_text(encoding="utf-8")
     assert t.index("auditar_propuestas") < t.index("t_dabul") < t.index("reg.nuevas(nuevas)")
+
+
+def test_con_dabul_2_manda_el_orden_de_las_dos_juntas():
+    """01/01/2027: la v1 y Dabul 2 juntas; los números de la tarjeta son los de empresas que la teoría no conocía."""
+    Y = {**X, "orden_2": ["NKE", "PFE", "BABA", "V", "KO"] + X["orden"][5:]}; r = T.anotar_todas([P("BABA"), P("KO"), P("NKE")], CED, lambda: Y)
+    assert [q["t_dabul"]["lugar"] for q in r] == [2, 3, 1] and all(q["t_dabul"]["con_dabul_2"] and "0,5 puntos" in q["t_dabul"]["texto"] for q in r)
+    assert "0,8 puntos" in T.anotar_todas([P("BABA")], CED, lambda: Y, ["V", "KO", "NKE", "PFE"])[0]["t_dabul"]["texto"]
+
+
+def test_si_a_un_candidato_le_falta_dabul_2_se_comparan_todos_con_la_v1():
+    Y = {**X, "orden_2": ["NKE", "BABA", "V"] + X["orden"][5:]}; r = T.anotar_todas([P("NKE"), P("KO"), P("BABA")], CED, lambda: Y)
+    assert [q["t_dabul"]["lugar"] for q in r] == [3, 1, 2] and not any(q["t_dabul"]["con_dabul_2"] for q in r)
