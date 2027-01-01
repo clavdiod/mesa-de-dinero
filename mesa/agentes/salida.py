@@ -3,7 +3,8 @@ para sacarla de encima: para eso están todos los agentes".
 
 Cuando un papel llega al precio de salida con ganancia, se mira si conviene vender o dejarlo correr con la ganancia asegurada.
 Cada factor usa lo que mostró la historia (acciones argentinas, 10 años):
-- MACD positivo: +2,2% a un mes contra +0,2% con negativo.
+- MACD: desde el 01/01/2027 solo informa, no suma ni resta. En argentinas separa momentos del mercado, no papeles (el mismo día, el positivo rindió
+  0,5 menos), y en CEDEARs se usaba el número argentino. Con 10 años de ganadoras, decidir sin él no empeora (rama claude/prueba-macd-semanal).
 - RSI arriba de 70: +2,6% (lo que sube sigue subiendo); en CEDEARs, al revés (+1,0% contra +1,4%).
 - Compra fuerte hoy (volumen 2 veces o más, cerca del máximo): 49 de cada 100 suben a un mes contra 42.
 - Venta fuerte hoy: la semana siguiente -1,5%.
@@ -26,13 +27,10 @@ def analizar(tk: str, precio: float, compra: float, salida: float, velas: list[d
     from . import ficha_frio, estructura
     t = titulo or {}
     c = [v["cierre"] for v in velas if v.get("cierre")] + [precio]
-    buenas, malas = [], []
+    buenas, malas, informa = [], [], []
     try:
         lec = ficha_frio.lecturas(c, grupo)
-        if lec["macd"] == "positivo":
-            buenas.append("MACD positivo (históricamente +2,2% a un mes)")
-        else:
-            malas.append("MACD negativo (históricamente +0,2% a un mes)")
+        informa.append(f"MACD {lec['macd']}")
         if lec["rsi"] > 70:
             (buenas if grupo == "acciones" else malas).append(f"RSI {lec['rsi']}" + (": en acciones argentinas lo que sube sigue subiendo" if grupo == "acciones" else ": sobrecomprado"))
     except Exception:
@@ -83,4 +81,4 @@ def analizar(tk: str, precio: float, compra: float, salida: float, velas: list[d
     else:
         accion, txt = "vender_mitad", (f"Llegó a tu precio con ganancia y los agentes están divididos: VENDÉ LA MITAD y dejá correr el resto "
                                        f"con alarma en {_n(alarma)} (no vuelve a pérdida) hacia {_n(obj)}.")
-    return {"accion": accion, "texto": txt, "a_favor": buenas, "en_contra": malas, "alarma": alarma, "objetivo": obj, "puntaje": puntaje}
+    return {"accion": accion, "texto": txt, "a_favor": buenas, "en_contra": malas, "informa": informa, "alarma": alarma, "objetivo": obj, "puntaje": puntaje}

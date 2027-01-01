@@ -16,6 +16,12 @@ NOM_URG = {"vender_todo": "vendé todo", "vender_mitad": "vendé la mitad"}
 NOMBRE_ACCION = {"mantener": "Mantener", "subir_stop": "Subir la alarma de venta", "vender_mitad": "Vender la mitad", "vender_todo": "Vender todo"}
 
 
+def _informa(an: dict | None) -> str:
+    """Lo que el análisis de salida muestra pero no cuenta (01/01/2027: el MACD)."""
+    xs = (an or {}).get("informa") or []
+    return f" Solo como dato: {'; '.join(xs)}." if xs else ""
+
+
 def _p(x) -> str:
     """Precio: sin decimales si es grande."""
     return _m(x, 0 if abs(x) >= 100 else 2)
@@ -253,7 +259,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
                            + ("Los agentes ven más motivos para que siga bajando: vendé." if baja else
                               "Los agentes no ven motivos para salir: mantené; la alarma de venta sigue cuidando.")
                            + (" A favor de seguir: " + "; ".join(fav_) + "." if fav_ else "")
-                           + (" En contra: " + "; ".join(con_) + "." if con_ else ""))
+                           + (" En contra: " + "; ".join(con_) + "." if con_ else "") + _informa(an))
             else:  # sin el análisis de los agentes, el aviso de siempre
                 sug, por_que = "vender_mitad", (f"Llegó a ganar {_m(gan_max, 1)}% (máximo {_p(mx)}) y ya devolvió más de la mitad: hoy vas {_m(res, 1)}%. "
                                                 "Asegurá al menos la mitad.")
@@ -293,7 +299,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
                 except Exception as ex_s:
                     print(f"[salida] {tk}: {ex_s}")
             fav_, con_ = (an or {}).get("a_favor") or [], (an or {}).get("en_contra") or []
-            det_ = (" A favor de seguir: " + "; ".join(fav_) + "." if fav_ else "") + (" En contra: " + "; ".join(con_) + "." if con_ else "")
+            det_ = (" A favor de seguir: " + "; ".join(fav_) + "." if fav_ else "") + (" En contra: " + "; ".join(con_) + "." if con_ else "") + _informa(an)
             if an and (an.get("puntaje") or 0) <= -1:
                 sug, por_que = "vender_todo", (f"Llegó al objetivo (vas {_m(res or 0, 1)}% arriba) y los agentes ven más motivos para que baje "
                                                "que para que siga: vendé." + det_)
@@ -349,7 +355,7 @@ def armar(cartera: list[dict], proy: dict, opinion: dict, propuestas: list[dict]
                                    f"Próximo objetivo: {_p(an['objetivo'])}.")
                 if an:
                     detalle = (" A favor de seguir: " + "; ".join(an["a_favor"]) + "." if an["a_favor"] else "") + \
-                              (" En contra: " + "; ".join(an["en_contra"]) + "." if an["en_contra"] else "")
+                              (" En contra: " + "; ".join(an["en_contra"]) + "." if an["en_contra"] else "") + _informa(an)
                     por_que = an["texto"] + detalle
                     sug = {"dejar_correr": "subir_stop", "vender_mitad": "vender_mitad", "vender_todo": "vender_todo"}[an["accion"]]
                     if an["accion"] != "vender_todo":

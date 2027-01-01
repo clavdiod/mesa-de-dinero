@@ -34,6 +34,8 @@ def _ema(x: list[float], n: int) -> list[float]:
 
 def lecturas(c: list[float], grupo: str | None) -> dict:
     """Tendencia, estructura correctiva, RSI y MACD, con lo que rindió cada lectura en 10 años (probado 02/11)."""
+    # 01/01/2027 (Clau, rama claude/prueba-macd-semanal): en argentinas el MACD separa momentos del mercado, no papeles. Sigue frenando compras:
+    # lo que frena solo él rindió -1,1% neto contra -0,6% de lo que pasa (4.741 y 3.629 casos); el rango de esa diferencia (-2,5 a +1,5) no alcanza para sacarlo.
     arg = grupo == "acciones"
     d = [b - a for a, b in zip(c[-200:], c[-199:])]
     au = _ema([max(x, 0) for x in d], 27)[-1]; ad = _ema([max(-x, 0) for x in d], 27)[-1]
@@ -53,9 +55,9 @@ def lecturas(c: list[float], grupo: str | None) -> dict:
     t.append(f"MACD {out['macd']}" + (f" (cruzó hacia {out['macd_cruce']})" if out["macd_cruce"] else ""))
     if arg:  # acciones argentinas, 10 años, 20 ruedas
         if out["macd"] == "positivo":
-            buenas.append("MACD positivo: en acciones argentinas rindió +2,2% a un mes contra +0,2% con MACD negativo")
+            buenas.append("MACD positivo: en argentinas esos momentos rindieron +1,5% a un mes contra -1,0% con MACD negativo (habla del momento del mercado, no de este papel)")
         else:
-            malas.append("MACD negativo: en acciones argentinas rindió +0,2% a un mes contra +2,2% con MACD positivo")
+            malas.append("MACD negativo: en argentinas esos momentos rindieron -1,0% a un mes contra +1,5% con MACD positivo (habla del momento del mercado, no de este papel)")
         if out["macd_cruce"] == "abajo":
             malas.append("el MACD acaba de cruzar hacia abajo (rindió -0,4% a un mes)")
         if rsi > 70:
@@ -67,8 +69,7 @@ def lecturas(c: list[float], grupo: str | None) -> dict:
             buenas.append("RSI bajo 30 (sobrevendido): en CEDEARs rindió +2,0% a un mes contra +1,4% promedio")
         if rsi > 70:
             malas.append("RSI arriba de 70 (sobrecomprado): en CEDEARs rindió +1,0% contra +1,4% promedio")
-        if out["macd_cruce"] == "arriba":
-            buenas.append("el MACD acaba de cruzar hacia arriba (rindió +1,8%)")
+        # 01/01/2027: que el MACD cruce hacia arriba ya no va "a favor" en CEDEARs: rindió igual que los demás el mismo día (-0,05; 30.389 casos)
     out.update(texto="; ".join(t), buenas=buenas, malas=malas)
     return out
 

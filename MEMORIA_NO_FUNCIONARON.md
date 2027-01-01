@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-118 ideas: 111 no funcionaron y 7 no se pudieron probar.
+120 ideas: 113 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -191,6 +191,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay velas de minutos con muchos años (las 6 combinaciones por horario no se probaron) o una regla distinta
 - Fuente: rama claude/prueba-hch-invertido · scripts/resultados/combinaciones_mzgaangy.md
+
+**MACD semanal para comprar o vender (línea de cero, cruces, histograma que pasa de rojo a verde y divergencia bajista, de un tweet de @MelissaPouosgp)** (01/01/2027)
+
+- Dónde: 351 CEDEARs desde 12/2016 y 341 empresas del S&P 500 fuera de CEDEARs desde 2002, a 20 y 60 ruedas; 65 argentinas desde 12/2016, solo informa
+- El número: Comprar, contra el grupo, neto, a 60 ruedas (CEDEARs y S&P): pasa arriba de cero -1,36 y -1,64; cruce alcista -1,54 y -1,63; cruce bajo cero -2,53 y -1,76; rojo que se achica -1,13 y -1,14; estar sobre cero -0,90 y -1,48. Para vender no avisa: después de la divergencia bajista los CEDEARs rindieron +1,13 más que el grupo y el S&P -0,22, sin comisión.
+- Qué quedó: No se agrega
+- Volver a probar si: datos nuevos o una regla distinta
+- Fuente: rama claude/prueba-macd-semanal · scripts/resultados/macd_semanal.md
+
+**Sacar el freno del MACD diario negativo en las compras de acciones argentinas** (01/01/2027)
+
+- Dónde: 60 argentinas en dólares, 10 años, con la alarma y el objetivo de la mesa a 20 ruedas
+- El número: Lo que frena solo el MACD rindió -1,14% neto (4.741 casos) contra -0,57% de lo que pasa (3.629): diferencia -0,57, rango -2,47 a +1,51. No alcanza ni para sacarlo ni para darlo por probado.
+- Qué quedó: El freno sigue; el texto aclara que habla del momento del mercado. En las ventas el MACD pasa a ser solo un dato
+- Volver a probar si: hay más años de argentinas o el control de los viernes avisa que es demasiado severo
+- Fuente: rama claude/prueba-macd-semanal · scripts/resultados/macd_informa.md
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 

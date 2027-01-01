@@ -1,5 +1,10 @@
 # Bitácora de aprendizajes: qué pasó, qué se aprendió y qué regla cambió.
 # Se muestra en la web (pestaña Agentes). Lo más nuevo arriba.
+- fecha: '2027-01-01'
+  caso: 'El MACD habla del momento del mercado, no del papel'
+  que_paso: 'Al probar el MACD semanal de un tweet (no funcionó) se revisó el diario que ya usa la mesa. En argentinas el positivo rindió +1,5% a un mes contra -1,0% del negativo, pero comparando papeles del mismo día el positivo rindió 0,5 menos. Además, al vender CEDEARs la mesa citaba el número de las argentinas.'
+  leccion: 'Una lectura puede separar días buenos y malos sin servir para elegir un papel: hay que compararla también contra los demás del mismo día.'
+  cambio: 'En las ventas el MACD se muestra como dato y no suma ni resta: con 10 años de ganadoras, decidir sin él no empeora. En compras argentinas el MACD negativo sigue frenando, porque la prueba no alcanzó para sacarlo.'
 - fecha: '2026-12-29'
   caso: 'Para cobrar no miraba las noticias de quien paga'
   que_paso: 'La lista puso primera a Pecom, que rinde más, sin avisar del incendio de su planta del 2/12 ni de la orden judicial de remediar el daño.'

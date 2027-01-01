@@ -1065,3 +1065,21 @@
   quedo: No se agrega
   volver_si: hay velas de minutos con muchos años (las 6 combinaciones por horario no se probaron) o una regla distinta
   fuente: rama claude/prueba-hch-invertido · scripts/resultados/combinaciones_mzgaangy.md
+- fecha: '2027-01-01'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: MACD semanal para comprar o vender (línea de cero, cruces, histograma que pasa de rojo a verde y divergencia bajista, de un tweet de @MelissaPouosgp)
+  donde: 351 CEDEARs desde 12/2016 y 341 empresas del S&P 500 fuera de CEDEARs desde 2002, a 20 y 60 ruedas; 65 argentinas desde 12/2016, solo informa
+  numero: 'Comprar, contra el grupo, neto, a 60 ruedas (CEDEARs y S&P): pasa arriba de cero -1,36 y -1,64; cruce alcista -1,54 y -1,63; cruce bajo cero -2,53 y -1,76; rojo que se achica -1,13 y -1,14; estar sobre cero -0,90 y -1,48. Para vender no avisa: después de la divergencia bajista los CEDEARs rindieron +1,13 más que el grupo y el S&P -0,22, sin comisión.'
+  quedo: No se agrega
+  volver_si: datos nuevos o una regla distinta
+  fuente: rama claude/prueba-macd-semanal · scripts/resultados/macd_semanal.md
+- fecha: '2027-01-01'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Sacar el freno del MACD diario negativo en las compras de acciones argentinas
+  donde: 60 argentinas en dólares, 10 años, con la alarma y el objetivo de la mesa a 20 ruedas
+  numero: 'Lo que frena solo el MACD rindió -1,14% neto (4.741 casos) contra -0,57% de lo que pasa (3.629): diferencia -0,57, rango -2,47 a +1,51. No alcanza ni para sacarlo ni para darlo por probado.'
+  quedo: El freno sigue; el texto aclara que habla del momento del mercado. En las ventas el MACD pasa a ser solo un dato
+  volver_si: hay más años de argentinas o el control de los viernes avisa que es demasiado severo
+  fuente: rama claude/prueba-macd-semanal · scripts/resultados/macd_informa.md

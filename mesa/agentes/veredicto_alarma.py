@@ -119,7 +119,7 @@ def _motivos(tk: str, c: dict, precio: float, estado: dict | None, extras: dict 
     sal = ((estado.get("seguimiento_cartera") or {}).get(tk) or {}).get("salida") or {}
     sf, sc = sal.get("a_favor") or [], sal.get("en_contra") or []
     if sf or sc:
-        # el analista de salida (MACD, gráfico, recorrido, volumen...) de esta misma ronda
+        # el analista de salida (gráfico, RSI, recorrido, volumen...) de esta misma ronda
         detalle.append("Análisis de salida: " + (f"a favor de seguir: {'; '.join(sf[:3])}" if sf else "nada a favor de seguir")
                        + (f"; en contra: {'; '.join(sc[:3])}" if sc else ""))
         if len(sf) > len(sc):
