@@ -1,0 +1,31 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+hasta 2026-12-31 grupo 351 casos 97293 nueva True {'suba': ['STLA', 'BIOX', 'GT', 'BAK', 'BIDU', 'LAC', 'SID', 'NIO', 'BABA', 'PANW', 'XPEV', 'DBA', 'SPCE', 'AMAT', 'CIBR', 'UPST', 'OKLO', 'REMX', 'ILIT', 'LND', 'LRCX', 'EBAY', 'CQQQ', 'GLNG', 'IBN', 'WEAT', 'IVE', 'V', 'NKE', 'CSCO', 'VALE', 'IREN', 'MSTR', 'MUX', 'UGP'], 'meseta': ['T', 'SPGI', 'RBLX', 'IBM', 'VZ', 'PYPL', 'SPOT', 'CAR', 'DHR', 'PLTR', 'SAP', 'MCD', 'AMZN', 'RACE', 'TLN', 'VOD', 'XLC', 'SNOW', 'TSLA', 'GM', 'ANET', 'AVGO', 'SHOP', 'ABT', 'CCL', 'XLY', 'TM', 'NVO', 'BP', 'TMUS', 'TEAM', 'HPQ', 'USO', 'RTX', 'TMO'], 'juntas': ['LAC', 'BIDU', 'GT', 'SPCE', 'BAK', 'PANW', 'BIOX', 'AMAT', 'BIIB', 'MSI', 'CAT', 'IBN', 'BABA', 'PBR', 'MUX', 'V', 'CQQQ', 'UGP', 'ILIT', 'VALE', 'WELL', 'CSCO', 'INTC', 'STNE', 'MA', 'DBA', 'WEAT', 'ELPC', 'SE', 'ASML', 'UPST', 'BHP', 'XLK', 'XLV']}
+puestos hasta 2026-12-31 351 ['STLA', 'BIOX', 'GT', 'BAK', 'BIDU']
+@@ MADRUGADA {"segundos": 41, "v1_identica": true, "papeles_v1": 351, "papeles_juntas": 348, "sin_dabul_2": ["SNDK", "CRWV", "BMNR"], "parecido_entre_ordenes": 0.8, "primeros_v1": ["STLA", "BIOX", "GT", "BAK", "BIDU", "LAC", "SID", "NIO", "BABA", "PANW"], "primeros_juntas": ["LAC", "BIDU", "GT", "SPCE", "BAK", "PANW", "BIOX", "AMAT", "BIIB", "MSI"], "anotadas": 34}
+@@ BAJADA {"grupo": "SP400", "pedidos": 388, "con_datos": 385}
+@@ BAJADA {"grupo": "SP600", "pedidos": 596, "con_datos": 576}
+@@ BAJADA {"grupo": "EUROPA", "pedidos": 180, "con_datos": 177}
+@@ SP400 {"candidatos": 3, "fechas": 1142, "juntas": 0.53}
+@@ SP400 {"candidatos": 5, "fechas": 1142, "juntas": 0.77}
+@@ SP600 {"candidatos": 3, "fechas": 1142, "juntas": 0.43}
+@@ SP600 {"candidatos": 5, "fechas": 1142, "juntas": 0.65}
+@@ EUROPA {"candidatos": 3, "fechas": 1169, "juntas": 0.58}
+@@ EUROPA {"candidatos": 5, "fechas": 1169, "juntas": 0.81}
+@@ CODIGO_DE_LA_MESA {"uno_de_3": 0.51, "uno_de_5": 0.74, "prueba": [0.51, 0.78]}
+segundos 158
