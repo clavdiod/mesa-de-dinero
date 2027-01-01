@@ -1,0 +1,54 @@
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS papeles 65 2017-01-03 2026-12-30
+@@ ARG_OTRAS PESOS SENAL 20 {"casos": 140, "papeles": 30, "ganan_pct": 40.71, "neto": 0.05, "mediana": -3.13, "contra_grupo": -2.22, "rango99_grupo": [-4.54, 0.51], "sin_comision_contra_grupo": -1.02, "peor5": -28.39, "mejor": 70.16, "por_mitad": [-2.28, -2.16], "sin_5_mejores": -3.33}
+@@ ARG_OTRAS PESOS SENAL 10 {"casos": 140, "papeles": 30, "ganan_pct": 40.71, "neto": -0.15, "mediana": -2.47, "contra_grupo": -1.2, "rango99_grupo": [-3.54, 1.02], "sin_comision_contra_grupo": -0.0, "peor5": -17.86, "mejor": 42.4, "por_mitad": [-1.56, -0.84], "sin_5_mejores": -2.02}
+@@ ARG_OTRAS PESOS SENAL 60 {"casos": 140, "papeles": 30, "ganan_pct": 42.86, "neto": -2.44, "mediana": -7.52, "contra_grupo": -2.51, "rango99_grupo": [-5.73, 0.16], "sin_comision_contra_grupo": -1.31, "peor5": -54.52, "mejor": 91.91, "por_mitad": [-2.65, -2.35], "sin_5_mejores": -4.4}
+@@ ARG_OTRAS PESOS PLAN {"casos": 137, "papeles": 30, "ganan_pct": 21.17, "neto": -1.15, "mediana": -9.2, "contra_grupo": -2.85, "rango99_grupo": [-5.11, -1.12], "sin_comision_contra_grupo": -1.65, "peor5": -12.65, "mejor": 79.24, "por_mitad": [-3.21, -2.45], "sin_5_mejores": -4.16}
+@@ ARG_LAS_4_YA_VISTAS PESOS SENAL 20 {"casos": 39, "papeles": 4, "ganan_pct": 64.1, "neto": 8.15, "mediana": 5.73, "contra_grupo": 2.04, "rango99_grupo": [-3.44, 8.16], "sin_comision_contra_grupo": 3.24, "peor5": -40.84, "mejor": 41.47, "por_mitad": [1.7, 2.53], "sin_5_mejores": -1.26}
+@@ ARG_LAS_4_YA_VISTAS PESOS SENAL 10 {"casos": 39, "papeles": 4, "ganan_pct": 56.41, "neto": 2.47, "mediana": 2.64, "contra_grupo": 1.43, "rango99_grupo": [-1.36, 4.12], "sin_comision_contra_grupo": 2.63, "peor5": -27.92, "mejor": 29.59, "por_mitad": [1.56, 1.24], "sin_5_mejores": -0.72}
+@@ ARG_LAS_4_YA_VISTAS PESOS SENAL 60 {"casos": 39, "papeles": 4, "ganan_pct": 64.1, "neto": 5.31, "mediana": 3.55, "contra_grupo": -1.76, "rango99_grupo": [-8.16, 6.57], "sin_comision_contra_grupo": -0.56, "peor5": -42.67, "mejor": 66.08, "por_mitad": [-5.69, 3.89], "sin_5_mejores": -6.42}
+@@ ARG_LAS_4_YA_VISTAS PESOS PLAN {"casos": 36, "papeles": 4, "ganan_pct": 36.11, "neto": 1.46, "mediana": -9.2, "contra_grupo": -2.48, "rango99_grupo": [-7.73, 2.24], "sin_comision_contra_grupo": -1.28, "peor5": -14.24, "mejor": 52.93, "por_mitad": [-5.57, 1.84], "sin_5_mejores": -6.24}
+@@ ARG_TODAS PESOS SENAL 20 {"casos": 179, "papeles": 34, "ganan_pct": 45.81, "neto": 1.81, "mediana": -1.67, "contra_grupo": -1.29, "rango99_grupo": [-3.8, 1.67], "sin_comision_contra_grupo": -0.09, "peor5": -29.94, "mejor": 70.16, "por_mitad": [-1.31, -1.28], "sin_5_mejores": -2.19}
+@@ ARG_TODAS PESOS SENAL 10 {"casos": 179, "papeles": 34, "ganan_pct": 44.13, "neto": 0.42, "mediana": -1.46, "contra_grupo": -0.63, "rango99_grupo": [-2.63, 1.42], "sin_comision_contra_grupo": 0.57, "peor5": -20.72, "mejor": 42.4, "por_mitad": [-0.79, -0.45], "sin_5_mejores": -1.27}
+@@ ARG_TODAS PESOS SENAL 60 {"casos": 179, "papeles": 34, "ganan_pct": 47.49, "neto": -0.75, "mediana": -3.22, "contra_grupo": -2.34, "rango99_grupo": [-5.11, 0.24], "sin_comision_contra_grupo": -1.14, "peor5": -53.72, "mejor": 91.91, "por_mitad": [-3.4, -1.18], "sin_5_mejores": -3.85}
+@@ ARG_TODAS PESOS PLAN {"casos": 173, "papeles": 34, "ganan_pct": 24.28, "neto": -0.61, "mediana": -9.2, "contra_grupo": -2.77, "rango99_grupo": [-4.62, -1.22], "sin_comision_contra_grupo": -1.57, "peor5": -12.65, "mejor": 79.24, "por_mitad": [-3.75, -1.66], "sin_5_mejores": -4.0}
+@@ ARG_OTRAS DOLARES SENAL 20 {"casos": 140, "papeles": 26, "ganan_pct": 42.86, "neto": -0.45, "mediana": -2.9, "contra_grupo": -4.07, "rango99_grupo": [-5.82, -2.06], "sin_comision_contra_grupo": -2.87, "peor5": -26.31, "mejor": 70.16, "por_mitad": [-3.55, -4.46], "sin_5_mejores": -5.19}
+@@ ARG_OTRAS DOLARES SENAL 10 {"casos": 140, "papeles": 26, "ganan_pct": 44.29, "neto": -0.54, "mediana": -1.07, "contra_grupo": -3.04, "rango99_grupo": [-4.67, -1.34], "sin_comision_contra_grupo": -1.84, "peor5": -23.51, "mejor": 42.4, "por_mitad": [-1.67, -4.04], "sin_5_mejores": -3.77}
+@@ ARG_OTRAS DOLARES SENAL 60 {"casos": 140, "papeles": 26, "ganan_pct": 37.86, "neto": -3.31, "mediana": -8.1, "contra_grupo": -4.63, "rango99_grupo": [-8.71, -1.65], "sin_comision_contra_grupo": -3.43, "peor5": -53.8, "mejor": 90.62, "por_mitad": [-4.88, -4.45], "sin_5_mejores": -6.37}
+@@ ARG_OTRAS DOLARES PLAN {"casos": 140, "papeles": 26, "ganan_pct": 23.57, "neto": -1.37, "mediana": -9.2, "contra_grupo": -5.15, "rango99_grupo": [-8.12, -3.02], "sin_comision_contra_grupo": -3.95, "peor5": -14.3, "mejor": 74.75, "por_mitad": [-3.72, -6.18], "sin_5_mejores": -6.08}
+@@ ARG_LAS_4_YA_VISTAS DOLARES SENAL 20 {"casos": 29, "papeles": 4, "ganan_pct": 58.62, "neto": 5.12, "mediana": 2.09, "contra_grupo": -1.14, "rango99_grupo": [-4.9, 2.42], "sin_comision_contra_grupo": 0.06, "peor5": -25.33, "mejor": 37.41, "por_mitad": [0.27, -3.15], "sin_5_mejores": -3.84}
+@@ ARG_LAS_4_YA_VISTAS DOLARES SENAL 10 {"casos": 29, "papeles": 4, "ganan_pct": 44.83, "neto": 0.57, "mediana": -0.48, "contra_grupo": -2.2, "rango99_grupo": [-5.42, 1.19], "sin_comision_contra_grupo": -1.0, "peor5": -18.76, "mejor": 22.42, "por_mitad": [-1.24, -3.55], "sin_5_mejores": -4.47}
+@@ ARG_LAS_4_YA_VISTAS DOLARES SENAL 60 {"casos": 29, "papeles": 4, "ganan_pct": 51.72, "neto": -1.89, "mediana": 0.98, "contra_grupo": -2.99, "rango99_grupo": [-9.1, 2.92], "sin_comision_contra_grupo": -1.79, "peor5": -61.53, "mejor": 50.6, "por_mitad": [-7.47, 3.35], "sin_5_mejores": -7.0}
+@@ ARG_LAS_4_YA_VISTAS DOLARES PLAN {"casos": 29, "papeles": 4, "ganan_pct": 24.14, "neto": -6.03, "mediana": -9.2, "contra_grupo": -5.34, "rango99_grupo": [-8.46, -2.16], "sin_comision_contra_grupo": -4.14, "peor5": -22.07, "mejor": 16.93, "por_mitad": [-6.15, -4.18], "sin_5_mejores": -7.83}
+@@ ARG_TODAS DOLARES SENAL 20 {"casos": 169, "papeles": 30, "ganan_pct": 45.56, "neto": 0.51, "mediana": -1.3, "contra_grupo": -3.57, "rango99_grupo": [-5.31, -1.6], "sin_comision_contra_grupo": -2.37, "peor5": -26.3, "mejor": 70.16, "por_mitad": [-2.69, -4.29], "sin_5_mejores": -4.48}
+@@ ARG_TODAS DOLARES SENAL 10 {"casos": 169, "papeles": 30, "ganan_pct": 44.38, "neto": -0.35, "mediana": -0.97, "contra_grupo": -2.9, "rango99_grupo": [-4.58, -1.16], "sin_comision_contra_grupo": -1.7, "peor5": -22.92, "mejor": 42.4, "por_mitad": [-1.58, -3.98], "sin_5_mejores": -3.5}
+@@ ARG_TODAS DOLARES SENAL 60 {"casos": 169, "papeles": 30, "ganan_pct": 40.24, "neto": -3.07, "mediana": -6.95, "contra_grupo": -4.35, "rango99_grupo": [-8.02, -1.63], "sin_comision_contra_grupo": -3.15, "peor5": -56.41, "mejor": 90.62, "por_mitad": [-5.46, -3.44], "sin_5_mejores": -5.77}
+@@ ARG_TODAS DOLARES PLAN {"casos": 169, "papeles": 30, "ganan_pct": 23.67, "neto": -2.17, "mediana": -9.2, "contra_grupo": -5.18, "rango99_grupo": [-7.67, -3.36], "sin_comision_contra_grupo": -3.98, "peor5": -17.24, "mejor": 74.75, "por_mitad": [-4.27, -5.93], "sin_5_mejores": -5.95}
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS papeles 352
+@@ CEDEARS SENAL 20 {"casos": 2962, "papeles": 350, "ganan_pct": 48.38, "neto": -0.16, "mediana": -0.27, "contra_grupo": -1.59, "rango99_grupo": [-1.95, -1.16], "sin_comision_contra_grupo": -0.39, "peor5": -23.36, "mejor": 129.05, "por_mitad": [-1.65, -1.53], "sin_5_mejores": -1.74}
+@@ CEDEARS SENAL 10 {"casos": 2962, "papeles": 350, "ganan_pct": 43.55, "neto": -0.8, "mediana": -0.67, "contra_grupo": -1.61, "rango99_grupo": [-1.9, -1.25], "sin_comision_contra_grupo": -0.41, "peor5": -17.11, "mejor": 101.66, "por_mitad": [-1.55, -1.67], "sin_5_mejores": -1.71}
+@@ CEDEARS SENAL 60 {"casos": 2962, "papeles": 350, "ganan_pct": 51.86, "neto": 1.57, "mediana": 0.69, "contra_grupo": -2.02, "rango99_grupo": [-2.89, -1.23], "sin_comision_contra_grupo": -0.82, "peor5": -36.6, "mejor": 229.51, "por_mitad": [-2.18, -1.87], "sin_5_mejores": -2.31}
+@@ CEDEARS PLAN {"casos": 2959, "papeles": 350, "ganan_pct": 37.85, "neto": 0.28, "mediana": -6.91, "contra_grupo": -1.86, "rango99_grupo": [-2.4, -1.27], "sin_comision_contra_grupo": -0.66, "peor5": -12.0, "mejor": 229.51, "por_mitad": [-2.03, -1.68], "sin_5_mejores": -2.12}
+@@ SP500 papeles 341
+@@ SP500 SENAL 20 {"casos": 7041, "papeles": 340, "ganan_pct": 49.68, "neto": -0.23, "mediana": -0.05, "contra_grupo": -1.36, "rango99_grupo": [-1.62, -1.09], "sin_comision_contra_grupo": -0.16, "peor5": -19.97, "mejor": 113.38, "por_mitad": [-1.46, -0.96], "sin_5_mejores": -1.42}
+@@ SP500 SENAL 10 {"casos": 7041, "papeles": 340, "ganan_pct": 45.02, "neto": -0.6, "mediana": -0.57, "contra_grupo": -1.21, "rango99_grupo": [-1.41, -1.01], "sin_comision_contra_grupo": -0.01, "peor5": -14.13, "mejor": 69.22, "por_mitad": [-1.25, -1.07], "sin_5_mejores": -1.25}
+@@ SP500 SENAL 60 {"casos": 7041, "papeles": 340, "ganan_pct": 55.39, "neto": 1.64, "mediana": 1.55, "contra_grupo": -1.73, "rango99_grupo": [-2.24, -1.29], "sin_comision_contra_grupo": -0.53, "peor5": -30.87, "mejor": 376.57, "por_mitad": [-1.95, -0.91], "sin_5_mejores": -1.87}
+@@ SP500 PLAN {"casos": 7040, "papeles": 340, "ganan_pct": 42.87, "neto": 0.34, "mediana": -4.15, "contra_grupo": -1.88, "rango99_grupo": [-2.44, -1.37], "sin_comision_contra_grupo": -0.68, "peor5": -11.59, "mejor": 376.57, "por_mitad": [-2.13, -0.94], "sin_5_mejores": -2.0}
+@@ VARA {'PESOS': False, 'DOLARES': False, 'CEDEARS': False, 'SP500': False}
