@@ -1,0 +1,27 @@
+name: prueba-macd-informa
+# Solo en la rama claude/prueba-macd-semanal. Sin secretos ni IOL; no toca la mesa. NO mezclar en main.
+on:
+  push:
+    branches: [claude/prueba-macd-semanal]
+    paths: ["scripts/probar_macd_informa.py", ".github/workflows/prueba-macd-informa.yml"]
+permissions:
+  contents: write  # solo para guardar la salida en esta misma rama
+concurrency: {group: prueba-macd-informa, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pandas scipy lxml
+      - run: |
+          mkdir -p scripts/resultados
+          PYTHONPATH=. python -W ignore scripts/probar_macd_informa.py > scripts/resultados/macd_informa_salida.txt 2>&1 || true
+          tail -c 4000 scripts/resultados/macd_informa_salida.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/resultados
+          git commit -m "Salida de la prueba de que el MACD solo informe"
+          git push origin HEAD:claude/prueba-macd-semanal
