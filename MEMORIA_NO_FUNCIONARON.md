@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-116 ideas: 109 no funcionaron y 7 no se pudieron probar.
+118 ideas: 111 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -175,6 +175,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
+
+- Dónde: 61 argentinas desde 2017 sin GGAL, YPFD, PAMP y BMA, donde se vio primero (140 compras), CEDEARs desde 12/2016 (2.962) y S&P 500 fuera de CEDEARs desde 2003 (7.041), a 20 ruedas
+- El número: Contra el grupo, neto: argentinas -2,22 con el gráfico en pesos (rango -4,54 a +0,51) y -4,07 en dólares (-5,82 a -2,06), CEDEARs -1,59 (-1,95 a -1,16) y S&P -1,36 (-1,62 a -1,09). Sin comisión tampoco. A 10 y 60 ruedas y con alarma, tampoco. En las 4 donde se vio primero, +2,04 (-3,44 a +8,16; 39 casos) y -1,26 sin los 5 mejores.
+- Qué quedó: No se agrega
+- Volver a probar si: hay más casos de acciones argentinas o una regla distinta
+- Fuente: rama claude/prueba-hch-invertido · scripts/resultados/hch_invertido.md
+
+**Combinar dos señales de gráfico con estrellas de confiabilidad (velas, banderas, doble piso y techo, hombro-cabeza-hombro, con RSI, MACD, media de 20 y Bollinger, de un tweet de @mzgaangy)** (01/01/2027)
+
+- Dónde: Solo 8 papeles (GGAL, YPFD, PAMP, BMA, AAPL, MELI, KO y NVDA), velas diarias 2017-2026, a 10 ruedas; 15 combinaciones con casos
+- El número: Sin comisión, contra un día cualquiera del mismo papel y año: compra +0,5 (243 casos, acierta 57% contra 55% al azar) y venta -1,0 (358, 43% contra 48%). Las de 3 estrellas dieron 0,0 en compra y las de 1, +1,7.
+- Qué quedó: No se agrega
+- Volver a probar si: hay velas de minutos con muchos años (las 6 combinaciones por horario no se probaron) o una regla distinta
+- Fuente: rama claude/prueba-hch-invertido · scripts/resultados/combinaciones_mzgaangy.md
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 
