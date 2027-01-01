@@ -1,0 +1,36 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 01/01/2027 (pedido de Clau). Hecho con reseñas y la presentación de la editorial, no con el libro entero.
+# Solo enseña: no agrega votos ni mediciones. Avisar "es burbuja" para vender ya se probó y no funcionó (config/no_funcionaron.yaml).
+titulo: 'Boom and Bust: una historia global de las burbujas financieras'
+autor: 'William Quinn y John D. Turner (2020)'
+en_una_frase: 'Una burbuja es como un fuego: necesita oxígeno (que sea fácil comprar y vender), combustible (plata y crédito baratos) y calor (gente que compra solo para revender más caro). La chispa la pone una tecnología nueva o una decisión del gobierno.'
+ideas:
+  - clave: triangulo_de_la_burbuja
+    idea: 'Con doce burbujas de tres siglos (de 1720 a las bolsas chinas), los autores encuentran siempre los mismos tres lados: facilidad para comprar y vender, plata y crédito abundantes, y especulación. Si están los tres, hay condiciones para una burbuja.'
+    en_criollo: 'Antes de subirte a una moda, hacete tres preguntas: ¿cualquiera la puede comprar con un clic?, ¿sobra plata barata?, ¿la gente compra solo porque sube? Tres sí: cuidado.'
+    en_la_mesa: 'Sirve como lista de preguntas para leer una moda, no como señal de venta: la mesa probó un detector de burbujas para vender ganadoras y no funcionó.'
+    situaciones: [euforia, especulacion, perseguir]
+  - clave: la_chispa
+    idea: 'Una burbuja no arranca sola: la enciende una tecnología nueva (trenes, bicicletas, internet) o una decisión política (Japón en los 80, la vivienda en EE.UU.) que hace creer en ganancias fuera de lo común.'
+    en_criollo: 'Que el tren o internet cambiaran el mundo no quiere decir que todas sus acciones fueran buen negocio. La tecnología puede ser real y el precio, un disparate.'
+    en_la_mesa: 'Con temas de moda como chips e inteligencia artificial se separan dos preguntas: si el negocio es bueno y si el precio ya lo cobró de más.'
+    situaciones: [euforia, valuacion, elegir_acciones]
+  - clave: como_se_apaga
+    idea: 'Como el fuego, la burbuja se apaga cuando falta uno de los tres lados: se corta el crédito, se hace difícil vender o se acaban los que compran para revender. Reconocer las condiciones es posible; acertar la fecha del final, no.'
+    en_criollo: 'Podés tener razón en que está caro y que siga subiendo un buen rato. Mirá si se está cortando la plata fácil, no adivines el día.'
+    en_la_mesa: 'Coincide con Marks: calibrar y no adivinar. Por eso cada compra entra con alarma y plan, en lugar de salir porque "parece burbuja".'
+    situaciones: [euforia, ciclo, caida_fuerte]
+  - clave: el_danio_depende_de_la_deuda
+    idea: 'No todas las burbujas dejan el mismo daño. Las peores nacen de una decisión política y se financian con bancos muy endeudados, como la de las hipotecas de 2008. Otras dejaron algo útil: la de las bicicletas dejó industria y la de internet, redes y empresas nuevas.'
+    en_criollo: 'Lo que convierte una caída en desastre es la deuda. Si la moda se paga con plata prestada, el golpe llega también a los que no entraron.'
+    en_la_mesa: 'Ante una caída fuerte, mirar si golpea a los bancos y al crédito o solo a las acciones de moda. Y nunca comprar una moda con plata prestada.'
+    situaciones: [caida_fuerte, panico, cartera]
+  - clave: la_prensa_aviva_el_fuego
+    idea: 'Los medios pueden avivar la burbuja en vez de frenarla: repiten la historia de moda y traen compradores nuevos. En varias burbujas también hubo fraude y propaganda.'
+    en_criollo: 'Cuando la acción sale en todos lados y te la recomienda el que nunca invirtió, la noticia ya es vieja para el precio.'
+    en_la_mesa: 'Una noticia vale por el hecho que trae (un balance, un contrato, una emisión), no por cuánto se repite.'
+    situaciones: [noticias, euforia, perseguir]
+fuentes_resumen:
+  - https://www.cambridge.org/core/books/abs/boom-and-bust/bubble-triangle/69A0FE87E88998B0C2EF57167B4CF235
+  - https://rpc.cfainstitute.org/blogs/enterprising-investor/2021/book-review-boom-and-bust
+  - https://blogs.lse.ac.uk/usappblog/2021/01/31/book-review-boom-and-bust-a-global-history-of-financial-bubbles-by-william-quinn-and-john-d-turner
