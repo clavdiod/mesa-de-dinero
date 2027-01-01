@@ -1,0 +1,33 @@
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS papeles 352
+@@ CEDEARS CON CORRECCION {"casos": 86, "papeles": 68, "semestres": 13, "60": {"casos": 84, "neto": 3.39, "mediana": 2.95, "ganan_pct": 57.14, "contra_igual_de_nerviosos": -3.33, "rango99": [-9.62, 1.88], "contra_grupo": -2.43, "peor5": -32.5, "mejor5": 48.21}, "120": {"casos": 84, "neto": 9.01, "mediana": 4.26, "ganan_pct": 58.33, "contra_igual_de_nerviosos": -2.37, "rango99": [-11.54, 4.21], "contra_grupo": -1.11, "peor5": -33.38, "mejor5": 93.66}, "250": {"casos": 84, "neto": 23.09, "mediana": 12.18, "ganan_pct": 60.71, "contra_igual_de_nerviosos": 1.62, "rango99": [-16.37, 14.63], "contra_grupo": 3.18, "peor5": -51.65, "mejor5": 138.8}, "duplican_en_un_anio_pct": {"receta": 11.9, "igual_de_nerviosos": 10.87}}
+@@ CEDEARS sin correccion {"casos": 359, "papeles": 179, "semestres": 19, "60": {"casos": 354, "neto": 2.25, "mediana": 0.62, "ganan_pct": 53.67, "contra_igual_de_nerviosos": -0.3, "rango99": [-3.69, 3.26], "contra_grupo": -0.19, "peor5": -34.61, "mejor5": 48.43}, "120": {"casos": 347, "neto": 11.4, "mediana": 6.43, "ganan_pct": 63.11, "contra_igual_de_nerviosos": 2.96, "rango99": [-3.47, 10.36], "contra_grupo": 3.89, "peor5": -43.09, "mejor5": 99.84}, "250": {"casos": 322, "neto": 23.89, "mediana": 17.76, "ganan_pct": 67.08, "contra_igual_de_nerviosos": 8.54, "rango99": [-0.04, 17.64], "contra_grupo": 10.39, "peor5": -60.69, "mejor5": 143.82}, "duplican_en_un_anio_pct": {"receta": 14.11, "igual_de_nerviosos": 11.39}}
+@@ CEDEARS todas {"casos": 434, "papeles": 190, "semestres": 20, "60": {"casos": 428, "neto": 2.02, "mediana": 0.62, "ganan_pct": 52.8, "contra_igual_de_nerviosos": -1.38, "rango99": [-4.11, 1.33], "contra_grupo": -1.06, "peor5": -34.64, "mejor5": 46.95}, "120": {"casos": 421, "neto": 10.57, "mediana": 5.48, "ganan_pct": 61.28, "contra_igual_de_nerviosos": 1.64, "rango99": [-3.65, 7.66], "contra_grupo": 2.65, "peor5": -41.48, "mejor5": 99.02}, "250": {"casos": 396, "neto": 22.7, "mediana": 15.2, "ganan_pct": 65.15, "contra_igual_de_nerviosos": 6.29, "rango99": [-1.26, 14.3], "contra_grupo": 8.15, "peor5": -59.8, "mejor5": 142.75}, "duplican_en_un_anio_pct": {"receta": 13.23, "igual_de_nerviosos": 11.4}}
+@@ CEDEARS SUBAS DE 100% {'hubo': 660, 'con_la_receta_cerca_del_arranque': 37}
+@@ SP500 papeles 341
+@@ SP500 CON CORRECCION {"casos": 143, "papeles": 107, "semestres": 24, "60": {"casos": 142, "neto": 4.2, "mediana": 2.77, "ganan_pct": 57.75, "contra_igual_de_nerviosos": -1.17, "rango99": [-5.29, 2.6], "contra_grupo": -1.13, "peor5": -28.94, "mejor5": 43.76}, "120": {"casos": 142, "neto": 10.67, "mediana": 8.05, "ganan_pct": 67.61, "contra_igual_de_nerviosos": -0.45, "rango99": [-7.08, 6.47], "contra_grupo": -0.35, "peor5": -35.81, "mejor5": 75.65}, "250": {"casos": 142, "neto": 21.91, "mediana": 16.87, "ganan_pct": 71.13, "contra_igual_de_nerviosos": 2.67, "rango99": [-9.31, 14.37], "contra_grupo": 2.48, "peor5": -41.49, "mejor5": 113.88}, "duplican_en_un_anio_pct": {"receta": 7.04, "igual_de_nerviosos": 4.71}}
+@@ SP500 sin correccion {"casos": 839, "papeles": 260, "semestres": 44, "60": {"casos": 830, "neto": 3.06, "mediana": 2.37, "ganan_pct": 57.23, "contra_igual_de_nerviosos": -0.51, "rango99": [-1.7, 0.78], "contra_grupo": -0.21, "peor5": -26.76, "mejor5": 41.87}, "120": {"casos": 825, "neto": 8.48, "mediana": 6.66, "ganan_pct": 63.03, "contra_igual_de_nerviosos": 1.0, "rango99": [-1.21, 3.22], "contra_grupo": 1.82, "peor5": -33.3, "mejor5": 72.21}, "250": {"casos": 809, "neto": 18.43, "mediana": 14.24, "ganan_pct": 68.48, "contra_igual_de_nerviosos": 2.29, "rango99": [-0.66, 5.54], "contra_grupo": 4.07, "peor5": -39.23, "mejor5": 127.27}, "duplican_en_un_anio_pct": {"receta": 6.06, "igual_de_nerviosos": 4.56}}
+@@ SP500 todas {"casos": 969, "papeles": 268, "semestres": 48, "60": {"casos": 959, "neto": 3.11, "mediana": 2.41, "ganan_pct": 57.04, "contra_igual_de_nerviosos": -0.71, "rango99": [-1.97, 0.51], "contra_grupo": -0.46, "peor5": -27.4, "mejor5": 41.9}, "120": {"casos": 954, "neto": 8.81, "mediana": 7.13, "ganan_pct": 63.84, "contra_igual_de_nerviosos": 0.75, "rango99": [-1.42, 3.03], "contra_grupo": 1.45, "peor5": -34.11, "mejor5": 72.29}, "250": {"casos": 938, "neto": 18.93, "mediana": 15.01, "ganan_pct": 69.08, "contra_igual_de_nerviosos": 2.34, "rango99": [-0.52, 5.6], "contra_grupo": 3.84, "peor5": -40.09, "mejor5": 124.91}, "duplican_en_un_anio_pct": {"receta": 6.18, "igual_de_nerviosos": 4.6}}
+@@ SP500 SUBAS DE 100% {'hubo': 926, 'con_la_receta_cerca_del_arranque': 39}
+@@ VARA {'CEDEARS': False, 'SP500': False}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS CON CORRECCION {"casos": 6, "papeles": 6, "semestres": 4, "60": {"pocos": 3}, "120": {"pocos": 3}, "250": {"pocos": 3}}
+@@ ARGENTINAS sin correccion {"casos": 24, "papeles": 21, "semestres": 8, "60": {"pocos": 12}, "120": {"pocos": 11}, "250": {"pocos": 9}, "duplican_en_un_anio_pct": {"receta": 15.0, "igual_de_nerviosos": 18.35}}
+@@ ARGENTINAS todas {"casos": 30, "papeles": 23, "semestres": 12, "60": {"pocos": 15}, "120": {"pocos": 14}, "250": {"pocos": 12}, "duplican_en_un_anio_pct": {"receta": 19.23, "igual_de_nerviosos": 20.29}}
+@@ ARGENTINAS SUBAS DE 100% {'hubo': 227, 'con_la_receta_cerca_del_arranque': 4}
