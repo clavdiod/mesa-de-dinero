@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-115 ideas: 108 no funcionaron y 7 no se pudieron probar.
+116 ideas: 109 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -239,6 +239,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega
 - Volver a probar si: hay más casos de acciones argentinas o velas de minutos con muchos años
 - Fuente: rama claude/prueba-vwap · scripts/resultados/vwap.md (la salida, en claude/prueba-alarma-cazador · alarma_cazador.md)
+
+**Comprar el papel que sube 5% en el día con volumen de 3 veces el promedio, o vender el que baja 5% con ese volumen (filtro de Finviz, video de @ThiccTeddy)** (31/12/2026)
+
+- Dónde: CEDEARs desde 12/2016 (1.960 compras), S&P 500 (3.695) y S&P 400 (5.221) fuera de CEDEARs desde 2003, a 20 ruedas; argentinas desde 2018 (252), solo informa
+- El número: Contra el grupo, neto: CEDEARs +0,68 (rango -0,70 a +2,14; sin el 5% mejor, -2,35), S&P -0,76 (-1,16 a -0,36), S&P 400 -0,69 (-1,08 a -0,27) y argentinas -1,33 (-2,63 a +0,41). A 5, 10 y 60 ruedas tampoco pasa. Lo que el Cazador no ve: +0,61 (-1,16 a +2,52) y -0,73 (-1,31 a -0,15). Suba de 10% a 60 ruedas: pasa solo en el S&P (+2,55), no en CEDEARs ni en el S&P 400. Para vender no avisa: después de la baja, sin comisión, +0,68 (-0,02 a +1,38) y +0,32 (-0,08 a +0,75).
+- Qué quedó: No se agrega. El gap con volumen del Cazador sigue como está
+- Volver a probar si: hay datos dentro del día con muchos años (el video mira a mitad de la rueda) o más casos de acciones argentinas
+- Fuente: rama claude/prueba-suba-volumen3 · scripts/resultados/suba_volumen3.md
 
 **Pedir un salto de 6% en vez de 4% en el gap con volumen del Cazador (salió de la prueba de ida y vuelta de un tweet)** (30/12/2026)
 
