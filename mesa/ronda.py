@@ -1133,6 +1133,12 @@ def correr(forzar: bool = False, simular: bool = False) -> dict:
             nuevas = _sar.anotar_todas(nuevas, lambda tk_: _expo.clase(tk_, (ctx.titulo(tk_) or {}).get("grupo")) == "accion_ar", lambda: _sar.del_dia(almacen, hoy.isoformat()))
     except Exception as ex:
         print(f"[semáforo argentino] {type(ex).__name__}")
+    try:  # 1/1/27 (Clau): acción argentina que subió mucho sin volumen: después suele quedarse atrás. Informa: no vota ni frena
+        from .agentes import despegue as _des, exposicion as _expo
+        if not simular:
+            nuevas = _des.anotar_todas(nuevas, lambda tk_: _expo.clase(tk_, (ctx.titulo(tk_) or {}).get("grupo")) == "accion_ar", lambda: _des.del_dia(almacen, hoy.isoformat()))
+    except Exception as ex:
+        print(f"[despegue sin volumen] {type(ex).__name__}")
     try:  # 30/12 (Clau): T. Dabul, desempate entre los CEDEARs ya propuestos. Informa: no vota ni frena
         from .agentes import t_dabul as _td
         if not simular:
