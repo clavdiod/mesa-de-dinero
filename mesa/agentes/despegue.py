@@ -4,6 +4,7 @@ Una acción argentina que en 5 ruedas subió 8% o más que el grupo (las 30 más
 se queda atrás. Con la historia (rama claude/prueba-volumen-corto, scripts/probar_goma.py), a 10 ruedas, contra el grupo y sin comisión: -1,2 puntos hasta 2018
 (691 casos) y -1,9 en 2019-2026 (470); rinde menos que el grupo 62 de cada 100 veces (un papel cualquiera, 54). A 20 ruedas, -1,5 y -2,8.
 Límites: se queda atrás, no es una caída segura; en las 10 más operadas es más débil; no alcanza para vender y recomprar. Por eso va solo en compras propuestas.
+Afuera (rama claude/prueba-predecir-2), a 10 ruedas, hasta 2018 y desde 2019: Brasil -1,1 y -0,1; México 0,0 y -0,5; Chile -0,5 y -1,3. Mismo sentido, sin confirmarse.
 
 Sin IA ni IOL: velas gratis de Yahoo, una vez por día y solo si hay una compra argentina propuesta. Usa ruedas anteriores a hoy, igual que la prueba.
 """
