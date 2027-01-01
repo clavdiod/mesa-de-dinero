@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-120 ideas: 113 no funcionaron y 7 no se pudieron probar.
+121 ideas: 114 no funcionaron y 7 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -207,6 +207,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: El freno sigue; el texto aclara que habla del momento del mercado. En las ventas el MACD pasa a ser solo un dato
 - Volver a probar si: hay más años de argentinas o el control de los viernes avisa que es demasiado severo
 - Fuente: rama claude/prueba-macd-semanal · scripts/resultados/macd_informa.md
+
+**Receta completa para encontrar multibaggers (líder en suba, base tranquila con poco volumen, quiebre del máximo del año con volumen, pocket pivot, mercado a favor y salida con la media de 20, de un hilo de @hb_stocks)** (01/01/2027)
+
+- Dónde: CEDEARs desde 12/2016 (722 compras) y S&P 500 fuera de CEDEARs desde 2002 (2.252); argentinas, solo 20 compras
+- El número: Contra el grupo, neto, con su salida: CEDEARs -1,27 (rango -2,03 a -0,53) y S&P -1,33 (-1,68 a -0,95), igual que comprar al azar; a 60 ruedas fijas -0,84 y -0,55. Suben 100% en 3 meses 0,8% de las señales en CEDEARs, contra 1,4% de los papeles igual de volátiles, y 0,35% contra 0,31% en el S&P. De 544 subas de 100%, solo 14 tuvieron la señal cerca del arranque.
+- Qué quedó: No se agrega
+- Volver a probar si: hay datos con las empresas que quebraron o más casos de acciones argentinas
+- Fuente: rama claude/prueba-multibagger · scripts/resultados/multibagger.md
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 
