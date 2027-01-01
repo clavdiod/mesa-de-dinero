@@ -18,8 +18,8 @@ jobs:
       - run: pip install -r requirements.txt pandas scikit-learn
       - run: |
           mkdir -p scripts/resultados
-          PYTHONPATH=. python -W ignore scripts/probar_goma.py > scripts/resultados/goma_salida.txt 2>&1 || true
-          cat scripts/resultados/goma_salida.txt
+          PYTHONPATH=. python -W ignore scripts/goma_hoy.py > scripts/resultados/goma_hoy_salida.txt 2>&1 || true
+          cat scripts/resultados/goma_hoy_salida.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scripts/resultados
