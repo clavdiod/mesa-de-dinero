@@ -1,0 +1,494 @@
+YPF 6790 2000-01-03 ['2026-12-31', 38.41]
+VIST 1869 2019-07-26 ['2026-12-31', 52.39]
+TGS 6790 2000-01-03 ['2026-12-31', 23.96]
+PAM 4333 2009-10-09 ['2026-12-31', 71.58]
+GGAL 6649 2000-07-25 ['2026-12-31', 31.07]
+BMA 5225 2006-03-27 ['2026-12-31', 58.32]
+BBAR 6790 2000-01-03 ['2026-12-31', 9.82]
+SUPV 2670 2016-05-19 ['2026-12-31', 5.35]
+SPY 6790 2000-01-03 ['2026-12-31', 723.41]
+XOM 6790 2000-01-03 ['2026-12-31', 163.73]
+CVX 6790 2000-01-03 ['2026-12-31', 215.87]
+DAL 4948 2007-05-03 ['2026-12-31', 81.71]
+
+##### Brent >= 7% : 19 saltos (Brent desde 2007-07-30 hasta ['2026-12-31', 90.33])
+[('2008-06-06', 8.0, 'arriba'), ('2008-10-29', 8.6, 'abajo'), ('2008-12-08', 9.3, 'abajo'), ('2009-03-12', 8.6, 'abajo'), ('2012-06-29', 7.0, 'abajo'), ('2015-01-30', 7.9, 'abajo'), ('2015-08-27', 10.2, 'abajo'), ('2016-01-22', 10.0, 'abajo'), ('2016-11-30', 8.8, 'abajo'), ('2018-12-26', 7.9, 'abajo'), ('2019-09-16', 14.6, 'abajo'), ('2020-03-10', 8.3, 'abajo'), ('2020-04-29', 10.2, 'abajo'), ('2020-11-09', 7.5, 'abajo'), ('2022-03-02', 7.6, 'arriba'), ('2025-06-13', 7.0, 'abajo'), ('2026-03-02', 7.3, 'arriba'), ('2026-04-02', 7.8, 'arriba'), ('2026-07-13', 9.6, 'abajo')]
+
+== 7% todos entrada E0 a 5 ruedas
+YPF: n=19 prom=+2.9 neto=+1.7 med=+1.9 suben=68% peor=-42.3 mejor=+56.7 | cualquier dia prom=+0.3 med=+0.0 | azar>= 0.071
+VIST: n=9 prom=-8.8 neto=-10.0 med=-5.7 suben=22% peor=-43.4 mejor=+2.3 | cualquier dia prom=+0.9 med=+0.4 | azar>= 0.998
+TGS: n=19 prom=+1.5 neto=+0.3 med=+0.2 suben=53% peor=-11.5 mejor=+21.8 | cualquier dia prom=+0.4 med=+0.2 | azar>= 0.261
+PAM: n=15 prom=+1.5 neto=+0.3 med=+1.0 suben=60% peor=-9.5 mejor=+11.6 | cualquier dia prom=+0.4 med=+0.1 | azar>= 0.269
+GGAL: n=19 prom=-0.4 neto=-1.6 med=-2.5 suben=47% peor=-30.9 mejor=+21.6 | cualquier dia prom=+0.5 med=+0.1 | azar>= 0.681
+BMA: n=19 prom=+0.5 neto=-0.7 med=-0.1 suben=47% peor=-25.1 mejor=+30.7 | cualquier dia prom=+0.4 med=-0.1 | azar>= 0.475
+BBAR: n=19 prom=+0.7 neto=-0.5 med=-0.9 suben=37% peor=-26.1 mejor=+35.6 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.435
+SUPV: n=11 prom=-3.3 neto=-4.5 med=-2.0 suben=36% peor=-32.3 mejor=+11.9 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.890
+SPY: n=19 prom=-0.3 neto=-1.5 med=-0.6 suben=42% peor=-12.4 mejor=+4.6 | cualquier dia prom=+0.2 med=+0.4 | azar>= 0.841
+XOM: n=19 prom=-0.9 neto=-2.1 med=-0.0 suben=47% peor=-15.2 mejor=+4.7 | cualquier dia prom=+0.1 med=+0.2 | azar>= 0.903
+CVX: n=19 prom=+1.2 neto=+0.0 med=+0.8 suben=68% peor=-16.8 mejor=+12.0 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.107
+DAL: n=19 prom=-3.5 neto=-4.7 med=-1.9 suben=37% peor=-30.2 mejor=+31.2 | cualquier dia prom=+0.4 med=+0.3 | azar>= 0.992
+
+== 7% todos entrada E0 a 10 ruedas
+YPF: n=19 prom=+4.0 neto=+2.8 med=+2.8 suben=63% peor=-35.4 mejor=+61.2 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.094
+VIST: n=9 prom=-7.1 neto=-8.3 med=-1.0 suben=44% peor=-50.6 mejor=+11.5 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.981
+TGS: n=19 prom=+0.8 neto=-0.4 med=+2.3 suben=63% peor=-17.4 mejor=+15.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.507
+PAM: n=15 prom=+2.3 neto=+1.1 med=+2.2 suben=67% peor=-11.2 mejor=+19.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.271
+GGAL: n=19 prom=+3.4 neto=+2.2 med=+3.7 suben=68% peor=-34.3 mejor=+29.9 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.180
+BMA: n=19 prom=+2.9 neto=+1.7 med=+4.0 suben=68% peor=-34.8 mejor=+36.1 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.227
+BBAR: n=19 prom=+2.0 neto=+0.8 med=+2.5 suben=53% peor=-33.2 mejor=+23.4 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.327
+SUPV: n=11 prom=-1.0 neto=-2.2 med=-1.5 suben=45% peor=-31.5 mejor=+24.2 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.655
+SPY: n=19 prom=-0.4 neto=-1.6 med=-1.1 suben=37% peor=-15.7 mejor=+10.1 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.862
+XOM: n=19 prom=-1.5 neto=-2.7 med=-2.2 suben=42% peor=-18.4 mejor=+7.1 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.941
+CVX: n=19 prom=-0.4 neto=-1.6 med=-0.8 suben=47% peor=-21.7 mejor=+14.6 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.725
+DAL: n=19 prom=-4.1 neto=-5.3 med=-2.9 suben=42% peor=-40.9 mejor=+17.8 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.990
+
+== 7% todos entrada E0 a 20 ruedas
+YPF: n=19 prom=+6.4 neto=+5.2 med=+2.9 suben=63% peor=-32.1 mejor=+49.7 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.080
+VIST: n=9 prom=-0.8 neto=-2.0 med=+3.0 suben=78% peor=-48.9 mejor=+30.0 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.786
+TGS: n=19 prom=+4.3 neto=+3.1 med=-1.1 suben=47% peor=-17.1 mejor=+22.7 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.191
+PAM: n=15 prom=+2.8 neto=+1.6 med=+0.9 suben=60% peor=-11.2 mejor=+21.6 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.366
+GGAL: n=19 prom=+3.4 neto=+2.2 med=+0.0 suben=47% peor=-37.3 mejor=+33.4 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.369
+BMA: n=19 prom=+2.7 neto=+1.5 med=+2.9 suben=53% peor=-36.6 mejor=+43.0 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.400
+BBAR: n=19 prom=+4.1 neto=+2.9 med=+3.6 suben=53% peor=-33.2 mejor=+34.9 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.271
+SUPV: n=11 prom=-2.6 neto=-3.8 med=-6.1 suben=45% peor=-33.2 mejor=+23.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.744
+SPY: n=19 prom=+1.6 neto=+0.4 med=+2.2 suben=63% peor=-8.3 mejor=+13.7 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.231
+XOM: n=19 prom=+2.5 neto=+1.3 med=+2.3 suben=68% peor=-6.2 mejor=+14.4 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.095
+CVX: n=19 prom=+3.3 neto=+2.1 med=+4.1 suben=68% peor=-6.4 mejor=+15.3 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.050
+DAL: n=19 prom=-0.4 neto=-1.6 med=+3.3 suben=58% peor=-51.1 mejor=+38.6 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.745
+
+== 7% todos entrada E1 a 5 ruedas
+YPF: n=19 prom=+2.7 neto=+1.5 med=+3.1 suben=79% peor=-52.5 mejor=+42.2 | cualquier dia prom=+0.3 med=+0.0 | azar>= 0.088
+VIST: n=9 prom=-5.6 neto=-6.8 med=-1.1 suben=33% peor=-42.2 mejor=+4.2 | cualquier dia prom=+0.9 med=+0.4 | azar>= 0.981
+TGS: n=19 prom=+1.5 neto=+0.3 med=+1.4 suben=58% peor=-17.7 mejor=+26.7 | cualquier dia prom=+0.4 med=+0.2 | azar>= 0.247
+PAM: n=15 prom=+2.3 neto=+1.1 med=+3.5 suben=67% peor=-10.7 mejor=+15.1 | cualquier dia prom=+0.4 med=+0.1 | azar>= 0.134
+GGAL: n=19 prom=-0.1 neto=-1.3 med=-0.5 suben=47% peor=-40.2 mejor=+29.2 | cualquier dia prom=+0.5 med=+0.1 | azar>= 0.628
+BMA: n=19 prom=+1.5 neto=+0.3 med=+0.7 suben=58% peor=-31.8 mejor=+25.4 | cualquier dia prom=+0.4 med=-0.1 | azar>= 0.275
+BBAR: n=19 prom=+0.4 neto=-0.8 med=+0.6 suben=58% peor=-24.7 mejor=+14.9 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.508
+SUPV: n=11 prom=-0.1 neto=-1.3 med=+0.9 suben=73% peor=-26.9 mejor=+11.7 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.549
+SPY: n=19 prom=-0.6 neto=-1.8 med=-0.3 suben=47% peor=-12.5 mejor=+4.1 | cualquier dia prom=+0.2 med=+0.4 | azar>= 0.906
+XOM: n=19 prom=-1.4 neto=-2.6 med=-1.7 suben=42% peor=-21.1 mejor=+6.3 | cualquier dia prom=+0.1 med=+0.2 | azar>= 0.967
+CVX: n=19 prom=-0.7 neto=-1.9 med=+0.7 suben=53% peor=-33.7 mejor=+9.3 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.859
+DAL: n=19 prom=-5.6 neto=-6.8 med=-2.3 suben=32% peor=-44.9 mejor=+7.5 | cualquier dia prom=+0.4 med=+0.3 | azar>= 1.000
+
+== 7% todos entrada E1 a 10 ruedas
+YPF: n=19 prom=+4.7 neto=+3.5 med=+0.4 suben=58% peor=-21.8 mejor=+59.6 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.060
+VIST: n=9 prom=-2.8 neto=-4.0 med=-2.2 suben=44% peor=-42.4 mejor=+16.0 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.868
+TGS: n=19 prom=+1.1 neto=-0.1 med=-0.5 suben=47% peor=-11.9 mejor=+21.3 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.440
+PAM: n=15 prom=+3.5 neto=+2.3 med=+5.4 suben=73% peor=-10.7 mejor=+18.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.134
+GGAL: n=19 prom=+3.0 neto=+1.8 med=+2.0 suben=63% peor=-25.0 mejor=+24.0 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.223
+BMA: n=19 prom=+4.7 neto=+3.5 med=+2.8 suben=63% peor=-25.2 mejor=+32.8 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.084
+BBAR: n=19 prom=+3.8 neto=+2.6 med=+1.0 suben=53% peor=-20.4 mejor=+32.2 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.133
+SUPV: n=11 prom=+1.7 neto=+0.5 med=-1.5 suben=36% peor=-6.6 mejor=+21.1 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.388
+SPY: n=19 prom=-0.0 neto=-1.2 med=-1.2 suben=42% peor=-10.0 mejor=+7.6 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.718
+XOM: n=19 prom=+0.1 neto=-1.1 med=+0.5 suben=53% peor=-11.2 mejor=+13.9 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.565
+CVX: n=19 prom=+0.4 neto=-0.8 med=+2.1 suben=58% peor=-16.6 mejor=+15.1 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.464
+DAL: n=19 prom=-4.0 neto=-5.2 med=-2.9 suben=42% peor=-27.1 mejor=+11.4 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.988
+
+== 7% todos entrada E1 a 20 ruedas
+YPF: n=19 prom=+6.5 neto=+5.3 med=+6.0 suben=63% peor=-28.8 mejor=+52.3 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.079
+VIST: n=9 prom=+1.4 neto=+0.2 med=+3.2 suben=78% peor=-38.8 mejor=+26.7 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.662
+TGS: n=19 prom=+5.2 neto=+4.0 med=+1.6 suben=53% peor=-13.3 mejor=+32.0 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.130
+PAM: n=15 prom=+2.6 neto=+1.4 med=+0.4 suben=53% peor=-9.1 mejor=+21.5 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.392
+GGAL: n=19 prom=+3.1 neto=+1.9 med=+0.0 suben=47% peor=-29.1 mejor=+32.1 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.403
+BMA: n=19 prom=+4.2 neto=+3.0 med=+4.8 suben=53% peor=-32.2 mejor=+54.6 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.275
+BBAR: n=19 prom=+4.6 neto=+3.4 med=-1.4 suben=47% peor=-19.8 mejor=+36.5 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.229
+SUPV: n=11 prom=-1.4 neto=-2.6 med=-6.1 suben=45% peor=-15.7 mejor=+22.8 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.662
+SPY: n=19 prom=+1.8 neto=+0.6 med=+2.5 suben=68% peor=-6.9 mejor=+12.8 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.176
+XOM: n=19 prom=+2.6 neto=+1.4 med=+1.8 suben=63% peor=-5.9 mejor=+16.1 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.083
+CVX: n=19 prom=+2.3 neto=+1.1 med=+3.5 suben=63% peor=-6.1 mejor=+9.6 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.148
+DAL: n=19 prom=+0.5 neto=-0.7 med=+2.6 suben=58% peor=-45.6 mejor=+29.0 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.643
+
+== 7% arriba entrada E0 a 10 ruedas
+YPF: n=4 prom=-2.7 neto=-3.9 med=-3.3 suben=50% peor=-10.2 mejor=+5.9 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.746
+VIST: n=3 (pocos) [-14.5, 11.5, -9.3]
+TGS: n=4 prom=-5.7 neto=-6.9 med=-6.3 suben=25% peor=-13.4 mejor=+3.0 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.912
+PAM: n=3 (pocos) [-11.2, 2.2, -9.5]
+GGAL: n=4 prom=+0.8 neto=-0.4 med=+3.2 suben=75% peor=-7.8 mejor=+4.6 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.504
+BMA: n=4 prom=-3.8 neto=-5.0 med=-3.4 suben=50% peor=-14.5 mejor=+5.8 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.801
+BBAR: n=4 prom=-3.3 neto=-4.5 med=-2.0 suben=50% peor=-12.1 mejor=+2.7 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.767
+SUPV: n=3 (pocos) [-5.5, -10.1, 3.9]
+SPY: n=4 prom=+0.4 neto=-0.8 med=-1.5 suben=25% peor=-3.5 mejor=+8.3 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.519
+XOM: n=4 prom=-3.4 neto=-4.6 med=-3.3 suben=25% peor=-8.9 mejor=+2.0 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.938
+CVX: n=4 prom=-1.1 neto=-2.3 med=-0.3 suben=50% peor=-7.5 mejor=+3.8 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.722
+DAL: n=4 prom=-2.7 neto=-3.9 med=-4.1 suben=25% peor=-9.8 mejor=+7.4 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.784
+
+== 7% arriba entrada E0 a 20 ruedas
+YPF: n=4 prom=+8.0 neto=+6.8 med=+2.9 suben=75% peor=-4.1 mejor=+30.5 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.184
+VIST: n=3 (pocos) [3.0, 30.0, 0.0]
+TGS: n=4 prom=+2.1 neto=+0.9 med=+4.3 suben=50% peor=-17.1 mejor=+16.7 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.452
+PAM: n=3 (pocos) [-2.8, 10.7, -11.2]
+GGAL: n=4 prom=-3.5 neto=-4.7 med=-5.2 suben=25% peor=-13.1 mejor=+9.5 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.750
+BMA: n=4 prom=-6.9 neto=-8.1 med=-9.9 suben=25% peor=-23.0 mejor=+15.1 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.855
+BBAR: n=4 prom=-5.8 neto=-7.0 med=-8.2 suben=25% peor=-15.3 mejor=+8.5 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.812
+SUPV: n=3 (pocos) [1.5, -6.1, -16.2]
+SPY: n=4 prom=-0.4 neto=-1.6 med=-1.6 suben=50% peor=-8.3 mejor=+9.9 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.740
+XOM: n=4 prom=+2.6 neto=+1.4 med=+2.1 suben=75% peor=-4.9 mejor=+11.2 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.246
+CVX: n=4 prom=+2.9 neto=+1.7 med=+2.3 suben=50% peor=-4.2 mejor=+11.1 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.244
+DAL: n=4 prom=-4.4 neto=-5.6 med=+0.8 suben=50% peor=-22.5 mejor=+3.4 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.834
+
+== 7% arriba entrada E1 a 10 ruedas
+YPF: n=4 prom=+0.5 neto=-0.7 med=-0.6 suben=50% peor=-6.6 mejor=+9.9 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.495
+VIST: n=3 (pocos) [-4.3, 16.0, -6.4]
+TGS: n=4 prom=-4.8 neto=-6.0 med=-9.1 suben=25% peor=-11.3 mejor=+10.2 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.879
+PAM: n=3 (pocos) [-10.7, 12.0, -7.4]
+GGAL: n=4 prom=+1.0 neto=-0.2 med=+2.1 suben=75% peor=-4.8 mejor=+4.7 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.483
+BMA: n=4 prom=-1.9 neto=-3.1 med=-2.5 suben=50% peor=-10.8 mejor=+7.9 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.690
+BBAR: n=4 prom=-0.2 neto=-1.4 med=-0.1 suben=50% peor=-5.9 mejor=+5.5 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.555
+SUPV: n=3 (pocos) [-1.5, -6.1, 5.8]
+SPY: n=4 prom=+0.9 neto=-0.3 med=-0.1 suben=50% peor=-3.8 mejor=+7.6 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.398
+XOM: n=4 prom=-2.3 neto=-3.5 med=-2.0 suben=25% peor=-9.6 mejor=+4.6 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.867
+CVX: n=4 prom=-0.6 neto=-1.8 med=+0.3 suben=50% peor=-7.8 mejor=+4.9 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.658
+DAL: n=4 prom=-2.3 neto=-3.5 med=+1.0 suben=75% peor=-17.9 mejor=+6.6 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.768
+
+== 7% arriba entrada E1 a 20 ruedas
+YPF: n=4 prom=+10.1 neto=+8.9 med=+3.7 suben=75% peor=-0.4 mejor=+33.3 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.129
+VIST: n=3 (pocos) [9.3, 26.7, 3.2]
+TGS: n=4 prom=+4.1 neto=+2.9 med=+4.8 suben=50% peor=-13.3 mejor=+20.2 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.342
+PAM: n=3 (pocos) [-2.0, 17.6, -9.1]
+GGAL: n=4 prom=-0.9 neto=-2.1 med=+0.4 suben=50% peor=-12.6 mejor=+8.1 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.634
+BMA: n=4 prom=-2.0 neto=-3.2 med=-2.4 suben=50% peor=-17.5 mejor=+14.5 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.664
+BBAR: n=4 prom=+0.2 neto=-1.0 med=-0.6 suben=50% peor=-13.1 mejor=+15.1 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.557
+SUPV: n=3 (pocos) [3.1, 10.3, -15.2]
+SPY: n=4 prom=+0.3 neto=-0.9 med=-0.4 suben=50% peor=-6.9 mejor=+9.0 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.624
+XOM: n=4 prom=+1.1 neto=-0.1 med=-0.8 suben=50% peor=-5.9 mejor=+11.7 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.423
+CVX: n=4 prom=+1.3 neto=+0.1 med=+0.5 suben=50% peor=-5.3 mejor=+9.6 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.428
+DAL: n=4 prom=+2.4 neto=+1.2 med=+2.7 suben=75% peor=-4.1 mejor=+8.2 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.450
+
+== 7% abajo entrada E0 a 10 ruedas
+YPF: n=15 prom=+5.8 neto=+4.6 med=+3.1 suben=67% peor=-35.4 mejor=+61.2 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.038
+VIST: n=6 prom=-8.6 neto=-9.8 med=+0.4 suben=50% peor=-50.6 mejor=+5.9 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.976
+TGS: n=15 prom=+2.5 neto=+1.3 med=+2.3 suben=73% peor=-17.4 mejor=+15.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.254
+PAM: n=12 prom=+4.4 neto=+3.2 med=+4.6 suben=75% peor=-6.8 mejor=+19.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.097
+GGAL: n=15 prom=+4.2 neto=+3.0 med=+4.0 suben=67% peor=-34.3 mejor=+29.9 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.148
+BMA: n=15 prom=+4.7 neto=+3.5 med=+4.0 suben=73% peor=-34.8 mejor=+36.1 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.108
+BBAR: n=15 prom=+3.4 neto=+2.2 med=+5.5 suben=53% peor=-33.2 mejor=+23.4 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.192
+SUPV: n=8 prom=+0.1 neto=-1.1 med=+0.6 suben=50% peor=-31.5 mejor=+24.2 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.551
+SPY: n=15 prom=-0.7 neto=-1.9 med=-1.1 suben=40% peor=-15.7 mejor=+10.1 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.889
+XOM: n=15 prom=-1.0 neto=-2.2 med=-0.6 suben=47% peor=-18.4 mejor=+7.1 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.847
+CVX: n=15 prom=-0.2 neto=-1.4 med=-0.8 suben=47% peor=-21.7 mejor=+14.6 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.663
+DAL: n=15 prom=-4.5 neto=-5.7 med=-2.5 suben=47% peor=-40.9 mejor=+17.8 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.984
+
+== 7% abajo entrada E0 a 20 ruedas
+YPF: n=15 prom=+5.9 neto=+4.7 med=+2.9 suben=60% peor=-32.1 mejor=+49.7 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.124
+VIST: n=6 prom=-6.7 neto=-7.9 med=+3.7 suben=67% peor=-48.9 mejor=+11.4 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.934
+TGS: n=15 prom=+4.8 neto=+3.6 med=-1.1 suben=47% peor=-10.2 mejor=+22.7 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.178
+PAM: n=12 prom=+3.8 neto=+2.6 med=+1.6 suben=67% peor=-9.5 mejor=+21.6 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.280
+GGAL: n=15 prom=+5.3 neto=+4.1 med=+7.8 suben=53% peor=-37.3 mejor=+33.4 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.246
+BMA: n=15 prom=+5.3 neto=+4.1 med=+4.6 suben=60% peor=-36.6 mejor=+43.0 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.216
+BBAR: n=15 prom=+6.7 neto=+5.5 med=+9.1 suben=60% peor=-33.2 mejor=+34.9 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.137
+SUPV: n=8 prom=-1.0 neto=-2.2 med=-1.9 suben=50% peor=-33.2 mejor=+23.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.615
+SPY: n=15 prom=+2.1 neto=+0.9 med=+2.2 suben=67% peor=-8.1 mejor=+13.7 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.133
+XOM: n=15 prom=+2.4 neto=+1.2 med=+2.3 suben=67% peor=-6.2 mejor=+14.4 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.130
+CVX: n=15 prom=+3.4 neto=+2.2 med=+4.1 suben=73% peor=-6.4 mejor=+15.3 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.064
+DAL: n=15 prom=+0.7 neto=-0.5 med=+3.5 suben=60% peor=-51.1 mejor=+38.6 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.606
+
+== 7% abajo entrada E1 a 10 ruedas
+YPF: n=15 prom=+5.8 neto=+4.6 med=+6.0 suben=60% peor=-21.8 mejor=+59.6 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.039
+VIST: n=6 prom=-5.1 neto=-6.3 med=+0.3 suben=50% peor=-42.4 mejor=+13.6 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.920
+TGS: n=15 prom=+2.7 neto=+1.5 med=+2.7 suben=53% peor=-11.9 mejor=+21.3 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.223
+PAM: n=12 prom=+4.9 neto=+3.7 med=+5.5 suben=83% peor=-6.8 mejor=+18.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.071
+GGAL: n=15 prom=+3.5 neto=+2.3 med=+2.0 suben=60% peor=-25.0 mejor=+24.0 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.205
+BMA: n=15 prom=+6.4 neto=+5.2 med=+2.8 suben=67% peor=-25.2 mejor=+32.8 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.038
+BBAR: n=15 prom=+4.9 neto=+3.7 med=+1.0 suben=53% peor=-20.4 mejor=+32.2 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.095
+SUPV: n=8 prom=+2.6 neto=+1.4 med=-1.4 suben=38% peor=-6.6 mejor=+21.1 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.328
+SPY: n=15 prom=-0.3 neto=-1.5 med=-1.2 suben=40% peor=-10.0 mejor=+7.3 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.788
+XOM: n=15 prom=+0.7 neto=-0.5 med=+0.5 suben=60% peor=-11.2 mejor=+13.9 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.364
+CVX: n=15 prom=+0.7 neto=-0.5 med=+2.1 suben=60% peor=-16.6 mejor=+15.1 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.390
+DAL: n=15 prom=-4.5 neto=-5.7 med=-3.8 suben=33% peor=-27.1 mejor=+11.4 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.983
+
+== 7% abajo entrada E1 a 20 ruedas
+YPF: n=15 prom=+5.5 neto=+4.3 med=+6.0 suben=60% peor=-28.8 mejor=+52.3 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.151
+VIST: n=6 prom=-4.5 neto=-5.7 med=+1.7 suben=67% peor=-38.8 mejor=+13.4 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.883
+TGS: n=15 prom=+5.5 neto=+4.3 med=+1.6 suben=53% peor=-10.5 mejor=+32.0 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.141
+PAM: n=12 prom=+2.7 neto=+1.5 med=+0.9 suben=58% peor=-5.1 mejor=+21.5 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.390
+GGAL: n=15 prom=+4.2 neto=+3.0 med=+0.0 suben=47% peor=-29.1 mejor=+32.1 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.323
+BMA: n=15 prom=+5.8 neto=+4.6 med=+5.2 suben=53% peor=-32.2 mejor=+54.6 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.188
+BBAR: n=15 prom=+5.8 neto=+4.6 med=-1.4 suben=47% peor=-19.8 mejor=+36.5 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.175
+SUPV: n=8 prom=-1.7 neto=-2.9 med=-6.6 suben=38% peor=-15.7 mejor=+22.8 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.658
+SPY: n=15 prom=+2.1 neto=+0.9 med=+2.5 suben=73% peor=-6.4 mejor=+12.8 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.122
+XOM: n=15 prom=+3.0 neto=+1.8 med=+1.8 suben=67% peor=-5.1 mejor=+16.1 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.068
+CVX: n=15 prom=+2.5 neto=+1.3 med=+3.5 suben=67% peor=-6.1 mejor=+8.9 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.145
+DAL: n=15 prom=-0.1 neto=-1.3 med=+1.6 suben=53% peor=-45.6 mejor=+29.0 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.684
+
+-- detalle E0 a 20 ruedas por salto
+2008-06-06 +8.0 arriba YPF dia +0.0 / 20r +1.5 | VIST s/d | TGS dia -2.6 / 20r -8.0 | GGAL dia -4.9 / 20r -7.5 | SUPV s/d | SPY dia -3.2 / 20r -8.3
+2008-10-29 +8.6 abajo YPF dia -0.1 / 20r +14.9 | VIST s/d | TGS dia +9.3 / 20r +21.2 | GGAL dia +0.6 / 20r +0.0 | SUPV s/d | SPY dia -0.7 / 20r -4.4
+2008-12-08 +9.3 abajo YPF dia -2.6 / 20r -3.1 | VIST s/d | TGS dia -0.5 / 20r -2.5 | GGAL dia -2.8 / 20r +25.7 | SUPV s/d | SPY dia +3.5 / 20r -0.4
+2009-03-12 +8.6 abajo YPF dia -1.7 / 20r +49.7 | VIST s/d | TGS dia -5.2 / 20r -8.5 | GGAL dia +0.0 / 20r +15.1 | SUPV s/d | SPY dia +3.9 / 20r +13.7
+2012-06-29 +7.0 abajo YPF dia +5.0 / 20r -2.4 | VIST s/d | TGS dia +3.4 / 20r -3.3 | GGAL dia +3.3 / 20r -0.2 | SUPV s/d | SPY dia +2.5 / 20r +1.9
+2015-01-30 +7.9 abajo YPF dia +2.0 / 20r +10.1 | VIST s/d | TGS dia +2.6 / 20r +22.7 | GGAL dia -0.7 / 20r +29.0 | SUPV s/d | SPY dia -1.3 / 20r +6.3
+2015-08-27 +10.2 abajo YPF dia +5.8 / 20r -23.6 | VIST s/d | TGS dia +2.9 / 20r -10.0 | GGAL dia +6.2 / 20r -8.8 | SUPV s/d | SPY dia +2.5 / 20r -3.2
+2016-01-22 +10.0 abajo YPF dia +9.3 / 20r +24.8 | VIST s/d | TGS dia +4.9 / 20r +12.7 | GGAL dia +4.9 / 20r +11.6 | SUPV s/d | SPY dia +2.1 / 20r +2.2
+2016-11-30 +8.8 abajo YPF dia +5.1 / 20r -5.9 | VIST s/d | TGS dia -4.1 / 20r +15.6 | GGAL dia -3.7 / 20r -1.3 | SUPV dia -0.6 / 20r -8.4 | SPY dia -0.2 / 20r +1.8
+2018-12-26 +7.9 abajo YPF dia +6.7 / 20r +19.0 | VIST s/d | TGS dia -0.6 / 20r +20.9 | GGAL dia +4.8 / 20r +33.4 | SUPV dia +6.1 / 20r +23.7 | SPY dia +5.1 / 20r +8.0
+2019-09-16 +14.6 abajo YPF dia +4.1 / 20r +1.8 | VIST dia +1.8 / 20r +4.4 | TGS dia +7.4 / 20r -1.1 | GGAL dia +6.3 / 20r +8.6 | SUPV dia +0.3 / 20r +6.5 | SPY dia -0.3 / 20r -1.4
+2020-03-10 +8.3 abajo YPF dia +15.6 / 20r -32.1 | VIST dia +13.9 / 20r -48.9 | TGS dia +11.8 / 20r -10.2 | GGAL dia +11.0 / 20r -37.3 | SUPV dia +11.5 / 20r -33.2 | SPY dia +5.2 / 20r -8.1
+2020-04-29 +10.2 abajo YPF dia +8.0 / 20r +20.9 | VIST dia +30.0 / 20r +3.0 | TGS dia +6.2 / 20r +16.5 | GGAL dia +7.2 / 20r +18.0 | SUPV dia +11.3 / 20r +20.8 | SPY dia +2.6 / 20r +3.3
+2020-11-09 +7.5 abajo YPF dia +11.0 / 20r +24.6 | VIST dia +10.4 / 20r +11.4 | TGS dia -3.0 / 20r +9.3 | GGAL dia +6.3 / 20r +7.8 | SUPV dia +7.2 / 20r +4.6 | SPY dia +1.3 / 20r +4.4
+2022-03-02 +7.6 arriba YPF dia +7.6 / 20r +4.3 | VIST dia +3.1 / 20r +3.0 | TGS dia +4.6 / 20r +16.7 | GGAL dia +2.5 / 20r +9.5 | SUPV dia +8.2 / 20r +1.5 | SPY dia +1.8 / 20r +4.8
+2025-06-13 +7.0 abajo YPF dia +0.2 / 20r -12.9 | VIST dia +1.2 / 20r -14.6 | TGS dia -3.6 / 20r -7.0 | GGAL dia -2.6 / 20r -13.2 | SUPV dia -6.0 / 20r -11.1 | SPY dia -1.1 / 20r +4.2
+2026-03-02 +7.3 arriba YPF dia -0.1 / 20r +30.5 | VIST dia +2.0 / 20r +30.0 | TGS dia +0.3 / 20r +16.7 | GGAL dia -1.2 / 20r -3.0 | SUPV dia -4.2 / 20r -6.1 | SPY dia +0.1 / 20r -7.9
+2026-04-02 +7.8 arriba YPF dia +2.1 / 20r -4.1 | VIST dia +3.6 / 20r +0.0 | TGS dia +2.1 / 20r -17.1 | GGAL dia -0.6 / 20r -13.1 | SUPV dia -1.3 / 20r -16.2 | SPY dia +0.1 / 20r +9.9
+2026-07-13 +9.6 abajo YPF dia +4.0 / 20r +2.9 | VIST dia +1.0 / 20r +4.4 | TGS dia -0.9 / 20r -3.6 | GGAL dia -4.3 / 20r -9.7 | SUPV dia -3.4 / 20r -11.0 | SPY dia -0.8 / 20r +3.2
+
+##### Brent >= 5% : 45 saltos (Brent desde 2007-07-30 hasta ['2026-12-31', 90.33])
+[('2008-06-06', 8.0, 'arriba'), ('2008-08-21', 5.1, 'abajo'), ('2008-09-22', 6.5, 'abajo'), ('2008-10-29', 8.6, 'abajo'), ('2008-12-08', 9.3, 'abajo'), ('2009-01-23', 6.6, 'abajo'), ('2009-03-04', 5.5, 'abajo'), ('2009-04-02', 8.9, 'arriba'), ('2009-07-30', 5.4, 'arriba'), ('2009-09-30', 5.5, 'abajo'), ('2011-02-23', 5.2, 'arriba'), ('2011-05-09', 6.2, 'arriba'), ('2011-10-06', 6.0, 'abajo'), ('2012-06-29', 7.0, 'abajo'), ('2015-01-30', 7.9, 'abajo'), ('2015-04-06', 5.8, 'abajo'), ('2015-08-27', 10.2, 'abajo'), ('2015-10-06', 5.4, 'abajo'), ('2016-01-22', 10.0, 'abajo'), ('2016-02-22', 5.1, 'abajo'), ('2016-04-06', 5.2, 'arriba'), ('2016-09-28', 5.9, 'abajo'), ('2016-11-15', 5.7, 'abajo'), ('2018-12-03', 5.1, 'abajo'), ('2019-09-16', 14.6, 'abajo'), ('2020-03-10', 8.3, 'abajo'), ('2020-04-22', 5.4, 'abajo'), ('2020-06-05', 5.8, 'abajo'), ('2020-10-05', 5.1, 'abajo'), ('2020-11-09', 7.5, 'abajo'), ('2021-03-24', 6.0, 'arriba'), ('2021-08-23', 5.5, 'abajo'), ('2022-03-02', 7.6, 'arriba'), ('2022-04-12', 6.3, 'arriba'), ('2022-07-18', 5.1, 'abajo'), ('2023-04-03', 6.5, 'abajo'), ('2023-10-13', 5.7, 'arriba'), ('2024-10-03', 5.0, 'abajo'), ('2025-06-13', 7.0, 'abajo'), ('2025-10-23', 5.4, 'abajo'), ('2026-03-02', 7.3, 'arriba'), ('2026-04-02', 7.8, 'arriba'), ('2026-05-04', 5.8, 'arriba'), ('2026-07-08', 5.2, 'abajo'), ('2026-09-10', 6.3, 'arriba')]
+
+== 5% todos entrada E0 a 5 ruedas
+YPF: n=45 prom=+2.1 neto=+0.9 med=+1.8 suben=71% peor=-42.3 mejor=+28.6 | cualquier dia prom=+0.3 med=+0.0 | azar>= 0.058
+VIST: n=21 prom=-1.2 neto=-2.4 med=-1.5 suben=48% peor=-43.4 mejor=+33.0 | cualquier dia prom=+0.9 med=+0.4 | azar>= 0.860
+TGS: n=45 prom=+2.8 neto=+1.6 med=+1.7 suben=64% peor=-11.5 mejor=+34.3 | cualquier dia prom=+0.4 med=+0.2 | azar>= 0.016
+PAM: n=35 prom=+2.8 neto=+1.6 med=+1.9 suben=66% peor=-9.5 mejor=+29.6 | cualquier dia prom=+0.4 med=+0.1 | azar>= 0.021
+GGAL: n=45 prom=+3.7 neto=+2.5 med=+1.8 suben=62% peor=-30.9 mejor=+54.4 | cualquier dia prom=+0.5 med=+0.1 | azar>= 0.005
+BMA: n=45 prom=+3.4 neto=+2.2 med=+2.7 suben=60% peor=-25.1 mejor=+45.8 | cualquier dia prom=+0.4 med=-0.1 | azar>= 0.010
+BBAR: n=45 prom=+5.2 neto=+4.0 med=+4.2 suben=62% peor=-26.1 mejor=+50.0 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.000
+SUPV: n=24 prom=+3.5 neto=+2.3 med=-0.6 suben=46% peor=-32.3 mejor=+61.7 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.066
+SPY: n=45 prom=+0.2 neto=-1.0 med=+0.8 suben=62% peor=-12.4 mejor=+5.1 | cualquier dia prom=+0.2 med=+0.4 | azar>= 0.539
+XOM: n=45 prom=-0.5 neto=-1.7 med=-0.2 suben=49% peor=-15.2 mejor=+12.7 | cualquier dia prom=+0.1 med=+0.2 | azar>= 0.880
+CVX: n=45 prom=+0.4 neto=-0.8 med=+0.2 suben=58% peor=-16.8 mejor=+12.1 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.335
+DAL: n=45 prom=-0.3 neto=-1.5 med=+1.6 suben=58% peor=-32.7 mejor=+31.2 | cualquier dia prom=+0.4 med=+0.3 | azar>= 0.759
+
+== 5% todos entrada E0 a 10 ruedas
+YPF: n=45 prom=+2.5 neto=+1.3 med=+1.4 suben=67% peor=-35.4 mejor=+35.8 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.129
+VIST: n=21 prom=-0.4 neto=-1.6 med=-1.0 suben=48% peor=-50.6 mejor=+38.8 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.792
+TGS: n=45 prom=+1.8 neto=+0.6 med=+3.0 suben=64% peor=-21.4 mejor=+30.0 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.236
+PAM: n=35 prom=+2.9 neto=+1.7 med=+3.2 suben=63% peor=-13.0 mejor=+39.4 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.093
+GGAL: n=45 prom=+4.6 neto=+3.4 med=+3.7 suben=67% peor=-34.3 mejor=+65.2 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.024
+BMA: n=45 prom=+3.4 neto=+2.2 med=+3.0 suben=62% peor=-34.8 mejor=+50.2 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.082
+BBAR: n=45 prom=+4.4 neto=+3.2 med=+2.5 suben=60% peor=-33.2 mejor=+62.4 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.025
+SUPV: n=24 prom=+2.9 neto=+1.7 med=-1.1 suben=42% peor=-31.5 mejor=+74.4 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.215
+SPY: n=45 prom=+0.1 neto=-1.1 med=+0.8 suben=58% peor=-15.7 mejor=+11.4 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.741
+XOM: n=45 prom=-0.8 neto=-2.0 med=-0.9 suben=42% peor=-18.4 mejor=+9.7 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.925
+CVX: n=45 prom=-0.4 neto=-1.6 med=-0.0 suben=47% peor=-21.7 mejor=+15.0 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.804
+DAL: n=45 prom=-0.1 neto=-1.3 med=+0.2 suben=53% peor=-40.9 mejor=+36.1 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.753
+
+== 5% todos entrada E0 a 20 ruedas
+YPF: n=45 prom=+2.7 neto=+1.5 med=+1.5 suben=53% peor=-32.1 mejor=+55.2 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.271
+VIST: n=21 prom=+2.1 neto=+0.9 med=-1.9 suben=48% peor=-48.9 mejor=+57.2 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.659
+TGS: n=45 prom=+1.8 neto=+0.6 med=-1.1 suben=47% peor=-33.8 mejor=+44.5 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.438
+PAM: n=35 prom=+3.9 neto=+2.7 med=+2.1 suben=60% peor=-11.9 mejor=+51.7 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.162
+GGAL: n=45 prom=+3.4 neto=+2.2 med=+0.4 suben=53% peor=-39.7 mejor=+45.0 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.307
+BMA: n=45 prom=+2.9 neto=+1.7 med=-1.2 suben=49% peor=-38.1 mejor=+58.3 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.344
+BBAR: n=45 prom=+5.1 neto=+3.9 med=+3.6 suben=60% peor=-41.7 mejor=+52.5 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.095
+SUPV: n=24 prom=+2.6 neto=+1.4 med=+0.2 suben=50% peor=-33.2 mejor=+46.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.400
+SPY: n=45 prom=+0.3 neto=-0.9 med=+0.1 suben=51% peor=-18.5 mejor=+13.0 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.758
+XOM: n=45 prom=+0.5 neto=-0.7 med=+0.7 suben=58% peor=-16.4 mejor=+14.4 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.506
+CVX: n=45 prom=+1.0 neto=-0.2 med=-0.6 suben=49% peor=-20.3 mejor=+15.3 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.363
+DAL: n=45 prom=-0.4 neto=-1.6 med=+2.9 suben=58% peor=-51.1 mejor=+32.5 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.853
+
+== 5% todos entrada E1 a 5 ruedas
+YPF: n=45 prom=+1.7 neto=+0.5 med=+2.6 suben=69% peor=-52.5 mejor=+35.2 | cualquier dia prom=+0.3 med=+0.0 | azar>= 0.109
+VIST: n=21 prom=-0.1 neto=-1.3 med=-0.3 suben=43% peor=-42.2 mejor=+34.9 | cualquier dia prom=+0.9 med=+0.4 | azar>= 0.686
+TGS: n=45 prom=+2.3 neto=+1.1 med=+1.7 suben=62% peor=-17.7 mejor=+38.5 | cualquier dia prom=+0.4 med=+0.2 | azar>= 0.045
+PAM: n=35 prom=+3.1 neto=+1.9 med=+2.5 suben=63% peor=-12.7 mejor=+37.0 | cualquier dia prom=+0.4 med=+0.1 | azar>= 0.010
+GGAL: n=45 prom=+3.9 neto=+2.7 med=+2.3 suben=62% peor=-40.2 mejor=+66.9 | cualquier dia prom=+0.5 med=+0.1 | azar>= 0.004
+BMA: n=45 prom=+2.8 neto=+1.6 med=+1.5 suben=56% peor=-31.8 mejor=+57.4 | cualquier dia prom=+0.4 med=-0.1 | azar>= 0.030
+BBAR: n=45 prom=+4.2 neto=+3.0 med=+3.4 suben=62% peor=-24.7 mejor=+63.9 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.002
+SUPV: n=24 prom=+3.7 neto=+2.5 med=+0.6 suben=54% peor=-26.9 mejor=+84.5 | cualquier dia prom=+0.4 med=+0.0 | azar>= 0.054
+SPY: n=45 prom=+0.4 neto=-0.8 med=+0.7 suben=53% peor=-12.5 mejor=+9.7 | cualquier dia prom=+0.2 med=+0.4 | azar>= 0.330
+XOM: n=45 prom=-0.5 neto=-1.7 med=-0.2 suben=47% peor=-21.1 mejor=+7.9 | cualquier dia prom=+0.1 med=+0.2 | azar>= 0.875
+CVX: n=45 prom=-0.3 neto=-1.5 med=+0.3 suben=53% peor=-33.7 mejor=+12.3 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.804
+DAL: n=45 prom=-1.1 neto=-2.3 med=-0.2 suben=47% peor=-44.9 mejor=+35.6 | cualquier dia prom=+0.4 med=+0.3 | azar>= 0.925
+
+== 5% todos entrada E1 a 10 ruedas
+YPF: n=45 prom=+2.8 neto=+1.6 med=+1.3 suben=56% peor=-21.8 mejor=+48.3 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.091
+VIST: n=21 prom=+2.3 neto=+1.1 med=-0.8 suben=48% peor=-42.4 mejor=+41.1 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.409
+TGS: n=45 prom=+0.0 neto=-1.2 med=+1.0 suben=53% peor=-29.9 mejor=+27.4 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.703
+PAM: n=35 prom=+2.4 neto=+1.2 med=+2.8 suben=66% peor=-18.4 mejor=+38.2 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.157
+GGAL: n=45 prom=+3.4 neto=+2.2 med=+1.5 suben=56% peor=-25.0 mejor=+56.6 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.095
+BMA: n=45 prom=+2.8 neto=+1.6 med=+1.7 suben=58% peor=-25.2 mejor=+50.0 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.136
+BBAR: n=45 prom=+4.1 neto=+2.9 med=+1.4 suben=60% peor=-20.4 mejor=+56.1 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.036
+SUPV: n=24 prom=+2.3 neto=+1.1 med=-1.7 suben=38% peor=-24.6 mejor=+75.5 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.290
+SPY: n=45 prom=+0.2 neto=-1.0 med=+0.8 suben=53% peor=-15.6 mejor=+14.7 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.672
+XOM: n=45 prom=-0.0 neto=-1.2 med=+0.4 suben=53% peor=-15.2 mejor=+14.1 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.643
+CVX: n=45 prom=+0.1 neto=-1.1 med=-0.3 suben=49% peor=-16.6 mejor=+18.9 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.625
+DAL: n=45 prom=-1.4 neto=-2.6 med=-0.5 suben=49% peor=-35.5 mejor=+36.6 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.948
+
+== 5% todos entrada E1 a 20 ruedas
+YPF: n=45 prom=+2.5 neto=+1.3 med=+0.6 suben=51% peor=-30.0 mejor=+50.7 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.302
+VIST: n=21 prom=+3.0 neto=+1.8 med=+1.9 suben=57% peor=-38.8 mejor=+58.0 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.574
+TGS: n=45 prom=+1.4 neto=+0.2 med=-2.6 suben=44% peor=-46.1 mejor=+39.2 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.521
+PAM: n=35 prom=+4.3 neto=+3.1 med=-0.2 suben=49% peor=-14.4 mejor=+49.9 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.130
+GGAL: n=45 prom=+3.6 neto=+2.4 med=+1.7 suben=53% peor=-55.1 mejor=+48.9 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.290
+BMA: n=45 prom=+3.7 neto=+2.5 med=+0.2 suben=51% peor=-49.4 mejor=+54.6 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.242
+BBAR: n=45 prom=+5.2 neto=+4.0 med=+0.5 suben=51% peor=-52.0 mejor=+55.4 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.100
+SUPV: n=24 prom=+3.1 neto=+1.9 med=-1.0 suben=42% peor=-16.1 mejor=+48.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.346
+SPY: n=45 prom=+0.8 neto=-0.4 med=+0.9 suben=58% peor=-19.1 mejor=+21.3 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.533
+XOM: n=45 prom=+0.7 neto=-0.5 med=+0.1 suben=51% peor=-21.0 mejor=+16.1 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.406
+CVX: n=45 prom=+0.9 neto=-0.3 med=-0.5 suben=47% peor=-21.8 mejor=+24.5 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.410
+DAL: n=45 prom=+0.2 neto=-1.0 med=+2.6 suben=60% peor=-45.6 mejor=+64.1 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.778
+
+== 5% arriba entrada E0 a 10 ruedas
+YPF: n=14 prom=+1.0 neto=-0.2 med=+1.7 suben=64% peor=-17.4 mejor=+22.3 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.447
+VIST: n=8 prom=-3.5 neto=-4.7 med=-3.9 suben=25% peor=-14.5 mejor=+11.5 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.892
+TGS: n=14 prom=-1.8 neto=-3.0 med=-0.0 suben=50% peor=-13.4 mejor=+9.0 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.841
+PAM: n=11 prom=-2.4 neto=-3.6 med=-1.9 suben=36% peor=-11.2 mejor=+10.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.873
+GGAL: n=14 prom=+0.6 neto=-0.6 med=+1.6 suben=64% peor=-11.5 mejor=+15.3 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.548
+BMA: n=14 prom=-0.1 neto=-1.3 med=+2.2 suben=57% peor=-14.5 mejor=+19.4 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.615
+BBAR: n=14 prom=+1.1 neto=-0.1 med=+1.9 suben=57% peor=-12.1 mejor=+21.6 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.468
+SUPV: n=8 prom=-4.0 neto=-5.2 med=-3.5 suben=25% peor=-14.5 mejor=+3.9 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.840
+SPY: n=14 prom=+0.7 neto=-0.5 med=+1.1 suben=57% peor=-4.8 mejor=+8.3 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.372
+XOM: n=14 prom=-1.9 neto=-3.1 med=-2.5 suben=21% peor=-8.9 mejor=+4.4 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.949
+CVX: n=14 prom=-1.9 neto=-3.1 med=-2.1 suben=36% peor=-12.0 mejor=+7.2 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.941
+DAL: n=14 prom=+2.0 neto=+0.8 med=+3.2 suben=57% peor=-10.1 mejor=+13.5 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.313
+
+== 5% arriba entrada E0 a 20 ruedas
+YPF: n=14 prom=+2.2 neto=+1.0 med=+0.5 suben=50% peor=-19.9 mejor=+30.5 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.397
+VIST: n=8 prom=-0.2 neto=-1.4 med=-1.4 suben=50% peor=-14.9 mejor=+30.0 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.745
+TGS: n=14 prom=-5.7 neto=-6.9 med=-5.8 suben=36% peor=-32.3 mejor=+16.7 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.975
+PAM: n=11 prom=-3.5 neto=-4.7 med=-2.9 suben=27% peor=-11.9 mejor=+10.7 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.906
+GGAL: n=14 prom=-1.9 neto=-3.1 med=-5.5 suben=29% peor=-17.8 mejor=+24.5 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.804
+BMA: n=14 prom=-1.0 neto=-2.2 med=-7.1 suben=43% peor=-23.0 mejor=+28.3 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.723
+BBAR: n=14 prom=+1.7 neto=+0.5 med=+0.2 suben=50% peor=-17.3 mejor=+36.6 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.488
+SUPV: n=8 prom=-4.0 neto=-5.2 med=-5.8 suben=25% peor=-18.4 mejor=+26.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.775
+SPY: n=14 prom=+0.6 neto=-0.6 med=+2.1 suben=57% peor=-10.4 mejor=+9.9 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.583
+XOM: n=14 prom=-0.2 neto=-1.4 med=-0.9 suben=50% peor=-5.6 mejor=+11.2 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.652
+CVX: n=14 prom=-0.5 neto=-1.7 med=-2.6 suben=36% peor=-12.9 mejor=+11.1 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.721
+DAL: n=14 prom=-2.0 neto=-3.2 med=-1.1 suben=36% peor=-22.5 mejor=+16.8 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.853
+
+== 5% arriba entrada E1 a 10 ruedas
+YPF: n=14 prom=+0.7 neto=-0.5 med=-0.6 suben=50% peor=-19.5 mejor=+23.2 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.483
+VIST: n=8 prom=-0.9 neto=-2.1 med=-5.1 suben=38% peor=-11.6 mejor=+16.0 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.746
+TGS: n=14 prom=-5.2 neto=-6.4 med=-6.9 suben=36% peor=-29.9 mejor=+10.2 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.986
+PAM: n=11 prom=-1.3 neto=-2.5 med=-4.4 suben=45% peor=-10.7 mejor=+13.5 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.782
+GGAL: n=14 prom=-0.9 neto=-2.1 med=-0.7 suben=43% peor=-13.8 mejor=+20.1 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.733
+BMA: n=14 prom=-1.9 neto=-3.1 med=-2.4 suben=36% peor=-12.0 mejor=+22.8 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.816
+BBAR: n=14 prom=+0.0 neto=-1.2 med=-2.9 suben=43% peor=-14.4 mejor=+26.2 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.587
+SUPV: n=8 prom=-5.5 neto=-6.7 med=-5.1 suben=12% peor=-14.8 mejor=+5.8 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.900
+SPY: n=14 prom=+0.2 neto=-1.0 med=+0.1 suben=50% peor=-4.7 mejor=+7.6 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.594
+XOM: n=14 prom=-1.7 neto=-2.9 med=-2.5 suben=29% peor=-9.6 mejor=+5.4 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.932
+CVX: n=14 prom=-2.3 neto=-3.5 med=-2.1 suben=29% peor=-11.7 mejor=+7.0 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.967
+DAL: n=14 prom=+0.1 neto=-1.1 med=+1.5 suben=71% peor=-17.9 mejor=+8.1 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.606
+
+== 5% arriba entrada E1 a 20 ruedas
+YPF: n=14 prom=+2.1 neto=+0.9 med=+0.4 suben=50% peor=-21.7 mejor=+33.3 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.409
+VIST: n=8 prom=+0.8 neto=-0.4 med=+2.5 suben=62% peor=-16.5 mejor=+26.7 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.696
+TGS: n=14 prom=-6.0 neto=-7.2 med=-3.4 suben=29% peor=-32.7 mejor=+20.2 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.979
+PAM: n=11 prom=-2.0 neto=-3.2 med=-2.8 suben=27% peor=-14.4 mejor=+17.6 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.824
+GGAL: n=14 prom=-0.9 neto=-2.1 med=-5.2 suben=43% peor=-16.1 mejor=+18.8 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.741
+BMA: n=14 prom=+1.3 neto=+0.1 med=-1.6 suben=50% peor=-17.5 mejor=+32.0 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.545
+BBAR: n=14 prom=+2.4 neto=+1.2 med=+0.2 suben=50% peor=-15.0 mejor=+23.5 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.427
+SUPV: n=8 prom=-2.6 neto=-3.8 med=-3.4 suben=38% peor=-16.1 mejor=+17.0 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.710
+SPY: n=14 prom=+0.8 neto=-0.4 med=+1.4 suben=64% peor=-11.5 mejor=+9.0 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.522
+XOM: n=14 prom=-0.4 neto=-1.6 med=-1.3 suben=29% peor=-5.9 mejor=+11.7 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.690
+CVX: n=14 prom=-1.1 neto=-2.3 med=-2.4 suben=36% peor=-12.9 mejor=+9.6 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.821
+DAL: n=14 prom=-0.9 neto=-2.1 med=+0.9 suben=50% peor=-15.4 mejor=+11.2 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.764
+
+== 5% abajo entrada E0 a 10 ruedas
+YPF: n=31 prom=+3.1 neto=+1.9 med=+1.2 suben=68% peor=-35.4 mejor=+35.8 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.103
+VIST: n=13 prom=+1.5 neto=+0.3 med=+2.4 suben=62% peor=-50.6 mejor=+38.8 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.530
+TGS: n=31 prom=+3.5 neto=+2.3 med=+3.6 suben=71% peor=-21.4 mejor=+30.0 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.066
+PAM: n=24 prom=+5.4 neto=+4.2 med=+6.6 suben=75% peor=-13.0 mejor=+39.4 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.011
+GGAL: n=31 prom=+6.4 neto=+5.2 med=+5.2 suben=68% peor=-34.3 mejor=+65.2 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.008
+BMA: n=31 prom=+4.9 neto=+3.7 med=+3.0 suben=65% peor=-34.8 mejor=+50.2 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.032
+BBAR: n=31 prom=+5.9 neto=+4.7 med=+3.4 suben=61% peor=-33.2 mejor=+62.4 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.010
+SUPV: n=16 prom=+6.4 neto=+5.2 med=+2.1 suben=50% peor=-31.5 mejor=+74.4 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.065
+SPY: n=31 prom=-0.2 neto=-1.4 med=+0.8 suben=58% peor=-15.7 mejor=+11.4 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.838
+XOM: n=31 prom=-0.3 neto=-1.5 med=+0.3 suben=52% peor=-18.4 mejor=+9.7 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.735
+CVX: n=31 prom=+0.4 neto=-0.8 med=+0.3 suben=52% peor=-21.7 mejor=+15.0 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.488
+DAL: n=31 prom=-1.1 neto=-2.3 med=+0.1 suben=52% peor=-40.9 mejor=+36.1 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.878
+
+== 5% abajo entrada E0 a 20 ruedas
+YPF: n=31 prom=+2.9 neto=+1.7 med=+1.6 suben=55% peor=-32.1 mejor=+55.2 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.278
+VIST: n=13 prom=+3.5 neto=+2.3 med=-1.9 suben=46% peor=-48.9 mejor=+57.2 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.519
+TGS: n=31 prom=+5.2 neto=+4.0 med=+0.4 suben=52% peor=-33.8 mejor=+44.5 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.072
+PAM: n=24 prom=+7.4 neto=+6.2 med=+4.9 suben=75% peor=-11.0 mejor=+51.7 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.023
+GGAL: n=31 prom=+5.9 neto=+4.7 med=+2.4 suben=65% peor=-39.7 mejor=+45.0 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.121
+BMA: n=31 prom=+4.7 neto=+3.5 med=+1.0 suben=52% peor=-38.1 mejor=+58.3 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.185
+BBAR: n=31 prom=+6.6 neto=+5.4 med=+5.6 suben=65% peor=-41.7 mejor=+52.5 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.065
+SUPV: n=16 prom=+5.9 neto=+4.7 med=+1.8 suben=62% peor=-33.2 mejor=+46.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.202
+SPY: n=31 prom=+0.2 neto=-1.0 med=-0.0 suben=48% peor=-18.5 mejor=+13.0 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.766
+XOM: n=31 prom=+0.8 neto=-0.4 med=+0.7 suben=61% peor=-16.4 mejor=+14.4 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.397
+CVX: n=31 prom=+1.7 neto=+0.5 med=+1.3 suben=55% peor=-20.3 mejor=+15.3 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.209
+DAL: n=31 prom=+0.3 neto=-0.9 med=+4.6 suben=68% peor=-51.1 mejor=+32.5 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.707
+
+== 5% abajo entrada E1 a 10 ruedas
+YPF: n=31 prom=+3.8 neto=+2.6 med=+1.4 suben=58% peor=-21.8 mejor=+48.3 | cualquier dia prom=+0.6 med=+0.2 | azar>= 0.058
+VIST: n=13 prom=+4.3 neto=+3.1 med=+1.8 suben=54% peor=-42.4 mejor=+41.1 | cualquier dia prom=+1.7 med=+1.3 | azar>= 0.230
+TGS: n=31 prom=+2.4 neto=+1.2 med=+2.3 suben=61% peor=-19.9 mejor=+27.4 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.189
+PAM: n=24 prom=+4.1 neto=+2.9 med=+5.7 suben=75% peor=-18.4 mejor=+38.2 | cualquier dia prom=+0.8 med=+0.3 | azar>= 0.046
+GGAL: n=31 prom=+5.3 neto=+4.1 med=+2.3 suben=61% peor=-25.0 mejor=+56.6 | cualquier dia prom=+1.0 med=+0.6 | azar>= 0.022
+BMA: n=31 prom=+4.9 neto=+3.7 med=+2.4 suben=68% peor=-25.2 mejor=+50.0 | cualquier dia prom=+0.9 med=+0.1 | azar>= 0.027
+BBAR: n=31 prom=+6.0 neto=+4.8 med=+3.2 suben=68% peor=-20.4 mejor=+56.1 | cualquier dia prom=+0.8 med=+0.0 | azar>= 0.011
+SUPV: n=16 prom=+6.2 neto=+5.0 med=+0.6 suben=50% peor=-24.6 mejor=+75.5 | cualquier dia prom=+0.7 med=+0.4 | azar>= 0.068
+SPY: n=31 prom=+0.2 neto=-1.0 med=+0.8 suben=55% peor=-15.6 mejor=+14.7 | cualquier dia prom=+0.4 med=+0.7 | azar>= 0.666
+XOM: n=31 prom=+0.7 neto=-0.5 med=+1.1 suben=65% peor=-15.2 mejor=+14.1 | cualquier dia prom=+0.2 med=+0.3 | azar>= 0.279
+CVX: n=31 prom=+1.2 neto=-0.0 med=+1.1 suben=58% peor=-16.6 mejor=+18.9 | cualquier dia prom=+0.3 med=+0.5 | azar>= 0.182
+DAL: n=31 prom=-2.1 neto=-3.3 med=-2.4 suben=39% peor=-35.5 mejor=+36.6 | cualquier dia prom=+0.8 med=+0.8 | azar>= 0.961
+
+== 5% abajo entrada E1 a 20 ruedas
+YPF: n=31 prom=+2.6 neto=+1.4 med=+0.6 suben=52% peor=-30.0 mejor=+50.7 | cualquier dia prom=+1.2 med=+0.3 | azar>= 0.304
+VIST: n=13 prom=+4.4 neto=+3.2 med=+1.6 suben=54% peor=-38.8 mejor=+58.0 | cualquier dia prom=+3.7 med=+2.9 | azar>= 0.440
+TGS: n=31 prom=+4.8 neto=+3.6 med=+1.6 suben=52% peor=-46.1 mejor=+39.2 | cualquier dia prom=+1.5 med=+0.2 | azar>= 0.099
+PAM: n=24 prom=+7.1 neto=+5.9 med=+3.2 suben=58% peor=-7.1 mejor=+49.9 | cualquier dia prom=+1.7 med=+0.5 | azar>= 0.028
+GGAL: n=31 prom=+5.6 neto=+4.4 med=+1.7 suben=58% peor=-55.1 mejor=+48.9 | cualquier dia prom=+2.2 med=+0.7 | azar>= 0.145
+BMA: n=31 prom=+4.8 neto=+3.6 med=+0.2 suben=52% peor=-49.4 mejor=+54.6 | cualquier dia prom=+1.9 med=+0.3 | azar>= 0.168
+BBAR: n=31 prom=+6.5 neto=+5.3 med=+0.8 suben=52% peor=-52.0 mejor=+55.4 | cualquier dia prom=+1.7 med=-0.3 | azar>= 0.067
+SUPV: n=16 prom=+5.9 neto=+4.7 med=-1.0 suben=44% peor=-15.7 mejor=+48.7 | cualquier dia prom=+1.6 med=+0.3 | azar>= 0.201
+SPY: n=31 prom=+0.7 neto=-0.5 med=+0.8 suben=55% peor=-19.1 mejor=+21.3 | cualquier dia prom=+0.8 med=+1.5 | azar>= 0.546
+XOM: n=31 prom=+1.2 neto=+0.0 med=+1.5 suben=61% peor=-21.0 mejor=+16.1 | cualquier dia prom=+0.5 med=+0.5 | azar>= 0.268
+CVX: n=31 prom=+1.8 neto=+0.6 med=+1.5 suben=52% peor=-21.8 mejor=+24.5 | cualquier dia prom=+0.6 med=+0.7 | azar>= 0.184
+DAL: n=31 prom=+0.6 neto=-0.6 med=+2.6 suben=65% peor=-45.6 mejor=+64.1 | cualquier dia prom=+1.6 med=+1.3 | azar>= 0.657
+
+-- detalle E0 a 20 ruedas por salto
+2008-06-06 +8.0 arriba YPF dia +0.0 / 20r +1.5 | VIST s/d | TGS dia -2.6 / 20r -8.0 | GGAL dia -4.9 / 20r -7.5 | SUPV s/d | SPY dia -3.2 / 20r -8.3
+2008-08-21 +5.1 abajo YPF dia -0.4 / 20r +0.7 | VIST s/d | TGS dia -0.8 / 20r -10.4 | GGAL dia -1.8 / 20r +9.1 | SUPV s/d | SPY dia +0.2 / 20r -2.9
+2008-09-22 +6.5 abajo YPF dia +0.1 / 20r -12.3 | VIST s/d | TGS dia +5.3 / 20r -33.8 | GGAL dia +1.5 / 20r -39.7 | SUPV s/d | SPY dia -2.3 / 20r -18.5
+2008-10-29 +8.6 abajo YPF dia -0.1 / 20r +14.9 | VIST s/d | TGS dia +9.3 / 20r +21.2 | GGAL dia +0.6 / 20r +0.0 | SUPV s/d | SPY dia -0.7 / 20r -4.4
+2008-12-08 +9.3 abajo YPF dia -2.6 / 20r -3.1 | VIST s/d | TGS dia -0.5 / 20r -2.5 | GGAL dia -2.8 / 20r +25.7 | SUPV s/d | SPY dia +3.5 / 20r -0.4
+2009-01-23 +6.6 abajo YPF dia -3.4 / 20r -22.9 | VIST s/d | TGS dia +0.0 / 20r -12.2 | GGAL dia +8.4 / 20r -3.6 | SUPV s/d | SPY dia +0.4 / 20r -10.2
+2009-03-04 +5.5 abajo YPF dia -9.5 / 20r +1.7 | VIST s/d | TGS dia +2.1 / 20r +5.2 | GGAL dia +1.8 / 20r +7.1 | SUPV s/d | SPY dia +2.4 / 20r +13.0
+2009-04-02 +8.9 arriba YPF dia +2.2 / 20r +22.7 | VIST s/d | TGS dia -1.0 / 20r +2.5 | GGAL dia +11.1 / 20r -5.0 | SUPV s/d | SPY dia +2.9 / 20r +5.3
+2009-07-30 +5.4 arriba YPF dia -0.6 / 20r +12.9 | VIST s/d | TGS dia -2.2 / 20r +5.4 | GGAL dia +1.7 / 20r +12.4 | SUPV s/d | SPY dia +1.0 / 20r +4.8
+2009-09-30 +5.5 abajo YPF dia -0.3 / 20r -0.4 | VIST s/d | TGS dia +6.1 / 20r -8.3 | GGAL dia +1.5 / 20r +18.9 | SUPV s/d | SPY dia -0.4 / 20r -1.1
+2011-02-23 +5.2 arriba YPF dia -0.1 / 20r -17.8 | VIST s/d | TGS dia -3.1 / 20r -19.5 | GGAL dia -5.6 / 20r -8.1 | SUPV s/d | SPY dia -0.6 / 20r -1.0
+2011-05-09 +6.2 arriba YPF dia +6.2 / 20r -0.5 | VIST s/d | TGS dia -1.7 / 20r -32.3 | GGAL dia +4.0 / 20r -8.4 | SUPV s/d | SPY dia +0.4 / 20r -4.3
+2011-10-06 +6.0 abajo YPF dia +3.1 / 20r -16.0 | VIST s/d | TGS dia -1.7 / 20r +10.3 | GGAL dia +2.4 / 20r +2.0 | SUPV s/d | SPY dia +1.8 / 20r +8.4
+2012-06-29 +7.0 abajo YPF dia +5.0 / 20r -2.4 | VIST s/d | TGS dia +3.4 / 20r -3.3 | GGAL dia +3.3 / 20r -0.2 | SUPV s/d | SPY dia +2.5 / 20r +1.9
+2015-01-30 +7.9 abajo YPF dia +2.0 / 20r +10.1 | VIST s/d | TGS dia +2.6 / 20r +22.7 | GGAL dia -0.7 / 20r +29.0 | SUPV s/d | SPY dia -1.3 / 20r +6.3
+2015-04-06 +5.8 abajo YPF dia +4.4 / 20r +5.3 | VIST s/d | TGS dia +5.2 / 20r -9.7 | GGAL dia -0.3 / 20r -6.0 | SUPV s/d | SPY dia +0.7 / 20r +1.7
+2015-08-27 +10.2 abajo YPF dia +5.8 / 20r -23.6 | VIST s/d | TGS dia +2.9 / 20r -10.0 | GGAL dia +6.2 / 20r -8.8 | SUPV s/d | SPY dia +2.5 / 20r -3.2
+2015-10-06 +5.4 abajo YPF dia +6.9 / 20r +25.2 | VIST s/d | TGS dia +3.9 / 20r +44.5 | GGAL dia -0.8 / 20r +45.0 | SUPV s/d | SPY dia -0.3 / 20r +6.7
+2016-01-22 +10.0 abajo YPF dia +9.3 / 20r +24.8 | VIST s/d | TGS dia +4.9 / 20r +12.7 | GGAL dia +4.9 / 20r +11.6 | SUPV s/d | SPY dia +2.1 / 20r +2.2
+2016-02-22 +5.1 abajo YPF dia +6.2 / 20r -2.8 | VIST s/d | TGS dia +5.9 / 20r -5.9 | GGAL dia +2.6 / 20r +1.8 | SUPV s/d | SPY dia +1.4 / 20r +5.1
+2016-04-06 +5.2 arriba YPF dia +0.5 / 20r +15.3 | VIST s/d | TGS dia +0.0 / 20r -3.7 | GGAL dia -2.1 / 20r +5.4 | SUPV s/d | SPY dia +1.1 / 20r -0.7
+2016-09-28 +5.9 abajo YPF dia +4.9 / 20r +3.7 | VIST s/d | TGS dia +0.6 / 20r +9.3 | GGAL dia +0.8 / 20r +2.4 | SUPV dia +0.1 / 20r +0.4 | SPY dia +0.5 / 20r -1.3
+2016-11-15 +5.7 abajo YPF dia +6.8 / 20r -5.7 | VIST s/d | TGS dia +3.1 / 20r +22.4 | GGAL dia +4.3 / 20r -10.7 | SUPV dia +0.8 / 20r -7.2 | SPY dia +0.8 / 20r +3.5
+2018-12-03 +5.1 abajo YPF dia +4.5 / 20r -12.0 | VIST s/d | TGS dia +4.7 / 20r -9.8 | GGAL dia +3.6 / 20r +0.4 | SUPV dia +4.6 / 20r -6.4 | SPY dia +1.3 / 20r -12.6
+2019-09-16 +14.6 abajo YPF dia +4.1 / 20r +1.8 | VIST dia +1.8 / 20r +4.4 | TGS dia +7.4 / 20r -1.1 | GGAL dia +6.3 / 20r +8.6 | SUPV dia +0.3 / 20r +6.5 | SPY dia -0.3 / 20r -1.4
+2020-03-10 +8.3 abajo YPF dia +15.6 / 20r -32.1 | VIST dia +13.9 / 20r -48.9 | TGS dia +11.8 / 20r -10.2 | GGAL dia +11.0 / 20r -37.3 | SUPV dia +11.5 / 20r -33.2 | SPY dia +5.2 / 20r -8.1
+2020-04-22 +5.4 abajo YPF dia +1.7 / 20r +25.1 | VIST dia +1.9 / 20r +57.2 | TGS dia -2.6 / 20r +27.0 | GGAL dia -2.6 / 20r +31.3 | SUPV dia -6.6 / 20r +38.5 | SPY dia +2.2 / 20r +6.4
+2020-06-05 +5.8 abajo YPF dia -0.7 / 20r +8.7 | VIST dia +4.0 / 20r -10.0 | TGS dia +6.0 / 20r -0.5 | GGAL dia +1.9 / 20r +9.2 | SUPV dia +5.7 / 20r +3.4 | SPY dia +2.6 / 20r -0.7
+2020-10-05 +5.1 abajo YPF dia +2.8 / 20r -11.0 | VIST dia +1.2 / 20r -15.9 | TGS dia +2.1 / 20r +17.9 | GGAL dia -2.3 / 20r -2.5 | SUPV dia -0.6 / 20r +0.6 | SPY dia +1.8 / 20r -2.8
+2020-11-09 +7.5 abajo YPF dia +11.0 / 20r +24.6 | VIST dia +10.4 / 20r +11.4 | TGS dia -3.0 / 20r +9.3 | GGAL dia +6.3 / 20r +7.8 | SUPV dia +7.2 / 20r +4.6 | SPY dia +1.3 / 20r +4.4
+2021-03-24 +6.0 arriba YPF dia -2.4 / 20r -8.3 | VIST dia +0.0 / 20r -2.9 | TGS dia +0.7 / 20r -2.6 | GGAL dia -2.9 / 20r -6.0 | SUPV dia -7.3 / 20r +0.0 | SPY dia -0.5 / 20r +6.4
+2021-08-23 +5.5 abajo YPF dia +3.6 / 20r +2.8 | VIST dia +6.5 / 20r -6.1 | TGS dia +4.5 / 20r -1.2 | GGAL dia +4.8 / 20r +7.3 | SUPV dia +2.5 / 20r +3.0 | SPY dia +0.9 / 20r -3.0
+2022-03-02 +7.6 arriba YPF dia +7.6 / 20r +4.3 | VIST dia +3.1 / 20r +3.0 | TGS dia +4.6 / 20r +16.7 | GGAL dia +2.5 / 20r +9.5 | SUPV dia +8.2 / 20r +1.5 | SPY dia +1.8 / 20r +4.8
+2022-04-12 +6.3 arriba YPF dia +0.8 / 20r -19.9 | VIST dia +0.7 / 20r -7.4 | TGS dia -1.1 / 20r -15.5 | GGAL dia -0.5 / 20r -8.7 | SUPV dia -1.5 / 20r -14.1 | SPY dia -0.4 / 20r -10.4
+2022-07-18 +5.1 abajo YPF dia +0.7 / 20r +55.2 | VIST dia +0.8 / 20r +47.2 | TGS dia +0.4 / 20r +30.9 | GGAL dia +1.9 / 20r +29.6 | SUPV dia +0.0 / 20r +41.1 | SPY dia -0.8 / 20r +12.3
+2023-04-03 +6.5 abajo YPF dia +6.1 / 20r -7.2 | VIST dia +7.0 / 20r -5.1 | TGS dia +4.2 / 20r +5.4 | GGAL dia +3.5 / 20r +0.3 | SUPV dia +4.0 / 20r -10.3 | SPY dia +0.4 / 20r -0.0
+2023-10-13 +5.7 arriba YPF dia -0.9 / 20r -19.0 | VIST dia +0.6 / 20r -13.8 | TGS dia -0.8 / 20r -12.9 | GGAL dia -1.4 / 20r -1.3 | SUPV dia -1.5 / 20r -5.5 | SPY dia -0.5 / 20r +2.1
+2024-10-03 +5.0 abajo YPF dia +3.1 / 20r +9.6 | VIST dia +6.8 / 20r +2.1 | TGS dia +4.2 / 20r +16.0 | GGAL dia +3.5 / 20r +21.4 | SUPV dia +3.1 / 20r +23.3 | SPY dia -0.2 / 20r +0.1
+2025-06-13 +7.0 abajo YPF dia +0.2 / 20r -12.9 | VIST dia +1.2 / 20r -14.6 | TGS dia -3.6 / 20r -7.0 | GGAL dia -2.6 / 20r -13.2 | SUPV dia -6.0 / 20r -11.1 | SPY dia -1.1 / 20r +4.2
+2025-10-23 +5.4 abajo YPF dia +8.6 / 20r +37.6 | VIST dia +11.5 / 20r +25.6 | TGS dia +3.7 / 20r +32.6 | GGAL dia +5.5 / 20r +39.0 | SUPV dia +13.7 / 20r +46.7 | SPY dia +0.6 / 20r -2.9
+2026-03-02 +7.3 arriba YPF dia -0.1 / 20r +30.5 | VIST dia +2.0 / 20r +30.0 | TGS dia +0.3 / 20r +16.7 | GGAL dia -1.2 / 20r -3.0 | SUPV dia -4.2 / 20r -6.1 | SPY dia +0.1 / 20r -7.9
+2026-04-02 +7.8 arriba YPF dia +2.1 / 20r -4.1 | VIST dia +3.6 / 20r +0.0 | TGS dia +2.1 / 20r -17.1 | GGAL dia -0.6 / 20r -13.1 | SUPV dia -1.3 / 20r -16.2 | SPY dia +0.1 / 20r +9.9
+2026-05-04 +5.8 arriba YPF dia +2.4 / 20r +24.5 | VIST dia +2.3 / 20r +4.7 | TGS dia +2.5 / 20r +4.7 | GGAL dia +0.6 / 20r +24.5 | SUPV dia +0.8 / 20r +26.7 | SPY dia -0.4 / 20r +5.8
+2026-07-08 +5.2 abajo YPF dia +1.6 / 20r +1.6 | VIST dia +5.2 / 20r -1.9 | TGS dia +0.1 / 20r +0.4 | GGAL dia -1.7 / 20r -3.8 | SUPV dia -2.3 / 20r -6.1 | SPY dia -0.3 / 20r +3.3
+2026-09-10 +6.3 arriba YPF dia +2.7 / 20r -11.0 | VIST dia +5.9 / 20r -14.9 | TGS dia +3.1 / 20r -14.2 | GGAL dia +0.5 / 20r -17.8 | SUPV dia -0.5 / 20r -18.4 | SPY dia -0.6 / 20r +2.1
+(node:2206) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/7ffbc2d2-480c-44a0-acfc-d61ed5d481c1' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/mesa-de-dinero/mesa-de-dinero
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+probar-iol	Complete job	﻿2027-01-02T12:47:04.8272363Z Cleaning up orphan processes
