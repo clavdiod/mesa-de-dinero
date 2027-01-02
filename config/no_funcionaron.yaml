@@ -1254,3 +1254,21 @@
   quedo: No se agrega
   volver_si: hay más historia de argentinas, se busca achicar caídas aunque cueste ganancia, o se pueden operar futuros también a la baja
   fuente: rama claude/prueba-duplicadoras-60-260 · scripts/resultados/duplicadoras_60_260.md
+- fecha: '2027-01-02'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Pivotes anuales (Pivot Points Standard de TradingView) para comprar en S1 o S2, vender en R1 o R2, o seguir la línea central P (de un tweet de @OtherSideBJ)
+  donde: 352 CEDEARs y 341 empresas del S&P 500 fuera de CEDEARs, 2002-2026; S&P 500 índice desde 1963; 65 acciones argentinas desde 2018 informan
+  numero: 'Contra el grupo a 60 ruedas, CEDEARs y S&P: comprar en S1, neto, -2,7 (rango -4,6 a -0,9) y -1,3 (-2,7 a +0,3); en S2 -1,3 y +0,5, con el cero adentro. Después de tocar R1 no caen: +1,2 (+0,2 a +2,2) y 0,0. Niveles inventados, corridos 3% a 8%, dan igual o mejor. Índice: empezar el año arriba de P dio +9,0% (47 años) y abajo +8,9% (17). Los 25 años que no tocaron P subieron todos, pero eso se sabe recién a fin de año.'
+  quedo: No se agrega, ni para comprar ni para vender
+  volver_si: hay más casos de argentinas (S1 dio +1,8 con rango -3,1 a +5,5), o una regla distinta
+  fuente: rama claude/prueba-pivotes · scripts/resultados/pivotes.md
+- fecha: '2027-01-02'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Quiebre del máximo de ayer arriba de la media exponencial de 200, y cierre debajo del mínimo de ayer y de esa media como aviso de venta (indicador de MQL5, de un tweet de @mql5com)
+  donde: CEDEARs (333.897 casos) y S&P 500 fuera de CEDEARs (374.011) desde 2002, en velas diarias, a 1, 5 y 20 ruedas; argentinas (14.550) informan
+  numero: 'Contra papeles arriba de la misma media ese día, neto, a 20 ruedas: CEDEARs -1,23 (rango -1,28 a -1,18), S&P -1,25 (-1,28 a -1,21) y argentinas -1,38 (-1,64 a -1,17); sin comisión, -0,03, -0,05 y -0,18. Perder el mínimo de ayer no avisa caídas: +0,08, +0,09 y +0,47.'
+  quedo: No se agrega
+  volver_si: hay velas de minutos con años de historia (la versión dentro del día no se probó) y una comisión mucho más baja
+  fuente: rama claude/prueba-pivotes · scripts/resultados/pivotes.md
