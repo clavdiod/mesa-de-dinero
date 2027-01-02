@@ -1196,7 +1196,7 @@
   estado: no funcionó
   idea: Cruce de medias exponenciales 8/20, con o sin el sombreado entre las dos (Moving Average Shaded Fill de TradingView, de un tweet de @golfingmedic)
   donde: 352 CEDEARs desde 2018, S&P 500 fuera de CEDEARs desde 2003 y 65 acciones argentinas desde 2018; velas diarias a 20 ruedas
-  numero: 'Comprar el cruce, contra el grupo, neto: CEDEARs -1,13, S&P -1,20 y argentinas -1,98. Ningún valor vecino (6 a 10 contra 16 a 24) le gana al grupo. El sombreado solo pinta el espacio entre las medias.'
+  numero: 'Comprar el cruce, contra el grupo, neto: CEDEARs -1,13, S&P -1,20 y argentinas -1,98. Ningún valor vecino (7 a 9 contra 18 a 22, a 16, 20 o 24 ruedas) le gana al grupo. El sombreado solo pinta el espacio entre las medias.'
   quedo: No se agregó. El 8/21 ya había fallado el 28/12/2026
   volver_si: hay datos dentro del día (el tweet lo usa en velas de minutos) o una regla distinta
   fuente: rama claude/prueba-loma-pico · scripts/resultados/loma_pico.md
