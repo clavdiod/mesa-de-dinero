@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-128 ideas: 119 no funcionaron y 9 no se pudieron probar.
+130 ideas: 121 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -877,6 +877,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 26/12/2026
 
 ## Corto plazo, miedo y contexto
+
+**Esperar 3 ruedas seguidas sin golpe antes de comprar después de una caída fuerte (cascada de golpes; de un tweet de @julie_wade)** (02/01/2027)
+
+- Dónde: S&P 500 1928-1999 (384 cascadas) y desde 2000 (164), otros 6 índices y ADR argentinos; papel por papel, CEDEARs desde 12/2016 (16.757), S&P 500 fuera de CEDEARs desde 2002 (38.360), S&P 400 y argentinas (736). Golpe = baja de 2 desvíos o más
+- El número: Los golpes sí vienen juntos: en el S&P desde 2000, otro en 3 ruedas 9% un día cualquiera, 24% tras el primero y 35% tras el segundo. Pero esperar paga +0,13% (rango -0,21 a +0,51) y +0,09% (-0,43 a +0,71) contra comprar enseguida, y consigue mejor precio 43 y 45 de cada 100. Descontando el grupo: CEDEARs -0,03 (-0,12 a +0,05), S&P +0,04 (-0,04 a +0,13) y argentinas +0,37 (-0,36 a +0,95). Con un solo golpe el precio rebota mientras se espera; con más se ahorra cerca de 1%, pero no se sabe antes.
+- Qué quedó: No se agrega
+- Volver a probar si: aparece algo que avise antes si va a haber más golpes, o una regla distinta
+- Fuente: rama claude/prueba-cascada-vvix · scripts/resultados/cascada_vvix.md
+
+**No comprar cuando el VIX y el VVIX (el miedo al miedo) están altos a la vez, por ser un mercado confundido (de un tweet de @julie_wade)** (02/01/2027)
+
+- Dónde: CEDEARs desde 12/2016 (339 días), S&P 500 fuera de CEDEARs (625) y S&P 400 desde 2007, y argentinas desde 2018 (323), a 20 ruedas
+- El número: Va al revés: comprar esos días contra los demás dio CEDEARs +1,98 (rango +0,31 a +3,34), S&P +0,74 (-1,37 a +2,23), S&P 400 +0,76 (-1,86 a +2,60) y argentinas +5,39 (-0,06 a +9,32). Tampoco distingue serrucho de caída derecha: diferencia +0,03 (-0,03 a +0,09).
+- Qué quedó: No se agrega como freno. Que rinda más es una pista vista después, con pocos episodios: tampoco es regla de compra
+- Volver a probar si: hay más episodios de VIX y VVIX altos juntos, o una regla distinta
+- Fuente: rama claude/prueba-cascada-vvix · scripts/resultados/cascada_vvix.md
 
 **Comprar el SPY cuando el miedo está caro (VIX muy por encima de lo que el S&P se movió de verdad, entre el 20% más alto de su historia; salió de una guía de opciones de un tweet de @ViveKSingh_DC)** (31/12/2026)
 
