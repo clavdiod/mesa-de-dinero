@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-135 ideas: 126 no funcionaron y 9 no se pudieron probar.
+136 ideas: 127 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -215,6 +215,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega, ni para comprar ni como aviso de venta
 - Volver a probar si: la comisión baja mucho o hay una regla distinta
 - Fuente: rama claude/prueba-semana-pasada · scripts/resultados/semana_pasada.md
+
+**«Unicorn Edge»: comprar lo barato por precio y lo que cayó en 10 ruedas, solo en papeles con más de 60% de días en suba en 63 ruedas (paper de Mainak Singha con Sharpe 13, de un tweet de @sjtuaiquant)** (02/01/2027)
+
+- Dónde: S&P 500, unas 490 acciones por día, de 02/2013 a 02/2018, con la lista de empresas armada después (favorece a la idea). No cubre 2018-2026 ni los CEDEARs por separado
+- El número: Comprando y vendiendo en corto, Sharpe 0,66 sin costos (el paper dice 13,2), 0,51 con el costo del paper y -0,65 con 0,05% por operación; sin el filtro del 60%, 0,75. Solo comprando las 10 mejores, a 20 ruedas contra el grupo: +0,21 sin comisión (rango -0,12 a +0,60) y -0,99 neto de 1,2%.
+- Qué quedó: No se agrega. El paper tiene tablas que no coinciden entre sí y no aclara qué día cobra cada señal
+- Volver a probar si: el autor publica el código y los datos, o alguien lo repite por su cuenta
+- Fuente: arXiv 2511.12490 · prueba hecha en el chat con precios públicos (plotly/datasets, all_stocks_5yr.csv), sin rama
 
 **Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
 
