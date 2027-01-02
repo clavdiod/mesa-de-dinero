@@ -39,7 +39,8 @@ def publicar(a) -> bool:
     resto = [s for s in inf["secciones"] if "lección de la semana" not in s["titulo"].lower() and s["titulo"] != NUEVOS]
     a.put("informe/semanal", {**inf, "secciones": secciones() + resto})
     t = ahora()
-    texto = secciones()[0]["lineas"][1].removeprefix("En criollo: ") + " En el informe de la semana tenés una enseñanza de cada uno de los 9 libros nuevos."
+    texto = ("Antes de comprar, explicá en cinco minutos por qué vas a ganar. Si te trabás, no compres. En el informe de la "
+             "semana tenés una enseñanza de cada uno de los 9 libros nuevos.")
     al = [x for x in a.get("ui/alertas") or [] if not (x.get("ticker") == TITULO and x.get("fecha") == t.date().isoformat())]
     a.put("ui/alertas", ([{"fecha": t.date().isoformat(), "hora": t.strftime("%H:%M"), "ticker": TITULO, "tipo": "informe", "texto": texto}] + al)[:60])
     r = push.avisar(a, TITULO, texto)
