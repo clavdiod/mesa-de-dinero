@@ -66,6 +66,26 @@ def feriados(anio: int, almacen=None) -> set[str]:
     return fechas | fijos
 
 
+def preparar_feriados_siguientes(hoy: date, almacen) -> set[str]:
+    """02/01/2027: en diciembre deja guardados los feriados del año que viene (los relee cada día, por si se agregan).
+
+    El reloj del Worker lee ref/feriados_AAAA pero no lo crea. El 30/12/2026 la lista de 2027 no existía: tomó el 1/1 como
+    hábil, creyó que la semana seguía y no mandó el ranking, la capacitación ni el informe semanal."""
+    if hoy.month != 12:
+        return set()
+    anio, clave = hoy.year + 1, f"ref/feriados_{hoy.year + 1}"
+    r = requests.get(config()["fuentes"]["feriados"].format(anio=anio), timeout=20)
+    r.raise_for_status()
+    fechas = {f["fecha"] for f in r.json() if "fecha" in f}
+    if not fechas:  # todavía no publicados: no se guarda una lista a medias, mañana se vuelve a probar
+        return set()
+    guardado = set(almacen.get(clave) or [])
+    todos = guardado | fechas | dias_sin_mercado_fijos(anio)
+    if todos != guardado:
+        almacen.put(clave, sorted(todos))
+    return todos
+
+
 def es_dia_habil(d: date, almacen=None) -> bool:
     if d.weekday() >= 5:
         return False
