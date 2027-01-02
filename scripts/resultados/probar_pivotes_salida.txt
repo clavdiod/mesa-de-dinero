@@ -1,14 +1,310 @@
-@@ SP500_INDICE {"desde": "1963", "hasta": "2026", "todos": {"anios": 26, "suben": 19, "promedio": 8.3}, "arriba": {"anios": 19, "suben": 15, "promedio": 9.89}, "arriba_sin_tocar": {"anios": 10, "suben": 10, "promedio": 15.55}, "arriba_y_toco": {"anios": 9, "suben": 5, "promedio": 3.6}, "abajo": {"anios": 7, "suben": 4, "promedio": 4.01}, "azar_igual_o_mejor_pct": 22.22, "tras_perder_P": {"veces": 8, "resto_del_anio": 9.67, "suben": 6}}
-Traceback (most recent call last):
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/probar_pivotes.py", line 118, in <module>
-    t0 = time.time(); main(); print("segundos", round(time.time() - t0))
-                      ^^^^^^
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/probar_pivotes.py", line 109, in main
-    indice(gratis.yahoo_ohlcv("^GSPC", "max")); fe = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "max") if x["fecha"] >= "2001"]
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/probar_pivotes.py", line 97, in indice
-    u = x.sube[x.arriba]; v = x.sube[~x.arriba]; R2 = np.random.default_rng(5); az = np.array([R2.permutation(x.sube.to_numpy())[:len(u)].mean() for _ in range(10000)])
-                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "numpy/random/_generator.pyx", line 4979, in numpy.random._generator.Generator.permutation
-  File "numpy/random/_generator.pyx", line 4856, in numpy.random._generator.Generator.shuffle
-ValueError: array is read-only
+@@ SP500_INDICE {"desde": "1963", "hasta": "2026", "todos": {"anios": 64, "suben": 48, "promedio": 8.99}, "arriba": {"anios": 47, "suben": 35, "promedio": 9.03}, "arriba_sin_tocar": {"anios": 25, "suben": 25, "promedio": 17.09}, "arriba_y_toco": {"anios": 22, "suben": 10, "promedio": -0.14}, "abajo": {"anios": 17, "suben": 13, "promedio": 8.88}, "azar_igual_o_mejor_pct": 47.89, "tras_perder_P": {"veces": 21, "resto_del_anio": 5.54, "suben": 13}}
+@@ SP500_INDICE {"desde": "1963", "hasta": "1994", "todos": {"anios": 32, "suben": 24, "promedio": 7.44}, "arriba": {"anios": 23, "suben": 16, "promedio": 6.49}, "arriba_sin_tocar": {"anios": 11, "suben": 11, "promedio": 15.86}, "arriba_y_toco": {"anios": 12, "suben": 5, "promedio": -2.1}, "abajo": {"anios": 9, "suben": 8, "promedio": 9.87}, "azar_igual_o_mejor_pct": 71.1, "tras_perder_P": {"veces": 12, "resto_del_anio": 3.49, "suben": 7}}
+@@ SP500_INDICE {"desde": "1995", "hasta": "2026", "todos": {"anios": 32, "suben": 24, "promedio": 10.54}, "arriba": {"anios": 24, "suben": 19, "promedio": 11.47}, "arriba_sin_tocar": {"anios": 14, "suben": 14, "promedio": 18.07}, "arriba_y_toco": {"anios": 10, "suben": 5, "promedio": 2.23}, "abajo": {"anios": 8, "suben": 5, "promedio": 7.77}, "azar_igual_o_mejor_pct": 28.86, "tras_perder_P": {"veces": 9, "resto_del_anio": 8.27, "suben": 6}}
+@@ SP500_INDICE {"niveles_2027": {"P": 7142.35, "R1": 7967.78, "S1": 6440.17, "cierre": 7265.61, "fecha": "2026-12-31"}}
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ CEDEARS {"papeles": 352, "desde": "2002-01-02", "hasta": "2026-12-31"}
+@@ CEDEARS {"regla": "comprar S1", "ruedas": 20, "casos": 2203, "propio_neto": 0.16, "suben_pct": 51.88, "contra_grupo": -1.23, "rango99": [-2.03, -0.31], "sin_costo": -0.03}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 1548, "propio_neto": 0.41, "suben_pct": 53.42, "contra_grupo": -0.95, "rango99": [-2.24, 0.44], "sin_costo": 0.25}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 1755, "propio_neto": 0.21, "suben_pct": 53.33, "contra_grupo": -1.16, "rango99": [-2.26, 0.15], "sin_costo": 0.04}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 1916, "propio_neto": 0.14, "suben_pct": 52.71, "contra_grupo": -1.14, "rango99": [-2.14, 0.1], "sin_costo": 0.06}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 2508, "propio_neto": -0.01, "suben_pct": 51.71, "contra_grupo": -1.33, "rango99": [-2.04, -0.61], "sin_costo": -0.13}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 2732, "propio_neto": 0.01, "suben_pct": 50.62, "contra_grupo": -1.24, "rango99": [-1.87, -0.62], "sin_costo": -0.04}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 3049, "propio_neto": -0.24, "suben_pct": 49.79, "contra_grupo": -1.53, "rango99": [-2.13, -0.91], "sin_costo": -0.33}
+@@ CEDEARS {"RESUMEN": "comprar S1", "ruedas": 20, "real": -1.23, "inventados": [-0.95, -1.16, -1.14, -1.33, -1.24, -1.53], "pasa": false}
+@@ CEDEARS {"regla": "comprar S1", "ruedas": 60, "casos": 2184, "propio_neto": 3.48, "suben_pct": 57.42, "contra_grupo": -2.7, "rango99": [-4.55, -0.93], "sin_costo": -1.5}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 1535, "propio_neto": 3.57, "suben_pct": 57.92, "contra_grupo": -2.15, "rango99": [-4.83, 0.27], "sin_costo": -0.95}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 1740, "propio_neto": 3.65, "suben_pct": 58.79, "contra_grupo": -2.36, "rango99": [-4.52, -0.22], "sin_costo": -1.16}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 1900, "propio_neto": 3.59, "suben_pct": 58.05, "contra_grupo": -2.37, "rango99": [-4.39, -0.28], "sin_costo": -1.17}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 2487, "propio_neto": 3.04, "suben_pct": 56.82, "contra_grupo": -3.04, "rango99": [-4.88, -1.41], "sin_costo": -1.84}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 2709, "propio_neto": 3.11, "suben_pct": 56.63, "contra_grupo": -2.56, "rango99": [-4.25, -1.09], "sin_costo": -1.36}
+@@ CEDEARS {"regla": "comprar S1 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 3027, "propio_neto": 2.67, "suben_pct": 56.82, "contra_grupo": -2.75, "rango99": [-4.17, -1.55], "sin_costo": -1.55}
+@@ CEDEARS {"RESUMEN": "comprar S1", "ruedas": 60, "real": -2.7, "inventados": [-2.15, -2.36, -2.37, -3.04, -2.56, -2.75], "pasa": false}
+@@ CEDEARS {"regla": "comprar S2", "ruedas": 20, "casos": 695, "propio_neto": 0.7, "suben_pct": 52.52, "contra_grupo": -0.6, "rango99": [-2.27, 1.02], "sin_costo": 0.6}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 485, "propio_neto": 0.77, "suben_pct": 52.99, "contra_grupo": 0.0, "rango99": [-2.47, 2.2], "sin_costo": 1.2}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 570, "propio_neto": 1.05, "suben_pct": 52.11, "contra_grupo": -0.21, "rango99": [-2.11, 1.64], "sin_costo": 0.99}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 622, "propio_neto": 0.65, "suben_pct": 53.05, "contra_grupo": -0.46, "rango99": [-2.34, 1.42], "sin_costo": 0.74}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 792, "propio_neto": 0.39, "suben_pct": 52.53, "contra_grupo": -1.03, "rango99": [-2.6, 0.57], "sin_costo": 0.17}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 853, "propio_neto": 0.29, "suben_pct": 53.11, "contra_grupo": -1.19, "rango99": [-2.67, 0.32], "sin_costo": 0.01}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 991, "propio_neto": 0.21, "suben_pct": 51.26, "contra_grupo": -1.22, "rango99": [-2.35, 0.09], "sin_costo": -0.02}
+@@ CEDEARS {"RESUMEN": "comprar S2", "ruedas": 20, "real": -0.6, "inventados": [0.0, -0.21, -0.46, -1.03, -1.19, -1.22], "pasa": false}
+@@ CEDEARS {"regla": "comprar S2", "ruedas": 60, "casos": 693, "propio_neto": 4.77, "suben_pct": 58.15, "contra_grupo": -1.32, "rango99": [-4.66, 1.9], "sin_costo": -0.12}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 484, "propio_neto": 5.18, "suben_pct": 57.85, "contra_grupo": -0.25, "rango99": [-3.59, 2.72], "sin_costo": 0.95}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 567, "propio_neto": 5.3, "suben_pct": 58.55, "contra_grupo": -0.8, "rango99": [-4.24, 2.58], "sin_costo": 0.4}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 620, "propio_neto": 5.32, "suben_pct": 59.03, "contra_grupo": -0.83, "rango99": [-4.44, 2.78], "sin_costo": 0.37}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 788, "propio_neto": 4.22, "suben_pct": 59.26, "contra_grupo": -2.19, "rango99": [-5.38, 0.76], "sin_costo": -0.99}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 849, "propio_neto": 3.64, "suben_pct": 57.01, "contra_grupo": -2.5, "rango99": [-5.85, 0.77], "sin_costo": -1.3}
+@@ CEDEARS {"regla": "comprar S2 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 987, "propio_neto": 3.32, "suben_pct": 58.26, "contra_grupo": -2.96, "rango99": [-5.81, 0.01], "sin_costo": -1.76}
+@@ CEDEARS {"RESUMEN": "comprar S2", "ruedas": 60, "real": -1.32, "inventados": [-0.25, -0.8, -0.83, -2.19, -2.5, -2.96], "pasa": false}
+@@ CEDEARS {"regla": "vender R1", "ruedas": 20, "casos": 3832, "propio_neto": 0.88, "suben_pct": 53.08, "contra_grupo": 0.61, "rango99": [0.04, 1.25], "sin_costo": 0.61}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 4574, "propio_neto": 1.23, "suben_pct": 56.76, "contra_grupo": 0.19, "rango99": [-0.61, 1.09], "sin_costo": 0.19}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 4632, "propio_neto": 1.01, "suben_pct": 56.0, "contra_grupo": 0.38, "rango99": [-0.28, 1.13], "sin_costo": 0.38}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 4323, "propio_neto": 1.01, "suben_pct": 55.4, "contra_grupo": 0.64, "rango99": [0.04, 1.32], "sin_costo": 0.64}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 3325, "propio_neto": 0.95, "suben_pct": 53.95, "contra_grupo": 0.55, "rango99": [-0.04, 1.33], "sin_costo": 0.55}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 3033, "propio_neto": 1.14, "suben_pct": 54.14, "contra_grupo": 0.63, "rango99": [-0.03, 1.44], "sin_costo": 0.63}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 2629, "propio_neto": 1.36, "suben_pct": 53.63, "contra_grupo": 0.73, "rango99": [0.03, 1.53], "sin_costo": 0.73}
+@@ CEDEARS {"RESUMEN": "vender R1", "ruedas": 20, "real": 0.61, "inventados": [0.19, 0.38, 0.64, 0.55, 0.63, 0.73], "pasa": false}
+@@ CEDEARS {"regla": "vender R1", "ruedas": 60, "casos": 3825, "propio_neto": 3.27, "suben_pct": 58.14, "contra_grupo": 1.15, "rango99": [0.21, 2.17], "sin_costo": 1.15}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 4570, "propio_neto": 2.27, "suben_pct": 54.88, "contra_grupo": 0.41, "rango99": [-0.67, 1.61], "sin_costo": 0.41}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 4627, "propio_neto": 2.37, "suben_pct": 55.31, "contra_grupo": 0.55, "rango99": [-0.45, 1.61], "sin_costo": 0.55}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 4315, "propio_neto": 2.81, "suben_pct": 57.15, "contra_grupo": 0.83, "rango99": [-0.12, 1.85], "sin_costo": 0.83}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 3316, "propio_neto": 4.23, "suben_pct": 59.38, "contra_grupo": 1.7, "rango99": [0.31, 3.52], "sin_costo": 1.7}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 3017, "propio_neto": 4.64, "suben_pct": 59.99, "contra_grupo": 1.85, "rango99": [0.27, 3.83], "sin_costo": 1.85}
+@@ CEDEARS {"regla": "vender R1 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 2611, "propio_neto": 4.92, "suben_pct": 59.13, "contra_grupo": 2.04, "rango99": [0.15, 4.41], "sin_costo": 2.04}
+@@ CEDEARS {"RESUMEN": "vender R1", "ruedas": 60, "real": 1.15, "inventados": [0.41, 0.55, 0.83, 1.7, 1.85, 2.04], "pasa": false}
+@@ CEDEARS {"regla": "vender R2", "ruedas": 20, "casos": 2028, "propio_neto": 0.93, "suben_pct": 53.85, "contra_grupo": 0.16, "rango99": [-0.51, 0.81], "sin_costo": 0.16}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 3076, "propio_neto": 0.87, "suben_pct": 54.13, "contra_grupo": 0.56, "rango99": [0.03, 1.1], "sin_costo": 0.56}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 2659, "propio_neto": 1.14, "suben_pct": 55.89, "contra_grupo": 0.55, "rango99": [-0.05, 1.12], "sin_costo": 0.55}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 2379, "propio_neto": 0.99, "suben_pct": 54.27, "contra_grupo": 0.36, "rango99": [-0.36, 1.04], "sin_costo": 0.36}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 1689, "propio_neto": 1.24, "suben_pct": 52.87, "contra_grupo": 0.36, "rango99": [-0.42, 1.18], "sin_costo": 0.36}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 1492, "propio_neto": 1.5, "suben_pct": 53.08, "contra_grupo": 0.64, "rango99": [-0.27, 1.62], "sin_costo": 0.64}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 1250, "propio_neto": 1.73, "suben_pct": 53.28, "contra_grupo": 0.79, "rango99": [-0.4, 2.02], "sin_costo": 0.79}
+@@ CEDEARS {"RESUMEN": "vender R2", "ruedas": 20, "real": 0.16, "inventados": [0.56, 0.55, 0.36, 0.36, 0.64, 0.79], "pasa": false}
+@@ CEDEARS {"regla": "vender R2", "ruedas": 60, "casos": 2014, "propio_neto": 4.43, "suben_pct": 58.79, "contra_grupo": 1.58, "rango99": [-0.03, 3.27], "sin_costo": 1.58}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 3065, "propio_neto": 4.32, "suben_pct": 60.72, "contra_grupo": 2.0, "rango99": [0.75, 3.31], "sin_costo": 2.0}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 2644, "propio_neto": 4.42, "suben_pct": 59.91, "contra_grupo": 1.8, "rango99": [0.47, 3.09], "sin_costo": 1.8}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 2363, "propio_neto": 4.41, "suben_pct": 58.99, "contra_grupo": 1.68, "rango99": [0.11, 3.23], "sin_costo": 1.68}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 1677, "propio_neto": 4.94, "suben_pct": 58.68, "contra_grupo": 1.76, "rango99": [-0.27, 3.93], "sin_costo": 1.76}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 1487, "propio_neto": 5.51, "suben_pct": 58.78, "contra_grupo": 2.15, "rango99": [-0.32, 5.19], "sin_costo": 2.15}
+@@ CEDEARS {"regla": "vender R2 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 1246, "propio_neto": 6.2, "suben_pct": 60.03, "contra_grupo": 2.74, "rango99": [0.21, 5.9], "sin_costo": 2.74}
+@@ CEDEARS {"RESUMEN": "vender R2", "ruedas": 60, "real": 1.58, "inventados": [2.0, 1.8, 1.68, 1.76, 2.15, 2.74], "pasa": false}
+@@ CEDEARS {"regla": "vender P", "ruedas": 20, "casos": 2861, "propio_neto": 0.75, "suben_pct": 53.9, "contra_grupo": -0.23, "rango99": [-0.74, 0.26], "sin_costo": -0.23}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 2897, "propio_neto": 0.67, "suben_pct": 54.12, "contra_grupo": -0.27, "rango99": [-0.94, 0.4], "sin_costo": -0.27}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 2957, "propio_neto": 0.72, "suben_pct": 54.08, "contra_grupo": -0.25, "rango99": [-0.89, 0.34], "sin_costo": -0.25}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 2937, "propio_neto": 0.83, "suben_pct": 53.05, "contra_grupo": -0.2, "rango99": [-0.88, 0.34], "sin_costo": -0.2}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 2674, "propio_neto": 0.76, "suben_pct": 54.19, "contra_grupo": -0.1, "rango99": [-0.66, 0.47], "sin_costo": -0.1}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 2448, "propio_neto": 0.87, "suben_pct": 54.98, "contra_grupo": -0.0, "rango99": [-0.61, 0.54], "sin_costo": -0.0}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 1889, "propio_neto": 1.16, "suben_pct": 54.84, "contra_grupo": 0.29, "rango99": [-0.5, 0.97], "sin_costo": 0.29}
+@@ CEDEARS {"RESUMEN": "vender P", "ruedas": 20, "real": -0.23, "inventados": [-0.27, -0.25, -0.2, -0.1, -0.0, 0.29], "pasa": false}
+@@ CEDEARS {"regla": "vender P", "ruedas": 60, "casos": 2846, "propio_neto": 3.49, "suben_pct": 59.87, "contra_grupo": -0.52, "rango99": [-1.77, 0.68], "sin_costo": -0.52}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 2877, "propio_neto": 3.96, "suben_pct": 60.48, "contra_grupo": -1.03, "rango99": [-2.96, 0.78], "sin_costo": -1.03}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 2940, "propio_neto": 4.01, "suben_pct": 60.58, "contra_grupo": -0.58, "rango99": [-2.37, 1.11], "sin_costo": -0.58}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 2920, "propio_neto": 3.93, "suben_pct": 60.41, "contra_grupo": -0.39, "rango99": [-2.06, 1.12], "sin_costo": -0.39}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 2660, "propio_neto": 3.43, "suben_pct": 60.0, "contra_grupo": -0.17, "rango99": [-0.92, 0.7], "sin_costo": -0.17}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 2432, "propio_neto": 3.8, "suben_pct": 61.02, "contra_grupo": 0.45, "rango99": [-0.36, 1.31], "sin_costo": 0.45}
+@@ CEDEARS {"regla": "vender P INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 1873, "propio_neto": 4.04, "suben_pct": 59.69, "contra_grupo": 0.63, "rango99": [-0.59, 1.74], "sin_costo": 0.63}
+@@ CEDEARS {"RESUMEN": "vender P", "ruedas": 60, "real": -0.52, "inventados": [-1.03, -0.58, -0.39, -0.17, 0.45, 0.63], "pasa": false}
+@@ CEDEARS {"regla": "empezar el año arriba de P contra abajo", "anios": 25, "diferencia": -6.38, "rango99": [-16.07, 1.05], "a_favor": 8, "detalle": [["2002", -7.77, 0.24], ["2003", 42.64, 51.86], ["2004", 20.49, 13.84], ["2005", 16.14, 33.18], ["2006", 17.93, 22.62], ["2007", 18.05, 14.28], ["2008", -39.85, -38.37], ["2009", 11.53, 57.4], ["2010", 17.41, 24.04], ["2011", -7.53, -3.56], ["2012", 12.76, 11.26], ["2013", 25.36, 26.8], ["2014", 11.09, -4.43], ["2015", 1.14, -10.8], ["2016", 13.58, 26.84], ["2017", 25.66, 18.71], ["2018", -8.22, -5.0], ["2019", 22.69, 27.32], ["2020", 23.65, 84.59], ["2021", 20.65, 22.65], ["2022", -9.93, -21.56], ["2023", 16.49, 43.24], ["2024", 20.8, 30.47], ["2025", 31.63, 32.59], ["2026", 3.91, 1.49]]}
+@@ CEDEARS {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 1, "casos": 334701, "propio_neto": -1.17, "suben_pct": 19.06, "contra_grupo": -1.21, "rango99": [-1.22, -1.2], "sin_costo": -0.01}
+@@ CEDEARS {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 5, "casos": 334457, "propio_neto": -1.01, "suben_pct": 36.23, "contra_grupo": -1.23, "rango99": [-1.26, -1.21], "sin_costo": -0.03}
+@@ CEDEARS {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 20, "casos": 333897, "propio_neto": -0.21, "suben_pct": 47.62, "contra_grupo": -1.23, "rango99": [-1.28, -1.18], "sin_costo": -0.03}
+@@ CEDEARS {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 1, "casos": 210359, "propio_neto": 0.06, "suben_pct": 50.12, "contra_grupo": 0.01, "rango99": [-0.01, 0.03], "sin_costo": 0.01}
+@@ CEDEARS {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 5, "casos": 210200, "propio_neto": 0.53, "suben_pct": 53.47, "contra_grupo": 0.1, "rango99": [0.05, 0.15], "sin_costo": 0.1}
+@@ CEDEARS {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 20, "casos": 208965, "propio_neto": 1.35, "suben_pct": 54.7, "contra_grupo": 0.08, "rango99": [-0.0, 0.17], "sin_costo": 0.08}
+@@ CEDEARS {"testigo": "tramposa", "casos": 9487, "propio_neto": 11.6, "suben_pct": 100.0, "contra_grupo": 7.64, "rango99": [6.86, 8.48], "sin_costo": 8.84}
+@@ CEDEARS {"testigo": "azar sin costo", "casos": 33788, "propio_neto": 1.07, "suben_pct": 54.64, "contra_grupo": -0.04, "rango99": [-0.21, 0.13], "sin_costo": -0.04}
+@@ SP_FUERA {"papeles": 341, "desde": "2002-01-02", "hasta": "2026-12-31"}
+@@ SP_FUERA {"regla": "comprar S1", "ruedas": 20, "casos": 2305, "propio_neto": 0.4, "suben_pct": 53.45, "contra_grupo": -1.28, "rango99": [-2.16, -0.39], "sin_costo": -0.08}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 1537, "propio_neto": 1.33, "suben_pct": 57.45, "contra_grupo": -0.85, "rango99": [-2.07, 0.73], "sin_costo": 0.35}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 1786, "propio_neto": 0.82, "suben_pct": 54.98, "contra_grupo": -1.26, "rango99": [-2.26, -0.12], "sin_costo": -0.06}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 1975, "propio_neto": 0.66, "suben_pct": 55.04, "contra_grupo": -1.3, "rango99": [-2.33, -0.15], "sin_costo": -0.1}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 2668, "propio_neto": 0.33, "suben_pct": 52.89, "contra_grupo": -1.13, "rango99": [-1.91, -0.26], "sin_costo": 0.07}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 2919, "propio_neto": 0.08, "suben_pct": 51.59, "contra_grupo": -1.19, "rango99": [-1.93, -0.43], "sin_costo": 0.01}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 3360, "propio_neto": -0.18, "suben_pct": 50.42, "contra_grupo": -1.37, "rango99": [-2.01, -0.75], "sin_costo": -0.17}
+@@ SP_FUERA {"RESUMEN": "comprar S1", "ruedas": 20, "real": -1.28, "inventados": [-0.85, -1.26, -1.3, -1.13, -1.19, -1.37], "pasa": false}
+@@ SP_FUERA {"regla": "comprar S1", "ruedas": 60, "casos": 2301, "propio_neto": 5.85, "suben_pct": 64.06, "contra_grupo": -1.31, "rango99": [-2.71, 0.34], "sin_costo": -0.11}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 1530, "propio_neto": 7.59, "suben_pct": 67.25, "contra_grupo": -0.34, "rango99": [-1.96, 1.7], "sin_costo": 0.86}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 1783, "propio_neto": 6.98, "suben_pct": 66.35, "contra_grupo": -0.71, "rango99": [-2.16, 1.06], "sin_costo": 0.49}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 1974, "propio_neto": 6.59, "suben_pct": 65.4, "contra_grupo": -0.98, "rango99": [-2.44, 0.81], "sin_costo": 0.22}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 2665, "propio_neto": 5.25, "suben_pct": 62.66, "contra_grupo": -1.4, "rango99": [-2.72, 0.18], "sin_costo": -0.2}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 2915, "propio_neto": 4.69, "suben_pct": 61.03, "contra_grupo": -1.51, "rango99": [-2.88, 0.08], "sin_costo": -0.31}
+@@ SP_FUERA {"regla": "comprar S1 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 3357, "propio_neto": 4.16, "suben_pct": 60.56, "contra_grupo": -1.48, "rango99": [-2.71, -0.01], "sin_costo": -0.28}
+@@ SP_FUERA {"RESUMEN": "comprar S1", "ruedas": 60, "real": -1.31, "inventados": [-0.34, -0.71, -0.98, -1.4, -1.51, -1.48], "pasa": false}
+@@ SP_FUERA {"regla": "comprar S2", "ruedas": 20, "casos": 679, "propio_neto": 2.27, "suben_pct": 56.41, "contra_grupo": -0.37, "rango99": [-2.53, 1.4], "sin_costo": 0.83}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 487, "propio_neto": 3.23, "suben_pct": 55.65, "contra_grupo": 0.42, "rango99": [-3.34, 2.71], "sin_costo": 1.62}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 545, "propio_neto": 3.04, "suben_pct": 55.41, "contra_grupo": 0.45, "rango99": [-2.18, 2.25], "sin_costo": 1.65}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 593, "propio_neto": 2.98, "suben_pct": 58.01, "contra_grupo": 0.13, "rango99": [-2.29, 2.01], "sin_costo": 1.33}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 777, "propio_neto": 1.84, "suben_pct": 57.01, "contra_grupo": -0.81, "rango99": [-2.23, 0.63], "sin_costo": 0.39}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 853, "propio_neto": 1.45, "suben_pct": 55.69, "contra_grupo": -0.94, "rango99": [-2.04, 0.3], "sin_costo": 0.26}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 986, "propio_neto": 1.33, "suben_pct": 54.77, "contra_grupo": -1.02, "rango99": [-2.06, 0.19], "sin_costo": 0.18}
+@@ SP_FUERA {"RESUMEN": "comprar S2", "ruedas": 20, "real": -0.37, "inventados": [0.42, 0.45, 0.13, -0.81, -0.94, -1.02], "pasa": false}
+@@ SP_FUERA {"regla": "comprar S2", "ruedas": 60, "casos": 678, "propio_neto": 7.34, "suben_pct": 64.9, "contra_grupo": 0.49, "rango99": [-3.1, 2.48], "sin_costo": 1.69}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 487, "propio_neto": 10.07, "suben_pct": 67.15, "contra_grupo": 2.94, "rango99": [-0.98, 4.5], "sin_costo": 4.14}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 545, "propio_neto": 9.19, "suben_pct": 65.5, "contra_grupo": 1.97, "rango99": [-2.17, 3.71], "sin_costo": 3.17}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 593, "propio_neto": 8.59, "suben_pct": 65.77, "contra_grupo": 1.3, "rango99": [-2.59, 3.23], "sin_costo": 2.5}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 777, "propio_neto": 7.49, "suben_pct": 67.05, "contra_grupo": -0.07, "rango99": [-2.55, 1.77], "sin_costo": 1.13}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 852, "propio_neto": 7.29, "suben_pct": 66.08, "contra_grupo": -0.31, "rango99": [-2.24, 1.21], "sin_costo": 0.89}
+@@ SP_FUERA {"regla": "comprar S2 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 986, "propio_neto": 6.88, "suben_pct": 66.84, "contra_grupo": -0.69, "rango99": [-2.21, 0.41], "sin_costo": 0.51}
+@@ SP_FUERA {"RESUMEN": "comprar S2", "ruedas": 60, "real": 0.49, "inventados": [2.94, 1.97, 1.3, -0.07, -0.31, -0.69], "pasa": false}
+@@ SP_FUERA {"regla": "vender R1", "ruedas": 20, "casos": 4665, "propio_neto": 0.32, "suben_pct": 54.06, "contra_grupo": -0.11, "rango99": [-0.53, 0.34], "sin_costo": -0.11}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 5539, "propio_neto": 1.06, "suben_pct": 58.62, "contra_grupo": -0.17, "rango99": [-0.59, 0.27], "sin_costo": -0.17}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 5544, "propio_neto": 0.51, "suben_pct": 56.1, "contra_grupo": -0.17, "rango99": [-0.54, 0.23], "sin_costo": -0.17}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 5214, "propio_neto": 0.3, "suben_pct": 55.08, "contra_grupo": -0.13, "rango99": [-0.51, 0.29], "sin_costo": -0.13}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 4052, "propio_neto": 0.52, "suben_pct": 53.43, "contra_grupo": -0.05, "rango99": [-0.44, 0.35], "sin_costo": -0.05}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 3694, "propio_neto": 0.46, "suben_pct": 54.09, "contra_grupo": -0.22, "rango99": [-0.65, 0.22], "sin_costo": -0.22}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 3169, "propio_neto": 0.67, "suben_pct": 55.29, "contra_grupo": 0.01, "rango99": [-0.44, 0.51], "sin_costo": 0.01}
+@@ SP_FUERA {"RESUMEN": "vender R1", "ruedas": 20, "real": -0.11, "inventados": [-0.17, -0.17, -0.13, -0.05, -0.22, 0.01], "pasa": false}
+@@ SP_FUERA {"regla": "vender R1", "ruedas": 60, "casos": 4650, "propio_neto": 2.38, "suben_pct": 57.66, "contra_grupo": 0.03, "rango99": [-0.77, 0.83], "sin_costo": 0.03}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 5533, "propio_neto": 2.24, "suben_pct": 58.18, "contra_grupo": -0.23, "rango99": [-0.93, 0.45], "sin_costo": -0.23}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 5535, "propio_neto": 2.03, "suben_pct": 58.14, "contra_grupo": -0.17, "rango99": [-0.94, 0.58], "sin_costo": -0.17}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 5202, "propio_neto": 2.0, "suben_pct": 56.84, "contra_grupo": -0.16, "rango99": [-0.97, 0.62], "sin_costo": -0.16}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 4034, "propio_neto": 2.77, "suben_pct": 58.68, "contra_grupo": 0.23, "rango99": [-0.56, 0.99], "sin_costo": 0.23}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 3678, "propio_neto": 2.68, "suben_pct": 58.59, "contra_grupo": 0.06, "rango99": [-0.76, 0.92], "sin_costo": 0.06}
+@@ SP_FUERA {"regla": "vender R1 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 3149, "propio_neto": 2.98, "suben_pct": 58.72, "contra_grupo": 0.31, "rango99": [-0.66, 1.3], "sin_costo": 0.31}
+@@ SP_FUERA {"RESUMEN": "vender R1", "ruedas": 60, "real": 0.03, "inventados": [-0.23, -0.17, -0.16, 0.23, 0.06, 0.31], "pasa": false}
+@@ SP_FUERA {"regla": "vender R2", "ruedas": 20, "casos": 2433, "propio_neto": 0.88, "suben_pct": 55.32, "contra_grupo": -0.06, "rango99": [-0.48, 0.38], "sin_costo": -0.06}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 3795, "propio_neto": 0.62, "suben_pct": 55.92, "contra_grupo": 0.07, "rango99": [-0.27, 0.4], "sin_costo": 0.07}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 3250, "propio_neto": 0.6, "suben_pct": 54.25, "contra_grupo": -0.02, "rango99": [-0.37, 0.32], "sin_costo": -0.02}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 2894, "propio_neto": 0.77, "suben_pct": 55.63, "contra_grupo": 0.04, "rango99": [-0.35, 0.44], "sin_costo": 0.04}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 2007, "propio_neto": 0.79, "suben_pct": 54.91, "contra_grupo": -0.03, "rango99": [-0.44, 0.45], "sin_costo": -0.03}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 1776, "propio_neto": 0.91, "suben_pct": 54.62, "contra_grupo": 0.11, "rango99": [-0.31, 0.62], "sin_costo": 0.11}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 1437, "propio_neto": 0.93, "suben_pct": 54.42, "contra_grupo": 0.11, "rango99": [-0.42, 0.71], "sin_costo": 0.11}
+@@ SP_FUERA {"RESUMEN": "vender R2", "ruedas": 20, "real": -0.06, "inventados": [0.07, -0.02, 0.04, -0.03, 0.11, 0.11], "pasa": false}
+@@ SP_FUERA {"regla": "vender R2", "ruedas": 60, "casos": 2420, "propio_neto": 3.0, "suben_pct": 58.18, "contra_grupo": 0.09, "rango99": [-0.8, 1.01], "sin_costo": 0.09}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 3774, "propio_neto": 3.09, "suben_pct": 60.07, "contra_grupo": 0.47, "rango99": [-0.15, 1.13], "sin_costo": 0.47}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 3232, "propio_neto": 2.93, "suben_pct": 60.27, "contra_grupo": 0.26, "rango99": [-0.53, 1.05], "sin_costo": 0.26}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 2883, "propio_neto": 3.09, "suben_pct": 60.35, "contra_grupo": 0.31, "rango99": [-0.52, 1.21], "sin_costo": 0.31}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 1995, "propio_neto": 2.99, "suben_pct": 57.94, "contra_grupo": -0.12, "rango99": [-1.12, 0.96], "sin_costo": -0.12}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 1765, "propio_neto": 3.14, "suben_pct": 57.45, "contra_grupo": 0.08, "rango99": [-0.97, 1.25], "sin_costo": 0.08}
+@@ SP_FUERA {"regla": "vender R2 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 1427, "propio_neto": 3.3, "suben_pct": 58.93, "contra_grupo": 0.28, "rango99": [-0.82, 1.68], "sin_costo": 0.28}
+@@ SP_FUERA {"RESUMEN": "vender R2", "ruedas": 60, "real": 0.09, "inventados": [0.47, 0.26, 0.31, -0.12, 0.08, 0.28], "pasa": false}
+@@ SP_FUERA {"regla": "vender P", "ruedas": 20, "casos": 3309, "propio_neto": 0.41, "suben_pct": 53.76, "contra_grupo": -0.32, "rango99": [-0.85, 0.23], "sin_costo": -0.32}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 3101, "propio_neto": 0.49, "suben_pct": 55.05, "contra_grupo": -0.17, "rango99": [-0.76, 0.55], "sin_costo": -0.17}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 3251, "propio_neto": 0.49, "suben_pct": 55.09, "contra_grupo": -0.14, "rango99": [-0.69, 0.47], "sin_costo": -0.14}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 3264, "propio_neto": 0.3, "suben_pct": 53.89, "contra_grupo": -0.3, "rango99": [-0.83, 0.31], "sin_costo": -0.3}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 3023, "propio_neto": 0.64, "suben_pct": 55.08, "contra_grupo": -0.3, "rango99": [-0.9, 0.26], "sin_costo": -0.3}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 2758, "propio_neto": 0.84, "suben_pct": 56.64, "contra_grupo": -0.16, "rango99": [-0.77, 0.46], "sin_costo": -0.16}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 2062, "propio_neto": 1.0, "suben_pct": 56.89, "contra_grupo": 0.01, "rango99": [-0.58, 0.49], "sin_costo": 0.01}
+@@ SP_FUERA {"RESUMEN": "vender P", "ruedas": 20, "real": -0.32, "inventados": [-0.17, -0.14, -0.3, -0.3, -0.16, 0.01], "pasa": false}
+@@ SP_FUERA {"regla": "vender P", "ruedas": 60, "casos": 3303, "propio_neto": 3.42, "suben_pct": 60.25, "contra_grupo": -0.5, "rango99": [-1.36, 0.53], "sin_costo": -0.5}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 3097, "propio_neto": 4.49, "suben_pct": 62.38, "contra_grupo": -0.6, "rango99": [-2.16, 1.0], "sin_costo": -0.6}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 3245, "propio_neto": 4.17, "suben_pct": 61.42, "contra_grupo": -0.4, "rango99": [-1.56, 0.88], "sin_costo": -0.4}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 3260, "propio_neto": 3.75, "suben_pct": 61.69, "contra_grupo": -0.54, "rango99": [-1.61, 0.54], "sin_costo": -0.54}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 3020, "propio_neto": 3.3, "suben_pct": 60.53, "contra_grupo": -0.21, "rango99": [-1.12, 0.84], "sin_costo": -0.21}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 2754, "propio_neto": 3.48, "suben_pct": 60.97, "contra_grupo": -0.11, "rango99": [-0.85, 0.75], "sin_costo": -0.11}
+@@ SP_FUERA {"regla": "vender P INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 2059, "propio_neto": 3.56, "suben_pct": 59.45, "contra_grupo": 0.18, "rango99": [-0.58, 0.99], "sin_costo": 0.18}
+@@ SP_FUERA {"RESUMEN": "vender P", "ruedas": 60, "real": -0.5, "inventados": [-0.6, -0.4, -0.54, -0.21, -0.11, 0.18], "pasa": false}
+@@ SP_FUERA {"regla": "empezar el año arriba de P contra abajo", "anios": 25, "diferencia": -1.24, "rango99": [-8.49, 4.91], "a_favor": 14, "detalle": [["2002", -1.45, -24.5], ["2003", 36.89, 77.6], ["2004", 29.71, 20.92], ["2005", 16.18, 15.72], ["2006", 17.79, 18.92], ["2007", 8.04, 6.25], ["2008", -37.46, -29.36], ["2009", 5.05, 36.62], ["2010", 23.49, 33.58], ["2011", 2.83, -4.99], ["2012", 19.74, 21.05], ["2013", 35.08, 31.53], ["2014", 16.29, 28.01], ["2015", 3.55, -11.1], ["2016", 13.03, 20.99], ["2017", 23.72, 21.51], ["2018", -5.54, -1.49], ["2019", 32.5, 32.95], ["2020", 13.55, 11.49], ["2021", 32.61, 30.41], ["2022", -9.51, -16.81], ["2023", 14.17, 25.8], ["2024", 20.91, 8.6], ["2025", 15.5, 8.05], ["2026", 10.1, 6.15]]}
+@@ SP_FUERA {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 1, "casos": 375063, "propio_neto": -1.18, "suben_pct": 17.88, "contra_grupo": -1.21, "rango99": [-1.22, -1.2], "sin_costo": -0.01}
+@@ SP_FUERA {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 5, "casos": 374716, "propio_neto": -1.07, "suben_pct": 35.92, "contra_grupo": -1.23, "rango99": [-1.25, -1.21], "sin_costo": -0.03}
+@@ SP_FUERA {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 20, "casos": 374011, "propio_neto": -0.39, "suben_pct": 48.3, "contra_grupo": -1.25, "rango99": [-1.28, -1.21], "sin_costo": -0.05}
+@@ SP_FUERA {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 1, "casos": 190583, "propio_neto": 0.07, "suben_pct": 51.3, "contra_grupo": 0.0, "rango99": [-0.01, 0.02], "sin_costo": 0.0}
+@@ SP_FUERA {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 5, "casos": 190521, "propio_neto": 0.6, "suben_pct": 55.17, "contra_grupo": 0.06, "rango99": [0.01, 0.11], "sin_costo": 0.06}
+@@ SP_FUERA {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 20, "casos": 189687, "propio_neto": 1.77, "suben_pct": 57.89, "contra_grupo": 0.09, "rango99": [0.02, 0.16], "sin_costo": 0.09}
+@@ SP_FUERA {"testigo": "tramposa", "casos": 10487, "propio_neto": 9.96, "suben_pct": 100.0, "contra_grupo": 5.95, "rango99": [5.4, 6.56], "sin_costo": 7.15}
+@@ SP_FUERA {"testigo": "azar sin costo", "casos": 37090, "propio_neto": 1.26, "suben_pct": 56.97, "contra_grupo": 0.02, "rango99": [-0.07, 0.12], "sin_costo": 0.02}
+@@ VARA ('comprar S1', 20) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('comprar S1', 60) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('comprar S2', 20) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('comprar S2', 60) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('vender R1', 20) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('vender R1', 60) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('vender R2', 20) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('vender R2', 60) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('vender P', 20) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('vender P', 60) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('arriba de P', 250) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('quiebre del máximo de ayer arriba de la EMA200', 1) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('quiebre del máximo de ayer arriba de la EMA200', 5) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('quiebre del máximo de ayer arriba de la EMA200', 20) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('cierre debajo del mínimo de ayer y de la EMA200', 1) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('cierre debajo del mínimo de ayer y de la EMA200', 5) {'cedears': False, 'sp': False, 'pasa': False}
+@@ VARA ('cierre debajo del mínimo de ayer y de la EMA200', 20) {'cedears': False, 'sp': False, 'pasa': False}
+[yahoo ohlcv] BMA.D.BA: 'NoneType' object is not subscriptable
+@@ ARGENTINAS {"papeles": 65, "desde": "2018-01-01", "hasta": "2026-12-30"}
+@@ ARGENTINAS {"regla": "comprar S1", "ruedas": 20, "casos": 216, "propio_neto": 5.53, "suben_pct": 52.31, "contra_grupo": 1.18, "rango99": [-1.23, 3.77], "sin_costo": 2.38}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 174, "propio_neto": 2.83, "suben_pct": 51.72, "contra_grupo": 0.33, "rango99": [-3.69, 5.01], "sin_costo": 1.53}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 187, "propio_neto": 4.81, "suben_pct": 53.48, "contra_grupo": 0.56, "rango99": [-2.14, 3.98], "sin_costo": 1.76}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 195, "propio_neto": 5.39, "suben_pct": 54.87, "contra_grupo": 1.11, "rango99": [-0.77, 4.39], "sin_costo": 2.31}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 229, "propio_neto": 4.44, "suben_pct": 49.34, "contra_grupo": 0.96, "rango99": [-1.29, 2.83], "sin_costo": 2.16}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 234, "propio_neto": 3.76, "suben_pct": 50.0, "contra_grupo": 0.08, "rango99": [-2.14, 2.53], "sin_costo": 1.28}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 245, "propio_neto": 2.94, "suben_pct": 47.35, "contra_grupo": 0.09, "rango99": [-1.94, 2.4], "sin_costo": 1.29}
+@@ ARGENTINAS {"RESUMEN": "comprar S1", "ruedas": 20, "real": 1.18, "inventados": [0.33, 0.56, 1.11, 0.96, 0.08, 0.09], "pasa": false}
+@@ ARGENTINAS {"regla": "comprar S1", "ruedas": 60, "casos": 189, "propio_neto": 10.63, "suben_pct": 53.97, "contra_grupo": 1.8, "rango99": [-3.07, 5.49], "sin_costo": 3.0}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 152, "propio_neto": 12.61, "suben_pct": 52.63, "contra_grupo": 2.63, "rango99": [-8.08, 12.61], "sin_costo": 3.83}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 162, "propio_neto": 9.75, "suben_pct": 54.94, "contra_grupo": 1.66, "rango99": [-5.71, 8.3], "sin_costo": 2.86}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 169, "propio_neto": 8.88, "suben_pct": 53.85, "contra_grupo": 1.22, "rango99": [-4.35, 5.72], "sin_costo": 2.42}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 200, "propio_neto": 10.45, "suben_pct": 54.5, "contra_grupo": 1.13, "rango99": [-3.22, 5.46], "sin_costo": 2.33}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 203, "propio_neto": 8.24, "suben_pct": 54.19, "contra_grupo": -1.09, "rango99": [-5.36, 3.22], "sin_costo": 0.11}
+@@ ARGENTINAS {"regla": "comprar S1 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 211, "propio_neto": 8.88, "suben_pct": 55.45, "contra_grupo": -0.23, "rango99": [-3.78, 4.55], "sin_costo": 0.97}
+@@ ARGENTINAS {"RESUMEN": "comprar S1", "ruedas": 60, "real": 1.8, "inventados": [2.63, 1.66, 1.22, 1.13, -1.09, -0.23], "pasa": false}
+@@ ARGENTINAS {"regla": "comprar S2", "ruedas": 20, "casos": 45, "propio_neto": 3.48, "suben_pct": 42.22, "contra_grupo": 2.78, "rango99": [-3.91, 22.59], "sin_costo": 3.98}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 37, "propio_neto": 0.56, "suben_pct": 40.54, "contra_grupo": 0.63, "rango99": [-5.88, 28.43], "sin_costo": 1.83}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 40, "propio_neto": 0.95, "suben_pct": 42.5, "contra_grupo": 0.52, "rango99": [-4.82, 23.89], "sin_costo": 1.72}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 42, "propio_neto": 1.59, "suben_pct": 38.1, "contra_grupo": 1.97, "rango99": [-5.54, 22.54], "sin_costo": 3.17}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 48, "propio_neto": 1.74, "suben_pct": 43.75, "contra_grupo": 2.09, "rango99": [-5.29, 18.43], "sin_costo": 3.29}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 49, "propio_neto": 3.25, "suben_pct": 48.98, "contra_grupo": 2.63, "rango99": [-5.39, 16.97], "sin_costo": 3.83}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 51, "propio_neto": 2.03, "suben_pct": 49.02, "contra_grupo": 1.47, "rango99": [-5.79, 16.43], "sin_costo": 2.67}
+@@ ARGENTINAS {"RESUMEN": "comprar S2", "ruedas": 20, "real": 2.78, "inventados": [0.63, 0.52, 1.97, 2.09, 2.63, 1.47], "pasa": false}
+@@ ARGENTINAS {"regla": "comprar S2", "ruedas": 60, "casos": 45, "propio_neto": 1.12, "suben_pct": 46.67, "contra_grupo": 1.15, "rango99": [-15.27, 7.96], "sin_costo": 2.35}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 37, "propio_neto": -2.66, "suben_pct": 43.24, "contra_grupo": -1.48, "rango99": [-29.26, 6.56], "sin_costo": -0.28}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 40, "propio_neto": -2.72, "suben_pct": 42.5, "contra_grupo": -1.36, "rango99": [-22.67, 6.45], "sin_costo": -0.16}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 42, "propio_neto": -0.72, "suben_pct": 47.62, "contra_grupo": 0.46, "rango99": [-23.46, 7.73], "sin_costo": 1.66}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 48, "propio_neto": 1.29, "suben_pct": 41.67, "contra_grupo": 1.64, "rango99": [-14.91, 15.99], "sin_costo": 2.84}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 49, "propio_neto": 3.05, "suben_pct": 40.82, "contra_grupo": 3.08, "rango99": [-10.63, 17.47], "sin_costo": 4.28}
+@@ ARGENTINAS {"regla": "comprar S2 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 51, "propio_neto": 1.43, "suben_pct": 35.29, "contra_grupo": 2.23, "rango99": [-11.09, 17.13], "sin_costo": 3.43}
+@@ ARGENTINAS {"RESUMEN": "comprar S2", "ruedas": 60, "real": 1.15, "inventados": [-1.48, -1.36, 0.46, 1.64, 3.08, 2.23], "pasa": false}
+@@ ARGENTINAS {"regla": "vender R1", "ruedas": 20, "casos": 192, "propio_neto": 0.9, "suben_pct": 39.58, "contra_grupo": -0.82, "rango99": [-2.96, 1.82], "sin_costo": -0.82}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 236, "propio_neto": 0.8, "suben_pct": 44.07, "contra_grupo": -0.88, "rango99": [-2.27, 0.16], "sin_costo": -0.88}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 214, "propio_neto": 1.0, "suben_pct": 40.65, "contra_grupo": -0.52, "rango99": [-1.88, 1.45], "sin_costo": -0.52}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 205, "propio_neto": 0.35, "suben_pct": 39.02, "contra_grupo": -0.64, "rango99": [-2.29, 1.43], "sin_costo": -0.64}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 180, "propio_neto": -0.28, "suben_pct": 36.11, "contra_grupo": -2.36, "rango99": [-5.28, 0.97], "sin_costo": -2.36}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 177, "propio_neto": -0.64, "suben_pct": 35.59, "contra_grupo": -2.76, "rango99": [-5.64, 0.96], "sin_costo": -2.76}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 171, "propio_neto": 0.96, "suben_pct": 39.77, "contra_grupo": -2.59, "rango99": [-6.57, 2.94], "sin_costo": -2.59}
+@@ ARGENTINAS {"RESUMEN": "vender R1", "ruedas": 20, "real": -0.82, "inventados": [-0.88, -0.52, -0.64, -2.36, -2.76, -2.59], "pasa": false}
+@@ ARGENTINAS {"regla": "vender R1", "ruedas": 60, "casos": 192, "propio_neto": 0.9, "suben_pct": 42.19, "contra_grupo": 1.13, "rango99": [-2.09, 5.48], "sin_costo": 1.13}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 236, "propio_neto": -2.42, "suben_pct": 36.44, "contra_grupo": 0.01, "rango99": [-2.21, 3.12], "sin_costo": 0.01}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 214, "propio_neto": -0.29, "suben_pct": 36.45, "contra_grupo": 0.74, "rango99": [-2.23, 6.4], "sin_costo": 0.74}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 205, "propio_neto": 0.37, "suben_pct": 38.05, "contra_grupo": 1.08, "rango99": [-1.85, 7.02], "sin_costo": 1.08}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 180, "propio_neto": -0.69, "suben_pct": 38.33, "contra_grupo": -0.72, "rango99": [-4.57, 3.8], "sin_costo": -0.72}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 177, "propio_neto": -1.26, "suben_pct": 36.16, "contra_grupo": -1.59, "rango99": [-6.87, 3.64], "sin_costo": -1.59}
+@@ ARGENTINAS {"regla": "vender R1 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 171, "propio_neto": -0.11, "suben_pct": 38.01, "contra_grupo": -2.55, "rango99": [-8.68, 2.01], "sin_costo": -2.55}
+@@ ARGENTINAS {"RESUMEN": "vender R1", "ruedas": 60, "real": 1.13, "inventados": [0.01, 0.74, 1.08, -0.72, -1.59, -2.55], "pasa": false}
+@@ ARGENTINAS {"regla": "vender R2", "ruedas": 20, "casos": 127, "propio_neto": 3.73, "suben_pct": 45.67, "contra_grupo": -1.12, "rango99": [-7.3, 5.43], "sin_costo": -1.12}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 152, "propio_neto": 1.89, "suben_pct": 40.79, "contra_grupo": -1.56, "rango99": [-6.78, 6.16], "sin_costo": -1.56}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 141, "propio_neto": 4.25, "suben_pct": 47.52, "contra_grupo": -1.18, "rango99": [-7.16, 7.09], "sin_costo": -1.18}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 138, "propio_neto": 4.04, "suben_pct": 52.17, "contra_grupo": -1.19, "rango99": [-6.96, 5.01], "sin_costo": -1.19}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 115, "propio_neto": 5.62, "suben_pct": 54.78, "contra_grupo": -0.04, "rango99": [-7.07, 7.13], "sin_costo": -0.04}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 108, "propio_neto": 6.48, "suben_pct": 54.63, "contra_grupo": 0.45, "rango99": [-8.37, 7.31], "sin_costo": 0.45}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 106, "propio_neto": 6.11, "suben_pct": 56.6, "contra_grupo": 0.62, "rango99": [-8.69, 6.47], "sin_costo": 0.62}
+@@ ARGENTINAS {"RESUMEN": "vender R2", "ruedas": 20, "real": -1.12, "inventados": [-1.56, -1.18, -1.19, -0.04, 0.45, 0.62], "pasa": false}
+@@ ARGENTINAS {"regla": "vender R2", "ruedas": 60, "casos": 127, "propio_neto": 0.16, "suben_pct": 41.73, "contra_grupo": -3.94, "rango99": [-11.11, 2.69], "sin_costo": -3.94}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 152, "propio_neto": 0.51, "suben_pct": 37.5, "contra_grupo": -2.68, "rango99": [-10.57, 3.63], "sin_costo": -2.68}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 141, "propio_neto": 2.72, "suben_pct": 44.68, "contra_grupo": -2.82, "rango99": [-12.23, 4.48], "sin_costo": -2.82}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 138, "propio_neto": 2.42, "suben_pct": 43.48, "contra_grupo": -3.58, "rango99": [-10.91, 1.94], "sin_costo": -3.58}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 115, "propio_neto": 0.46, "suben_pct": 42.61, "contra_grupo": -4.07, "rango99": [-12.23, 3.59], "sin_costo": -4.07}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 108, "propio_neto": 0.84, "suben_pct": 45.37, "contra_grupo": -4.49, "rango99": [-11.25, 1.62], "sin_costo": -4.49}
+@@ ARGENTINAS {"regla": "vender R2 INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 106, "propio_neto": -0.39, "suben_pct": 41.51, "contra_grupo": -5.36, "rango99": [-13.41, 0.76], "sin_costo": -5.36}
+@@ ARGENTINAS {"RESUMEN": "vender R2", "ruedas": 60, "real": -3.94, "inventados": [-2.68, -2.82, -3.58, -4.07, -4.49, -5.36], "pasa": false}
+@@ ARGENTINAS {"regla": "vender P", "ruedas": 20, "casos": 235, "propio_neto": 7.13, "suben_pct": 55.32, "contra_grupo": 3.52, "rango99": [0.56, 6.22], "sin_costo": 3.52}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 0.92, "ruedas": 20, "casos": 255, "propio_neto": 4.73, "suben_pct": 49.41, "contra_grupo": 1.87, "rango99": [0.12, 3.97], "sin_costo": 1.87}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 0.95, "ruedas": 20, "casos": 252, "propio_neto": 7.43, "suben_pct": 53.17, "contra_grupo": 3.82, "rango99": [1.46, 7.85], "sin_costo": 3.82}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 0.97, "ruedas": 20, "casos": 251, "propio_neto": 7.97, "suben_pct": 55.78, "contra_grupo": 4.09, "rango99": [1.62, 7.31], "sin_costo": 4.09}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 1.03, "ruedas": 20, "casos": 219, "propio_neto": 7.42, "suben_pct": 56.16, "contra_grupo": 2.92, "rango99": [-0.27, 5.69], "sin_costo": 2.92}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 1.05, "ruedas": 20, "casos": 198, "propio_neto": 7.0, "suben_pct": 54.55, "contra_grupo": 2.85, "rango99": [-0.0, 4.81], "sin_costo": 2.85}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 1.08, "ruedas": 20, "casos": 179, "propio_neto": 6.53, "suben_pct": 53.07, "contra_grupo": 1.88, "rango99": [-0.95, 3.53], "sin_costo": 1.88}
+@@ ARGENTINAS {"RESUMEN": "vender P", "ruedas": 20, "real": 3.52, "inventados": [1.87, 3.82, 4.09, 2.92, 2.85, 1.88], "pasa": false}
+@@ ARGENTINAS {"regla": "vender P", "ruedas": 60, "casos": 233, "propio_neto": 10.41, "suben_pct": 51.5, "contra_grupo": 5.44, "rango99": [-0.08, 13.23], "sin_costo": 5.44}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 0.92, "ruedas": 60, "casos": 250, "propio_neto": 3.81, "suben_pct": 46.4, "contra_grupo": 3.12, "rango99": [-1.2, 9.17], "sin_costo": 3.12}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 0.95, "ruedas": 60, "casos": 249, "propio_neto": 10.29, "suben_pct": 50.6, "contra_grupo": 7.51, "rango99": [2.71, 15.69], "sin_costo": 7.51}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 0.97, "ruedas": 60, "casos": 249, "propio_neto": 11.5, "suben_pct": 52.61, "contra_grupo": 7.3, "rango99": [2.42, 16.55], "sin_costo": 7.3}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 1.03, "ruedas": 60, "casos": 218, "propio_neto": 11.25, "suben_pct": 51.83, "contra_grupo": 5.2, "rango99": [-0.65, 12.36], "sin_costo": 5.2}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 1.05, "ruedas": 60, "casos": 197, "propio_neto": 12.08, "suben_pct": 53.81, "contra_grupo": 5.73, "rango99": [-0.89, 14.18], "sin_costo": 5.73}
+@@ ARGENTINAS {"regla": "vender P INVENTADO", "corrido": 1.08, "ruedas": 60, "casos": 178, "propio_neto": 11.16, "suben_pct": 54.49, "contra_grupo": 4.17, "rango99": [-1.5, 10.25], "sin_costo": 4.17}
+@@ ARGENTINAS {"RESUMEN": "vender P", "ruedas": 60, "real": 5.44, "inventados": [3.12, 7.51, 7.3, 5.2, 5.73, 4.17], "pasa": false}
+@@ ARGENTINAS {"regla": "empezar el año arriba de P contra abajo", "anios": 8, "diferencia": 15.62, "rango99": [-0.84, 42.76], "a_favor": 6, "detalle": [["2018", -58.29, -63.51], ["2020", -11.62, -32.04], ["2021", 11.87, 18.41], ["2022", 56.9, 38.63], ["2023", 68.29, 74.41], ["2024", 108.16, 29.97], ["2025", -19.84, -29.39], ["2026", -31.19, -37.13]]}
+@@ ARGENTINAS {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 1, "casos": 14565, "propio_neto": -1.08, "suben_pct": 32.31, "contra_grupo": -1.18, "rango99": [-1.24, -1.12], "sin_costo": 0.02}
+@@ ARGENTINAS {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 5, "casos": 14560, "propio_neto": -0.89, "suben_pct": 40.51, "contra_grupo": -1.34, "rango99": [-1.52, -1.15], "sin_costo": -0.14}
+@@ ARGENTINAS {"regla": "quiebre del máximo de ayer arriba de la EMA200", "ruedas": 20, "casos": 14550, "propio_neto": -0.1, "suben_pct": 42.43, "contra_grupo": -1.38, "rango99": [-1.64, -1.17], "sin_costo": -0.18}
+@@ ARGENTINAS {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 1, "casos": 21153, "propio_neto": 0.05, "suben_pct": 47.61, "contra_grupo": 0.06, "rango99": [0.01, 0.11], "sin_costo": 0.06}
+@@ ARGENTINAS {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 5, "casos": 21104, "propio_neto": 0.38, "suben_pct": 48.14, "contra_grupo": 0.21, "rango99": [0.11, 0.32], "sin_costo": 0.21}
+@@ ARGENTINAS {"regla": "cierre debajo del mínimo de ayer y de la EMA200", "ruedas": 20, "casos": 20974, "propio_neto": 1.01, "suben_pct": 45.89, "contra_grupo": 0.47, "rango99": [0.18, 0.74], "sin_costo": 0.47}
+@@ ARGENTINAS {"testigo": "tramposa", "casos": 787, "propio_neto": 19.77, "suben_pct": 100.0, "contra_grupo": 8.35, "rango99": [5.65, 12.09], "sin_costo": 9.55}
+@@ ARGENTINAS {"testigo": "azar sin costo", "casos": 2407, "propio_neto": 0.4, "suben_pct": 44.41, "contra_grupo": 0.11, "rango99": [-0.5, 0.8], "sin_costo": 0.11}
+segundos 41
