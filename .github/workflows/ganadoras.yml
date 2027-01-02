@@ -1,0 +1,34 @@
+name: ganadoras
+# Las ganadoras de 6 años, EN SOMBRA: los sábados actualiza el informe y, si falta la del mes, anota los 10 CEDEARs que más ganaron en 6 años.
+# El horario empieza a correr recién cuando este archivo está en main.
+# Sin secretos, sin IOL y sin IA. Escribe solo en la rama `sombra-ganadoras` (lo anotado queda con fecha y hora del commit).
+on:
+  schedule:
+    - cron: "17 7 * * 6"
+  workflow_dispatch:
+  push:  # en su propia rama solo prueba: muestra el informe y no guarda nada
+    branches: [claude/ganadoras-sombra]
+    paths: ["scripts/ganadoras_sombra.py", ".github/workflows/ganadoras.yml"]
+permissions:
+  contents: write
+concurrency: {group: ganadoras, cancel-in-progress: false}
+jobs:
+  sombra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_ganadoras_sombra.py
+      - name: Traer lo anotado
+        run: git clone -q --depth 1 --branch sombra-ganadoras "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/sombra || { git init -q -b sombra-ganadoras /tmp/sombra && git -C /tmp/sombra remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - run: PYTHONPATH=. python scripts/ganadoras_sombra.py /tmp/sombra && cat /tmp/sombra/INFORME.md
+      - name: Guardar
+        if: github.event_name != 'push'
+        run: |
+          cd /tmp/sombra
+          git config user.name "mesa-bot"; git config user.email "mesa-bot@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -q -m "Ganadoras: $(date -u +%Y-%m-%d)" && git push -q origin HEAD:sombra-ganadoras
