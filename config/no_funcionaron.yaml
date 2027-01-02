@@ -1137,3 +1137,21 @@
   quedo: No se agrega ninguna. El salto semanal tiene muy pocos casos para decidir
   volver_si: hay más casos del salto semanal, de la base profunda en CEDEARs o del 3Q, o datos con las empresas que quebraron
   fuente: rama claude/prueba-nueve-figuras · scripts/resultados/nueve_figuras.md
+- fecha: '2027-01-02'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Comprar el piso con Vix Fix (pánico), WaveTrend (cruce en sobrevendido, con y sin divergencia) y UT Bot, solos o juntos (indicadores gratis de TradingView, de un tweet de @_zheergen)
+  donde: CEDEARs desde 12/2016 (20.054, 5.751 y 57.012 compras), S&P 500 fuera de CEDEARs desde 2002 (45.900, 12.009 y 125.191), S&P 400 y 65 argentinas desde 2018 en dólares CCL (1.116, 438 y 2.665), a 20 ruedas; UT Bot con su propia salida
+  numero: 'Contra el grupo, neto, CEDEARs, S&P y argentinas: Vix Fix -1,28 (rango -1,48 a -1,10), -1,09 (-1,20 a -0,98) y -1,07 (-1,78 a -0,44); WaveTrend -1,27 (-1,83 a -0,62), -1,00 (-1,33 a -0,66) y -0,85 (-1,68 a -0,11); UT Bot -1,23, -1,28 y -2,51 (-3,06 a -1,86); los tres juntos -1,56, -1,18 y -1,10 (-2,10 a +0,11). Divergencia del WaveTrend: -0,98, -0,46 y, en argentinas, +0,31 (-2,46 a +3,05; 114 casos). Contra papeles que cayeron parecido, sin comisión, nada. Después del Vix Fix siguen cayendo 10% o más 38 de cada 100 CEDEARs, igual que los otros que cayeron; en argentinas 68 contra 69.'
+  quedo: No se agrega ninguno. Que el papel haya caído fuerte, solo, no alcanza para comprar
+  volver_si: hay bastantes más casos de la divergencia del WaveTrend en argentinas, o una regla distinta
+  fuente: rama claude/prueba-pisos · scripts/resultados/pisos.md
+- fecha: '2027-01-02'
+  tema: Gráfico e indicadores
+  estado: no se pudo probar
+  idea: MACD positivo cerca de la media exponencial de 50 para operar en el día, con velas de 1 y 3 minutos, y venta al perder esa media (de un tweet de @alsamman98)
+  donde: Sin prueba propia. El tweet muestra solo dos gráficos elegidos, de acciones de 1 y 4 dólares
+  numero: Con 1,2% ida y vuelta, una operación por día serían cerca de 24% de comisión por mes (estimación a ojo).
+  quedo: No se agregó. Descartada por comisión, sin prueba propia; el MACD semanal sí se probó y no pasó
+  volver_si: la comisión baja a cerca de 0,1% y hay velas de minutos con varios años
+  fuente: tweet de @alsamman98 del 01/01/2027 (sin rama ni resultados propios)

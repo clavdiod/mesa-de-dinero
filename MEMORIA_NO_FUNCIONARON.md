@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-126 ideas: 118 no funcionaron y 8 no se pudieron probar.
+128 ideas: 119 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -183,6 +183,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega ninguna. El salto semanal tiene muy pocos casos para decidir
 - Volver a probar si: hay más casos del salto semanal, de la base profunda en CEDEARs o del 3Q, o datos con las empresas que quebraron
 - Fuente: rama claude/prueba-nueve-figuras · scripts/resultados/nueve_figuras.md
+
+**Comprar el piso con Vix Fix (pánico), WaveTrend (cruce en sobrevendido, con y sin divergencia) y UT Bot, solos o juntos (indicadores gratis de TradingView, de un tweet de @_zheergen)** (02/01/2027)
+
+- Dónde: CEDEARs desde 12/2016 (20.054, 5.751 y 57.012 compras), S&P 500 fuera de CEDEARs desde 2002 (45.900, 12.009 y 125.191), S&P 400 y 65 argentinas desde 2018 en dólares CCL (1.116, 438 y 2.665), a 20 ruedas; UT Bot con su propia salida
+- El número: Contra el grupo, neto, CEDEARs, S&P y argentinas: Vix Fix -1,28 (rango -1,48 a -1,10), -1,09 (-1,20 a -0,98) y -1,07 (-1,78 a -0,44); WaveTrend -1,27 (-1,83 a -0,62), -1,00 (-1,33 a -0,66) y -0,85 (-1,68 a -0,11); UT Bot -1,23, -1,28 y -2,51 (-3,06 a -1,86); los tres juntos -1,56, -1,18 y -1,10 (-2,10 a +0,11). Divergencia del WaveTrend: -0,98, -0,46 y, en argentinas, +0,31 (-2,46 a +3,05; 114 casos). Contra papeles que cayeron parecido, sin comisión, nada. Después del Vix Fix siguen cayendo 10% o más 38 de cada 100 CEDEARs, igual que los otros que cayeron; en argentinas 68 contra 69.
+- Qué quedó: No se agrega ninguno. Que el papel haya caído fuerte, solo, no alcanza para comprar
+- Volver a probar si: hay bastantes más casos de la divergencia del WaveTrend en argentinas, o una regla distinta
+- Fuente: rama claude/prueba-pisos · scripts/resultados/pisos.md
+
+**MACD positivo cerca de la media exponencial de 50 para operar en el día, con velas de 1 y 3 minutos, y venta al perder esa media (de un tweet de @alsamman98)** (02/01/2027)
+
+- Dónde: Sin prueba propia. El tweet muestra solo dos gráficos elegidos, de acciones de 1 y 4 dólares
+- El número: Con 1,2% ida y vuelta, una operación por día serían cerca de 24% de comisión por mes (estimación a ojo).
+- Qué quedó: No se agregó. Descartada por comisión, sin prueba propia; el MACD semanal sí se probó y no pasó
+- Volver a probar si: la comisión baja a cerca de 0,1% y hay velas de minutos con varios años
+- Fuente: tweet de @alsamman98 del 01/01/2027 (sin rama ni resultados propios)
 
 **Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
 
