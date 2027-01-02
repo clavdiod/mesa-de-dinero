@@ -1227,3 +1227,12 @@
   quedo: No se agrega. El paper tiene tablas que no coinciden entre sí y no aclara qué día cobra cada señal
   volver_si: el autor publica el código y los datos, o alguien lo repite por su cuenta
   fuente: arXiv 2511.12490 · prueba hecha en el chat con precios públicos (plotly/datasets, all_stocks_5yr.csv), sin rama
+- fecha: '2027-01-02'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: Comprar tras dos cierres seguidos en baja arriba de la media de 200 y vender al cerrar arriba de la media de 9 (regla de @ZenomTrader, de un tweet de @AEY_Capital)
+  donde: 352 CEDEARs desde 2000 (99.011 compras) y S&P 500 fuera de CEDEARs (116.884); 65 acciones argentinas desde 2017 (4.950) informan; SPY desde 1993. Hasta el 31/12/2026, en dólares
+  numero: 'Contra papeles en tendencia del mismo día, neto: CEDEARs -1,17 (rango -1,21 a -1,12), S&P -1,14 (-1,18 a -1,10) y argentinas -1,10 (-1,32 a -0,79); sin comisión, +0,03, +0,06 y +0,10. Desde 2024 cada compra dejó -0,73% en CEDEARs y -0,45% en argentinas, neto. Tampoco pasa al mismo cierre, con máximo de 10 ruedas ni con alarma a -8%. SPY: +0,24 contra cualquier día en tendencia (+0,06 a +0,41), pero desde 2020 no se confirma y con 1,2% rinde -12,67% por año contra +13,90% de mantener.'
+  quedo: No se agrega. Es casi el Doble siete, que ya había fallado el 29/12/2026
+  volver_si: la comisión baja a cerca de 0,1% ida y vuelta (solo para SPY), o una regla distinta
+  fuente: rama claude/prueba-dos-bajas · scripts/resultados/dos_bajas.md
