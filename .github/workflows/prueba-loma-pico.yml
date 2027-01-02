@@ -3,7 +3,7 @@ name: prueba-loma-pico
 on:
   push:
     branches: [claude/prueba-loma-pico]
-    paths: ["scripts/probar_loma_pico.py", ".github/workflows/prueba-loma-pico.yml"]
+    paths: ["scripts/probar_coinciden.py"]
 permissions:
   contents: write  # solo para guardar la salida en esta misma rama
 concurrency: {group: prueba-loma-pico, cancel-in-progress: true}
@@ -18,10 +18,10 @@ jobs:
       - run: pip install -r requirements.txt pandas scipy lxml
       - run: |
           mkdir -p scripts/resultados
-          for g in argentinas cedears sp500; do
-            PYTHONPATH=. timeout 1700 python -W ignore scripts/probar_loma_pico.py $g > scripts/resultados/loma_pico_$g.txt 2>&1 || true
-            tail -c 2000 scripts/resultados/loma_pico_$g.txt
+          for g in sp400 sp600 cedears sp500; do
+            PYTHONPATH=. timeout 1700 python -W ignore scripts/probar_coinciden.py $g > scripts/resultados/coinciden_$g.txt 2>&1 || true
+            tail -c 2000 scripts/resultados/coinciden_$g.txt
             git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add scripts/resultados; git commit -m "Salida de loma o pico: $g" || true
+            git add scripts/resultados; git commit -m "Salida de coinciden: $g" || true
             git push origin HEAD:claude/prueba-loma-pico || true
           done
