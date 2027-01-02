@@ -129,6 +129,12 @@ def diario(simular: bool = False) -> dict:
     hoy = ahora().date()
     if not simular and not es_dia_habil(hoy, a):
         return {"corrio": False, "motivo": "día no hábil"}
+    try:  # 02/01/2027: en diciembre, los feriados del año que viene (los necesita el reloj del Worker)
+        from .nucleo.reloj import preparar_feriados_siguientes
+        if not simular:
+            preparar_feriados_siguientes(hoy, a)
+    except Exception as ex:
+        print(f"[cierre] feriados del año que viene: {ex}")
     consumo = Consumo(a)
     iol = None
     if not simular:
