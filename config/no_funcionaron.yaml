@@ -1128,3 +1128,12 @@
   quedo: No se agregó. Descartada por comisión, sin prueba propia; el cruce 8/21 y el puntaje con pares de medias desde 2/8 sí se probaron y tampoco pasaron
   volver_si: la comisión baja a menos de 0,1% ida y vuelta, o una regla distinta
   fuente: tweet de @AEY_Capital del 31/12/2026 (sin rama ni resultados propios)
+- fecha: '2027-01-02'
+  tema: Gráfico e indicadores
+  estado: no funcionó
+  idea: 'Figuras para swing trading contadas solo sobre las 30 ganadoras del año en India: base larga, base profunda, taza con asa, salto semanal con volumen y 3Q (suba de 40%, descanso y quiebre), de un tweet de @hb_stocks'
+  donde: CEDEARs desde 12/2016 (292, 34, 674, 20 y 152 compras) y S&P 500 fuera de CEDEARs desde 2002 (814, 118, 1.964, 27 y 163), a 60 ruedas; S&P 400 informa; argentinas, muy pocos casos
+  numero: 'Contra el grupo, neto, CEDEARs y S&P: base larga -2,33 (rango -4,56 a -0,08) y -1,67 (-2,75 a -0,65); taza -2,04 (-3,32 a -0,70) y -1,85 (-2,50 a -1,22); profunda +2,39 (-2,98 a +6,76) y -2,93 (-5,85 a -0,07); salto -6,51 y +1,44, con el cero adentro; 3Q +0,68 (-4,09 a +5,72) y +5,71 (-0,25 a +12,80), pero contra papeles igual de nerviosos -0,35 y +3,76, con el cero adentro. De 517 subas de 100% en CEDEARs, 18 tuvieron alguna cerca del arranque.'
+  quedo: No se agrega ninguna. El salto semanal tiene muy pocos casos para decidir
+  volver_si: hay más casos del salto semanal, de la base profunda en CEDEARs o del 3Q, o datos con las empresas que quebraron
+  fuente: rama claude/prueba-nueve-figuras · scripts/resultados/nueve_figuras.md

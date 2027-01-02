@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-125 ideas: 117 no funcionaron y 8 no se pudieron probar.
+126 ideas: 118 no funcionaron y 8 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -175,6 +175,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 20/11/2026
 
 ## Gráfico e indicadores
+
+**Figuras para swing trading contadas solo sobre las 30 ganadoras del año en India: base larga, base profunda, taza con asa, salto semanal con volumen y 3Q (suba de 40%, descanso y quiebre), de un tweet de @hb_stocks** (02/01/2027)
+
+- Dónde: CEDEARs desde 12/2016 (292, 34, 674, 20 y 152 compras) y S&P 500 fuera de CEDEARs desde 2002 (814, 118, 1.964, 27 y 163), a 60 ruedas; S&P 400 informa; argentinas, muy pocos casos
+- El número: Contra el grupo, neto, CEDEARs y S&P: base larga -2,33 (rango -4,56 a -0,08) y -1,67 (-2,75 a -0,65); taza -2,04 (-3,32 a -0,70) y -1,85 (-2,50 a -1,22); profunda +2,39 (-2,98 a +6,76) y -2,93 (-5,85 a -0,07); salto -6,51 y +1,44, con el cero adentro; 3Q +0,68 (-4,09 a +5,72) y +5,71 (-0,25 a +12,80), pero contra papeles igual de nerviosos -0,35 y +3,76, con el cero adentro. De 517 subas de 100% en CEDEARs, 18 tuvieron alguna cerca del arranque.
+- Qué quedó: No se agrega ninguna. El salto semanal tiene muy pocos casos para decidir
+- Volver a probar si: hay más casos del salto semanal, de la base profunda en CEDEARs o del 3Q, o datos con las empresas que quebraron
+- Fuente: rama claude/prueba-nueve-figuras · scripts/resultados/nueve_figuras.md
 
 **Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
 
