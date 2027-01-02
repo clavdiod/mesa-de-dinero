@@ -1,0 +1,27 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Trading cuantitativo (Quantitative Trading)'
+autor: 'Ernest P. Chan (2.ª edición, 2021)'
+en_una_frase: 'El que maneja poca plata tiene ventajas que un fondo grande no tiene, si prueba bien sus reglas y las respeta.'
+ideas:
+  - clave: ser_chico_es_ventaja
+    idea: 'Es mucho más fácil rendir bien con una cuenta chica que con una enorme: el que compra poco no mueve el precio y puede entrar donde el grande no entra.'
+    en_criollo: 'Una lancha dobla donde el transatlántico no puede.'
+    en_la_mesa: 'Con montos chicos se puede comprar y vender sin empujar el precio, aunque en papeles con poco volumen igual hay que mirar las puntas.'
+    situaciones: [compra, elegir_acciones]
+  - clave: contar_las_que_quebraron
+    idea: 'Si los datos dejan afuera a las empresas que quebraron, la prueba miente: solo mira a las que sobrevivieron.'
+    en_criollo: 'Es como decir que fumar no hace nada, preguntándoles solo a los que siguen vivos.'
+    en_la_mesa: 'Es un límite real de las pruebas de la mesa: casi todas usan las empresas que existen hoy. Está anotado en cada una y por eso se desconfía de las que pasan raspando.'
+    situaciones: [valuacion, compra]
+  - clave: no_meter_mano
+    idea: 'Cuanto más interviene uno en un sistema probado, peor suele andar. Abandonarlo en una mala racha es una decisión personal, y conviene tomarla solo si cambió la razón por la que funcionaba.'
+    en_criollo: 'Si abrís el horno a cada rato, la torta se baja.'
+    en_la_mesa: 'El plan de cada compra se escribe antes y se cambia si cambió el motivo o hay un hecho relevante, no porque hoy está en rojo.'
+    situaciones: [caida_fuerte, panico, recuperar_perdida]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://www.oreilly.com/library/view/quantitative-trading-2nd/9781119800064/c08.xhtml
+  - https://content.e-bookshelf.de/media/reading/L-29028952-6fdb26c702.pdf

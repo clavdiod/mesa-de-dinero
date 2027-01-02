@@ -1,0 +1,31 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Estrategias avanzadas de futuros (Advanced Futures Trading Strategies)'
+autor: 'Robert Carver (2023)'
+en_una_frase: 'Una regla sencilla repartida en muchos mercados distintos vale más que una regla brillante en uno solo.'
+ideas:
+  - clave: una_regla_muchos_mercados
+    idea: 'La misma regla de seguir la tendencia rinde poco y a los saltos en un solo mercado, y mucho más parejo repartida en unos cien mercados distintos (según la ficha del tuit, la ganancia por unidad de riesgo pasa de 0,23 a 1,14).'
+    en_criollo: 'No busques la regla perfecta para un papel. Si es buena, tiene que andar también en otros.'
+    en_la_mesa: 'Cada regla se prueba en CEDEARs, en el S&P 500 y en argentinas antes de usarla. Ojo: muchas acciones argentinas juntas no son muchos mercados, porque caen el mismo día.'
+    situaciones: [cartera, elegir_acciones]
+  - clave: filtro_de_tendencia_lenta
+    idea: 'Estar comprado solo cuando la tendencia larga acompaña achica mucho las caídas de una cartera (en su prueba, la caída promedio baja de 24,7% a 10,4%, según la ficha del tuit).'
+    en_criollo: 'Es un paraguas: te moja menos la tormenta, pero a veces lo llevás abierto con sol.'
+    en_la_mesa: 'Vale para futuros, con costos muy bajos. Con CEDEARs y la comisión de 1,2% ida y vuelta, entrar y salir según la tendencia se probó: achicó la caída y costó mucha ganancia. Por eso no es una regla de la mesa.'
+    situaciones: [caida_fuerte, ciclo]
+  - clave: combinar_fuentes_distintas
+    idea: 'Dos fuentes de ganancia que no se mueven juntas (cobrar por mantener y seguir la tendencia) andan mejor combinadas que cada una sola.'
+    en_criollo: 'Cobrar cupones y tener acciones se complementan: cuando una parte afloja, la otra puede sostener.'
+    en_la_mesa: 'Bonos y ONs que pagan renta por un lado, acciones y CEDEARs por el otro. Se miran como dos motores distintos.'
+    situaciones: [cartera, rebalanceo]
+  - clave: tamanio_segun_riesgo
+    idea: 'El monto de cada compra depende de cuánto se mueve el papel: a lo que salta mucho se le pone menos plata, para que ninguna posición mande sobre el resto.'
+    en_criollo: 'Mil pesos en un papel tranquilo y mil en uno que salta 8% por día no son la misma apuesta.'
+    en_la_mesa: 'El monto ya sale del riesgo hasta la alarma. Ajustarlo además por la volatilidad de cada papel se probó y no mejoró.'
+    situaciones: [compra, operacion_corta]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://www.panmacmillan.com/authors/robert-carver/advanced-futures-trading-strategies/9780857199683

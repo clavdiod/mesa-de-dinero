@@ -300,7 +300,7 @@ def armar(a, hoy: date, panel: dict, velas, sector, flujos: dict, macro: dict, a
             x = panel.get(c.get("ticker")) or []
             if x and x[0] and c.get("precio") and len(x) > 4 and x[4] == "acciones" and float(x[0]) / float(c["precio"]) - 1 <= -0.15:
                 sit.append("caida_fuerte")
-        lec = leccion(sit, hoy.isocalendar()[1])
+        lec = leccion(sit, hoy.toordinal() // 7)  # semana corrida: no vuelve a empezar cada enero
         if lec:
             secciones.append({"titulo": f"📚 La lección de la semana · {lec['libro']}", "lineas": [
                 f"La idea: {lec['idea']}", f"En criollo: {lec['en_criollo']}", f"Cómo la usa la mesa: {lec['en_la_mesa']}"]})

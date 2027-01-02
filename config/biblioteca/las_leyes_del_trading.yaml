@@ -1,0 +1,42 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Las leyes del trading (The Laws of Trading)'
+autor: 'Agustin Lebron (2019)'
+en_una_frase: 'Antes de operar, sabé por qué lo hacés, cuál es tu ventaja y qué riesgos te pagan por correr.'
+ideas:
+  - clave: explicar_la_ventaja
+    idea: 'Si no podés explicar en cinco minutos por qué vas a ganar en una operación, probablemente la ventaja sea floja o no exista. Encontrar un patrón moviendo perillas no es entender por qué funciona.'
+    en_criollo: 'Contásela en voz alta a alguien que no sabe de bolsa. Si te trabás, no compres.'
+    en_la_mesa: 'Cada propuesta dice su motivo y su plan en pocas líneas. Si solo se sostiene con "el gráfico está lindo", no alcanza.'
+    situaciones: [compra, elegir_acciones]
+  - clave: saber_por_que_operas
+    idea: 'La primera ley es la motivación: tener claro para qué hacés la operación antes de hacerla. Quien no conoce sus propios motivos es presa fácil del que sí los conoce.'
+    en_criollo: '¿Comprás porque es buena o porque querés recuperar lo que perdiste ayer? Son dos cosas distintas.'
+    en_la_mesa: 'El motivo queda anotado con la compra y se revisa contra ese motivo, no contra el humor del día.'
+    situaciones: [recuperar_perdida, especulacion]
+  - clave: riesgos_que_te_pagan
+    idea: 'Corré solo los riesgos por los que te pagan y cubrí o achicá los demás. Algunos, como el político o el de no poder vender, no se cubren del todo.'
+    en_criollo: 'Si te gusta una empresa argentina, también estás comprando riesgo país, lo quieras o no.'
+    en_la_mesa: 'Por eso se mira el riesgo país y cuánto de la cartera está en acciones argentinas. No se arman coberturas: solo se avisa.'
+    situaciones: [cartera, caida_fuerte]
+  - clave: te_llenan_cuando_no_conviene
+    idea: 'Alguien está del otro lado de tu orden. Cuando la operación es mala te la completan enseguida; cuando es buena, te quedás con menos de lo que querías.'
+    en_criollo: 'Si te venden todo lo que pediste sin chistar, preguntate qué sabe el que vende.'
+    en_la_mesa: 'En papeles con poco volumen conviene mirar las puntas y poner precio límite.'
+    situaciones: [entrada, operacion_corta]
+  - clave: las_ventajas_se_gastan
+    idea: 'Las ventajas se achican de a poco: aparecen competidores, hay más copias y los costos terminan comiéndose lo que queda. Si los costos te parecen insignificantes, seguramente calculaste mal algo.'
+    en_criollo: 'Un truco que ya conocen todos deja de ser un truco.'
+    en_la_mesa: 'Los aciertos se vuelven a medir cada semana y toda prueba descuenta la comisión. Varias reglas que parecían buenas solo ganaban sin contarla.'
+    situaciones: [operacion_corta, perseguir]
+  - clave: nunca_paso_no_es_imposible
+    idea: 'Que algo nunca haya pasado no quiere decir que no pueda pasar. Cuando muchas cosas fallan juntas, lo raro es mucho más probable de lo que dice la cuenta simple.'
+    en_criollo: 'Un lunes como el del 12 de agosto de 2019 tampoco había pasado antes.'
+    en_la_mesa: 'Ese día las argentinas saltaron todas juntas por debajo de las alarmas. La alarma ayuda, pero no garantiza el precio de salida.'
+    situaciones: [panico, caida_fuerte]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://www.astralcodexten.com/p/your-book-review-the-laws-of-trading
+  - https://hedgefundalpha.com/education/agustin-lebron-the-laws-of-trading-book-review/

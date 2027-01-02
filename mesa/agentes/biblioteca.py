@@ -246,15 +246,16 @@ def buffett_de(a, ticker: str) -> dict | None:
 
 
 def leccion(situaciones: list[str], semana: int) -> dict | None:
-    """La lección de la semana: la idea que mejor encaja con lo que pasó; si no hay, rota."""
-    ideas = [(lb, i) for lb in libros() for i in lb.get("ideas") or []]
+    """La lección de la semana: una de las ideas que encajan con lo que pasó; si no hay, cualquiera. Siempre rota.
+
+    02/01/2027: antes, con una situación, salía siempre la primera idea que encajaba (la misma todas las semanas) y los
+    libros nuevos no aparecían nunca. Se ordenan primero la idea 1 de cada libro, después la 2..., así cambia de libro."""
+    ideas = [(lb, i) for _, lb, i in sorted(((n, lb, i) for lb in libros() for n, i in enumerate(lb.get("ideas") or [])),
+                                            key=lambda x: x[0])]
     if not ideas:
         return None
-    for s in situaciones:
-        for lb, i in ideas:
-            if s in (i.get("situaciones") or []):
-                return {"libro": lb["titulo"], "autor": lb["autor"], **i}
-    lb, i = ideas[semana % len(ideas)]
+    elegibles = next((e for s in situaciones if (e := [x for x in ideas if s in (x[1].get("situaciones") or [])])), ideas)
+    lb, i = elegibles[semana % len(elegibles)]
     return {"libro": lb["titulo"], "autor": lb["autor"], **i}
 
 
