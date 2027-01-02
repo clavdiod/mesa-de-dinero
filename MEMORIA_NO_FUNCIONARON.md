@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-137 ideas: 128 no funcionaron y 9 no se pudieron probar.
+139 ideas: 130 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -231,6 +231,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega. Es casi el Doble siete, que ya había fallado el 29/12/2026
 - Volver a probar si: la comisión baja a cerca de 0,1% ida y vuelta (solo para SPY), o una regla distinta
 - Fuente: rama claude/prueba-dos-bajas · scripts/resultados/dos_bajas.md
+
+**Comprar en enero las acciones que duplicaron el año anterior y tenerlas un año (lista de las 51 que duplicaron en 2026, de un tweet de @NickDrendel)** (02/01/2027)
+
+- Dónde: 352 CEDEARs (311 compras, 21 años) y S&P 500 fuera de CEDEARs (161, 18 años) desde 2002; S&P 400 y 600 informan; argentinas, 3 años con casos, no alcanza
+- El número: A un año, neto: CEDEARs +24,9% de promedio y +7,2% de mediana; S&P +32,5% y +26,9%. Contra papeles igual de nerviosos: -2,2 (rango -15,2 a +9,4) y +9,1 (-11,2 a +37,1); S&P 400 +2,3 y S&P 600 +2,4, con el cero adentro. A 20, 60 y 120 ruedas tampoco. Vuelven a duplicar 12 de cada 100 en CEDEARs contra 9 de las parecidas. Las CEDEARs que duplicaron en 2007 cayeron 56% al año siguiente y las de 2025, 21%.
+- Qué quedó: No se agrega. Haber duplicado no es motivo para comprar ni para vender
+- Volver a probar si: hay listas con las empresas que quebraron, o una regla distinta
+- Fuente: rama claude/prueba-duplicadoras-60-260 · scripts/resultados/duplicadoras_60_260.md
+
+**Tener un papel solo mientras su media de 60 ruedas está arriba de la de 260, a todo o nada (regla de Rishi Narang, de un tweet de @TOT_podcast_)** (02/01/2027)
+
+- Dónde: 352 CEDEARs y 341 empresas del S&P 500 fuera de CEDEARs, 2002-2026, mirando una vez por semana; informan el mercado de EE.UU. desde 1927, 14 fondos y 65 acciones argentinas desde 2018
+- El número: Por año, neto, con la regla contra mantener: CEDEARs 10,4% contra 15,3% y S&P 9,7% contra 16,2%. Peor caída: de -54% a -27% y de -53% a -33%. Tener siempre fija la misma parte rindió 10,9% y 12,0%. Mercado de EE.UU.: cuesta 0,9 puntos por año y baja la peor caída de -84% a -51% (1927-2001) y de -55% a -38% (desde 2002), pero solo 2 de 14 fondos cumplen. 50/200, 40/260, 60/200 y 90/260 dan parecido. Argentinas 2,7% contra -5,5%, en un solo período malo (diferencia con rango -18 a +20).
+- Qué quedó: No se agrega
+- Volver a probar si: hay más historia de argentinas, se busca achicar caídas aunque cueste ganancia, o se pueden operar futuros también a la baja
+- Fuente: rama claude/prueba-duplicadoras-60-260 · scripts/resultados/duplicadoras_60_260.md
 
 **Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
 
