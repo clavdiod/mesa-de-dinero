@@ -1,98 +1,128 @@
 {
- "actualizado": "2026-12-28T07:16-03:00",
+ "actualizado": "2027-01-02T15:42-03:00",
  "version": "1",
  "grupos": {
   "cedears": {
    "ultima": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-31",
     "elegidos": [
      "DELL",
-     "MRNA",
-     "DOCU",
-     "SPCE",
-     "ASTS",
      "LAC",
      "MU",
-     "MRVL",
+     "ALAB",
      "OKLO",
+     "BIOX",
+     "SPCE",
+     "ASTS",
+     "MRNA",
+     "ARM",
      "TEAM",
      "TWLO",
-     "INTC",
-     "TMO",
-     "SATL",
-     "ALAB",
-     "IREN",
      "RBLX",
-     "CRWD",
-     "MSTR",
-     "SHOP",
+     "SATL",
+     "KEEL",
+     "JMIA",
+     "ANF",
+     "INTC",
+     "SNDK",
+     "DOCU",
+     "PANW",
+     "MRVL",
+     "CIBR",
      "NTRA",
      "PLTR",
+     "HUT",
+     "BMNR",
+     "CRWD",
+     "GLW",
+     "TMO",
+     "IREN",
      "BIIB",
-     "PANW",
-     "RGTI",
-     "ANF",
-     "ANET",
-     "KEEL",
-     "ARM",
-     "CSCO",
-     "BIOX",
-     "CIBR",
-     "MUX",
-     "BAK",
-     "BMNR"
+     "SHOP",
+     "HPQ",
+     "CLS"
     ]
    },
    "nueva": true,
-   "anotaciones": 1,
-   "medidas": [],
+   "anotaciones": 2,
+   "medidas": [
+    {
+     "fecha": "2026-12-24",
+     "ruedas": 4,
+     "cerrada": false,
+     "elegidos": -1.43,
+     "grupo": -1.49,
+     "neto": -1.13,
+     "sin_precio": []
+    }
+   ],
    "semanas": [],
    "semaforo": {
     "estado": "pronto",
     "semanas": 0,
     "texto": "muy pronto para opinar (0 de 8 semanas mínimas)"
    },
-   "datos_hasta": "2026-12-24"
+   "datos_hasta": "2026-12-31"
   },
   "acciones": {
    "ultima": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-30",
     "elegidos": [
-     "CVH",
      "TXAR",
-     "IRSA"
+     "CVH",
+     "LOMA"
     ]
    },
    "nueva": true,
-   "anotaciones": 1,
-   "medidas": [],
+   "anotaciones": 2,
+   "medidas": [
+    {
+     "fecha": "2026-12-24",
+     "ruedas": 3,
+     "cerrada": false,
+     "elegidos": -0.27,
+     "grupo": -1.45,
+     "neto": -0.01,
+     "sin_precio": []
+    }
+   ],
    "semanas": [],
    "semaforo": {
     "estado": "pronto",
     "semanas": 0,
     "texto": "muy pronto para opinar (0 de 8 semanas mínimas)"
    },
-   "datos_hasta": "2026-12-24"
+   "datos_hasta": "2026-12-30"
   },
   "bonos": {
    "ultima": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-30",
     "elegidos": [
-     "AL41",
      "GD35",
-     "AE38"
+     "AL41",
+     "AL35"
     ]
    },
    "nueva": true,
-   "anotaciones": 1,
-   "medidas": [],
+   "anotaciones": 2,
+   "medidas": [
+    {
+     "fecha": "2026-12-24",
+     "ruedas": 3,
+     "cerrada": false,
+     "elegidos": -0.28,
+     "grupo": -0.01,
+     "neto": -1.48,
+     "sin_precio": []
+    }
+   ],
    "semanas": [],
    "semaforo": {
     "estado": "pronto",
     "semanas": 0,
     "texto": "muy pronto para opinar (0 de 8 semanas mínimas)"
    },
-   "datos_hasta": "2026-12-24"
+   "datos_hasta": "2026-12-30"
   }
  },
  "errores": {}
