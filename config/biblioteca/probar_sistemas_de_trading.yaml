@@ -1,0 +1,37 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Cómo probar y ajustar sistemas de trading (Testing and Tuning Market Trading Systems)'
+autor: 'Timothy Masters (2018)'
+en_una_frase: 'Antes de creerle a una prueba con historia, tratá de demostrar que fue suerte.'
+ideas:
+  - clave: acertar_mucho_no_es_ganar
+    idea: 'Ganar 9 de cada 10 veces no sirve si la que perdés se lleva lo de las otras nueve. Hay que multiplicar cuánto ganás por cuántas veces, y restar lo mismo de las pérdidas.'
+    en_criollo: 'Nueve veces +1 y una vez -9 da cero. Y encima pagaste comisiones.'
+    en_la_mesa: 'Nunca se mira solo el porcentaje de aciertos: se mira cuánto queda por operación, ya descontada la comisión.'
+    situaciones: [operacion_corta, recuperar_perdida]
+  - clave: mezclar_el_mercado
+    idea: 'Mezclá al azar los movimientos del precio y volvé a pasar la regla. Si gana parecido con el mercado mezclado, no había ventaja: era suerte.'
+    en_criollo: 'Si tu receta sale igual de rica con ingredientes al azar, la receta no es la que hace la diferencia.'
+    en_la_mesa: 'La mesa ya hace esta prueba. Rebote, pánico y retroceso en argentinas no la pasaron con claridad, por eso salen con la mitad del monto y aviso.'
+    situaciones: [compra, elegir_acciones]
+  - clave: datos_del_futuro
+    idea: 'Si en la prueba se cuela aunque sea un poquito de información que ese día no se conocía, una regla inútil parece buena.'
+    en_criollo: 'Es como jugar a la quiniela con el diario de mañana.'
+    en_la_mesa: 'Los balances se usan desde el día en que se publicaron, no desde el cierre del trimestre.'
+    situaciones: [valuacion, noticias]
+  - clave: la_caida_puede_ser_peor
+    idea: 'Una simulación simple puede hacer parecer una caída desastrosa mucho menos probable de lo que es. El sistema puede estar andando bien y aun así pasar por una caída enorme.'
+    en_criollo: 'La peor caída que viste no es la peor que puede venir.'
+    en_la_mesa: 'Se mira el promedio del peor 5% de los casos, no solo lo que pasa en un año normal.'
+    situaciones: [caida_fuerte, panico, cartera]
+  - clave: mover_un_poco_la_perilla
+    idea: 'Cambiá un poco el mejor ajuste hacia cada lado. Si la ganancia desaparece, ese número estaba hecho a medida del pasado.'
+    en_criollo: 'Si anda con 20 días pero no con 19 ni con 21, no anda.'
+    en_la_mesa: 'Por eso una alarma o un plazo se prueban con varios valores y se desconfía del que gana solo.'
+    situaciones: [compra, operacion_corta]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://www.everand.com/book/575690471/Testing-and-Tuning-Market-Trading-Systems-Algorithms-in-C
+  - https://link.springer.com/chapter/10.1007/978-1-4842-4173-8_7

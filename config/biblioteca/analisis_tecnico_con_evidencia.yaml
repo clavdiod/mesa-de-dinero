@@ -1,0 +1,27 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Análisis técnico basado en evidencia (Evidence-Based Technical Analysis)'
+autor: 'David Aronson (2007)'
+en_una_frase: 'El análisis técnico vale cuando se puede medir; lo que no se prueba es una opinión con dibujo.'
+ideas:
+  - clave: miles_de_reglas_ninguna_paso
+    idea: 'Aronson probó 6.402 reglas técnicas sobre el S&P 500. Al tener en cuenta cuántas había probado, ninguna se distinguió de la suerte, ni siquiera la mejor, que mostraba 10% por año (verificado en el capítulo 9).'
+    en_criollo: 'Si tiran la moneda seis mil personas, alguna saca diez caras seguidas. No es un genio: eran muchos.'
+    en_la_mesa: 'La mesa lleva la cuenta de todo lo que probó y no funcionó. Cuantas más ideas se prueban, más exigente hay que ser con la que gana.'
+    situaciones: [elegir_acciones, compra]
+  - clave: el_azar_tambien_dibuja
+    idea: 'El azar puro también dibuja figuras, como el hombro cabeza hombro. Y cuando a los que leen gráficos les muestran uno real y otro inventado, no los distinguen mejor que adivinando (según la ficha del tuit).'
+    en_criollo: 'También ves caras en las nubes. Eso no quiere decir que la nube te mire.'
+    en_la_mesa: 'Una figura sola no alcanza para comprar ni para vender: soportes, cuñas y quiebres se midieron con historia antes de decidir si votan.'
+    situaciones: [operacion_corta, euforia]
+  - clave: la_experiencia_puede_enganar
+    idea: 'Cuanto más tiempo usás un método que no sirve, más cuesta verle las fallas: te acordás de las veces que anduvo y olvidás las otras.'
+    en_criollo: 'Todos cuentan el pleno de la ruleta y nadie cuenta las veinte fichas que perdió antes.'
+    en_la_mesa: 'Los aciertos de cada analista se anotan y se miden solos, los buenos y los malos, para no depender de la memoria.'
+    situaciones: [recuperar_perdida, especulacion]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://www.oreilly.com/library/view/evidence-based-technical-analysis/9780470008744/xhtml/Chapter09.html
+  - https://www.cxoadvisory.com/?p=2526

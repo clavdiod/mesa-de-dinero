@@ -1,0 +1,31 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Rendimientos esperados (Expected Returns)'
+autor: 'Antti Ilmanen (2011)'
+en_una_frase: 'Lo que rinde más suele pagarte por aguantar los peores momentos: fijate cuándo pierde, no solo cuánto gana.'
+ideas:
+  - clave: te_pagan_por_los_malos_tiempos
+    idea: 'Muchas inversiones que rinden más a la larga lo hacen porque pierden justo cuando todo anda mal. Las acciones chicas de EE.UU. fueron un ejemplo: de las que más ganaron y de las que más cayeron en los peores años.'
+    en_criollo: 'El premio es por aguantar la tormenta. Si te bajás en la tormenta, pagaste el susto y no cobraste.'
+    en_la_mesa: 'Antes de comprar, preguntate en qué momento perdería y si en ese momento vas a necesitar la plata.'
+    situaciones: [caida_fuerte, panico, largo_plazo]
+  - clave: ganancia_pareja_golpe_grande
+    idea: 'Vender seguros contra las caídas (vender volatilidad) deja ganancias chicas y parejas por años, hasta que un golpe se lleva todo: en dos meses de 2008 se perdió más de una década de ganancias (según la ficha del tuit).'
+    en_criollo: 'Juntar monedas delante de una topadora: anda bien hasta el día que no.'
+    en_la_mesa: 'Desconfiar de lo que "siempre gana un poquito". Con opciones, vender sin cobertura tiene justo ese riesgo.'
+    situaciones: [especulacion, euforia]
+  - clave: billetes_de_loteria
+    idea: 'Las acciones más saltarinas suelen rendir mal a la larga, porque la gente paga de más por la ilusión del gran premio.'
+    en_criollo: 'El billete de lotería es caro justamente porque todos sueñan con el premio.'
+    en_la_mesa: 'Una empresa que pierde plata, emite acciones y salta 10% en horas es un billete de lotería, no una oferta. Caso SPCE, diciembre de 2026.'
+    situaciones: [perseguir, especulacion, elegir_acciones]
+  - clave: el_riesgo_no_es_el_porcentaje
+    idea: 'Una cartera con 60% en acciones y 40% en bonos parece equilibrada, pero más del 90% de lo que se mueve viene de las acciones (según la ficha del tuit).'
+    en_criollo: 'En una sopa, una cucharada de ají manda más que un litro de caldo.'
+    en_la_mesa: 'Mirar de dónde viene el riesgo y no solo cuánta plata hay en cada parte. Los bonos argentinos tampoco son el bono tranquilo del libro: pueden caer junto con las acciones.'
+    situaciones: [cartera, rebalanceo]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://the7circles.uk/?p=27468

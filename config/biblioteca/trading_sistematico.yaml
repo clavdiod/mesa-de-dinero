@@ -1,0 +1,32 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Trading sistemático (Systematic Trading)'
+autor: 'Robert Carver (2015)'
+en_una_frase: 'Ningún sistema es mágico: se gana evitando complicarlo, arriesgar de más, operar de más y creerle demasiado a la prueba.'
+ideas:
+  - clave: cortar_antes_y_dejar_correr
+    idea: 'Comparó en 31 futuros dos costumbres: cortar rápido las pérdidas y dejar correr las ganancias, o lo contrario. Cortar rápido ganó en 27 (según la ficha del tuit).'
+    en_criollo: 'Lo natural es vender la que gana y aguantar la que pierde. Casi siempre conviene al revés.'
+    en_la_mesa: 'En CEDEARs de idea corta, al llegar al objetivo la alarma sigue de lejos, 20% debajo del máximo. Pero cortar demasiado cerca también se probó y salió mal: los futuros no son CEDEARs.'
+    situaciones: [recuperar_perdida, caida_fuerte]
+  - clave: la_mitad_de_lo_que_dice_la_cuenta
+    idea: 'La fórmula de Kelly dice cuánto apostar para crecer lo más rápido posible. Carver usa la mitad, porque nadie conoce su ventaja exacta y apostar de más puede hundirte.'
+    en_criollo: 'Si la cuenta te dice que pongas 10, poné 5.'
+    en_la_mesa: 'Un cuarto de Kelly se probó y no quedó: la mejora venía de no usar reglas perdedoras, y concentraba demasiado. Sigue el riesgo fijo y chico por compra.'
+    situaciones: [compra, especulacion]
+  - clave: limite_de_velocidad
+    idea: 'Ponele un límite a los costos: como mucho, un tercio de lo que esperás ganar. Cuanto más caro es operar, menos hay que operar.'
+    en_criollo: 'Si el peaje se lleva la ganancia del viaje, viajá menos.'
+    en_la_mesa: 'Con 1,2% de comisión ida y vuelta, las ideas de pocos días casi nunca pagan. Por eso la mesa prefiere plazos de meses.'
+    situaciones: [operacion_corta, perseguir]
+  - clave: descontar_la_prueba
+    idea: 'El resultado de una prueba con historia siempre sale más lindo que la realidad. Carver le descuenta alrededor de un cuarto antes de decidir cuánto arriesgar.'
+    en_criollo: 'A la promesa de la prueba, sacale una tajada antes de hacer planes.'
+    en_la_mesa: 'El Cazador ya avisa que para adelante rindió cerca de la mitad de lo que mostraba la prueba.'
+    situaciones: [compra, euforia]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://www.cxoadvisory.com/?p=27652
+  - https://the7circles.uk/?p=24323

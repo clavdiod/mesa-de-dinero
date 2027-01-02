@@ -1,0 +1,31 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'El hombre que descifró el mercado (The Man Who Solved the Market)'
+autor: 'Gregory Zuckerman (2019)'
+en_una_frase: 'La historia de Jim Simons: una ventaja mínima, repetida muchísimas veces, con buenos datos y sin fundirse en el camino.'
+ideas:
+  - clave: sobrevivir_primero
+    idea: 'En agosto de 2007, con sus modelos perdiendo fuerte, Simons los pasó por alto y vendió para achicar el riesgo: lo primero era sobrevivir. La firma estuvo varias veces cerca de fracasar.'
+    en_criollo: 'Si te quedás sin plata, no estás cuando viene la buena.'
+    en_la_mesa: 'El tope por compra y por tema está para que ningún error saque a la cartera del juego. Simons manejaba mucha deuda: sin deuda, una caída no obliga a vender en pánico.'
+    situaciones: [panico, caida_fuerte]
+  - clave: apenas_mas_de_la_mitad
+    idea: 'Uno de sus jefes contaba que acertaban 50,75% de las veces. Con miles de operaciones y costos bajísimos, esa diferencia mínima alcanzó para ganar fortunas.'
+    en_criollo: 'El casino tampoco gana todas las manos: gana un poquito en muchísimas.'
+    en_la_mesa: 'No se puede copiar: con pocas operaciones y 1,2% de comisión, una ventaja tan chica desaparece. Acá hacen falta pocas ideas con más recorrido.'
+    situaciones: [operacion_corta, especulacion]
+  - clave: quien_esta_del_otro_lado
+    idea: 'Cuando preguntaron a quién le ganaban, alguien del equipo contestó que a muchos dentistas: gente que opera seguido por su cuenta.'
+    en_criollo: 'Si no sabés quién es el que pierde en la mesa, puede que seas vos.'
+    en_la_mesa: 'Contra los robots no se compite en velocidad. La ventaja del particular es la paciencia: poder esperar meses.'
+    situaciones: [operacion_corta, perseguir, largo_plazo]
+  - clave: juntar_datos_primero
+    idea: 'Guardaron y limpiaron precios viejos durante años, antes de saber para qué les iban a servir.'
+    en_criollo: 'Anotá hoy lo que mañana vas a querer saber.'
+    en_la_mesa: 'La mesa guarda lo que dijo cada analista y cómo salió. Con ese registro se corrige; sin él, solo se opina.'
+    situaciones: [elegir_acciones, noticias]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://rpc.cfainstitute.org/blogs/enterprising-investor/2020/book-review-the-man-who-solved-the-market

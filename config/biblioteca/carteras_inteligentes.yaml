@@ -1,0 +1,32 @@
+# Resumen con palabras propias (sin copiar el texto). Ver el formato en el_inversor_inteligente.yaml.
+# 02/01/2027 (pedido de Clau, lista de 9 libros de @GoshawkTrades). Hecho con la ficha del tuit y con reseñas o la presentación
+# del libro, no con el libro entero. Los números que da el tuit no se verificaron contra el libro, salvo donde se aclara.
+# Solo enseña: no agrega votos ni mediciones.
+titulo: 'Carteras inteligentes (Smart Portfolios)'
+autor: 'Robert Carver (2017)'
+en_una_frase: 'Como nadie sabe cuánto va a rendir cada cosa, repartí simple, pagá poco y tocá poco.'
+ideas:
+  - clave: reparto_simple
+    idea: 'Hasta Markowitz, que inventó la matemática para armar la cartera perfecta, repartió su propia plata mitad en acciones y mitad en bonos, para arrepentirse lo menos posible.'
+    en_criollo: 'Un reparto sencillo que aguantás vale más que uno perfecto que abandonás en la primera caída.'
+    en_la_mesa: 'Ante la duda, partes parejas entre apuestas distintas, en lugar de cargar todo en la que hoy parece mejor.'
+    situaciones: [cartera, rebalanceo]
+  - clave: la_cuenta_perfecta_es_fragil
+    idea: 'Cuando las inversiones se mueven parecido, cambiar apenas un número hace que la cuenta "óptima" ponga casi toda la plata en una sola.'
+    en_criollo: 'Si la balanza se da vuelta por una miga, no le creas al peso.'
+    en_la_mesa: 'Varios papeles del mismo tema cuentan como una sola apuesta: por eso hay un tope de dos por tema.'
+    situaciones: [cartera, elegir_acciones]
+  - clave: todo_en_acciones_no_hace_falta
+    idea: 'En sus cuentas, 80% en acciones crece a 20 años casi igual que 100%, y los finales malos son menos malos (según la ficha del tuit).'
+    en_criollo: 'El último 20% te agrega sustos, no ganancia.'
+    en_la_mesa: 'La renta fija de la cartera cumple un papel. La lección vale también al revés: todo en bonos de un mismo lugar tampoco es repartir.'
+    situaciones: [cartera, euforia]
+  - clave: uno_por_ciento_de_costo
+    idea: 'Pagar 1% por año de más, con una ganancia de 5% anual, se come casi la mitad del resultado después de 60 años. Medio punto se lleva cerca de un cuarto (verificado en una reseña).'
+    en_criollo: 'Uno por ciento parece una propina. En toda una vida, es la mitad de la torta.'
+    en_la_mesa: 'Comprar y vender un CEDEAR cuesta cerca de 1,2%. Cada cambio tiene que ganar eso antes de empezar a ganar.'
+    situaciones: [largo_plazo, operacion_corta]
+fuentes_resumen:
+  - https://x.com/GoshawkTrades/status/2139126492634497345
+  - https://the7circles.uk/?p=26550
+  - https://www.harriman-house.com/smart-portfolios
