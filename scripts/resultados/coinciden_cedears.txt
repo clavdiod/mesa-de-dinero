@@ -1,0 +1,23 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[yahoo ohlcv] ADGO: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] ALAD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BAYN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BBV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BNG: 'NoneType' object is not subscriptable
+[yahoo ohlcv] BRKB: 'NoneType' object is not subscriptable
+[yahoo ohlcv] DISN: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLC: 'NoneType' object is not subscriptable
+[yahoo ohlcv] GOGLD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] KOFM: 'NoneType' object is not subscriptable
+[yahoo ohlcv] NOKA: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PETRD: 'NoneType' object is not subscriptable
+[yahoo ohlcv] PKS: 'NoneType' object is not subscriptable
+[yahoo ohlcv] TRVV: 'NoneType' object is not subscriptable
+[yahoo ohlcv] WBO: 'timestamp'
+[yahoo ohlcv] XROX: 'NoneType' object is not subscriptable
+@@ cedears {"papeles": 352, "desde": "2018-01-16", "hasta": "2026-12-31"}
+@@ cedears {"plazo": 60, "una": {"n": 6618, "neto": 2.45, "contra_grupo_neto": -0.84, "t": -2.79, "contra_pares_sin_comision": 0.33, "t_pares": 1.7}, "dos": {"n": 4437, "neto": 2.73, "contra_grupo_neto": -0.15, "t": -0.4, "contra_pares_sin_comision": 0.59, "t_pares": 2.08}, "tres_o_mas": {"n": 3003, "neto": 2.91, "contra_grupo_neto": 0.31, "t": 0.64, "contra_pares_sin_comision": 0.81, "t_pares": 2.61}, "cuatro_o_mas": {"n": 1349, "neto": 3.36, "contra_grupo_neto": 0.98, "t": 0.96, "contra_pares_sin_comision": 1.28, "t_pares": 1.63}, "dos-una": {"grupo": {"dif": 0.69, "t": 1.68}, "pares": {"dif": 0.26, "t": 0.73}}, "tres_o_mas-una": {"grupo": {"dif": 1.15, "t": 2.15}, "pares": {"dif": 0.47, "t": 1.28}, "primera_mitad": {"dif": 1.71, "t": 1.88}, "segunda_mitad": {"dif": 0.61, "t": 1.05}}, "cuatro_o_mas-una": {"grupo": {"dif": 1.82, "t": 1.68}, "pares": {"dif": 0.95, "t": 1.15}}}
+@@ cedears {"plazo": 20, "una": {"n": 13286, "neto": -0.15, "contra_grupo_neto": -1.03, "t": -9.07, "contra_pares_sin_comision": 0.07, "t_pares": 0.89}, "dos": {"n": 8796, "neto": -0.06, "contra_grupo_neto": -0.86, "t": -5.49, "contra_pares_sin_comision": 0.16, "t_pares": 1.34}, "tres_o_mas": {"n": 6285, "neto": 0.15, "contra_grupo_neto": -0.58, "t": -2.41, "contra_pares_sin_comision": 0.31, "t_pares": 1.93}, "cuatro_o_mas": {"n": 1921, "neto": 1.15, "contra_grupo_neto": 0.26, "t": 0.6, "contra_pares_sin_comision": 0.81, "t_pares": 2.32}, "dos-una": {"grupo": {"dif": 0.17, "t": 1.06}, "pares": {"dif": 0.09, "t": 0.81}}, "tres_o_mas-una": {"grupo": {"dif": 0.46, "t": 1.73}, "pares": {"dif": 0.24, "t": 1.41}, "primera_mitad": {"dif": 0.78, "t": 1.78}, "segunda_mitad": {"dif": 0.16, "t": 0.52}}, "cuatro_o_mas-una": {"grupo": {"dif": 1.29, "t": 2.84}, "pares": {"dif": 0.74, "t": 2.03}}}
+segundos 11
