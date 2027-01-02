@@ -1,0 +1,14 @@
+@@ SP500_INDICE {"desde": "1963", "hasta": "2026", "todos": {"anios": 26, "suben": 19, "promedio": 8.3}, "arriba": {"anios": 19, "suben": 15, "promedio": 9.89}, "arriba_sin_tocar": {"anios": 10, "suben": 10, "promedio": 15.55}, "arriba_y_toco": {"anios": 9, "suben": 5, "promedio": 3.6}, "abajo": {"anios": 7, "suben": 4, "promedio": 4.01}, "azar_igual_o_mejor_pct": 22.22, "tras_perder_P": {"veces": 8, "resto_del_anio": 9.67, "suben": 6}}
+Traceback (most recent call last):
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/probar_pivotes.py", line 118, in <module>
+    t0 = time.time(); main(); print("segundos", round(time.time() - t0))
+                      ^^^^^^
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/probar_pivotes.py", line 109, in main
+    indice(gratis.yahoo_ohlcv("^GSPC", "max")); fe = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "max") if x["fecha"] >= "2001"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mesa-de-dinero/mesa-de-dinero/scripts/probar_pivotes.py", line 97, in indice
+    u = x.sube[x.arriba]; v = x.sube[~x.arriba]; R2 = np.random.default_rng(5); az = np.array([R2.permutation(x.sube.to_numpy())[:len(u)].mean() for _ in range(10000)])
+                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 4979, in numpy.random._generator.Generator.permutation
+  File "numpy/random/_generator.pyx", line 4856, in numpy.random._generator.Generator.shuffle
+ValueError: array is read-only
