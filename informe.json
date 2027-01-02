@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T22:45-03:00",
+ "actualizado": "2027-01-02T15:46-03:00",
  "version": "1",
  "ultima": {
   "fecha": "2026-12-29",
@@ -78,13 +78,24 @@
    "CCL"
   ]
  },
- "nueva": true,
+ "nueva": false,
  "anotaciones": 1,
  "acierto": {
   "suba": [],
   "meseta": []
  },
- "plata": [],
+ "plata": [
+  {
+   "fecha": "2026-12-29",
+   "ruedas": 2,
+   "cerrada": false,
+   "elegidos": -1.32,
+   "grupo": -1.55,
+   "neto": -0.97,
+   "sin_precio": []
+  }
+ ],
+ "plata_juntas": [],
  "semanas": [],
  "semaforo": {
   "estado": "pronto",

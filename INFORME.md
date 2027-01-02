@@ -1,4 +1,4 @@
-# La Teoría Dabul v1, en sombra (30/12/2026)
+# La Teoría Dabul v1, en sombra (02/01/2027)
 
 No son recomendaciones: con la historia no alcanzó para pagar la comisión.
 
@@ -11,6 +11,7 @@ Plata de los de suba contra el grupo: muy pronto para opinar (0 de 8 semanas mí
 
 | Anotación | Ruedas | Elegidos % | Grupo % | Neto % |
 |---|---|---|---|---|
+| 2026-12-29 | 2 | -1.32 | -1.55 | -0.97 |
 
 Aciertos (anotaciones con 60 ruedas cumplidas)
 
