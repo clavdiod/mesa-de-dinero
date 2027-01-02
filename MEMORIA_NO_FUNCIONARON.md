@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-124 ideas: 117 no funcionaron y 7 no se pudieron probar.
+125 ideas: 117 no funcionaron y 8 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -239,6 +239,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó. Sin el último suavizado es más exigente y da +0,28 sin comisión en CEDEARs (0,15 a 0,43), que tampoco la paga
 - Volver a probar si: la comisión baja a menos de 0,2% ida y vuelta, o una regla distinta
 - Fuente: rama claude/prueba-fisher · scripts/resultados/fisher.md
+
+**Media de 5 días, comprado arriba y vendido en corto abajo (la mejor de 7.846 reglas en el estudio de Sullivan, Timmermann y White de 1999, de un tweet de @AEY_Capital)** (01/01/2027)
+
+- Dónde: Sin prueba propia. Números del tweet sobre el S&P 500, 1928 a 2026, solo precio y con 0,02% de costo por punta
+- El número: Por año, neto: 1928-1986 +16,4%; 1987-1996 -0,2%; 1997-2026 -11,5% contra +8,0% de mantener, con una caída máxima de 98,3%. Comprando un día después, también pierde en 1928-1986 (-2,4%). Con 1,2% ida y vuelta, unas 30 compras y ventas por año serían cerca de 35% anual de comisión (estimación a ojo).
+- Qué quedó: No se agregó. Descartada por comisión, sin prueba propia; el cruce 8/21 y el puntaje con pares de medias desde 2/8 sí se probaron y tampoco pasaron
+- Volver a probar si: la comisión baja a menos de 0,1% ida y vuelta, o una regla distinta
+- Fuente: tweet de @AEY_Capital del 31/12/2026 (sin rama ni resultados propios)
 
 **Seis reglas gratis del Discord de PropQuantX (comprar la caída del S&P en calma, el cierre débil del Nasdaq en dos versiones, el RSI corto del Nasdaq, Nasdaq contra S&P y squeeze en oro, de un tweet de @AEY_Capital)** (31/12/2026)
 
