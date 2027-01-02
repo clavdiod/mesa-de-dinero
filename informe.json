@@ -1,0 +1,57 @@
+{
+ "actualizado": "2027-01-02T11:00-03:00",
+ "version": "1",
+ "ultima": {
+  "fecha": "2026-12-30",
+  "modelo": {
+   "mejores": [
+    "PAMP",
+    "CRES",
+    "CEPU",
+    "BBAR",
+    "ALUA"
+   ],
+   "peores": [
+    "MIRG",
+    "BHIP",
+    "TRAN",
+    "AGRO",
+    "METR"
+   ]
+  },
+  "regla": {
+   "mejores": [
+    "CEPU",
+    "EDN",
+    "SUPV",
+    "BBAR",
+    "MORI"
+   ],
+   "peores": [
+    "BYMA",
+    "CVH",
+    "TRAN",
+    "ECOG",
+    "YPFD"
+   ]
+  }
+ },
+ "anotaciones": 1,
+ "veredicto": {
+  "modelo": {
+   "anotaciones": 0,
+   "pruebas": 0,
+   "promedio": null,
+   "estado": "PRONTO",
+   "texto": "Es pronto: 0 de 12 pruebas"
+  },
+  "regla": {
+   "anotaciones": 0,
+   "pruebas": 0,
+   "promedio": null,
+   "estado": "PRONTO",
+   "texto": "Es pronto: 0 de 12 pruebas"
+  }
+ },
+ "medidas": []
+}
