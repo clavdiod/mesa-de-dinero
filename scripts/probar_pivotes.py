@@ -94,10 +94,18 @@ def indice(xs):
     D = pd.DataFrame(R, columns=["anio", "arriba", "toco", "sube", "resto"])
     for desde, hasta in (("1963", "2026"), ("1963", "1994"), ("1995", "2026")):
         x = D[(D.anio >= desde) & (D.anio <= hasta)]; f = lambda m: dict(anios=int(m.sum()), suben=int((x.sube[m] > 0).sum()), promedio=r2(x.sube[m].mean()) if m.any() else None)
-        u = x.sube[x.arriba]; v = x.sube[~x.arriba]; R2 = np.random.default_rng(5); az = np.array([R2.permutation(x.sube.to_numpy())[:len(u)].mean() for _ in range(10000)])
+        u = x.sube[x.arriba]; v = x.sube[~x.arriba]; R2 = np.random.default_rng(5); az = np.array([R2.permutation(x.sube.to_numpy().copy())[:len(u)].mean() for _ in range(10000)])
         dice("SP500_INDICE", desde=desde, hasta=hasta, todos=f(x.anio > ""), arriba=f(x.arriba), arriba_sin_tocar=f(x.arriba & ~x.toco), arriba_y_toco=f(x.arriba & x.toco), abajo=f(~x.arriba), azar_igual_o_mejor_pct=r2((az >= u.mean()).mean() * 100),
              tras_perder_P=dict(veces=int((x.arriba & x.resto.notna()).sum()), resto_del_anio=r2(x.resto[x.arriba].mean()), suben=int((x.resto[x.arriba] > 0).sum())))
     q = d[y == "2026"]; p = (q.h.max() + q.l.min() + q.c.iloc[-1]) / 3; dice("SP500_INDICE", niveles_2027=dict(P=r2(p), R1=r2(2 * p - q.l.min()), S1=r2(2 * p - q.h.max()), cierre=r2(q.c.iloc[-1]), fecha=q.index[-1]))
+
+
+def largo(s):
+    """Velas desde 1962 (la función de la mesa empieza en 2000)."""
+    from urllib.parse import quote
+    from mesa.datos import gratis
+    x = gratis._S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(s)}?period1=-252460800&period2={int(time.time())}&interval=1d", headers=gratis._UA_JSON, timeout=40).json()["chart"]["result"][0]; q = x["indicators"]["quote"][0]; f = (pd.Timestamp("1970-01-01") + pd.to_timedelta(x["timestamp"], unit="s")).strftime("%Y-%m-%d")
+    return [dict(fecha=a, h=h or c, l=l or c, c=c) for a, h, l, c in zip(f, q["high"], q["low"], q["close"]) if c]
 
 
 def main():
@@ -106,7 +114,7 @@ def main():
     from mesa.datos import gratis
     def bajar(tks):
         with ThreadPoolExecutor(6) as ex: return {t: w for t, v in zip(tks, ex.map(lambda t: gratis.yahoo_ohlcv(t.replace(".", "-"), "max"), tks)) if len(w := [x for x in v if x["fecha"] >= "2001"]) > 320}
-    indice(gratis.yahoo_ohlcv("^GSPC", "max")); fe = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "max") if x["fecha"] >= "2001"]
+    indice(largo("^GSPC")); fe = [x["fecha"] for x in gratis.yahoo_ohlcv("SPY", "max") if x["fecha"] >= "2001"]
     if len(fe) < 6000: raise SystemExit("Yahoo no dio SPY largo")
     ced = PP.universo("cedears"); tx = gratis._S.get("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv", timeout=30).text; otras = sorted({r["Symbol"] for r in csv.DictReader(io.StringIO(tx))} - set(ced) - {"BRK.B", "GOOG"})
     a = correr("CEDEARS", PP.panel(bajar(ced), fe)[0], fe); b = correr("SP_FUERA", PP.panel(bajar(otras), fe)[0], fe)
