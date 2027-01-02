@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-130 ideas: 121 no funcionaron y 9 no se pudieron probar.
+133 ideas: 124 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -199,6 +199,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó. Descartada por comisión, sin prueba propia; el MACD semanal sí se probó y no pasó
 - Volver a probar si: la comisión baja a cerca de 0,1% y hay velas de minutos con varios años
 - Fuente: tweet de @alsamman98 del 01/01/2027 (sin rama ni resultados propios)
+
+**Cruce de medias exponenciales 8/20, con o sin el sombreado entre las dos (Moving Average Shaded Fill de TradingView, de un tweet de @golfingmedic)** (02/01/2027)
+
+- Dónde: 352 CEDEARs desde 2018, S&P 500 fuera de CEDEARs desde 2003 y 65 acciones argentinas desde 2018; velas diarias a 20 ruedas
+- El número: Comprar el cruce, contra el grupo, neto: CEDEARs -1,13, S&P -1,20 y argentinas -1,98. Ningún valor vecino (6 a 10 contra 16 a 24) le gana al grupo. El sombreado solo pinta el espacio entre las medias.
+- Qué quedó: No se agregó. El 8/21 ya había fallado el 28/12/2026
+- Volver a probar si: hay datos dentro del día (el tweet lo usa en velas de minutos) o una regla distinta
+- Fuente: rama claude/prueba-loma-pico · scripts/resultados/loma_pico.md
 
 **Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
 
@@ -731,6 +739,22 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Fuente: bitácora 23/10/2026
 
 ## Cuánto comprar y cómo votar
+
+**Cambiar los valores de las reglas por la «loma» (el bloque de valores vecinos con mejor promedio), por el mejor valor o por todos juntos (de un tweet de @RuuOnChain con 10 agentes)** (02/01/2027)
+
+- Dónde: Siete reglas en 352 CEDEARs desde 2018, seis en el S&P 500 fuera de CEDEARs desde 2003 y tres en 65 acciones argentinas desde 2018; se elige con dos partes de la historia y se mira en la tercera
+- El número: Contra los valores de hoy, neto: la loma, CEDEARs -0,18 (rango -0,46 a +0,11), S&P +0,09 (-0,05 a +0,23) y argentinas -0,02 (-1,08 a +0,97); todos juntos, CEDEARs -0,31 (-0,52 a -0,13). Señales al azar parecen loma 13 a 33 de cada 100 veces. El pánico en empresas que ganan plata es un pico: sin comisión +0,47, y sus vecinos +0,09.
+- Qué quedó: Siguen los valores de hoy. Ser loma no prueba una ventaja; ser pico es una alerta
+- Volver a probar si: hay una regla nueva para revisar o cambian los valores de la mesa
+- Fuente: rama claude/prueba-loma-pico · scripts/resultados/loma_pico.md
+
+**Comprar con más ganas un papel porque coinciden dos, tres o más reglas a la vez** (02/01/2027)
+
+- Dónde: CEDEARs desde 2018, S&P 500 fuera de CEDEARs, S&P 400 (387 papeles) y S&P 600 (583) desde 2003, a 20 y 60 ruedas
+- El número: Dos o más contra una sola, a 60 ruedas: CEDEARs +0,66 (t 1,56) y S&P +0,18 (t 1,17). Tres o más parecía servir (CEDEARs +1,08, t 2,03; S&P +0,48, t 1,91), pero en papeles nuevos no se confirmó: S&P 400 +0,08 y S&P 600 +0,07, y contra papeles con parecida suba y volatilidad -0,24 y -0,13. Las 7 reglas de CEDEARs equivalen a unas 3 distintas: tendencia, Wall Street y «la historia acompaña» son casi la misma apuesta.
+- Qué quedó: No se agrega. Que coincidan reglas no es motivo para comprar más
+- Volver a probar si: se suma una regla que gane en días distintos de las demás
+- Fuente: rama claude/prueba-loma-pico · scripts/resultados/loma_pico.md
 
 **Tendencia con puntaje, al estilo de Robert Carver (pysystemtrade): seis pares de medias, de 2/8 a 64/256, que dan una nota, para decidir cuánto tener de cada papel o para comprar cada mes los 20 de mayor nota (de un tweet)** (30/12/2026)
 
