@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-134 ideas: 125 no funcionaron y 9 no se pudieron probar.
+135 ideas: 126 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -207,6 +207,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agregó. El 8/21 ya había fallado el 28/12/2026
 - Volver a probar si: hay datos dentro del día (el tweet lo usa en velas de minutos) o una regla distinta
 - Fuente: rama claude/prueba-loma-pico · scripts/resultados/loma_pico.md
+
+**Quiebre del máximo de la semana pasada, vendiendo a las 20 ruedas o dejando correr hasta perder el mínimo semanal, y ese mínimo como aviso de venta (del informe de 83 estrategias de @adrianeltrader)** (02/01/2027)
+
+- Dónde: CEDEARs desde 12/2016 (27.344 compras a 20 ruedas), S&P 500 fuera de CEDEARs desde 2003 (60.706), S&P 400 (60.897) y argentinas desde 2018 (1.370), en velas diarias
+- El número: Neto contra el grupo a 20 ruedas: CEDEARs -1,35 (rango -1,50 a -1,18), S&P 500 -1,32 (-1,39 a -1,26), argentinas -2,14 (-2,85 a -1,48). Dejando correr: -1,22, -1,37 y -2,49. Cada compra en CEDEARs dejó -0,13%; comprando al azar, +0,08%. Con volumen, CEDEARs +0,46 sin comisión: no la paga y en el S&P 500 no se repite (-0,09). Perder el mínimo no avisa caídas: +0,06, +0,05 y +0,42 contra el grupo.
+- Qué quedó: No se agrega, ni para comprar ni como aviso de venta
+- Volver a probar si: la comisión baja mucho o hay una regla distinta
+- Fuente: rama claude/prueba-semana-pasada · scripts/resultados/semana_pasada.md
 
 **Hombro-cabeza-hombro invertido para comprar, en el cierre que cruza el techo (salió de un tweet de @mzgaangy)** (01/01/2027)
 
