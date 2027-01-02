@@ -23,14 +23,14 @@ def rango(d, sem=1):
     d = np.asarray(d, float); b = d[np.random.default_rng(sem).integers(0, len(d), (10000, len(d)))].mean(1); return [r2(d.mean()), r2(np.percentile(b, 2.5)), r2(np.percentile(b, 97.5))]
 
 
-def correr(nom, ser):
+def correr(nom, ser, miembros=None):
     c, r, ok = armar(ser); an = np.array([int(str(x)[:4]) for x in c.index]); rr = r.to_numpy(); hab = ok.shift(1).fillna(False).to_numpy(bool); S = reglas(c); nr = list(S); n = c.shape[1]; ib = nr.index("media 5>20")
     P = np.stack([s.astype(float).where(c.notna(), 0).shift(2).fillna(0).to_numpy() for s in S.values()], 2).astype("float32") * hab[:, :, None]; cam = np.abs(np.diff(P, axis=0, prepend=0)); X = P * rr[:, :, None] - cam * CO; G = np.random.default_rng(9)
     dice(nom, "DATOS", {"papeles": n, "hasta": str(c.index[-1]), "elegibles": {str(y): int((np.array([hab[an == q].mean(0) for q in range(y - 6, y)]).min(0) >= .8).sum()) for y in range(2007, 2027, 3)}}); res = {}
     for te in (1, 2):
         F, M, E = [], [], []
         for y in range(2007, 2028 - te, te):
-            A = [an == q for q in range(y - 6, y)]; z = (an >= y) & (an < y + te); el = np.flatnonzero((np.array([hab[a].mean(0) for a in A]).min(0) >= .8) & hab[z][0]); a6 = (an >= y - 6) & (an < y)
+            A = [an == q for q in range(y - 6, y)]; z = (an >= y) & (an < y + te); el = np.flatnonzero((np.array([hab[a].mean(0) for a in A]).min(0) >= .8) & hab[z][0] & (np.ones(n, bool) if miembros is None else np.array([t in miembros[y] for t in c.columns]))); a6 = (an >= y - 6) & (an < y)
             T = rr[a6][:, el]; ga = np.array([mide(rr[a][:, el])[0] for a in A]); pun = (mide(T)[0], ga[-1], T.mean(0) / np.maximum(T.std(0), 1e-9), np.sort(ga, 0)[:2].mean(0)); cu = np.cumprod(1 + rr[z][:, el], 0); cu = cu * (1 - CO); cu[-1] *= 1 - CO
             car = lambda i: mide(np.diff(np.r_[[1.], cu[:, i].mean(1)]) / np.r_[[1.], cu[:, i].mean(1)][:-1]); ga_ = lambda i: (cu[-1, i].mean() ** (1 / te) - 1) * 100
             f = {"tramo": y, "grupo": ga_(slice(None)), "mitad": (((cu[-1].mean() + 1) / 2) ** (1 / te) - 1) * 100}; m = {"grupo": car(slice(None))[1], "mitad": car(slice(None))[1] / 2}

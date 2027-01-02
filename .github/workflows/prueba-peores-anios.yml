@@ -3,7 +3,7 @@ name: prueba-peores-anios
 on:
   push:
     branches: [claude/prueba-peores-anios]
-    paths: ["scripts/probar_mejores_papeles.py", ".github/workflows/prueba-peores-anios.yml"]
+    paths: ["scripts/probar_mejores_control.py", ".github/workflows/prueba-peores-anios.yml"]
 permissions:
   contents: write  # solo para guardar la salida en esta misma rama
 concurrency: {group: prueba-peores-anios, cancel-in-progress: true}
@@ -18,10 +18,10 @@ jobs:
       - run: pip install -r requirements.txt pandas
       - run: |
           mkdir -p scripts/resultados
-          PYTHONPATH=. python -W ignore scripts/probar_mejores_papeles.py > scripts/resultados/mejores_papeles_salida.txt 2>&1 || true
-          cat scripts/resultados/mejores_papeles_salida.txt
+          PYTHONPATH=. python -W ignore scripts/probar_mejores_control.py > scripts/resultados/mejores_control_salida.txt 2>&1 || true
+          cat scripts/resultados/mejores_control_salida.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scripts/resultados
-          git commit -m "Salida de la prueba de los mejores papeles"
+          git commit -m "Salida del control con el S&P como era"
           git push origin HEAD:claude/prueba-peores-anios
