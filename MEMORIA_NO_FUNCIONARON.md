@@ -1,6 +1,6 @@
 # Memoria de cosas que no funcionaron
 
-133 ideas: 124 no funcionaron y 9 no se pudieron probar.
+134 ideas: 125 no funcionaron y 9 no se pudieron probar.
 
 Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles y los años que se midieron.
 
@@ -917,6 +917,14 @@ Antes de probar algo nuevo, buscalo acá. «No funcionó» vale para los papeles
 - Qué quedó: No se agrega como freno. Que rinda más es una pista vista después, con pocos episodios: tampoco es regla de compra
 - Volver a probar si: hay más episodios de VIX y VVIX altos juntos, o una regla distinta
 - Fuente: rama claude/prueba-cascada-vvix · scripts/resultados/cascada_vvix.md
+
+**Comprar YPF, Vista u otras petroleras (o vender bancos argentinos) porque el petróleo saltó 5% o 7% en un día** (02/01/2027)
+
+- Dónde: YPF, VIST, TGS, PAM, GGAL, BMA, BBAR, SUPV, XOM, CVX, DAL y SPY en dólares en Nueva York, sin dividendos; 45 saltos del Brent de 5% o más y 19 de 7% o más desde 2008, con al menos 20 ruedas entre uno y otro; a 5, 10 y 20 ruedas
+- El número: A 20 ruedas con 5% o más, sin comisión, contra cualquier día: YPF +2,7 (normal +1,2; sube 53 de cada 100), Vista +2,1 (normal +3,7; 21 casos) y Galicia +3,4 (normal +2,2); el azar lo iguala 27, 66 y 31 de cada 100 veces. Con 7% o más YPF da +6,4 (19 casos, de -32 a +50; azar 8 de cada 100). Los bancos no caen siempre: a 5 ruedas con 5% o más Galicia da +3,7, pero con 7% o más -0,4.
+- Qué quedó: No se agrega. Un salto del petróleo solo no es motivo para comprar petroleras ni para vender bancos
+- Volver a probar si: hay más saltos de 7% o más, o una regla distinta
+- Fuente: rama claude/prueba-salto-petroleo · scripts/resultados/salto_petroleo_salida.txt
 
 **Comprar el SPY cuando el miedo está caro (VIX muy por encima de lo que el S&P se movió de verdad, entre el 20% más alto de su historia; salió de una guía de opciones de un tweet de @ViveKSingh_DC)** (31/12/2026)
 
